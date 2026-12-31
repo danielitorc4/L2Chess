@@ -1,0 +1,22 @@
+{
+  "productName": "L2Chess",
+  "mainBinaryName": "l2chess",
+  "identifier": "org.l2chess.app",
+  "bundle": {
+    "createUpdaterArtifacts": false
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": []
+    }
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "L2Chess",
+        "visible": false,
+        "decorations": true
+      }
+    ]
+  }
+}
