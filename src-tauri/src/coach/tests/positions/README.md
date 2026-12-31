@@ -32,7 +32,7 @@ Una afirmación es la parte más pequeña de una frase que puede ser cierta o fa
 | Una jugada o variante       | Es legal y las respuestas citadas están a 3 puntos o menos de la mejor                            |
 | Quién está mejor            | Igualdad, de 40 a 60 % de probabilidad de ganar; ventaja, hasta 75 %; ganado, más de 75 %         |
 | Táctica, peones, rey, piezas | Cumple la definición de `check.py` en la posición de la que habla                                |
-| Material                    | Coincide con las capturas de la línea, contadas cuando ya no quedan cambios pendientes            |
+| Material                    | Coincide con las capturas y coronaciones de la línea, contadas cuando ya no quedan cambios pendientes |
 | Un final de 7 piezas o menos | Coincide con las tablas. Mandan sobre el motor                                                   |
 | Una causa                   | Sus dos partes son ciertas, y la consecuencia no ocurre igual en la línea de la mejor jugada      |
 

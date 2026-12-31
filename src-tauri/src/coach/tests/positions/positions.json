@@ -241,13 +241,14 @@
       "themes": ["coronación", "captura equivocada"],
       "verdict": {"grade": "blunder", "accepted": ["blunder"], "winChanceBest": 57.7, "winChancePlayed": 14.3, "equivalentMoves": ["Kxg7", "Re8"]},
       "lines": [
-        {"moves": ["e5d4", "g7f8r", "g6f8", "c3d5", "c7a7", "a3d3", "f8e6", "e2d1", "c2c3", "d5c3", "d4c3", "g1h1"], "score": {"type": "cp", "value": -487}, "depth": 22},
+        {"moves": ["e5d4", "g7f8q", "g6f8", "c3d5", "c7a7", "a3d3", "f8e6", "e2d1", "c2c3", "d5c3", "d4c3", "g1h1"], "score": {"type": "cp", "value": -487}, "depth": 22},
         {"moves": ["f8e8", "c3d5", "c7c6", "d4e3", "c8e6", "e2d3", "c2d2", "a3c3", "c6c3", "d5c3"], "score": {"type": "cp", "value": 84}, "depth": 19}
       ],
       "reason": "El peón de g7 ya atacaba la torre de f8. Al capturar el alfil, las negras permiten 23.gxf8=Q+, que gana la torre y elimina defensores del rey. Había que mover la torre o capturar el peón.",
       "facts": [
         {"essential": true, "kind": {"type": "hangingPiece", "piece": {"side": "black", "role": "rook", "square": "f8"}, "attackers": [{"side": "white", "role": "pawn", "square": "g7"}]}, "favors": "white", "evidence": {"line": 0, "ply": 1}},
-        {"essential": true, "kind": {"type": "materialChange", "capturedByWhite": ["rook"], "capturedByBlack": ["bishop", "rook"]}, "favors": "white", "evidence": {"line": 0, "ply": 3}}
+        {"essential": true, "kind": {"type": "promotion", "piece": {"side": "white", "role": "queen", "square": "f8"}}, "favors": "white", "evidence": {"line": 0, "ply": 2}},
+        {"essential": true, "kind": {"type": "materialChange", "capturedByWhite": ["rook"], "capturedByBlack": ["bishop", "queen"]}, "favors": "white", "evidence": {"line": 0, "ply": 3}}
       ],
       "source": {"white": "Pym, Thomas", "black": "Chaplin, Peter", "event": "GBR-ch 92nd", "date": "2005.08.12", "result": "1-0", "file": "Britbase/200508britchamp.pgn", "game": 248, "ply": 43}
     },
@@ -502,7 +503,8 @@
       "reason": "La torre da jaque desde f7 y ataca e7. Después el avance d6 crea un peón pasado en e7 que cuesta a las negras una pieza.",
       "facts": [
         {"essential": true, "kind": {"type": "fork", "attacker": {"side": "white", "role": "rook", "square": "f7"}, "targets": [{"side": "black", "role": "king", "square": "g7"}, {"side": "black", "role": "pawn", "square": "e7"}]}, "favors": "white", "evidence": {"line": 0, "ply": 1}},
-        {"essential": true, "kind": {"type": "passedPawn", "pawn": {"side": "white", "role": "pawn", "square": "e7"}}, "favors": "white", "evidence": {"line": 0, "ply": 5}}
+        {"essential": true, "kind": {"type": "passedPawn", "pawn": {"side": "white", "role": "pawn", "square": "e7"}}, "favors": "white", "evidence": {"line": 0, "ply": 5}},
+        {"essential": false, "kind": {"type": "promotion", "piece": {"side": "white", "role": "queen", "square": "e8"}}, "favors": "white", "evidence": {"line": 0, "ply": 9}}
       ],
       "source": {"white": "Buckley, Graeme", "black": "Goodger, Martyn", "event": "GBR-ch 95th", "date": "2008.07.30", "result": "1-0", "file": "Britbase/200807britchamp.pgn", "game": 80, "ply": 80}
     },
@@ -799,7 +801,8 @@
       ],
       "reason": "Las blancas ponen el rey a salvo. Hay varias jugadas equivalentes, como 8.a4 o 8.Be2.",
       "facts": [
-        {"essential": true, "kind": {"type": "undeveloped", "pieces": [{"side": "black", "role": "bishop", "square": "c8"}]}, "favors": "white", "evidence": {"line": 0, "ply": 0}}
+        {"essential": true, "kind": {"type": "castling", "king": {"side": "white", "role": "king", "square": "g1"}}, "favors": "white", "evidence": {"line": 0, "ply": 1}},
+        {"essential": false, "kind": {"type": "undeveloped", "pieces": [{"side": "black", "role": "bishop", "square": "c8"}]}, "favors": "white", "evidence": {"line": 0, "ply": 0}}
       ],
       "source": {"white": "Bonner, Gerald", "black": "Wade, Robert Graham", "event": "GBR-ch 54th", "date": "1967.08.15", "result": "1/2-1/2", "file": "Britbase/196708bcf.pgn", "game": 139, "ply": 14}
     },
@@ -858,7 +861,8 @@
       ],
       "reason": "Las blancas enrocan largo y llevan la torre a la columna d, frente al peón de d6. A las negras les falta sacar el alfil de c8.",
       "facts": [
-        {"essential": true, "kind": {"type": "undeveloped", "pieces": [{"side": "black", "role": "bishop", "square": "c8"}]}, "favors": "white", "evidence": {"line": 0, "ply": 1}},
+        {"essential": true, "kind": {"type": "castling", "king": {"side": "white", "role": "king", "square": "c1"}}, "favors": "white", "evidence": {"line": 0, "ply": 1}},
+        {"essential": false, "kind": {"type": "undeveloped", "pieces": [{"side": "black", "role": "bishop", "square": "c8"}]}, "favors": "white", "evidence": {"line": 0, "ply": 1}},
         {"essential": false, "kind": {"type": "undeveloped", "pieces": [{"side": "white", "role": "bishop", "square": "f1"}]}, "favors": "black", "evidence": {"line": 0, "ply": 1}}
       ],
       "source": {"white": "Nunn, John", "black": "Chandler, Murray", "event": "Hastings 8788", "date": "1987.??.??", "result": "1/2-1/2", "file": "Britbase/pghast80.pgn", "game": 668, "ply": 14}
@@ -1022,7 +1026,8 @@
       "facts": [
         {"essential": true, "kind": {"type": "tablebaseResult", "winner": "white"}, "favors": "white", "evidence": {"line": 0, "ply": 0}},
         {"essential": true, "kind": {"type": "tablebaseResult", "winner": "black"}, "favors": "black", "evidence": {"line": 0, "ply": 1}},
-        {"essential": false, "kind": {"type": "passedPawn", "pawn": {"side": "black", "role": "pawn", "square": "e2"}}, "favors": "black", "evidence": {"line": 0, "ply": 0}}
+        {"essential": false, "kind": {"type": "passedPawn", "pawn": {"side": "black", "role": "pawn", "square": "e2"}}, "favors": "black", "evidence": {"line": 0, "ply": 0}},
+        {"essential": true, "kind": {"type": "promotion", "piece": {"side": "black", "role": "queen", "square": "e1"}}, "favors": "black", "evidence": {"line": 0, "ply": 2}}
       ],
       "source": {"white": "Mestel, A Jonathan", "black": "Hodgson, Julian", "event": "Hastings 8687", "date": "1986.??.??", "result": "1-0", "file": "Britbase/pghast80.pgn", "game": 640, "ply": 120, "tablebase": "Syzygy de 3-4 piezas, en local"}
     },
@@ -1043,6 +1048,7 @@
       "facts": [
         {"essential": true, "kind": {"type": "tablebaseResult", "winner": null}, "favors": "black", "evidence": {"line": 0, "ply": 0}},
         {"essential": true, "kind": {"type": "tablebaseResult", "winner": "white"}, "favors": "white", "evidence": {"line": 0, "ply": 1}},
+        {"essential": true, "kind": {"type": "promotion", "piece": {"side": "black", "role": "knight", "square": "g1"}}, "favors": "black", "evidence": {"line": 1, "ply": 1}},
         {"essential": false, "kind": {"type": "materialChange", "capturedByWhite": ["pawn"], "capturedByBlack": []}, "favors": "white", "evidence": {"line": 0, "ply": 4}}
       ],
       "source": {"white": "Oyama, Akito", "black": "Stewart, Ashley", "event": "GBR-ch 100th", "date": "2013.08.01", "result": "1-0", "file": "Britbase/201307britchamp.pgn", "game": 199, "ply": 131, "tablebase": "Syzygy de 3-4 piezas, en local"}
@@ -1182,6 +1188,7 @@
       "facts": [
         {"essential": true, "kind": {"type": "tablebaseResult", "winner": null}, "favors": "black", "evidence": {"line": 0, "ply": 0}},
         {"essential": true, "kind": {"type": "tablebaseResult", "winner": "white"}, "favors": "white", "evidence": {"line": 0, "ply": 1}},
+        {"essential": true, "kind": {"type": "skewer", "attacker": {"side": "white", "role": "rook", "square": "a8"}, "target": {"side": "black", "role": "king", "square": "d8"}, "behind": {"side": "black", "role": "rook", "square": "h8"}}, "favors": "white", "evidence": {"line": 0, "ply": 2}},
         {"essential": true, "kind": {"type": "materialChange", "capturedByWhite": ["rook"], "capturedByBlack": []}, "favors": "white", "evidence": {"line": 0, "ply": 4}}
       ],
       "source": {"theory": "Defensa de Philidor", "tablebase": "https://tablebase.lichess.ovh/standard?fen=3k4/R7/7r/3KP3/8/8/8/8_b_-_-_0_1"}
