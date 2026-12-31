@@ -1,0 +1,48 @@
+name: Windows
+# Tarda bastante: solo se lanza cuando cambia algo que afecta a la compilación.
+on:
+  push:
+    paths:
+      - "src-tauri/**"
+      - "!src-tauri/src/coach/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/windows.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+          cache-on-failure: true
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: ./scripts/prepare-windows-runtime.ps1
+      - name: Build installer
+        run: pnpm tauri build --bundles nsis --config src-tauri/target/windows-runtime.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # En modo release para reutilizar lo que acaba de compilar el paso anterior.
+      - name: Rust tests
+        run: cargo test --release --locked
+        working-directory: src-tauri
+      - uses: actions/upload-artifact@v4
+        with:
+          name: L2Chess-instalador
+          path: src-tauri/target/release/bundle/nsis/*.exe
+          retention-days: 14
+          if-no-files-found: error
