@@ -194,6 +194,7 @@ const ES: Vocabulary = Vocabulary {
     keys: &[
         "no",
         "sin",
+        "porque",
         "aunque",
         "ganas",
         "pierdes",
@@ -241,8 +242,8 @@ const ES: Vocabulary = Vocabulary {
         "después", "e", "el", "ella", "ello", "en", "entonces", "era", "es", "esa", "ese", "eso",
         "esta", "este", "esto", "está", "están", "fue", "ha", "había", "hay", "jugada", "jugadas",
         "la", "las", "le", "lo", "los", "luego", "más", "mientras", "o", "partir", "pero", "por",
-        "porque", "pues", "que", "queda", "quedan", "se", "sería", "su", "sus", "te", "tenías",
-        "tienes", "tras", "tu", "tus", "tú", "vez", "y", "ya",
+        "que", "queda", "quedan", "se", "sería", "su", "sus", "te", "tenías", "tienes", "tras",
+        "tu", "tus", "tú", "vez", "y", "ya",
     ],
 };
 
@@ -250,6 +251,8 @@ const EN: Vocabulary = Vocabulary {
     keys: &[
         "no",
         "not",
+        "because",
+        "since",
         "though",
         "cannot",
         "without",
@@ -295,10 +298,9 @@ const EN: Vocabulary = Vocabulary {
         "three",
     ],
     neutral: &[
-        "a", "after", "also", "an", "and", "are", "as", "at", "be", "because", "been", "being",
-        "both", "but", "by", "can", "from", "had", "has", "have", "here", "if", "in", "is", "it",
-        "its", "move", "moves", "now", "of", "on", "once", "since", "so", "that", "the", "their",
-        "then", "there", "this", "to", "was", "were", "when", "which", "while", "with", "would",
-        "you", "your",
+        "a", "after", "also", "an", "and", "are", "as", "at", "be", "been", "being", "both", "but",
+        "by", "can", "from", "had", "has", "have", "here", "if", "in", "is", "it", "its", "move",
+        "moves", "now", "of", "on", "once", "so", "that", "the", "their", "then", "there", "this",
+        "to", "was", "were", "when", "which", "while", "with", "would", "you", "your",
     ],
 };

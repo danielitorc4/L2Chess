@@ -12,6 +12,8 @@ use crate::{
 
 /// Con menos piezas que estas (sin peones ni reyes) ya no es la apertura.
 const OPENING_PIECES: usize = 12;
+/// Con estas piezas o menos (sin peones ni reyes) y sin damas es un final.
+const ENDGAME_PIECES: usize = 4;
 /// Casillas que tiene que ganar una pieza para que merezca la pena decirlo.
 const MOBILITY_GAIN: u8 = 4;
 /// Con menos peones casi todas las columnas están abiertas y no significa nada.
@@ -43,6 +45,7 @@ pub fn find(index: usize, line: &Line, grade: Grade, found: &mut Vec<Found>) {
             found.push(Found::new(kind, side.into(), 0.38, index, ply));
         }
         weak_targets(index, line, moved, found);
+        new_influence(index, line, moved, found);
         king_attack(index, line, found);
         if line.moves[0].is_castle() {
             let kind = FactKind::Castling {
@@ -51,6 +54,7 @@ pub fn find(index: usize, line: &Line, grade: Grade, found: &mut Vec<Found>) {
             found.push(Found::new(kind, side.into(), 0.32, index, 1));
         }
         mobility(index, line, piece, found);
+        active_king(index, line, moved, found);
     }
     if is_opening(before) {
         let pieces = undeveloped(before, side);
@@ -90,6 +94,89 @@ fn weak_targets(index: usize, line: &Line, moved: Square, found: &mut Vec<Found>
     for kind in weak_pawns(after, !side, attacked) {
         found.push(Found::new(kind, side.into(), 0.3, index, 1));
     }
+}
+
+/// Lo que la pieza movida defiende, ataca o controla y antes no.
+fn new_influence(index: usize, line: &Line, moved: Square, found: &mut Vec<Found>) {
+    let (before, after) = (line.board(0), line.board(1));
+    let side = line.positions[0].turn();
+    let (Some(from), Some(piece)) = (line.moves[0].from(), piece_at(after, moved)) else {
+        return;
+    };
+    let gained = after.attacks_from(moved) & !before.attacks_from(from);
+    let mut without = after.clone();
+    without.discard_piece_at(moved);
+    for square in gained & after.by_color(side) & !after.kings() {
+        // Solo cuenta defender lo que sin esa pieza se perdería, o reforzar un
+        // peón central atacado.
+        let falls = |board: &Board| exchange(board, square, !side).is_some_and(|gain| gain > 0);
+        let central = matches!(square.file(), File::D | File::E)
+            && after.role_at(square) == Some(Role::Pawn)
+            && exchange(after, square, !side).is_some();
+        let helps = !falls(after) && (falls(&without) || central);
+        if let (true, Some(target)) = (helps, piece_at(after, square)) {
+            let defender = piece.clone();
+            let kind = FactKind::Defense { defender, target };
+            found.push(Found::new(kind, side.into(), 0.26, index, 1));
+        }
+    }
+    if after.role_at(moved) == Some(Role::Pawn) {
+        space(index, line, moved, piece, found);
+        return;
+    }
+    // La dama y las torres atacan peones defendidos sin que signifique nada.
+    if matches!(line.moves[0].role(), Role::Knight | Role::Bishop) {
+        let wins = |square| exchange(after, square, side).is_some_and(|gain| gain > 0);
+        let targets: Vec<PieceAt> = (gained & after.by_color(!side) & after.pawns())
+            .into_iter()
+            .filter(|square| !wins(*square))
+            .filter_map(|square| piece_at(after, square))
+            .collect();
+        if !targets.is_empty() {
+            let attacker = piece.clone();
+            let kind = FactKind::Pressure { attacker, targets };
+            found.push(Found::new(kind, side.into(), 0.22, index, 1));
+        }
+    }
+    for square in gained.into_iter().filter(|sq| is_weak(after, *sq, !side)) {
+        let kind = FactKind::WeakSquare {
+            square: square.into(),
+            controllers: vec![piece.clone()],
+        };
+        let central = matches!(square.file(), File::C | File::D | File::E | File::F);
+        let weight = if central { 0.27 } else { 0.22 };
+        found.push(Found::new(kind, side.into(), weight, index, 1));
+    }
+}
+
+/// Casilla de campo rival delante de un peón de `owner` que ningún otro peón suyo
+/// puede ya defender.
+fn is_weak(board: &Board, square: Square, owner: Color) -> bool {
+    let depth = |sq: Square| sq.rank().distance(owner.fold_wb(Rank::First, Rank::Eighth));
+    let pawns = board.pawns() & board.by_color(owner);
+    let behind = |distance: u32| {
+        pawns.into_iter().any(|pawn| {
+            pawn.file().distance(square.file()) == distance && depth(pawn) < depth(square)
+        })
+    };
+    matches!(depth(square), 2 | 3) && behind(0) && !behind(1)
+}
+
+fn space(index: usize, line: &Line, moved: Square, pawn: PieceAt, found: &mut Vec<Found>) {
+    let after = line.board(1);
+    let side = line.positions[0].turn();
+    let first = side.fold_wb(Rank::First, Rank::Eighth);
+    let safe = exchange(after, moved, !side).is_none_or(|gain| gain <= 0);
+    let advanced = matches!(moved.rank().distance(first), 4 | 5);
+    if line.moves[0].is_capture() || !advanced || !safe {
+        return;
+    }
+    let squares = attacks::pawn_attacks(side, moved)
+        .into_iter()
+        .map(Into::into)
+        .collect();
+    let kind = FactKind::SpaceGain { pawn, squares };
+    found.push(Found::new(kind, side.into(), 0.3, index, 1));
 }
 
 /// La jugada, o la respuesta, suma una pieza al ataque contra el rey. Hacen
@@ -132,7 +219,7 @@ fn king_attack(index: usize, line: &Line, found: &mut Vec<Found>) {
     }
 }
 
-fn on_open_file(board: &Board, square: Square) -> bool {
+pub fn on_open_file(board: &Board, square: Square) -> bool {
     matches!(board.role_at(square), Some(Role::Rook | Role::Queen))
         && board.pawns().count() >= OPEN_FILE_PAWNS
         && (board.pawns() & Bitboard::from_file(square.file())).is_empty()
@@ -140,7 +227,7 @@ fn on_open_file(board: &Board, square: Square) -> bool {
 
 /// Caballo o alfil en campo rival, defendido por un peón y al que ningún peón
 /// enemigo podrá ya echar.
-fn is_outpost(board: &Board, square: Square, side: Color) -> bool {
+pub fn is_outpost(board: &Board, square: Square, side: Color) -> bool {
     let minor = matches!(board.role_at(square), Some(Role::Knight | Role::Bishop));
     let first = side.fold_wb(Rank::First, Rank::Eighth);
     let advanced = (4..=5).contains(&square.rank().distance(first));
@@ -185,6 +272,33 @@ fn mobility(index: usize, line: &Line, piece: PieceAt, found: &mut Vec<Found>) {
         let kind = FactKind::Mobility { piece, squares };
         found.push(Found::new(kind, side.into(), 0.22, index, 1));
     }
+}
+
+/// Sin damas ni muchas piezas, el rey deja de esconderse.
+fn active_king(index: usize, line: &Line, moved: Square, found: &mut Vec<Found>) {
+    let after = line.board(1);
+    let pieces = after.occupied() & !after.pawns() & !after.kings();
+    let (Role::King, Some(from)) = (line.moves[0].role(), line.moves[0].from()) else {
+        return;
+    };
+    let is_endgame = after.queens().is_empty() && pieces.count() <= ENDGAME_PIECES;
+    if !is_endgame || line.moves[0].is_castle() || to_center(moved) >= to_center(from) {
+        return;
+    }
+    if let Some(king) = piece_at(after, moved) {
+        let side = line.positions[0].turn().into();
+        let kind = FactKind::ActiveKing { king };
+        found.push(Found::new(kind, side, 0.24, index, 1));
+    }
+}
+
+/// Pasos de rey hasta la casilla central más cercana.
+fn to_center(square: Square) -> u32 {
+    [Square::D4, Square::E4, Square::D5, Square::E5]
+        .into_iter()
+        .map(|center| square.distance(center))
+        .min()
+        .unwrap_or_default()
 }
 
 fn is_opening(board: &Board) -> bool {
@@ -264,7 +378,7 @@ fn attackers_left(board: &Board, king: Color) -> usize {
     (enemy & board.queens()).count() * 2 + (enemy & board.rooks()).count()
 }
 
-fn piece_at(board: &Board, square: Square) -> Option<PieceAt> {
+pub fn piece_at(board: &Board, square: Square) -> Option<PieceAt> {
     board
         .piece_at(square)
         .map(|piece| PieceAt::new(piece, square))

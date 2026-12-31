@@ -299,6 +299,44 @@ pub enum FactKind {
     PieceOnOpenFile {
         piece: PieceAt,
     },
+    /// `defender` defiende a `target`, de su bando y atacada.
+    Defense {
+        defender: PieceAt,
+        target: PieceAt,
+    },
+    /// `attacker` ataca a `targets`, aunque capturarlas no gane material.
+    Pressure {
+        attacker: PieceAt,
+        targets: Vec<PieceAt>,
+    },
+    /// Rey que se acerca al centro en un final.
+    ActiveKing {
+        king: PieceAt,
+    },
+
+    // Espacio y equilibrio de piezas
+    /// Casilla del campo rival delante de un peón suyo y que ningún otro peón
+    /// rival puede ya defender. `controllers` la atacan.
+    WeakSquare {
+        square: Square,
+        controllers: Vec<PieceAt>,
+    },
+    /// Peón en campo rival que no se puede capturar con ganancia. `squares` son
+    /// las casillas que ataca.
+    SpaceGain {
+        pawn: PieceAt,
+        squares: Vec<Square>,
+    },
+    /// `given`, un alfil malo, se ha cambiado por `taken`. Las casillas son las
+    /// de la posición consultada; el cambio ya está hecho en `evidence`.
+    BadBishopTraded {
+        given: PieceAt,
+        taken: PieceAt,
+    },
+    /// `side` conserva los dos alfiles y el otro bando no.
+    BishopPair {
+        side: Side,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
@@ -368,6 +406,15 @@ pub enum Side {
 impl From<shakmaty::Color> for Side {
     fn from(color: shakmaty::Color) -> Self {
         color.fold_wb(Self::White, Self::Black)
+    }
+}
+
+impl From<Side> for shakmaty::Color {
+    fn from(side: Side) -> Self {
+        match side {
+            Side::White => Self::White,
+            Side::Black => Self::Black,
+        }
     }
 }
 

@@ -43,7 +43,7 @@ fn mate(index: usize, score: Score, mover: Color, found: &mut Vec<Found>) {
         (!mover, -moves)
     };
     let moves = u8::try_from(left).unwrap_or(u8::MAX);
-    let weight = if moves <= SHORT_MATE { 1.0 } else { 0.3 };
+    let weight = if moves <= SHORT_MATE { 1.0 } else { 0.6 };
     let kind = FactKind::ForcedMate {
         winner: winner.into(),
         moves,

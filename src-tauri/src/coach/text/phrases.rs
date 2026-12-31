@@ -24,9 +24,10 @@ pub struct Phrases<'a> {
 
 impl Phrases<'_> {
     /// Frase sin mayúscula inicial ni punto final. `known` son las jugadas de
-    /// la línea que quien lee ya tiene delante y no hace falta repetir.
-    pub fn fact(&self, fact: &Fact, known: usize) -> String {
-        let when = self.when(fact, known);
+    /// la línea que quien lee ya tiene delante y no hace falta repetir. `more`
+    /// indica que la frase anterior ya hablaba de esa misma posición.
+    pub fn fact(&self, fact: &Fact, known: usize, more: bool) -> String {
+        let when = self.when(fact, known, more);
         let what = self.what(fact);
         if when.is_empty() {
             what
@@ -36,16 +37,18 @@ impl Phrases<'_> {
     }
 
     /// Las jugadas que llevan a la posición del hecho.
-    fn when(&self, fact: &Fact, known: usize) -> String {
+    fn when(&self, fact: &Fact, known: usize, more: bool) -> String {
         let line = &self.lines[usize::from(fact.evidence.line)];
         let ply = usize::from(fact.evidence.ply);
         if ply == 0 {
             return String::new();
         }
         if known >= ply {
-            return match self.language {
-                Language::Es => "así".into(),
-                Language::En => "with that".into(),
+            return match (self.language, more) {
+                (Language::Es, false) => "así".into(),
+                (Language::En, false) => "with that".into(),
+                (Language::Es, true) => "además".into(),
+                (Language::En, true) => "also".into(),
             };
         }
         let shown = ply.min(known + shown_plies(self.level));
@@ -243,6 +246,15 @@ impl Phrases<'_> {
                 targets,
             } => {
                 let square = square.as_str();
+                // La propia jugada es la ruptura.
+                if fact.evidence.ply == 0 {
+                    return match self.language {
+                        Language::Es => format!("el avance a {square} ataca {}", to_many(targets)),
+                        Language::En => {
+                            format!("the advance to {square} attacks {}", many(targets))
+                        }
+                    };
+                }
                 if es {
                     format!(
                         "{} puede avanzar a {square} y atacar {}",
@@ -315,6 +327,70 @@ impl Phrases<'_> {
                     format!("{} is shut in by its own pawns", one(bishop))
                 }
             }
+            FactKind::Defense { defender, target } => {
+                if es {
+                    format!("{} defiende {}", one(defender), to(&one(target)))
+                } else {
+                    format!("{} defends {}", one(defender), one(target))
+                }
+            }
+            FactKind::Pressure { attacker, targets } => {
+                if es {
+                    format!("{} presiona {}", one(attacker), to_many(targets))
+                } else {
+                    format!("{} puts pressure on {}", one(attacker), many(targets))
+                }
+            }
+            FactKind::ActiveKing { king } => {
+                if es {
+                    format!("{} se activa y se acerca al centro", one(king))
+                } else {
+                    format!("{} becomes active and heads for the center", one(king))
+                }
+            }
+            FactKind::BadBishopTraded { given, taken } => {
+                if es {
+                    format!(
+                        "{}, encerrado por sus peones, se cambia por {}",
+                        one(given),
+                        one(taken)
+                    )
+                } else {
+                    format!(
+                        "{}, shut in by its own pawns, is traded for {}",
+                        one(given),
+                        one(taken)
+                    )
+                }
+            }
+            FactKind::WeakSquare {
+                square,
+                controllers,
+            } => {
+                let square = square.as_str();
+                let by = many(controllers);
+                match (es, controllers.len() > 1) {
+                    (true, false) => format!("{by} controla {square}, una casilla débil"),
+                    (true, true) => format!("{by} controlan {square}, una casilla débil"),
+                    (false, false) => format!("{by} controls {square}, a weak square"),
+                    (false, true) => format!("{by} control {square}, a weak square"),
+                }
+            }
+            FactKind::SpaceGain { pawn, squares } => {
+                let squares: Vec<String> = squares.iter().map(|s| s.as_str().to_owned()).collect();
+                let squares = join(&squares, self.language);
+                if es {
+                    format!("{} gana espacio y controla {squares}", one(pawn))
+                } else {
+                    format!("{} gains space and controls {squares}", one(pawn))
+                }
+            }
+            FactKind::BishopPair { side } => match (es, *side == self.mover) {
+                (true, true) => "conservas la pareja de alfiles y el rival no".into(),
+                (true, false) => "el rival conserva la pareja de alfiles y tú no".into(),
+                (false, true) => "you keep the bishop pair and your opponent does not".into(),
+                (false, false) => "your opponent keeps the bishop pair and you do not".into(),
+            },
             FactKind::PieceOnOpenFile { piece } => {
                 if es {
                     format!("{} ocupa una columna abierta", one(piece))

@@ -101,19 +101,20 @@ fn template_text() {
     let case = Case::new(COLLE, &COLLE_LINES);
     let chosen = template::choose(&case.facts, Level::Intermediate);
     let text = |language| {
-        let sentences = template::write(&chosen, &case.verdict, &case.phrases(language));
+        let sentences =
+            template::write(&chosen, &case.facts, &case.verdict, &case.phrases(language));
         let texts: Vec<String> = sentences.into_iter().map(|s| s.text).collect();
         texts.join(" ")
     };
     assert_eq!(
         text(Language::Es),
-        "9.h3 es un error grave. Tras 9...e4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3. \
+        "9.h3 es un error grave porque, tras 9...e4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3. \
          Tras 10.Ac2 exf3 11.Cxf3, pierdes un caballo a cambio de un peón. \
          Era mejor 9.dxe5. Así, tu peón de e5 amenaza capturar al alfil de d6."
     );
     assert_eq!(
         text(Language::En),
-        "9.h3 is a blunder. After 9...e4, the pawn on e4 attacks your bishop on d3 and your knight on f3 at once. \
+        "9.h3 is a blunder because after 9...e4, the pawn on e4 attacks your bishop on d3 and your knight on f3 at once. \
          After 10.Bc2 exf3 11.Nxf3, you lose a knight for a pawn. \
          9.dxe5 was better. With that, your pawn on e5 threatens to win the bishop on d6."
     );
@@ -189,9 +190,9 @@ const FORK_EN: &str = "9.h3 is a blunder. After 9...e4, the pawn on e4 attacks y
 fn verifier_accepts_another_wording() {
     for (source, text, language) in [
         (FORK_ES, FORK_ES, Language::Es),
-        (FORK_ES, "9.h3 es un error grave porque tras 9...e4 el peón de e4 está atacando a la vez a tu alfil de d3 y a tu caballo de f3.", Language::Es),
+        (FORK_ES, "9.h3 es un error grave: tras 9...e4 el peón de e4 está atacando a la vez a tu alfil de d3 y a tu caballo de f3.", Language::Es),
         (LOSS_ES, "Luego, tras 10.Ac2 exf3 11.Cxf3, pierdes un caballo a cambio de un peón.", Language::Es),
-        (FORK_EN, "9.h3 is a blunder because after 9...e4 the pawn on e4 is attacking both your bishop on d3 and your knight on f3 at once.", Language::En),
+        (FORK_EN, "9.h3 is a blunder: after 9...e4 the pawn on e4 is attacking both your bishop on d3 and your knight on f3 at once.", Language::En),
     ] {
         assert_eq!(check(text, source, language), [], "{text}");
     }
@@ -214,7 +215,8 @@ fn verifier_rejects_another_meaning() {
         (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, pierdes un peón a cambio de una dama."),
         (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, pierdes un peón a cambio de un caballo."),
         (FORK_ES, "9.h3 es un error. Tras 9...e4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3."),
-        // La causa al revés.
+        // Una causa inventada o al revés.
+        (FORK_ES, "9.h3 es un error grave porque, tras 9...e4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3."),
         (FORK_ES, "9.h3 es un error grave, así que tras 9...e4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3."),
         // Ideas añadidas.
         (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, pierdes un caballo a cambio de un peón y la iniciativa."),
@@ -237,7 +239,12 @@ fn the_price_of_the_best_move_is_not_its_reason() {
         ],
     );
     let chosen = template::choose(&case.facts, Level::Advanced);
-    let sentences = template::write(&chosen, &case.verdict, &case.phrases(Language::Es));
+    let sentences = template::write(
+        &chosen,
+        &case.facts,
+        &case.verdict,
+        &case.phrases(Language::Es),
+    );
     let last = &sentences[sentences.len() - 1].text;
     assert_eq!(
         last,
@@ -292,6 +299,63 @@ fn a_recapture_after_the_last_move_is_not_a_loss() {
     );
     let lost = case.find(|kind| matches!(kind, FactKind::MaterialChange { .. }));
     assert!(lost.is_none(), "{lost:?}");
+}
+
+#[test]
+fn positional_moves_have_a_reason() {
+    // Posiciones de prueba quiet-04, quiet-09, quiet-05 y quiet-16.
+    let has = |fen, moves, matches: fn(&FactKind) -> bool| {
+        let case = Case::new(fen, &[(moves, Score::Cp(0))]);
+        assert!(case.find(matches).is_some(), "{fen}: {:?}", case.facts);
+    };
+    has(
+        "3r4/1ppr4/p1n1pkpp/4p3/P3P3/2P2N1P/1P3PP1/R3R1K1 w - - 5 21",
+        "a4a5",
+        |kind| matches!(kind, FactKind::SpaceGain { pawn, .. } if pawn.square.as_str() == "a5"),
+    );
+    has(
+        "4k3/8/3p4/8/8/8/4B3/4K3 w - - 0 1",
+        "e2f3",
+        |kind| matches!(kind, FactKind::WeakSquare { square, .. } if square.as_str() == "d5"),
+    );
+    has(
+        "r2qkb1r/pp3ppp/2n1pn2/3p1b2/3P4/P1N1PN2/1P3PPP/R1BQKB1R w KQkq - 0 8",
+        "f1d3 f5g4 d1a4 g4f3 g2f3 a7a6 c1d2 f8d6",
+        |kind| matches!(kind, FactKind::BishopPair { side: Side::White }),
+    );
+    has(
+        "r1b1r1k1/ppqn1pp1/3bp2p/2p5/3P4/3B1N2/PPP1QPPP/R1B1R1K1 w - - 0 14",
+        "c2c3",
+        |kind| matches!(kind, FactKind::Defense { target, .. } if target.square.as_str() == "d4"),
+    );
+}
+
+#[test]
+fn a_plan_that_every_line_shares_is_not_a_reason() {
+    let fen = "4k3/p6p/8/8/1P5P/P7/4N3/4K3 w - - 0 1";
+    let outpost = |kind: &FactKind| matches!(kind, FactKind::Outpost { .. });
+    let route = "e2d4 e8e7 d4c6 e7d6 c6a5 d6d5 a5b7 d5d4";
+    let plan = "e2d4 e8d8 d4b3 d8d7 b3c5 d7d6 e1e2 d6d5";
+    let late = "e1f2 e8d8 e2d4 d8e8 d4b3 e8d8 b3c5 d8e8 f2e2 e8e7";
+    let alone = Case::new(fen, &[(plan, Score::Cp(80)), (route, Score::Cp(90))]);
+    assert!(alone.find(outpost).is_some(), "{:?}", alone.facts);
+    let shared = Case::new(fen, &[(plan, Score::Cp(80)), (late, Score::Cp(90))]);
+    assert!(shared.find(outpost).is_none(), "{:?}", shared.facts);
+}
+
+#[test]
+fn trading_a_bad_bishop_is_good() {
+    let case = Case::new(
+        "4k3/1p3ppp/p3p3/1b1p4/3P4/2PB4/PP3PPP/3QK3 b - - 0 1",
+        &[("b5d3 d1d3 g7g6", Score::Cp(0))],
+    );
+    let traded = case.find(|k| matches!(k, FactKind::BadBishopTraded { .. }));
+    assert_eq!(
+        traded.map(|f| f.favors),
+        Some(Side::Black),
+        "{:?}",
+        case.facts
+    );
 }
 
 #[test]

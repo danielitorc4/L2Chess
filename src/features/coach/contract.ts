@@ -119,7 +119,38 @@ export type FactKind =
 /**
  * Torre o dama en una columna sin peones.
  */
-{ type: "pieceOnOpenFile"; piece: PieceAt }
+{ type: "pieceOnOpenFile"; piece: PieceAt } | 
+/**
+ * `defender` defiende a `target`, de su bando y atacada.
+ */
+{ type: "defense"; defender: PieceAt; target: PieceAt } | 
+/**
+ * `attacker` ataca a `targets`, aunque capturarlas no gane material.
+ */
+{ type: "pressure"; attacker: PieceAt; targets: PieceAt[] } | 
+/**
+ * Rey que se acerca al centro en un final.
+ */
+{ type: "activeKing"; king: PieceAt } | 
+/**
+ * Casilla del campo rival delante de un peón suyo y que ningún otro peón
+ * rival puede ya defender. `controllers` la atacan.
+ */
+{ type: "weakSquare"; square: Square; controllers: PieceAt[] } | 
+/**
+ * Peón en campo rival que no se puede capturar con ganancia. `squares` son
+ * las casillas que ataca.
+ */
+{ type: "spaceGain"; pawn: PieceAt; squares: Square[] } | 
+/**
+ * `given`, un alfil malo, se ha cambiado por `taken`. Las casillas son las
+ * de la posición consultada; el cambio ya está hecho en `evidence`.
+ */
+{ type: "badBishopTraded"; given: PieceAt; taken: PieceAt } | 
+/**
+ * `side` conserva los dos alfiles y el otro bando no.
+ */
+{ type: "bishopPair"; side: Side }
 
 export type Grade = "best" | "good" | "inaccuracy" | "mistake" | "blunder"
 

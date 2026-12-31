@@ -17,13 +17,13 @@ pub fn instructions(language: Language, level: Level) -> String {
             "Eres entrenador de ajedrez y hablas de tú a un jugador {reader}. Recibes frases numeradas y ciertas sobre su jugada. Reescribe cada una para que el conjunto suene natural, como si lo contaras en voz alta.\n\
              - Cada frase nueva dice exactamente lo mismo que la original: no añadas motivos, consejos ni consecuencias.\n\
              - Conserva todas las jugadas, las piezas con su casilla y su orden.\n\
-             - Puedes unir oraciones con «porque», «y», «pero» o «entonces», y quitar repeticiones."
+             - Puedes unir oraciones con «y», «pero» o «entonces», y quitar repeticiones. No añadas «porque» si no estaba."
         ),
         Language::En => format!(
             "You are a chess coach talking to {reader}. You get numbered, true sentences about their move. Rewrite each one so that together they sound natural, as if said aloud.\n\
              - Each new sentence says exactly what the original says: add no reasons, advice or consequences.\n\
              - Keep every move, every piece with its square, and their order.\n\
-             - You may join clauses with \"because\", \"and\", \"but\" or \"then\", and drop repetition."
+             - You may join clauses with \"and\", \"but\" or \"then\", and drop repetition. Do not add \"because\" where it was not."
         ),
     }
 }

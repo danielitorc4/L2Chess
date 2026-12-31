@@ -123,7 +123,7 @@ impl Coach {
             level: request.level,
         };
         let chosen = template::choose(&facts, request.level);
-        let mut sentences = template::write(&chosen, &verdict, &phrases);
+        let mut sentences = template::write(&chosen, &facts, &verdict, &phrases);
         let mut writer = Writer::Template;
         if let (Some(model), Some(preload), false) = (&self.model, preload, sentences.is_empty()) {
             let rewrite = async {

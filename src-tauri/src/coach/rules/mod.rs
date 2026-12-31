@@ -6,6 +6,7 @@
 mod endgame;
 mod material;
 mod pawns;
+mod plan;
 mod position;
 mod tactics;
 
@@ -58,6 +59,7 @@ pub fn find_facts(
         }
         position::find(index, line, verdict.grade, &mut found);
     }
+    plan::find(lines, compared, &mut found);
     drop_after_mate(&mut found);
     drop_fork_victims(&mut found);
     let mut found = keep_differences(found);
@@ -131,6 +133,10 @@ fn keep_differences(found: Vec<Found>) -> Vec<Found> {
     let mut kept: Vec<Found> = Vec::new();
     for fact in found {
         match kept.iter_mut().find(|k| k.kind == fact.kind) {
+            // Si la propia jugada es la ruptura, que también llegue más tarde en
+            // la otra línea no le quita sentido.
+            Some(same)
+                if same.evidence.ply == 0 && matches!(same.kind, FactKind::PawnBreak { .. }) => {}
             Some(same) if same.evidence.line != fact.evidence.line => same.weight *= 0.4,
             Some(_) => {}
             None => kept.push(fact),
