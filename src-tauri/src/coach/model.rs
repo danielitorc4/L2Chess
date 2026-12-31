@@ -187,7 +187,7 @@ impl Model {
             .args(["--n-gpu-layers", if on_gpu { "999" } else { "0" }])
             // Sin razonamiento previo: solo redacta, y pensar costaría más que
             // todo el tiempo disponible.
-            .args(["--reasoning-budget", "0"])
+            .args(["--reasoning", "off", "--no-ui"])
             .spawn()
             .map_err(ModelError::Start)?;
         let mut server = Server {
