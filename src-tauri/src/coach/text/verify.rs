@@ -48,6 +48,11 @@ pub fn check(text: &str, source: &str, language: Language) -> Vec<Rejection> {
         problems.push(Rejection::Numbers);
     }
 
+    // «Es un error, así que pierdes» invierte la causa.
+    if let Some(found) = CONSEQUENCE.find(&text) {
+        problems.push(Rejection::Added(found.as_str().into()));
+    }
+
     let (known, words) = (words(&source), words(&text));
     let vocabulary = vocabulary(language);
     for key in vocabulary.keys {
@@ -95,6 +100,8 @@ static ROLE: LazyLock<Regex> = LazyLock::new(|| {
     ))
     .expect("valid regex")
 });
+static CONSEQUENCE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\b(?:así que|por lo que|so)\b").expect("valid regex"));
 static NUMBER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\b\d+\b").expect("valid regex"));
 static WORD: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\p{L}+").expect("valid regex"));
 

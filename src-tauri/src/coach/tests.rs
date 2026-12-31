@@ -214,6 +214,8 @@ fn verifier_rejects_another_meaning() {
         (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, pierdes un peón a cambio de una dama."),
         (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, pierdes un peón a cambio de un caballo."),
         (FORK_ES, "9.h3 es un error. Tras 9...e4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3."),
+        // La causa al revés.
+        (FORK_ES, "9.h3 es un error grave, así que tras 9...e4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3."),
         // Ideas añadidas.
         (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, pierdes un caballo a cambio de un peón y la iniciativa."),
         (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, pierdes un caballo a cambio de un peón en 3 jugadas."),
@@ -290,6 +292,17 @@ fn a_recapture_after_the_last_move_is_not_a_loss() {
     );
     let lost = case.find(|kind| matches!(kind, FactKind::MaterialChange { .. }));
     assert!(lost.is_none(), "{lost:?}");
+}
+
+#[test]
+fn an_outpost_is_in_enemy_territory() {
+    let outpost = |fen, uci| {
+        let case = Case::new(fen, &[(uci, Score::Cp(50))]);
+        let found = case.find(|kind| matches!(kind, FactKind::Outpost { .. }));
+        found.is_some()
+    };
+    assert!(!outpost("4k3/8/8/8/8/1P2N3/8/4K3 w - - 0 1", "e3c4"));
+    assert!(outpost("4k3/8/8/8/1P2N3/8/8/4K3 w - - 0 1", "e4c5"));
 }
 
 #[test]

@@ -143,7 +143,7 @@ fn on_open_file(board: &Board, square: Square) -> bool {
 fn is_outpost(board: &Board, square: Square, side: Color) -> bool {
     let minor = matches!(board.role_at(square), Some(Role::Knight | Role::Bishop));
     let first = side.fold_wb(Rank::First, Rank::Eighth);
-    let advanced = (3..=5).contains(&square.rank().distance(first));
+    let advanced = (4..=5).contains(&square.rank().distance(first));
     let own_pawns = board.pawns() & board.by_color(side);
     let enemy_pawns = board.pawns() & board.by_color(!side);
     let defended = (attacks::pawn_attacks(!side, square) & own_pawns).any();

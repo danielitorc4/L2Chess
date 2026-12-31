@@ -146,17 +146,18 @@ impl Phrases<'_> {
                 attacker,
                 target,
             } => {
+                // La pieza ya está en la casilla de llegada.
                 if es {
                     format!(
-                        "al apartarse {}, {} ataca {} a la descubierta",
-                        one(moved),
+                        "al moverse {}, {} ataca {} a la descubierta",
+                        one(moved).replacen(" de ", " a ", 1),
                         one(attacker),
                         to(&one(target))
                     )
                 } else {
                     format!(
                         "moving {} uncovers a discovered attack from {} on {}",
-                        one(moved),
+                        one(moved).replacen(" on ", " to ", 1),
                         one(attacker),
                         one(target)
                     )
@@ -335,6 +336,11 @@ impl Phrases<'_> {
         match (self.language, winner == self.mover, moves) {
             (Language::Es, true, 0) => "das jaque mate".into(),
             (Language::En, true, 0) => "it is checkmate".into(),
+            // Lejos del mate, el motor da un número que aún puede bajar.
+            (Language::Es, true, 6..) => "tienes mate forzado".into(),
+            (Language::En, true, 6..) => "you have a forced mate".into(),
+            (Language::Es, false, 6..) => "el rival tiene mate forzado".into(),
+            (Language::En, false, 6..) => "your opponent has a forced mate".into(),
             (Language::Es, true, n) => format!("tienes mate forzado en {n}"),
             (Language::En, true, n) => format!("you have a forced mate in {n}"),
             (Language::Es, false, n) => format!("el rival tiene mate forzado en {n}"),
