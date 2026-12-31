@@ -1,3 +1,6 @@
+[workspace]
+members = ["src/coach"]
+
 [package]
 name = "en-croissant"
 version = "0.16.2"

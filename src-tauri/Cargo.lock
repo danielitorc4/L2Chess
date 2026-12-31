@@ -1110,6 +1110,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5cc18e115ded94ba1e1b820c7631d25b7364e27c25f066ecbce37aaf88abdcf4"
 
 [[package]]
+name = "coach"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "shakmaty",
+ "specta",
+ "specta-typescript",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "colorchoice"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
