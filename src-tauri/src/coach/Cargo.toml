@@ -1,0 +1,20 @@
+[package]
+name = "coach"
+version = "0.1.0"
+description = "Explicaciones de jugadas para L2Chess"
+license = "GPL-3.0-only"
+edition = "2021"
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+shakmaty = "0.30.0"
+specta = { version = "^2.0.0-rc.20", features = ["derive"] }
+thiserror = "2"
+
+[dev-dependencies]
+serde_json = "1.0"
+specta-typescript = "0.0.9"

@@ -1,0 +1,28 @@
+name: Coach
+on:
+  push:
+    paths:
+      - "src-tauri/src/coach/**"
+      - "src/features/coach/contract.ts"
+      - ".github/workflows/coach.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: coach-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src-tauri
+    steps:
+      - uses: actions/checkout@v4
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+      - run: cargo fmt -p coach --check
+      - run: cargo clippy -p coach --all-targets --locked -- -D warnings
+      - run: cargo test -p coach --locked

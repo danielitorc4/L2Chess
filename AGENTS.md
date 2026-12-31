@@ -1,0 +1,93 @@
+# L2Chess: instrucciones para agentes
+
+App de escritorio para estudiar ajedrez, para uso personal en Windows. Es un fork de En Croissant (Tauri 2, React, Rust; GPL-3.0). Lo propio es el botón Explicar y el estudio construido a su alrededor.
+
+El plan de diseño manda: https://claude.ai/code/artifact/146443b1-5599-4258-af49-d03a393be438. No se empieza una fase sin aceptar la anterior. Fase actual: **0**, la función Explicar sin interfaz sobre 60 posiciones.
+
+## Reglas
+
+1. Lo nuevo vive en `src-tauri/src/coach` y `src/features/coach`.
+2. Los archivos de En Croissant solo se tocan para menús, rutas, el botón y la configuración. Cada archivo tocado se anota en la lista de abajo, en el mismo commit.
+3. El motor y las reglas deciden; la IA solo redacta. Ningún texto afirma algo que no esté en la lista de hechos.
+4. `coach` no depende de Tauri ni de los módulos de En Croissant. Quien lo use le pasa rutas y configuración.
+5. Todo texto visible va en castellano (`es-ES`) y en inglés (`en-US`), con las claves de `src/translation`.
+6. Nada de imágenes generadas por IA.
+7. Cada tarea termina con una prueba automática. No se añaden dependencias ni abstracciones sin una necesidad presente.
+8. Identificadores y mensajes de error en inglés; comentarios de lo propio en castellano, solo si explican un porqué.
+
+## Mapa de módulos
+
+No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
+
+| Ruta                                               | Qué hay                                                                    |
+| -------------------------------------------------- | -------------------------------------------------------------------------- |
+| `src-tauri/src/coach/`                             | **Propio.** Crate `coach`: contrato, reglas, motor, redactor y verificador |
+| `src/features/coach/`                              | **Propio.** Interfaz de Explicar; `contract.ts` se genera desde Rust       |
+| `src-tauri/src/main.rs`                            | Registro de comandos y eventos de Tauri, estado global                     |
+| `src-tauri/src/engine/`, `chess.rs`                | Procesos UCI, análisis en directo y de partidas                            |
+| `src-tauri/src/db/`                                | Bases de partidas (DuckDB) y búsqueda por posición                         |
+| `src-tauri/src/game.rs`                            | Partidas contra el motor                                                   |
+| `src-tauri/src/opening.rs`, `data/*.tsv`           | Catálogo de aperturas                                                      |
+| `src-tauri/src/pgn.rs`, `lexer.rs`                 | Lectura y escritura de PGN                                                 |
+| `src-tauri/src/puzzle.rs`, `vision.rs`, `oauth.rs` | Ejercicios, tablero desde imagen, sesión de Lichess                        |
+| `src/bindings/generated.ts`                        | Tipos y comandos de Rust; se regenera al arrancar en desarrollo            |
+| `src/routes/`                                      | Páginas (TanStack Router); `routeTree.gen.ts` es generado                  |
+| `src/state/`                                       | Estado: `atoms.ts` (Jotai) y `store/tree.ts` (árbol de jugadas, Zustand)   |
+| `src/components/boards/`                           | Tablero, análisis y partida                                                |
+| `src/components/panels/`                           | Paneles junto al tablero: análisis, anotación, base de datos, práctica     |
+| `src/utils/score.ts`                               | Evaluación a probabilidad de ganar; `coach` usa la misma curva             |
+| `src/translation/`                                 | Textos por idioma                                                          |
+
+## Contrato de Explicar
+
+Definido en `src-tauri/src/coach/contract.rs`. Una sola función pública:
+
+```rust
+impl Coach { pub async fn explain(&self, request: &ExplainRequest) -> Result<Explanation, CoachError> }
+```
+
+- Todas las líneas parten de la posición consultada. La 0 empieza con la jugada consultada; la 1, con la mejor, si es otra.
+- Las evaluaciones son siempre desde el punto de vista de quien hace la jugada consultada.
+- Un hecho se comprueba reproduciendo su `evidence`: las primeras `ply` jugadas de `lines[line]`.
+- Cada frase cita los `id` de sus hechos.
+- Tras cambiar el contrato: `UPDATE_CONTRACT=1 cargo test -p coach` regenera los tipos de TypeScript.
+
+`coach.db` no existe todavía: la fase 0 no guarda nada.
+
+## Comandos
+
+| Dónde       | Comando                   | Para qué                                                    |
+| ----------- | ------------------------- | ----------------------------------------------------------- |
+| `src-tauri` | `cargo test -p coach`     | Pruebas de lo propio, en segundos y sin compilar la app     |
+| raíz        | `pnpm test`               | Pruebas de la interfaz                                      |
+| raíz        | `pnpm lint:ci`            | Tipos, formato, estilo y traducciones                       |
+| raíz        | `pnpm dev` / `pnpm build` | Arrancar o compilar la app; la primera vez tarda por DuckDB |
+
+El flujo `Windows` de GitHub Actions compila el instalador y pasa las pruebas de Rust de En Croissant. Sin caché tarda hora y media, así que solo salta en `main` y si cambia algo que afecte a la compilación. En otra rama se lanza a mano, con «Run workflow».
+
+## Archivos de En Croissant modificados
+
+Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta lista crece, algo va mal.
+
+| Archivo                              | Cambio                                                         |
+| ------------------------------------ | -------------------------------------------------------------- |
+| `README.md`                          | Presentación propia, con la autoría original                   |
+| `.oxfmtrc.json`                      | No formatear `contract.ts`, que es generado                    |
+| `src-tauri/Cargo.toml`, `Cargo.lock` | Workspace con el crate `coach`                                 |
+| `src/state/atoms.ts`                 | Telemetría apagada por defecto: sus datos irían a En Croissant |
+
+Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml` y `src-tauri/tauri.windows.conf.json`. Este último da a L2Chess nombre y carpeta de datos propios y apaga el actualizador, que instalaría En Croissant encima.
+
+## Incorporar mejoras de En Croissant
+
+Una vez al mes, en una rama aparte:
+
+```bash
+git remote add upstream https://github.com/franciscoBSalgueiro/en-croissant.git   # solo la primera vez
+git fetch --no-tags upstream master
+git merge upstream/master
+```
+
+Estas ramas se integran en `main` con un **merge commit**. Con squash o rebase se pierde la autoría y la siguiente fusión repite todos los conflictos. Después, actualiza la base indicada arriba.
+
+`git diff --stat <base> HEAD` permite comprobar que la lista de archivos está completa.
