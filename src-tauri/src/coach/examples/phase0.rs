@@ -232,6 +232,8 @@ async fn explain(
 fn resident_mib(pid: u32) -> Option<u64> {
     let pid = Pid::from_u32(pid);
     let mut system = System::new();
+    // En Windows, sysinfo no rellena la memoria hasta la segunda lectura.
+    system.refresh_process(pid);
     system.refresh_process(pid);
     Some(system.process(pid)?.memory() / (1024 * 1024))
 }
