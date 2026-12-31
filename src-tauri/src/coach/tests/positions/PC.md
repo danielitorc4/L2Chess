@@ -13,4 +13,4 @@ El script descarga una sola vez Stockfish 19, llama.cpp con CUDA y los dos model
 ## Qué sale en `resultados`
 
 - `report.md`: tiempos, memoria y cuántos textos escribió de verdad cada redactor. Comprueba que la columna «En GPU» está completa: si no, el modelo no cabía y se midió el procesador.
-- `results.json`: todos los textos, con sus hechos. De ahí sale el porcentaje de aciertos: `python grade.py results.json` para los hechos y la revisión que describe el `README.md` para las frases.
+- `results.json`: todos los textos, con sus hechos. De ahí sale el porcentaje de aciertos: `python grade.py results.json` para los hechos y `review.py` para las frases, que revisa a ciegas otra persona o modelo.
