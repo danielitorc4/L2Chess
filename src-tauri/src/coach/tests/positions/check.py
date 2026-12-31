@@ -144,6 +144,23 @@ def holds(kind, start, moves):
                 and behind in without.attacks(attacker)
                 and value_at(board, behind) > value_at(board, pinned)
             )
+        case "skewer":
+            attacker, target, behind = (piece(kind[k]) for k in ("attacker", "target", "behind"))
+            without = board.copy(stack=False)
+            without.remove_piece_at(target)
+            return (
+                board.color_at(attacker) != board.color_at(target) == board.color_at(behind)
+                and target in chess.SquareSet(chess.between(attacker, behind))
+                and target in board.attacks(attacker)
+                and behind in without.attacks(attacker)
+                and value_at(board, target) >= value_at(board, behind)
+                and exchange_gain(without, behind, board.color_at(attacker)) > 0
+            )
+        case "promotion":
+            last = moves[-1]
+            return last.to_square == piece(kind["piece"]) and last.promotion == board.piece_type_at(last.to_square)
+        case "castling":
+            return before.is_castling(moves[-1]) and moves[-1].to_square == piece(kind["king"])
         case "discoveredAttack":
             moved, attacker, target = (piece(kind[k]) for k in ("moved", "attacker", "target"))
             return (
