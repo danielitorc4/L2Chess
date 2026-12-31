@@ -26,3 +26,21 @@ jobs:
       - run: cargo fmt -p coach --check
       - run: cargo clippy -p coach --all-targets --locked -- -D warnings
       - run: cargo test -p coach --locked
+
+  # Provisional: el programa de medir para el PC de Daniel.
+  phase0:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+      - run: cargo build --release -p coach --example phase0 --locked
+        working-directory: src-tauri
+      - run: Get-FileHash src-tauri/target/release/examples/phase0.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase0
+          path: src-tauri/target/release/examples/phase0.exe
+          retention-days: 1
