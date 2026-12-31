@@ -4,25 +4,36 @@ use shakmaty::{Chess, Position};
 use shakmaty_syzygy::{AmbiguousWdl, Tablebase, Wdl};
 
 use super::Found;
-use crate::{line::Line, FactKind, Side};
+use crate::{line::Line, FactKind, Grade, Side};
 
 /// Anota el resultado tras la primera jugada de la línea, si hay tabla para
 /// ese material.
-pub fn find(index: usize, line: &Line, tables: &Tablebase<Chess>, found: &mut Vec<Found>) {
+pub fn find(
+    index: usize,
+    line: &Line,
+    grade: Grade,
+    tables: &Tablebase<Chess>,
+    found: &mut Vec<Found>,
+) {
     let after = &line.positions[1];
     let Some(winner) = winner(after, tables) else {
         return;
     };
     let mover: Side = line.positions[0].turn().into();
-    // Unas tablas favorecen a quien defiende: con la jugada mala, al rival, y
-    // con la buena, a quien la encuentra.
-    let favors = winner.unwrap_or(match (index, mover) {
-        (0, Side::White) => Side::Black,
-        (0, Side::Black) => Side::White,
-        _ => mover,
-    });
+    let favors = winner.unwrap_or_else(|| favored_by_draw(index, mover, grade));
     let kind = FactKind::TablebaseResult { winner };
     found.push(Found::new(kind, favors, 0.95, index, 1));
+}
+
+/// Unas tablas son buenas para quien las encuentra, salvo que su jugada haya
+/// dejado escapar algo mejor.
+fn favored_by_draw(index: usize, mover: Side, grade: Grade) -> Side {
+    let slipped = index == 0 && !matches!(grade, Grade::Best | Grade::Good);
+    match (slipped, mover) {
+        (false, _) => mover,
+        (true, Side::White) => Side::Black,
+        (true, Side::Black) => Side::White,
+    }
 }
 
 /// `None` si no hay tabla; `Some(None)` si son tablas.
@@ -40,5 +51,18 @@ fn winner(position: &Chess, tables: &Tablebase<Chess>) -> Option<Option<Side>> {
             Wdl::Draw | Wdl::CursedWin | Wdl::BlessedLoss => Some(None),
             Wdl::Win | Wdl::Loss => None,
         },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_draw_is_good_unless_a_win_slipped_away() {
+        let favored = |index, grade| favored_by_draw(index, Side::White, grade);
+        assert_eq!(favored(0, Grade::Best), Side::White);
+        assert_eq!(favored(0, Grade::Blunder), Side::Black);
+        assert_eq!(favored(1, Grade::Blunder), Side::White);
     }
 }

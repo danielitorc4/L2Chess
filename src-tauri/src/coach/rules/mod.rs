@@ -54,7 +54,7 @@ pub fn find_facts(
         material::find(index, line, engine[index].score, end, &mut found);
         pawns::find(index, line, end, &mut found);
         if let Some(tables) = tables {
-            endgame::find(index, line, tables, &mut found);
+            endgame::find(index, line, verdict.grade, tables, &mut found);
         }
         position::find(index, line, verdict.grade, &mut found);
     }

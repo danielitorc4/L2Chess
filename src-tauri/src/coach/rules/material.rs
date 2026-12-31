@@ -24,7 +24,7 @@ pub fn settled_ply(line: &Line, score: Score, mover: Color) -> usize {
         Score::Mate(moves) => moves.signum(),
     };
     let agrees = |ply: &usize| {
-        winning != 0 && (balance(line.board(*ply), mover) - start).signum() == winning
+        winning != 0 && (pending_balance(line, *ply, mover) - start).signum() == winning
     };
     let calm: Vec<usize> = (1..=last).filter(|ply| is_calm(line, *ply)).collect();
     calm.iter()
@@ -36,6 +36,14 @@ pub fn settled_ply(line: &Line, score: Score, mover: Color) -> usize {
         .or_else(|| (1..=last).find(|ply| is_lasting(line, *ply, last) && agrees(ply)))
         .or(calm.first().copied())
         .unwrap_or(last)
+}
+
+/// Ventaja material de `color` contando la mejor captura que tiene pendiente
+/// quien juega: una pieza que se recaptura enseguida no está ganada.
+fn pending_balance(line: &Line, ply: usize, color: Color) -> i32 {
+    let (board, turn) = (line.board(ply), line.positions[ply].turn());
+    let gain = loose_pieces(board, !turn).first().map_or(0, |l| l.gain);
+    balance(board, color) + if turn == color { gain } else { -gain }
 }
 
 /// Desde aquí hasta el final, la diferencia de material ya no baja de lo que
@@ -87,6 +95,10 @@ pub fn find(index: usize, line: &Line, score: Score, end: usize, found: &mut Vec
     let even = matches!(score, Score::Cp(cp) if cp.abs() < 100);
     if net == 0 && captured == 0 {
         equal_trade(index, line, score, end, by_white, by_black, found);
+        return;
+    }
+    let pending = pending_balance(line, end, Color::White) - balance(line.board(0), Color::White);
+    if pending.signum() != net.signum() {
         return;
     }
     if net.signum() != captured.signum() || net == 0 || (even && net.abs() <= value(Role::Pawn)) {

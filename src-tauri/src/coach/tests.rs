@@ -276,6 +276,23 @@ fn a_losing_capture_is_not_called_a_gain() {
 }
 
 #[test]
+fn a_recapture_after_the_last_move_is_not_a_loss() {
+    // La variante del motor acaba en 29.Dxc5 y las negras recapturan.
+    let case = Case::new(
+        "2r3k1/p4p1p/6p1/3Brb2/Q1P5/P2q4/5PPP/R4RK1 b - - 1 24",
+        &[
+            (
+                "d3d4 a1d1 d4c5 f1e1 e5e7 h2h3 f5d7 a4b4 a7a5 b4c5",
+                Score::Cp(-212),
+            ),
+            ("f5e6", Score::Cp(0)),
+        ],
+    );
+    let lost = case.find(|kind| matches!(kind, FactKind::MaterialChange { .. }));
+    assert!(lost.is_none(), "{lost:?}");
+}
+
+#[test]
 fn spanish_contractions() {
     use crate::text::notation::{of, to};
     assert_eq!(to("el rey de g1"), "al rey de g1");
