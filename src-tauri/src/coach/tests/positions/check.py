@@ -107,6 +107,38 @@ def material_change(board, moves):
     return taken
 
 
+def is_endgame(board):
+    """Cada bando tiene, sin contar rey y peones, como mucho 13 puntos."""
+    return all(
+        sum(VALUE[t] * len(board.pieces(t, c)) for t in (chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN)) <= 13
+        for c in chess.COLORS
+    )
+
+
+def centre_distance(square):
+    return min(chess.square_distance(square, c) for c in (chess.D4, chess.E4, chess.D5, chess.E5))
+
+
+def is_bad_bishop(board, square):
+    """La mayoría de sus peones están en casillas de su color, y uno central de esos no puede avanzar."""
+    color = board.color_at(square)
+    shade = chess.BB_LIGHT_SQUARES if chess.BB_LIGHT_SQUARES & chess.BB_SQUARES[square] else chess.BB_DARK_SQUARES
+    pawns = board.pieces(chess.PAWN, color)
+    same = [p for p in pawns if shade & chess.BB_SQUARES[p]]
+    fixed = [p for p in same if chess.square_file(p) in (2, 3, 4, 5) and board.piece_at(p + (8 if color else -8))]
+    return 2 * len(same) > len(pawns) and bool(fixed)
+
+
+def captured_at(start, moves, square):
+    """Media jugada en la que cae la pieza que estaba en `square`, o None si sigue en el tablero."""
+    for ply, move in enumerate(moves):
+        if move.from_square == square:
+            square = move.to_square
+        elif move.to_square == square:
+            return ply
+    return None
+
+
 def holds(kind, start, moves):
     """¿Es cierto el hecho tras jugar `moves` desde `start`? None: lo comprueban el motor o las tablas."""
     before = start.copy()
@@ -243,6 +275,74 @@ def holds(kind, start, moves):
         case "pieceOnOpenFile":
             file = chess.square_file(piece(kind["piece"]))
             return not any(has_own_pawn(board, c, file) for c in chess.COLORS)
+        case "defense":
+            # Alguna captura legal en `target` se puede contestar recapturando con `defender`.
+            defender, target = piece(kind["defender"]), piece(kind["target"])
+            if board.color_at(defender) != board.color_at(target):
+                return False
+            turned = with_turn(board, not board.color_at(target))
+            # Un jaque solo aplaza el ataque: no deja la pieza sin amenaza.
+            attacks = turned.pseudo_legal_moves if turned.is_check() else turned.legal_moves
+            for move in [m for m in attacks if m.to_square == target]:
+                after = turned.copy(stack=False)
+                after.push(move)
+                if any(m.from_square == defender and m.to_square == target for m in after.legal_moves):
+                    return True
+            return False
+        case "pressure":
+            attacker = piece(kind["attacker"])
+            targets = {piece(t) for t in kind["targets"]}
+            legal = {m.to_square for m in with_turn(board, board.color_at(attacker)).legal_moves if m.from_square == attacker}
+            return bool(targets) and all(board.color_at(t) != board.color_at(attacker) for t in targets) and targets <= legal
+        case "activeKing":
+            king = piece(kind["king"])
+            old = start.king(board.color_at(king))
+            return is_endgame(board) and centre_distance(king) < centre_distance(old)
+        case "weakSquare":
+            square = chess.parse_square(kind["square"])
+            controllers = [piece(c) for c in kind["controllers"]]
+            if not controllers or len({board.color_at(c) for c in controllers}) > 1:
+                return False
+            color = board.color_at(controllers[0])
+            file, rank = chess.square_file(square), chess.square_rank(square)
+            behind = [
+                p
+                for p in board.pieces(chess.PAWN, not color)
+                if abs(chess.square_file(p) - file) <= 1
+                and (chess.square_rank(p) > rank if color else chess.square_rank(p) < rank)
+            ]
+            return (
+                (rank >= 4 if color else rank <= 3)
+                and any(chess.square_file(p) == file for p in behind)
+                and all(chess.square_file(p) == file for p in behind)
+                and all(square in board.attacks(c) for c in controllers)
+            )
+        case "spaceGain":
+            pawn = piece(kind["pawn"])
+            color, rank = board.color_at(pawn), chess.square_rank(pawn)
+            squares = {chess.parse_square(s) for s in kind["squares"]}
+            return (
+                (rank >= 4 if color else rank <= 3)
+                and exchange_gain(board, pawn, not color) == 0
+                and bool(squares)
+                and squares <= set(board.attacks(pawn))
+            )
+        case "badBishopTraded":
+            given, taken = (chess.parse_square(kind[k]["square"]) for k in ("given", "taken"))
+            for square, k in ((given, "given"), (taken, "taken")):
+                found = start.piece_at(square)
+                assert found and found.piece_type == chess.BISHOP and SIDE[found.color] == kind[k]["side"], kind[k]
+            gone = [captured_at(start, moves, s) for s in (given, taken)]
+            return (
+                start.color_at(given) != start.color_at(taken)
+                and None not in gone
+                and abs(gone[0] - gone[1]) == 1
+                and is_bad_bishop(start, given)
+            )
+        case "bishopPair":
+            # Dos alfiles del mismo color no son una pareja.
+            has = {SIDE[c]: len({bool(chess.BB_LIGHT_SQUARES & chess.BB_SQUARES[s]) for s in board.pieces(chess.BISHOP, c)}) == 2 for c in chess.COLORS}
+            return has.pop(kind["side"]) and not any(has.values())
     raise ValueError(f"sin regla para {kind['type']}")
 
 
