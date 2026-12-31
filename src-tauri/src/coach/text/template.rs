@@ -29,24 +29,44 @@ pub fn choose(facts: &[Fact], level: Level) -> Vec<&Fact> {
     chosen
 }
 
-/// Una frase por hecho. La primera de cada línea la presenta.
+/// Una frase por hecho. La primera da el veredicto, y la primera de la mejor
+/// línea, la jugada que se debía haber hecho.
 pub fn write(facts: &[&Fact], verdict: &Verdict, phrases: &Phrases) -> Vec<Sentence> {
     let mut sentences: Vec<Sentence> = Vec::new();
-    let mut introduced = [false; 2];
+    // Línea que se está contando y jugadas de ella ya escritas.
+    let mut told: Option<(u8, usize)> = None;
     for fact in facts {
-        let line = usize::from(fact.evidence.line);
+        let line = fact.evidence.line;
         let mut text = String::new();
         if sentences.is_empty() {
             text.push_str(&judgement(verdict, phrases));
             text.push(' ');
+            told = Some((0, 1));
         }
-        if line == 1 && !introduced[1] {
+        if line == 1 && told.is_none_or(|(current, _)| current != 1) {
             text.push_str(&alternative(verdict, phrases));
             text.push(' ');
+            told = Some((1, 1));
         }
-        introduced[line.min(1)] = true;
-        text.push_str(&capitalize(&phrases.fact(fact)));
+        // Lo que la mejor jugada también cuesta no es la razón para elegirla.
+        let is_cost = fact.evidence.ply > 0 && fact.favors != phrases.mover;
+        let but = line == 1 && is_cost;
+        let known = told.map_or(0, |(_, ply)| ply);
+        let phrase = phrases.fact(fact, known);
+        let phrase = match (but, phrases.language) {
+            (false, _) => phrase,
+            (true, Language::Es) => format!("aunque {phrase}"),
+            (true, Language::En) => format!("though {phrase}"),
+        };
+        if but && text.ends_with(". ") {
+            text.truncate(text.len() - 2);
+            text.push_str(", ");
+            text.push_str(&phrase);
+        } else {
+            text.push_str(&capitalize(&phrase));
+        }
         text.push('.');
+        told = Some((line, known.max(usize::from(fact.evidence.ply))));
         sentences.push(Sentence {
             text,
             fact_ids: vec![fact.id.clone()],
@@ -56,7 +76,7 @@ pub fn write(facts: &[&Fact], verdict: &Verdict, phrases: &Phrases) -> Vec<Sente
 }
 
 /// «9.h3 es un error grave.»
-pub fn judgement(verdict: &Verdict, phrases: &Phrases) -> String {
+fn judgement(verdict: &Verdict, phrases: &Phrases) -> String {
     let played = sequence(&phrases.lines[0], 0, 1, phrases.language);
     let grade = grade_name(verdict.grade, phrases.language);
     match phrases.language {
@@ -65,7 +85,7 @@ pub fn judgement(verdict: &Verdict, phrases: &Phrases) -> String {
     }
 }
 
-pub fn alternative(verdict: &Verdict, phrases: &Phrases) -> String {
+fn alternative(verdict: &Verdict, phrases: &Phrases) -> String {
     let best = sequence(&phrases.lines[1], 0, 1, phrases.language);
     match (phrases.language, verdict.grade) {
         (Language::Es, Grade::Good | Grade::Best) => format!("También sirve {best}."),
@@ -75,7 +95,7 @@ pub fn alternative(verdict: &Verdict, phrases: &Phrases) -> String {
     }
 }
 
-pub fn grade_name(grade: Grade, language: Language) -> &'static str {
+fn grade_name(grade: Grade, language: Language) -> &'static str {
     match (language, grade) {
         (Language::Es, Grade::Best) => "la mejor jugada",
         (Language::Es, Grade::Good) => "una buena jugada",

@@ -1,501 +1,297 @@
-//! Verificador: contrasta cada frase de la IA con los hechos que cita.
+//! Verificador: compara lo que escribe la IA con la frase comprobada de la que
+//! parte.
 //!
-//! Ante la duda rechaza. Una frase buena descartada cuesta un reintento o caer
-//! en la plantilla; una falsa aceptada cuesta la confianza en la app.
+//! La IA solo puede cambiar la forma. Las jugadas, las piezas y sus dueños, los
+//! números y quién gana tienen que ser los mismos y en el mismo orden, y ninguna
+//! palabra puede traer una idea nueva. Ante la duda rechaza: una frase buena
+//! descartada cuesta caer en la plantilla; una falsa aceptada, la confianza.
 
 use std::{collections::HashSet, sync::LazyLock};
 
 use regex::Regex;
 
-use super::{notation::san, phrases::Phrases};
-use crate::{Fact, FactKind, Grade, Language, PieceAt, Role, Sentence, Verdict};
+use crate::Language;
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum Rejection {
-    #[error("cites no known fact")]
-    NoFact,
-    #[error("{0} is not in any variation")]
-    UnknownMove(String),
-    #[error("there is no {0} in the cited facts")]
-    WrongPiece(String),
-    #[error("square {0} is not in the cited facts")]
-    UnknownSquare(String),
-    #[error("number {0} is not in the cited facts")]
-    UnknownNumber(String),
-    #[error("\"{0}\" does not match the verdict")]
-    WrongTone(String),
-    #[error("\"{0}\" is not supported by the cited facts")]
-    Unsupported(String),
-    #[error("\"{0}\" contradicts who benefits")]
-    WrongSide(String),
+    #[error("the moves must be exactly: {0}")]
+    Moves(String),
+    #[error("the pieces must be, in this order: {0}")]
+    Pieces(String),
+    #[error("the numbers must be the same")]
+    Numbers,
+    #[error("\"{0}\" is missing")]
+    Missing(String),
+    #[error("\"{0}\" adds something that is not in the original")]
+    Added(String),
 }
 
-/// Todo lo que está mal en la frase, para poder pedir una corrección concreta.
-pub fn check(
-    sentence: &Sentence,
-    facts: &[&Fact],
-    verdict: &Verdict,
-    phrases: &Phrases,
-) -> Vec<Rejection> {
-    let cited: Vec<&Fact> = facts
+/// Todo lo que `text` cambia respecto a `source`. Vacío si dice lo mismo.
+pub fn check(text: &str, source: &str, language: Language) -> Vec<Rejection> {
+    let mut problems = Vec::new();
+    let (text_moves, text) = take_moves(text);
+    let (moves, source) = take_moves(source);
+    if text_moves != moves {
+        problems.push(Rejection::Moves(moves.join(" ")));
+    }
+    let (text, source) = (text.to_lowercase(), source.to_lowercase());
+    let expected = pieces(&source, language);
+    if pieces(&text, language) != expected {
+        problems.push(Rejection::Pieces(expected.join(", ")));
+    }
+    // Sin casilla también importa el orden: «una torre a cambio de un alfil».
+    let nouns = all(&ROLE, &source);
+    if all(&ROLE, &text) != nouns {
+        problems.push(Rejection::Pieces(nouns.join(", ")));
+    }
+    if all(&NUMBER, &text) != all(&NUMBER, &source) {
+        problems.push(Rejection::Numbers);
+    }
+
+    let (known, words) = (words(&source), words(&text));
+    let vocabulary = vocabulary(language);
+    for key in vocabulary.keys {
+        // Van en los dos textos o en ninguno: cambian el sentido.
+        let (before, after) = (known.contains(key), words.contains(key));
+        if before && !after {
+            problems.push(Rejection::Missing((*key).into()));
+        } else if after && !before {
+            problems.push(Rejection::Added((*key).into()));
+        }
+    }
+    let mut unknown: Vec<&str> = words
         .iter()
         .copied()
-        .filter(|f| sentence.fact_ids.contains(&f.id))
+        .filter(|word| {
+            !vocabulary.keys.contains(word)
+                && !vocabulary.neutral.contains(word)
+                && !known.iter().any(|other| same_root(word, other))
+        })
         .collect();
-    if cited.is_empty() || cited.len() != sentence.fact_ids.len() {
-        return vec![Rejection::NoFact];
-    }
-    let mut problems = Vec::new();
-    let text = sentence.text.to_lowercase();
-    let without_moves = moves(&sentence.text, phrases, &mut problems);
-    pieces(&without_moves, &cited, phrases, &mut problems);
-    numbers(&without_moves, &cited, &mut problems);
-    tone(&text, verdict, phrases.language, &mut problems);
-    concepts(&text, &cited, phrases.language, &mut problems);
-    winners(&text, &cited, phrases, &mut problems);
+    unknown.sort_unstable();
+    problems.extend(unknown.into_iter().map(|w| Rejection::Added(w.into())));
     problems
 }
 
 static MOVE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
-        r"(?:\d+\s*\.(?:\s*\.\.|\s*…)?\s*|(?:\.\.\.|…)\s*)?\b(?:O-O(?:-O)?|0-0(?:-0)?|[KQRBNDTAC][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8](?:=[QRBNDTAC])?|[a-h][18]=[QRBNDTAC])[+#]?",
-    )
+    // Con número o puntos delante también es jugada un avance de peón: «9.e4».
+    // Sin ellos, una casilla suelta es solo una casilla.
+    Regex::new(concat!(
+        r"\d+\s*(?:\.\s*\.\s*\.|\.|…)\s*(?P<numbered>[KQRBNDTAC]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBNDTAC])?|[O0]-[O0](?:-[O0])?)[+#]?",
+        r"|\b(?P<bare>[KQRBNDTAC][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8](?:=[QRBNDTAC])?|[a-h][18]=[QRBNDTAC]|[O0]-[O0](?:-[O0])?)[+#]?",
+    ))
     .expect("valid regex")
 });
-
-/// Peón que avanza escrito con su número o con puntos: `9...e4`, `9.e4`.
-static NUMBERED_PAWN: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?:\d+\s*\.(?:\s*\.\.|\s*…)?\s*|(?:\.\.\.|…)\s*)([a-h][1-8])\b[+#]?")
-        .expect("valid regex")
+/// Respuesta de las negras dentro de una secuencia: «9.h3 e4».
+static REPLY: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^\s+(?P<reply>[a-h][1-8])[+#]?(?:$|[\s,.;:)])").expect("valid regex")
 });
-
-static LEADING_NUMBER: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^[\d\s.…]+").expect("valid regex"));
-
 static SQUARE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\b[a-h][1-8]\b").expect("valid regex"));
+static ROLE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(concat!(
+        r"\b(?:peón|peones|caballos?|alfil|alfiles|torres?|damas?|rey",
+        r"|pawns?|knights?|bishops?|rooks?|queens?|king)\b",
+    ))
+    .expect("valid regex")
+});
+static NUMBER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\b\d+\b").expect("valid regex"));
+static WORD: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\p{L}+").expect("valid regex"));
 
-static NUMBER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\d+").expect("valid regex"));
-
-/// Comprueba las jugadas y devuelve el texto sin ellas. Una jugada vale si el
-/// motor la juega en alguna variante: así es legal en su posición.
-fn moves(text: &str, phrases: &Phrases, problems: &mut Vec<Rejection>) -> String {
-    let known: HashSet<String> = phrases
-        .lines
-        .iter()
-        .flat_map(|line| (0..line.moves.len()).map(move |ply| (line, ply)))
-        .map(|(line, ply)| bare(&san(line, ply, phrases.language)))
-        .collect();
-    let mut rest = text.to_owned();
-    for pattern in [&*MOVE, &*NUMBERED_PAWN] {
-        for found in pattern.find_iter(&rest.clone()) {
-            let written = bare(found.as_str());
-            if !known.contains(&written) {
-                problems.push(Rejection::UnknownMove(written));
-            }
+/// Separa las jugadas, en orden, del resto del texto.
+fn take_moves(text: &str) -> (Vec<String>, String) {
+    let (mut moves, mut rest) = (Vec::new(), String::new());
+    let mut from = 0;
+    while let Some(found) = MOVE.captures_at(text, from) {
+        let Some(whole) = found.get(0) else { break };
+        let written = found.name("numbered").or(found.name("bare"));
+        rest.push_str(&text[from..whole.start()]);
+        rest.push(' ');
+        moves.extend(written.map(|m| m.as_str().replace('0', "O")));
+        from = whole.end();
+        if let Some(reply) = REPLY.captures(&text[from..]).and_then(|c| c.name("reply")) {
+            moves.push(reply.as_str().to_owned());
+            from += reply.end();
         }
-        rest = pattern.replace_all(&rest, " ").into_owned();
     }
-    // Un avance suelto, como «e4», también puede ser una jugada conocida.
-    // Pero si lo precede una pieza («alfil de e4») se deja para `pieces`.
-    rest
-}
-
-/// La jugada sin número, jaque ni adornos.
-fn bare(mv: &str) -> String {
-    LEADING_NUMBER
-        .replace(mv, "")
-        .trim_end_matches(['+', '#'])
-        .replace('0', "O")
+    rest.push_str(&text[from..]);
+    (moves, rest)
 }
 
 static PIECE_ES: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)\b(pe[oó]n|caballo|alfil|torre|dama|reina|rey)(?:\s+\w+)?\s+(?:de|en)\s+([a-h][1-8])\b")
+    Regex::new(r"(?:\b(?P<own>tu|tus)\s+)?\b(?P<name>pe[oó]n|caballo|alfil|torre|dama|rey)\s+(?:de|en)\s+(?P<square>[a-h][1-8])\b")
         .expect("valid regex")
 });
 static PIECE_EN: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
-        r"(?i)\b(?:(pawn|knight|bishop|rook|queen|king)\s+(?:on|at|from)\s+([a-h][1-8])|([a-h][1-8])[\s-](pawn|knight|bishop|rook|queen|king))\b",
-    )
-    .expect("valid regex")
+    Regex::new(r"(?:\b(?P<own>your)\s+)?\b(?P<name>pawn|knight|bishop|rook|queen|king)\s+(?:on|at)\s+(?P<square>[a-h][1-8])\b")
+        .expect("valid regex")
 });
 
-fn pieces(text: &str, cited: &[&Fact], phrases: &Phrases, problems: &mut Vec<Rejection>) {
-    let pattern = match phrases.language {
+/// Piezas con dueño y casilla, en orden de aparición. El orden dice quién ataca
+/// a quién. Las casillas sueltas se añaden al final.
+fn pieces(text: &str, language: Language) -> Vec<String> {
+    let pattern = match language {
         Language::Es => &*PIECE_ES,
         Language::En => &*PIECE_EN,
     };
-    for found in pattern.captures_iter(text) {
-        let (name, square) = match (found.get(1), found.get(2), found.get(3), found.get(4)) {
-            (Some(name), Some(square), _, _) => (name.as_str(), square.as_str()),
-            (_, _, Some(square), Some(name)) => (name.as_str(), square.as_str()),
-            _ => continue,
-        };
-        let stands_there = role(name)
-            .is_some_and(|role| cited.iter().any(|fact| stands(fact, role, square, phrases)));
-        if !stands_there {
-            problems.push(Rejection::WrongPiece(format!("{name} {square}")));
-        }
-    }
-    // Casillas sueltas: tienen que salir en un hecho citado o ser el destino de
-    // una jugada de su línea.
-    let rest = pattern.replace_all(text, " ");
-    for square in SQUARE.find_iter(&rest) {
-        let square = square.as_str();
-        if !cited.iter().any(|fact| mentions(fact, square, phrases)) {
-            problems.push(Rejection::UnknownSquare(square.into()));
-        }
-    }
-}
-
-fn role(name: &str) -> Option<Role> {
-    Some(match name.to_lowercase().as_str() {
-        "peón" | "peon" | "pawn" => Role::Pawn,
-        "caballo" | "knight" => Role::Knight,
-        "alfil" | "bishop" => Role::Bishop,
-        "torre" | "rook" => Role::Rook,
-        "dama" | "reina" | "queen" => Role::Queen,
-        "rey" | "king" => Role::King,
-        _ => return None,
-    })
-}
-
-/// La pieza está en esa casilla en la posición del hecho o en la anterior, que
-/// es desde donde se cuenta el movimiento.
-fn stands(fact: &Fact, role: Role, square: &str, phrases: &Phrases) -> bool {
-    let line = &phrases.lines[usize::from(fact.evidence.line)];
-    let ply = usize::from(fact.evidence.ply);
-    let Ok(square) = square.parse::<shakmaty::Square>() else {
-        return false;
-    };
-    (ply.saturating_sub(1)..=ply)
-        .any(|ply| line.board(ply).role_at(square).map(Role::from) == Some(role))
-}
-
-fn mentions(fact: &Fact, square: &str, phrases: &Phrases) -> bool {
-    let line = &phrases.lines[usize::from(fact.evidence.line)];
-    let ply = usize::from(fact.evidence.ply);
-    fact_pieces(&fact.kind)
-        .iter()
-        .any(|piece| piece.square.as_str() == square)
-        || matches!(&fact.kind, FactKind::PawnBreak { to, .. } if to.as_str() == square)
-        || line.moves[..ply].iter().any(|mv| {
-            crate::line::landing(*mv).to_string() == square
-                || mv.from().is_some_and(|from| from.to_string() == square)
+    let mut found: Vec<String> = pattern
+        .captures_iter(text)
+        .map(|c| {
+            let own = c.name("own").map_or("", |_| match language {
+                Language::Es => "tu ",
+                Language::En => "your ",
+            });
+            format!(
+                "{own}{} {}",
+                c["name"].replace("peon", "peón"),
+                &c["square"]
+            )
         })
+        .collect();
+    found.extend(all(&SQUARE, &pattern.replace_all(text, " ")));
+    found
 }
 
-fn fact_pieces(kind: &FactKind) -> Vec<&PieceAt> {
-    match kind {
-        FactKind::HangingPiece { piece, attackers } => {
-            std::iter::once(piece).chain(attackers).collect()
-        }
-        FactKind::Fork { attacker, targets } => std::iter::once(attacker).chain(targets).collect(),
-        FactKind::Pin {
-            attacker,
-            pinned,
-            behind,
-        } => vec![attacker, pinned, behind],
-        FactKind::Skewer {
-            attacker,
-            target,
-            behind,
-        } => vec![attacker, target, behind],
-        FactKind::Promotion { piece } => vec![piece],
-        FactKind::Castling { king } => vec![king],
-        FactKind::DiscoveredAttack {
-            moved,
-            attacker,
-            target,
-        } => vec![moved, attacker, target],
-        FactKind::PawnBreak { pawn, targets, .. } => std::iter::once(pawn).chain(targets).collect(),
-        FactKind::DoubledPawns { pawns } => pawns.iter().collect(),
-        FactKind::IsolatedPawn { pawn }
-        | FactKind::BackwardPawn { pawn }
-        | FactKind::PassedPawn { pawn } => vec![pawn],
-        FactKind::KingUnderAttack { king, attackers } => {
-            std::iter::once(king).chain(attackers).collect()
-        }
-        FactKind::OpenFileNearKing { king, .. } | FactKind::MissingKingShield { king, .. } => {
-            vec![king]
-        }
-        FactKind::Undeveloped { pieces } => pieces.iter().collect(),
-        FactKind::Mobility { piece, .. }
-        | FactKind::Outpost { piece }
-        | FactKind::PieceOnOpenFile { piece } => vec![piece],
-        FactKind::BadBishop { bishop, pawns } => std::iter::once(bishop).chain(pawns).collect(),
-        FactKind::ForcedMate { .. }
-        | FactKind::MaterialChange { .. }
-        | FactKind::TablebaseResult { .. } => vec![],
-    }
+fn all(pattern: &Regex, text: &str) -> Vec<String> {
+    pattern
+        .find_iter(text)
+        .map(|m| m.as_str().to_owned())
+        .collect()
 }
 
-/// Fuera de jugadas y casillas, el único número con sentido es el del mate o el
-/// de casillas disponibles. Evita evaluaciones y porcentajes inventados.
-fn numbers(text: &str, cited: &[&Fact], problems: &mut Vec<Rejection>) {
-    let text = SQUARE.replace_all(text, " ");
-    for number in NUMBER.find_iter(&text) {
-        let known = cited.iter().any(|fact| match &fact.kind {
-            FactKind::ForcedMate { moves, .. } => moves.to_string() == number.as_str(),
-            FactKind::Mobility { squares, .. } => squares.to_string() == number.as_str(),
-            _ => false,
-        });
-        if !known {
-            problems.push(Rejection::UnknownNumber(number.as_str().into()));
-        }
-    }
+fn words(text: &str) -> HashSet<&str> {
+    WORD.find_iter(text).map(|m| m.as_str()).collect()
 }
 
-struct Lexicon {
-    severe: Regex,
-    mistake: Regex,
-    praise: Regex,
-    lose: Regex,
-    win: Regex,
-    concepts: Vec<(Regex, &'static [&'static str])>,
+/// Misma palabra con otra terminación: «amenaza» y «amenazando».
+fn same_root(a: &str, b: &str) -> bool {
+    const ROOT: usize = 5;
+    a == b || (a.chars().count() >= ROOT && a.chars().take(ROOT).eq(b.chars().take(ROOT)))
 }
 
-fn regex(pattern: &str) -> Regex {
-    Regex::new(pattern).expect("valid regex")
+struct Vocabulary {
+    /// Cambian el sentido: tienen que estar en los dos textos o en ninguno.
+    keys: &'static [&'static str],
+    /// Se pueden añadir sin afirmar nada nuevo sobre la posición.
+    neutral: &'static [&'static str],
 }
 
-/// Palabras que afirman algo concreto y los tipos de hecho que las respaldan.
-/// Una lista vacía significa que ninguna regla de la app puede sostenerlas.
-static ES: LazyLock<Lexicon> = LazyLock::new(|| Lexicon {
-    severe: regex(
-        r"error grave|desastr|catastr|garrafal|pierdes? la partida|partida perdida|posición perdida|decisiv",
-    ),
-    mistake: regex(r"\berror(?:es)?\b|\bmala jugada\b|\bfall[ao]\b|imprecisi|imprecis[ao]"),
-    praise: regex(
-        r"\bbuena jugada\b|\bmejor jugada\b|excelente|brillante|\bacierto\b|\bcorrecta\b|\bfuerte\b",
-    ),
-    lose: regex(r"\b(?:pierdes|perderás|perderías|pierdas|perder|has perdido)\b"),
-    win: regex(r"\b(?:ganas|ganarás|ganarías|ganes|ganabas)\b"),
-    concepts: vec![
-        (
-            regex(
-                r"horquilla|tenedor|doble ataque|ataque doble|a la vez|al mismo tiempo|dos piezas",
-            ),
-            &["fork", "discovered"],
-        ),
-        (regex(r"\bclav(?:a|ada|ado|adas|ados|ar|ando)\b"), &["pin"]),
-        (regex(r"descubiert"), &["discovered"]),
-        (regex(r"\bmate\b"), &["mate"]),
-        (regex(r"enfilad|rayos x"), &["skewer"]),
-        (regex(r"\bcoron"), &["promotion", "passed"]),
-        (regex(r"enro[cq]"), &["castling"]),
-        (regex(r"aislad"), &["isolated"]),
-        (regex(r"doblad"), &["doubled"]),
-        (regex(r"retrasad"), &["backward"]),
-        (regex(r"pasado"), &["passed"]),
-        (regex(r"ruptura"), &["break"]),
-        (regex(r"\btablas\b|juego perfecto"), &["tablebase"]),
-        (
-            regex(r"colgad|indefens|sin defensa|sin defender|desprotegid"),
-            &["hanging"],
-        ),
-        (regex(r"desarroll"), &["undeveloped"]),
-        (regex(r"columna"), &["file", "kingFile"]),
-        (regex(r"casilla fuerte|puesto avanzado"), &["outpost"]),
-        (regex(r"alfil malo"), &["badBishop"]),
-        (
-            regex(r"ataque al rey|rey expuesto|seguridad del rey|rey débil"),
-            &["kingAttack", "kingShield", "kingFile"],
-        ),
-        (
-            regex(
-                r"sacrifi|zugzwang|iniciativa|compensaci|\bcentro\b|espacio|igualad|ventaja decisiva|sin compensación",
-            ),
-            &[],
-        ),
-    ],
-});
-
-static EN: LazyLock<Lexicon> = LazyLock::new(|| Lexicon {
-    severe: regex(r"blunder|disast|catastroph|terrible|loses? the game|lost position|decisive"),
-    mistake: regex(r"\bmistake\b|\berror\b|\bbad move\b|inaccura"),
-    praise: regex(r"\bgood move\b|\bbest move\b|excellent|brilliant|\bstrong\b|\bcorrect\b"),
-    lose: regex(r"\byou(?:'ll| will| would)? (?:lose|lost|end up losing)\b|\blosing\b"),
-    win: regex(r"\byou(?:'ll| will| would| could)? (?:win|won|gain)\b"),
-    concepts: vec![
-        (
-            regex(r"\bfork|double attack|at once|at the same time|simultaneously|both pieces"),
-            &["fork", "discovered"],
-        ),
-        (regex(r"\bpin(?:s|ned|ning)?\b"), &["pin"]),
-        (regex(r"discover|uncover"), &["discovered"]),
-        (regex(r"\b(?:check)?mat(?:e|es|ing)\b"), &["mate"]),
-        (regex(r"skewer|x-ray"), &["skewer"]),
-        (regex(r"promot"), &["promotion", "passed"]),
-        (regex(r"castl"), &["castling"]),
-        (regex(r"isolated"), &["isolated"]),
-        (regex(r"doubled"), &["doubled"]),
-        (regex(r"backward"), &["backward"]),
-        (regex(r"passed pawn"), &["passed"]),
-        (regex(r"pawn break"), &["break"]),
-        (regex(r"\bdraw|perfect play"), &["tablebase"]),
-        (regex(r"hanging|undefended|unprotected"), &["hanging"]),
-        (regex(r"develop"), &["undeveloped"]),
-        (regex(r"[- ]file\b"), &["file", "kingFile"]),
-        (regex(r"outpost"), &["outpost"]),
-        (regex(r"bad bishop"), &["badBishop"]),
-        (
-            regex(r"attack on (?:the|your) king|exposed king|king safety"),
-            &["kingAttack", "kingShield", "kingFile"],
-        ),
-        (
-            regex(
-                r"sacrific|zugzwang|initiative|compensation|\bcent(?:er|re)\b|\bspace\b|\bequal\b",
-            ),
-            &[],
-        ),
-    ],
-});
-
-fn lexicon(language: Language) -> &'static Lexicon {
+fn vocabulary(language: Language) -> &'static Vocabulary {
     match language {
         Language::Es => &ES,
         Language::En => &EN,
     }
 }
 
-fn tag(kind: &FactKind) -> &'static str {
-    match kind {
-        FactKind::HangingPiece { .. } => "hanging",
-        FactKind::Fork { .. } => "fork",
-        FactKind::Pin { .. } => "pin",
-        FactKind::Skewer { .. } => "skewer",
-        FactKind::Promotion { .. } => "promotion",
-        FactKind::Castling { .. } => "castling",
-        FactKind::DiscoveredAttack { .. } => "discovered",
-        FactKind::ForcedMate { .. } => "mate",
-        FactKind::MaterialChange { .. } => "material",
-        FactKind::TablebaseResult { .. } => "tablebase",
-        FactKind::IsolatedPawn { .. } => "isolated",
-        FactKind::DoubledPawns { .. } => "doubled",
-        FactKind::BackwardPawn { .. } => "backward",
-        FactKind::PassedPawn { .. } => "passed",
-        FactKind::PawnBreak { .. } => "break",
-        FactKind::OpenFileNearKing { .. } => "kingFile",
-        FactKind::MissingKingShield { .. } => "kingShield",
-        FactKind::KingUnderAttack { .. } => "kingAttack",
-        FactKind::Undeveloped { .. } => "undeveloped",
-        FactKind::Mobility { .. } => "mobility",
-        FactKind::Outpost { .. } => "outpost",
-        FactKind::BadBishop { .. } => "badBishop",
-        FactKind::PieceOnOpenFile { .. } => "file",
-    }
-}
+const ES: Vocabulary = Vocabulary {
+    keys: &[
+        "no",
+        "sin",
+        "aunque",
+        "ganas",
+        "pierdes",
+        "cambias",
+        "rival",
+        "mejor",
+        "buena",
+        "error",
+        "grave",
+        "imprecisión",
+        "ganado",
+        "perdido",
+        "tablas",
+        "amenaza",
+        "amenazan",
+        "también",
+        "aislado",
+        "doblados",
+        "retrasado",
+        "pasado",
+        "clava",
+        "descubierta",
+        "mate",
+        "coronas",
+        "corona",
+        "enrocado",
+        "peón",
+        "peones",
+        "caballo",
+        "caballos",
+        "alfil",
+        "alfiles",
+        "torre",
+        "torres",
+        "dama",
+        "damas",
+        "rey",
+        "un",
+        "una",
+        "dos",
+        "tres",
+    ],
+    neutral: &[
+        "a", "ahí", "ahora", "al", "además", "así", "aquí", "con", "cuando", "de", "del",
+        "después", "e", "el", "ella", "ello", "en", "entonces", "era", "es", "esa", "ese", "eso",
+        "esta", "este", "esto", "está", "están", "fue", "ha", "había", "hay", "jugada", "jugadas",
+        "la", "las", "le", "lo", "los", "luego", "más", "mientras", "o", "partir", "pero", "por",
+        "porque", "pues", "que", "queda", "quedan", "se", "sería", "su", "sus", "te", "tenías",
+        "tienes", "tras", "tu", "tus", "tú", "vez", "y", "ya",
+    ],
+};
 
-fn tone(text: &str, verdict: &Verdict, language: Language, problems: &mut Vec<Rejection>) {
-    let words = lexicon(language);
-    let mut reject = |pattern: &Regex| {
-        if let Some(found) = pattern.find(text) {
-            problems.push(Rejection::WrongTone(found.as_str().into()));
-        }
-    };
-    match verdict.grade {
-        Grade::Best | Grade::Good => {
-            reject(&words.severe);
-            reject(&words.mistake);
-        }
-        Grade::Inaccuracy | Grade::Mistake => reject(&words.severe),
-        Grade::Blunder => {}
-    }
-    // Se puede elogiar la alternativa, así que solo se mira el juicio sobre la
-    // jugada mala cuando la frase la llama buena sin compararla.
-    if matches!(verdict.grade, Grade::Mistake | Grade::Blunder)
-        && !words.mistake.is_match(text)
-        && words.praise.is_match(text)
-        && !text.contains("mejor")
-        && !text.contains("better")
-        && !text.contains("best")
-    {
-        reject(&words.praise);
-    }
-}
-
-fn concepts(text: &str, cited: &[&Fact], language: Language, problems: &mut Vec<Rejection>) {
-    for (pattern, backing) in &lexicon(language).concepts {
-        let Some(found) = pattern.find(text) else {
-            continue;
-        };
-        if !cited.iter().any(|fact| backing.contains(&tag(&fact.kind))) {
-            problems.push(Rejection::Unsupported(found.as_str().into()));
-        }
-    }
-}
-
-/// «Pierdes» exige un hecho a favor del rival; «ganas», uno a favor propio.
-/// Y lo que se gana o se pierde tiene que ser lo que dicen los hechos.
-fn winners(text: &str, cited: &[&Fact], phrases: &Phrases, problems: &mut Vec<Rejection>) {
-    let words = lexicon(phrases.language);
-    for (pattern, wins) in [(&words.lose, false), (&words.win, true)] {
-        let Some(found) = pattern.find(text) else {
-            continue;
-        };
-        let supported = cited.iter().any(|fact| {
-            (fact.favors == phrases.mover) == wins
-                && matches!(
-                    fact.kind,
-                    FactKind::MaterialChange { .. }
-                        | FactKind::HangingPiece { .. }
-                        | FactKind::Fork { .. }
-                        | FactKind::DiscoveredAttack { .. }
-                        | FactKind::Skewer { .. }
-                        | FactKind::Promotion { .. }
-                        | FactKind::ForcedMate { .. }
-                        | FactKind::TablebaseResult { .. }
-                )
-        });
-        if !supported {
-            problems.push(Rejection::WrongSide(found.as_str().into()));
-            continue;
-        }
-        // La primera pieza nombrada tras el verbo es la que se gana o pierde.
-        let after = &text[found.end()..];
-        let named = after
-            .split(|c: char| !c.is_alphabetic())
-            .filter(|word| !word.is_empty())
-            .take(4)
-            .find_map(|word| {
-                let singular = match word {
-                    "peones" => "peón",
-                    "alfiles" => "alfil",
-                    other => other.trim_end_matches('s'),
-                };
-                role(singular)
-            });
-        if let Some(role) = named {
-            if !cited
-                .iter()
-                .any(|fact| (fact.favors == phrases.mover) == wins && at_stake(fact, role, phrases))
-            {
-                problems.push(Rejection::WrongSide(format!("{} {role:?}", found.as_str())));
-            }
-        }
-    }
-}
-
-/// El hecho pone en juego una pieza de ese tipo.
-fn at_stake(fact: &Fact, role: Role, phrases: &Phrases) -> bool {
-    match &fact.kind {
-        FactKind::MaterialChange {
-            captured_by_white,
-            captured_by_black,
-        } => {
-            let gained = if fact.favors == crate::Side::White {
-                captured_by_white
-            } else {
-                captured_by_black
-            };
-            gained.contains(&role)
-        }
-        FactKind::HangingPiece { piece, .. } => piece.role == role,
-        FactKind::Fork { targets, .. } => targets.iter().any(|t| t.role == role),
-        FactKind::DiscoveredAttack { target, .. } => target.role == role,
-        _ => fact_pieces(&fact.kind)
-            .iter()
-            .any(|p| p.role == role && p.side != phrases.mover),
-    }
-}
+const EN: Vocabulary = Vocabulary {
+    keys: &[
+        "no",
+        "not",
+        "though",
+        "cannot",
+        "without",
+        "win",
+        "lose",
+        "trade",
+        "opponent",
+        "better",
+        "best",
+        "good",
+        "mistake",
+        "blunder",
+        "inaccuracy",
+        "won",
+        "lost",
+        "draw",
+        "threatens",
+        "threaten",
+        "too",
+        "isolated",
+        "doubled",
+        "backward",
+        "passed",
+        "pins",
+        "discovered",
+        "mate",
+        "checkmate",
+        "promote",
+        "promotes",
+        "castled",
+        "pawn",
+        "pawns",
+        "knight",
+        "knights",
+        "bishop",
+        "bishops",
+        "rook",
+        "rooks",
+        "queen",
+        "queens",
+        "king",
+        "two",
+        "three",
+    ],
+    neutral: &[
+        "a", "after", "also", "an", "and", "are", "as", "at", "be", "because", "been", "being",
+        "both", "but", "by", "can", "from", "had", "has", "have", "here", "if", "in", "is", "it",
+        "its", "move", "moves", "now", "of", "on", "once", "since", "so", "that", "the", "their",
+        "then", "there", "this", "to", "was", "were", "when", "which", "while", "with", "would",
+        "you", "your",
+    ],
+};

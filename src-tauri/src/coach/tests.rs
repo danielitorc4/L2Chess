@@ -3,9 +3,9 @@
 use crate::{
     line::Line,
     rules::find_facts,
-    text::{phrases::Phrases, template, verify::check, verify::Rejection},
-    EngineLine, ExplainRequest, Fact, FactKind, Grade, Language, Level, PieceAt, Score, Sentence,
-    Side, Verdict,
+    text::{phrases::Phrases, template, verify::check},
+    EngineLine, ExplainRequest, Fact, FactKind, Grade, Language, Level, PieceAt, Score, Side,
+    Verdict,
 };
 use shakmaty::Position;
 
@@ -71,16 +71,6 @@ impl Case {
     fn find(&self, matches: impl Fn(&FactKind) -> bool) -> Option<&Fact> {
         self.facts.iter().find(|f| matches(&f.kind))
     }
-
-    /// Verifica una frase que cita todos los hechos.
-    fn check(&self, language: Language, text: &str) -> Vec<Rejection> {
-        let facts: Vec<&Fact> = self.facts.iter().collect();
-        let sentence = Sentence {
-            text: text.into(),
-            fact_ids: self.facts.iter().map(|f| f.id.clone()).collect(),
-        };
-        check(&sentence, &facts, &self.verdict, &self.phrases(language))
-    }
 }
 
 fn squares(pieces: &[PieceAt]) -> Vec<&str> {
@@ -107,36 +97,25 @@ fn explains_the_example_of_the_plan() {
 }
 
 #[test]
-fn template_passes_its_own_verifier() {
-    let case = Case::new(COLLE, &COLLE_LINES);
-    for language in [Language::Es, Language::En] {
-        let phrases = case.phrases(language);
-        let chosen = template::choose(&case.facts, Level::Advanced);
-        let sentences = template::write(&chosen, &case.verdict, &phrases);
-        assert!(!sentences.is_empty());
-        for sentence in &sentences {
-            let problems = check(sentence, &chosen, &case.verdict, &phrases);
-            assert!(problems.is_empty(), "{}: {problems:?}", sentence.text);
-        }
-    }
-}
-
-#[test]
 fn template_text() {
     let case = Case::new(COLLE, &COLLE_LINES);
-    let chosen = template::choose(&case.facts, Level::Beginner);
+    let chosen = template::choose(&case.facts, Level::Intermediate);
     let text = |language| {
-        template::write(&chosen, &case.verdict, &case.phrases(language))[0]
-            .text
-            .clone()
+        let sentences = template::write(&chosen, &case.verdict, &case.phrases(language));
+        let texts: Vec<String> = sentences.into_iter().map(|s| s.text).collect();
+        texts.join(" ")
     };
     assert_eq!(
         text(Language::Es),
-        "9.h3 es un error grave. Tras 9.h3 e4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3."
+        "9.h3 es un error grave. Tras 9...e4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3. \
+         Tras 10.Ac2 exf3 11.Cxf3, pierdes un caballo a cambio de un peón. \
+         Era mejor 9.dxe5. Así, tu peón de e5 amenaza capturar al alfil de d6."
     );
     assert_eq!(
         text(Language::En),
-        "9.h3 is a blunder. After 9.h3 e4, the pawn on e4 attacks your bishop on d3 and your knight on f3 at once."
+        "9.h3 is a blunder. After 9...e4, the pawn on e4 attacks your bishop on d3 and your knight on f3 at once. \
+         After 10.Bc2 exf3 11.Nxf3, you lose a knight for a pawn. \
+         9.dxe5 was better. With that, your pawn on e5 threatens to win the bishop on d6."
     );
 }
 
@@ -184,12 +163,6 @@ fn mate_hides_everything_else_in_its_line() {
             moves: 1
         }
     );
-    assert!(case
-        .check(Language::Es, "El rival tiene mate en 1.")
-        .is_empty());
-    assert!(!case
-        .check(Language::Es, "El rival tiene mate en 3.")
-        .is_empty());
 }
 
 #[test]
@@ -208,90 +181,66 @@ fn pin_against_the_queen() {
     );
 }
 
+const FORK_ES: &str = "9.h3 es un error grave. Tras 9...e4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3.";
+const LOSS_ES: &str = "Tras 10.Ac2 exf3 11.Cxf3, pierdes un caballo a cambio de un peón.";
+const FORK_EN: &str = "9.h3 is a blunder. After 9...e4, the pawn on e4 attacks your bishop on d3 and your knight on f3 at once.";
+
 #[test]
-fn verifier_accepts_good_sentences() {
-    let case = Case::new(COLLE, &COLLE_LINES);
-    for text in [
-        "9.h3 es un error grave: pierdes un caballo.",
-        "Las negras avanzan 9...e4 y el peón ataca a la vez al alfil de d3 y al caballo de f3.",
-        "Era mejor 9.dxe5, porque tras 9...Cxe5 10.Cxe5 Axe5 no hay horquilla.",
+fn verifier_accepts_another_wording() {
+    for (source, text, language) in [
+        (FORK_ES, FORK_ES, Language::Es),
+        (FORK_ES, "9.h3 es un error grave porque tras 9...e4 el peón de e4 está atacando a la vez a tu alfil de d3 y a tu caballo de f3.", Language::Es),
+        (LOSS_ES, "Luego, tras 10.Ac2 exf3 11.Cxf3, pierdes un caballo a cambio de un peón.", Language::Es),
+        (FORK_EN, "9.h3 is a blunder because after 9...e4 the pawn on e4 is attacking both your bishop on d3 and your knight on f3 at once.", Language::En),
     ] {
-        assert_eq!(case.check(Language::Es, text), [], "{text}");
-    }
-    for text in [
-        "9.h3 is a blunder: you lose a knight.",
-        "After 9...e4 the pawn forks the bishop on d3 and the knight on f3.",
-        "9.dxe5 was better, and after 9...Nxe5 10.Nxe5 Bxe5 there is no fork.",
-    ] {
-        assert_eq!(case.check(Language::En, text), [], "{text}");
+        assert_eq!(check(text, source, language), [], "{text}");
     }
 }
 
 #[test]
-fn verifier_rejects_what_the_facts_do_not_say() {
-    let case = Case::new(COLLE, &COLLE_LINES);
-    for text in [
-        // Jugada que no está en ninguna variante.
-        "Tras 9...Dh4 pierdes un caballo.",
-        "Las negras juegan 9...c4 y pierdes un caballo.",
-        // Pieza en otra casilla, o que no es esa pieza.
-        "El peón de e4 ataca a la vez a tu torre de d3 y a tu caballo de f3.",
-        "El peón ataca a la vez al alfil de b5 y al caballo de f3.",
-        // Lo que se pierde o quién lo pierde.
-        "9.h3 es un error grave: pierdes la dama.",
-        "9.h3 es un error grave, pero ganas una torre.",
-        // Motivos y planes que no constan.
-        "El caballo queda clavado y se pierde.",
-        "Las negras toman la iniciativa en el centro.",
-        "La ventaja negra es de 4 peones.",
-        "9.h3 es una buena jugada.",
+fn verifier_rejects_another_meaning() {
+    for (source, text) in [
+        // Jugadas cambiadas, de menos o de más.
+        (FORK_ES, "9.h3 es un error grave. Tras 9...c4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3."),
+        (FORK_ES, "9.h3 es un error grave. El peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3."),
+        (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3 Dh4, pierdes un caballo a cambio de un peón."),
+        // Otra pieza, otra casilla, otro dueño u otro orden.
+        (FORK_ES, "9.h3 es un error grave. Tras 9...e4, el peón de e4 ataca a la vez a tu torre de d3 y a tu caballo de f3."),
+        (FORK_ES, "9.h3 es un error grave. Tras 9...e4, tu peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3."),
+        (FORK_ES, "9.h3 es un error grave. Tras 9...e4, tu alfil de d3 ataca a la vez al peón de e4 y a tu caballo de f3."),
+        // Otro resultado o veredicto.
+        (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, ganas un caballo a cambio de un peón."),
+        (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, no pierdes un caballo a cambio de un peón."),
+        (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, pierdes un peón a cambio de una dama."),
+        (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, pierdes un peón a cambio de un caballo."),
+        (FORK_ES, "9.h3 es un error. Tras 9...e4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3."),
+        // Ideas añadidas.
+        (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, pierdes un caballo a cambio de un peón y la iniciativa."),
+        (LOSS_ES, "Tras 10.Ac2 exf3 11.Cxf3, pierdes un caballo a cambio de un peón en 3 jugadas."),
     ] {
-        assert!(!case.check(Language::Es, text).is_empty(), "{text}");
-    }
-    for text in [
-        "After 9...Qh4 you lose a knight.",
-        "The pawn forks the rook on d3 and the knight on f3.",
-        "9.h3 is a blunder: you lose the queen.",
-        "Black gains space in the center.",
-    ] {
-        assert!(!case.check(Language::En, text).is_empty(), "{text}");
+        assert!(!check(text, source, Language::Es).is_empty(), "{text}");
     }
 }
 
 #[test]
-fn verifier_respects_the_verdict() {
-    let good = Case::new(
-        "r2qkb1r/ppp2ppp/2np1n2/4p3/2B1P1b1/2N2N1P/PPPP1PP1/R1BQK2R b KQkq - 0 6",
-        &[("g4h5 d2d3 f8e7 g2g4", Score::Cp(0))],
+fn the_price_of_the_best_move_is_not_its_reason() {
+    let case = Case::new(
+        "rn2k2r/pbqpbp1p/1p3npB/2pp4/2P4N/2N3P1/PP2PPBP/R2Q1RK1 b kq - 1 10",
+        &[
+            (
+                "d5d4 c3b5 c7c8 h6g7 a7a6 g7f6 a6b5 f6h8 b5c4 h8d4",
+                Score::Cp(-550),
+            ),
+            ("a7a6 c4d5 d7d6 e2e4 b8d7 f1e1", Score::Cp(-229)),
+        ],
     );
-    assert!(good
-        .check(Language::Es, "6...Ah5 clava al caballo de f3.")
-        .is_empty());
-    assert!(!good
-        .check(
-            Language::Es,
-            "6...Ah5 es un error, aunque clava al caballo de f3."
-        )
-        .is_empty());
-}
-
-#[test]
-fn verifier_needs_known_facts() {
-    let case = Case::new(COLLE, &COLLE_LINES);
-    let facts: Vec<&Fact> = case.facts.iter().collect();
-    for ids in [vec![], vec!["f1".to_owned(), "f99".to_owned()]] {
-        let sentence = Sentence {
-            text: "9.h3 es un error grave.".into(),
-            fact_ids: ids,
-        };
-        let problems = check(
-            &sentence,
-            &facts,
-            &case.verdict,
-            &case.phrases(Language::Es),
-        );
-        assert_eq!(problems, [Rejection::NoFact]);
-    }
+    let chosen = template::choose(&case.facts, Level::Advanced);
+    let sentences = template::write(&chosen, &case.verdict, &case.phrases(Language::Es));
+    let last = &sentences[sentences.len() - 1].text;
+    assert_eq!(
+        last,
+        "Era mejor 10...a6, aunque tras 11.cxd5, pierdes un peón."
+    );
 }
 
 #[test]

@@ -159,12 +159,12 @@ fn relevance(fact: &Found, grade: Grade, mover: Side) -> f32 {
         (Grade::Best | Grade::Good, _) | (_, 1) => good_for_mover,
         _ => !good_for_mover,
     };
-    if expected {
-        1.0
-    } else if costly {
-        // De una jugada mala también importa qué buscaba.
-        0.5
-    } else {
-        0.3
+    match (expected, fact.evidence.line) {
+        (true, _) => 1.0,
+        // Lo malo de la mejor jugada matiza: «era mejor, aunque pierdes un peón».
+        (false, 1) => 0.5,
+        // Lo contrario del veredicto confunde más de lo que explica. Se guarda en
+        // la lista de hechos, pero sin peso para salir en el texto.
+        (false, _) => 0.2,
     }
 }

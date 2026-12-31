@@ -15,18 +15,13 @@ use crate::{
     model::{Loaded, Model, ModelConfig, ModelError},
     prompt,
     rules::find_facts,
-    text::{
-        phrases::Phrases,
-        template,
-        verify::{check, Rejection},
-    },
-    CoachError, ExplainRequest, Explanation, Fact, Sentence, Verdict, Writer,
+    text::{phrases::Phrases, template, verify::check},
+    CoachError, ExplainRequest, Explanation, Sentence, Verdict, Writer,
 };
 
 /// Espera máxima desde que se pulsa el botón. Al agotarse se entrega la
 /// plantilla, con margen para no pasar de los 30 s prometidos.
 const TIME_LIMIT: Duration = Duration::from_secs(28);
-const ATTEMPTS: usize = 2;
 
 pub struct Coach {
     engine: EngineConfig,
@@ -42,8 +37,8 @@ pub struct Trace {
     pub verdict: Duration,
     pub total: Duration,
     pub loaded: Option<Loaded>,
-    /// Peticiones hechas a la IA.
-    pub attempts: usize,
+    /// Frases de la IA que se han aceptado.
+    pub rewritten: usize,
     /// Frases rechazadas por el verificador, con el motivo.
     pub rejected: Vec<String>,
     /// Por qué se usó la plantilla teniendo IA.
@@ -128,15 +123,20 @@ impl Coach {
             level: request.level,
         };
         let chosen = template::choose(&facts, request.level);
-        let mut written = None;
-        if let (Some(model), Some(preload), false) = (&self.model, preload, chosen.is_empty()) {
-            let write = async {
+        let mut sentences = template::write(&chosen, &verdict, &phrases);
+        let mut writer = Writer::Template;
+        if let (Some(model), Some(preload), false) = (&self.model, preload, sentences.is_empty()) {
+            let rewrite = async {
                 trace.loaded = Some(preload.await.map_err(|_| ModelError::Load)??);
-                self.write(model, &chosen, &verdict, &phrases, &mut trace)
-                    .await
+                rewrite(model, request, &sentences, &mut trace).await
             };
-            match timeout_at((start + self.time_limit).into(), write).await {
-                Ok(Ok(Some(sentences))) => written = Some((sentences, model.name().to_owned())),
+            match timeout_at((start + self.time_limit).into(), rewrite).await {
+                Ok(Ok(Some(rewritten))) => {
+                    sentences = rewritten;
+                    writer = Writer::Model {
+                        name: model.name().to_owned(),
+                    };
+                }
                 Ok(Ok(None)) => trace.fallback = Some("rejected by the verifier".into()),
                 Ok(Err(error)) => trace.fallback = Some(error.to_string()),
                 Err(_) => trace.fallback = Some("out of time".into()),
@@ -145,13 +145,6 @@ impl Coach {
                 log::warn!("falling back to the template: {reason}");
             }
         }
-        let (sentences, writer) = match written {
-            Some((sentences, name)) => (sentences, Writer::Model { name }),
-            None => (
-                template::write(&chosen, &verdict, &phrases),
-                Writer::Template,
-            ),
-        };
         trace.total = start.elapsed();
         let explanation = Explanation {
             request: request.clone(),
@@ -163,60 +156,33 @@ impl Coach {
         };
         Ok((explanation, trace))
     }
-
-    /// Pide el texto y lo verifica. `None` si tampoco vale a la segunda.
-    async fn write(
-        &self,
-        model: &Model,
-        facts: &[&Fact],
-        verdict: &Verdict,
-        phrases: &Phrases<'_>,
-        trace: &mut Trace,
-    ) -> Result<Option<Vec<Sentence>>, ModelError> {
-        let instructions = prompt::instructions(phrases.language, phrases.level);
-        let request = prompt::request(facts, verdict, phrases);
-        let ids: Vec<&str> = facts.iter().map(|f| f.id.as_str()).collect();
-        let mut message = request.clone();
-        for _ in 0..ATTEMPTS {
-            trace.attempts += 1;
-            // Una frase por hecho y otra para el veredicto.
-            let sentences = model
-                .write(&instructions, &message, &ids, facts.len() + 1)
-                .await?;
-            let problems = review(&sentences, facts, verdict, phrases);
-            if problems.is_empty() {
-                return Ok(Some(sentences));
-            }
-            message = prompt::retry(&request, &problems, phrases.language);
-            trace.rejected.extend(problems);
-        }
-        Ok(None)
-    }
 }
 
-fn review(
+/// La IA reescribe las frases de la plantilla. Las que no superan el
+/// verificador se quedan como estaban, así que el texto siempre es cierto.
+/// `None` si no se aprovecha ninguna.
+async fn rewrite(
+    model: &Model,
+    request: &ExplainRequest,
     sentences: &[Sentence],
-    facts: &[&Fact],
-    verdict: &Verdict,
-    phrases: &Phrases,
-) -> Vec<String> {
-    let describe = |sentence: &Sentence, problems: Vec<Rejection>| {
-        let reasons: Vec<String> = problems.iter().map(Rejection::to_string).collect();
-        format!("\"{}\": {}", sentence.text, reasons.join("; "))
-    };
-    let mut problems: Vec<String> = sentences
-        .iter()
-        .filter_map(|sentence| {
-            let found = check(sentence, facts, verdict, phrases);
-            (!found.is_empty()).then(|| describe(sentence, found))
-        })
-        .collect();
-    // El hecho principal no puede faltar: sin él, el texto no explica nada.
-    let main = facts.iter().max_by(|a, b| a.weight.total_cmp(&b.weight));
-    if let Some(main) = main {
-        if !sentences.iter().any(|s| s.fact_ids.contains(&main.id)) {
-            problems.push(format!("{} is missing", main.id));
+    trace: &mut Trace,
+) -> Result<Option<Vec<Sentence>>, ModelError> {
+    let instructions = prompt::instructions(request.language, request.level);
+    let texts = model
+        .rewrite(&instructions, &prompt::request(sentences), sentences.len())
+        .await?;
+    let mut result = sentences.to_vec();
+    for (sentence, text) in result.iter_mut().zip(texts) {
+        let problems = check(&text, &sentence.text, request.language);
+        if problems.is_empty() {
+            sentence.text = text;
+            trace.rewritten += 1;
+        } else {
+            let reasons: Vec<String> = problems.iter().map(ToString::to_string).collect();
+            trace
+                .rejected
+                .push(format!("\"{text}\": {}", reasons.join("; ")));
         }
     }
-    problems
+    Ok((trace.rewritten > 0).then_some(result))
 }

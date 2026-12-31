@@ -23,9 +23,10 @@ pub struct Phrases<'a> {
 }
 
 impl Phrases<'_> {
-    /// Frase sin mayúscula inicial ni punto final.
-    pub fn fact(&self, fact: &Fact) -> String {
-        let when = self.when(fact);
+    /// Frase sin mayúscula inicial ni punto final. `known` son las jugadas de
+    /// la línea que quien lee ya tiene delante y no hace falta repetir.
+    pub fn fact(&self, fact: &Fact, known: usize) -> String {
+        let when = self.when(fact, known);
         let what = self.what(fact);
         if when.is_empty() {
             what
@@ -35,14 +36,20 @@ impl Phrases<'_> {
     }
 
     /// Las jugadas que llevan a la posición del hecho.
-    fn when(&self, fact: &Fact) -> String {
+    fn when(&self, fact: &Fact, known: usize) -> String {
         let line = &self.lines[usize::from(fact.evidence.line)];
         let ply = usize::from(fact.evidence.ply);
         if ply == 0 {
             return String::new();
         }
-        let shown = ply.min(shown_plies(self.level));
-        let moves = sequence(line, 0, shown, self.language);
+        if known >= ply {
+            return match self.language {
+                Language::Es => "así".into(),
+                Language::En => "with that".into(),
+            };
+        }
+        let shown = ply.min(known + shown_plies(self.level));
+        let moves = sequence(line, known, shown, self.language);
         match (self.language, shown < ply) {
             (Language::Es, false) => format!("tras {moves}"),
             (Language::En, false) => format!("after {moves}"),

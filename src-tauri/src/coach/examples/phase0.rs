@@ -26,10 +26,7 @@ use sysinfo::{Pid, PidExt, ProcessExt, System, SystemExt};
 
 type Error = Box<dyn std::error::Error>;
 
-const POSITIONS: &str = concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/tests/positions/positions.json"
-);
+const POSITIONS: &str = include_str!("../tests/positions/positions.json");
 const PROMISED: f64 = 30.0;
 
 struct Options {
@@ -115,7 +112,7 @@ struct Run {
     on_gpu: Option<bool>,
     ram_mib: Option<u64>,
     vram_mib: Option<u64>,
-    attempts: usize,
+    rewritten: usize,
     rejected: Vec<String>,
     fallback: Option<String>,
 }
@@ -123,7 +120,7 @@ struct Run {
 #[tokio::main]
 async fn main() -> Result<(), Error> {
     let options = Options::parse()?;
-    let suite: Suite = serde_json::from_str(&fs::read_to_string(POSITIONS)?)?;
+    let suite: Suite = serde_json::from_str(POSITIONS)?;
     let cases: Vec<&Case> = suite
         .positions
         .iter()
@@ -137,7 +134,8 @@ async fn main() -> Result<(), Error> {
             name: name.clone(),
             server,
             weights: weights.clone(),
-            threads: 8,
+            // Un hilo por núcleo físico en el PC de referencia.
+            threads: std::thread::available_parallelism().map_or(4, |n| n.get().min(8) as u32),
         }));
     }
 
@@ -205,7 +203,7 @@ async fn explain(
         verdict,
         total,
         loaded,
-        attempts,
+        rewritten,
         rejected,
         fallback,
     } = trace;
@@ -225,7 +223,7 @@ async fn explain(
             (Some(_), Some(before), Some(after)) if !warm => Some(before.saturating_sub(after)),
             _ => None,
         },
-        attempts,
+        rewritten,
         rejected,
         fallback,
     })

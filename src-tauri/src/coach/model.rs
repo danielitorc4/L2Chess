@@ -2,6 +2,7 @@
 //! formato fijo y lo descarga tras un rato sin uso.
 
 use std::{
+    collections::BTreeMap,
     path::{Path, PathBuf},
     process::Stdio,
     sync::Arc,
@@ -16,7 +17,7 @@ use tokio::{
     time::sleep,
 };
 
-use crate::{process::background, Sentence};
+use crate::process::background;
 
 /// Tiempo sin uso tras el que se libera la memoria.
 const IDLE: Duration = Duration::from_secs(60);
@@ -122,15 +123,13 @@ impl Model {
         self.server.lock().await.take();
     }
 
-    /// Pide las frases. `fact_ids` son los únicos identificadores que el
-    /// formato deja escribir, así que la IA no puede citar un hecho inexistente.
-    pub async fn write(
+    /// Pide `count` textos. El formato obliga a devolverlos todos y en orden.
+    pub async fn rewrite(
         &self,
         instructions: &str,
         request: &str,
-        fact_ids: &[&str],
-        max_sentences: usize,
-    ) -> Result<Vec<Sentence>, ModelError> {
+        count: usize,
+    ) -> Result<Vec<String>, ModelError> {
         // El cerrojo se mantiene: hay un solo hueco y nadie debe descargar el
         // modelo a mitad de una respuesta.
         let mut slot = self.server.lock().await;
@@ -142,7 +141,7 @@ impl Model {
             ],
             "response_format": {
                 "type": "json_schema",
-                "json_schema": { "name": "explanation", "strict": true, "schema": schema(fact_ids, max_sentences) },
+                "json_schema": { "name": "sentences", "strict": true, "schema": schema(count) },
             },
             "chat_template_kwargs": { "enable_thinking": false },
             "temperature": 0.3,
@@ -170,9 +169,12 @@ impl Model {
             .next()
             .map(|choice| choice.message.content)
             .unwrap_or_default();
-        serde_json::from_str::<Text>(&content)
-            .map(|text| text.sentences)
-            .map_err(|e| ModelError::Answer(e.to_string()))
+        let mut texts: BTreeMap<String, String> =
+            serde_json::from_str(&content).map_err(|e| ModelError::Answer(e.to_string()))?;
+        (1..=count)
+            .map(|n| texts.remove(&n.to_string()))
+            .collect::<Option<Vec<String>>>()
+            .ok_or_else(|| ModelError::Answer("missing sentences".into()))
     }
 
     async fn start(&self) -> Result<Server, ModelError> {
@@ -238,38 +240,22 @@ struct Message {
     content: String,
 }
 
-#[derive(Deserialize)]
-struct Text {
-    sentences: Vec<Sentence>,
-}
-
-/// Mismos nombres que `Sentence`. Los hechos van antes que el texto para que la
-/// IA decida qué cuenta antes de escribirlo.
-fn schema(fact_ids: &[&str], max_sentences: usize) -> serde_json::Value {
+/// Un objeto con una clave por frase: `{"1": "...", "2": "..."}`.
+fn schema(count: usize) -> serde_json::Value {
+    let keys: Vec<String> = (1..=count).map(|n| n.to_string()).collect();
+    let texts: serde_json::Map<String, serde_json::Value> = keys
+        .iter()
+        .map(|key| {
+            (
+                key.clone(),
+                json!({ "type": "string", "minLength": 10, "maxLength": 400 }),
+            )
+        })
+        .collect();
     json!({
         "type": "object",
-        "properties": {
-            "sentences": {
-                "type": "array",
-                "minItems": 1,
-                "maxItems": max_sentences,
-                "items": {
-                    "type": "object",
-                    "properties": {
-                        "factIds": {
-                            "type": "array",
-                            "minItems": 1,
-                            "maxItems": fact_ids.len(),
-                            "items": { "type": "string", "enum": fact_ids },
-                        },
-                        "text": { "type": "string", "minLength": 10, "maxLength": 300 },
-                    },
-                    "required": ["factIds", "text"],
-                    "additionalProperties": false,
-                },
-            },
-        },
-        "required": ["sentences"],
+        "properties": texts,
+        "required": keys,
         "additionalProperties": false,
     })
 }
