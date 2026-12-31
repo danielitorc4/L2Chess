@@ -96,6 +96,17 @@ def mobility(board, square):
     return count
 
 
+def can_go(board, origin, square):
+    """La pieza de `origin` puede ir a `square` sin perder material."""
+    board = with_turn(board, board.color_at(origin))
+    for move in board.legal_moves:
+        if move.from_square == origin and move.to_square == square:
+            after = board.copy(stack=False)
+            after.push(move)
+            return exchange_gain(after, square, after.turn) <= value_at(board, square)
+    return False
+
+
 def material_change(board, moves):
     taken = {True: [], False: []}
     board = board.copy(stack=False)
@@ -343,6 +354,62 @@ def holds(kind, start, moves):
             # Dos alfiles del mismo color no son una pareja.
             has = {SIDE[c]: len({bool(chess.BB_LIGHT_SQUARES & chess.BB_SQUARES[s]) for s in board.pieces(chess.BISHOP, c)}) == 2 for c in chess.COLORS}
             return has.pop(kind["side"]) and not any(has.values())
+        case "blockade":
+            blocker, pawn = piece(kind["blocker"]), piece(kind["pawn"])
+            color = board.color_at(pawn)
+            beside = neighbours(board, pawn)
+            step = 1 if color else -1
+            behind = all((chess.square_rank(p) - chess.square_rank(pawn)) * step > 0 for p in beside)
+            return (
+                board.color_at(blocker) != color
+                and blocker == pawn + 8 * step
+                # Sin peones al lado o con todos por delante, ninguno puede apoyarlo.
+                and (behind or not pawns_ahead(board, pawn, (0, 1)))
+                and not pawns_ahead(board, blocker, (1,))
+                and exchange_gain(board, blocker, color) == 0
+            )
+        case "maneuver":
+            origin, to = (chess.parse_square(s) for s in (kind["piece"]["square"], kind["to"]))
+            found = start.piece_at(origin)
+            assert found and (SIDE[found.color], chess.piece_name(found.piece_type)) == (
+                kind["piece"]["side"],
+                kind["piece"]["role"],
+            ), kind["piece"]
+            path = [origin]
+            for ply, move in enumerate(moves):
+                if move.to_square == path[-1]:
+                    return False
+                if move.from_square == path[-1] and ply % 2 == 0:
+                    path.append(move.to_square)
+            targets = [piece(t) for t in kind["targets"]]
+            return (
+                moves[0].from_square == origin
+                and len(path) > 2
+                and path[-1] == to
+                and exchange_gain(board, to, not found.color) == 0
+                and bool(targets)
+                and all(
+                    board.color_at(t) != found.color and t in board.attacks(to) and t not in start.attacks(origin)
+                    for t in targets
+                )
+            )
+        case "restriction":
+            restricted, square = piece(kind["piece"]), chess.parse_square(kind["square"])
+            assert start.piece_at(restricted) == board.piece_at(restricted), kind["piece"]
+            return can_go(start, restricted, square) and not can_go(board, restricted, square)
+        case "minorityAttack":
+            own, rivals = ([piece(p) for p in kind[k]] for k in ("own", "rivals"))
+            color = board.color_at(own[0])
+            flank = next(f for f in ((0, 1, 2), (5, 6, 7), range(8)) if all(chess.square_file(p) in f for p in own + rivals))
+            count = [sum(chess.square_file(p) in flank for p in board.pieces(chess.PAWN, c)) for c in (color, not color)]
+            advanced = {m.to_square for m in moves} & set(own)
+            return (
+                len(flank) == 3
+                and all(board.color_at(p) == color for p in own)
+                and all(board.color_at(p) != color for p in rivals)
+                and count[0] < count[1]
+                and any(p in board.attacks(a) for a in advanced for p in rivals)
+            )
     raise ValueError(f"sin regla para {kind['type']}")
 
 

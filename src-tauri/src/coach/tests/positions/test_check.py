@@ -19,11 +19,11 @@ class Definitions(unittest.TestCase):
         end, line = start.copy(), []
         for san in moves.split():
             line.append(end.push_san(san))
-        # En un cambio, las casillas son de la posición consultada; en lo demás, de la final.
-        source = start if kind == "badBishopTraded" else end
+        # En un cambio, y en el origen de una maniobra, las casillas son de la posición consultada.
         fact = {"type": kind}
         for name, value in fields.items():
-            raw = name in ("square", "squares", "side")
+            source = start if kind == "badBishopTraded" or (kind, name) == ("maneuver", "piece") else end
+            raw = name in ("square", "squares", "side", "to")
             fact[name] = value if raw else [at(source, s) for s in value] if isinstance(value, list) else at(source, value)
         self.assertEqual(holds(fact, start, line), expected)
 
@@ -70,6 +70,32 @@ class Definitions(unittest.TestCase):
         self.check(True, "4k3/8/8/8/8/8/8/2B1KB1n w - - 0 1", "bishopPair", side="white")
         self.check(False, "2b1kb2/8/8/8/8/8/8/2B1KB2 w - - 0 1", "bishopPair", side="white")
         self.check(False, "4k3/8/8/8/8/4B3/8/2B1K3 w - - 0 1", "bishopPair", side="white")
+
+    def test_blockade(self):
+        self.check(True, "4k3/8/8/3p4/3N4/8/8/4K3 w - - 0 1", "blockade", blocker="d4", pawn="d5")
+        # El peón de c6 lo apoya y no es pasado ni aislado.
+        self.check(False, "4k3/8/2p5/3p4/3N4/8/3P4/4K3 w - - 0 1", "blockade", blocker="d4", pawn="d5")
+        # ...e5 echaría al caballo.
+        self.check(False, "4k3/4p3/8/3p4/3N4/8/8/4K3 w - - 0 1", "blockade", blocker="d4", pawn="d5")
+
+    def test_maneuver(self):
+        fen = "4k3/8/3p4/8/8/5N2/8/4K3 w - - 0 1"
+        self.check(True, fen, "maneuver", "Nd2 Ke7 Nc4", piece="f3", to="c4", targets=["d6"])
+        self.check(False, fen, "maneuver", "Nd2 Kd7 Nc4 d5", piece="f3", to="c4", targets=["d5"])  # no lo ataca
+        # Una sola jugada no es una maniobra.
+        self.check(False, "4k3/8/3p4/8/8/8/3N4/4K3 w - - 0 1", "maneuver", "Nc4", piece="d2", to="c4", targets=["d6"])
+
+    def test_restriction(self):
+        fen = "4k3/8/8/5n2/8/8/2P5/4K3 w - - 0 1"
+        self.check(True, fen, "restriction", "c3", piece="f5", square="d4")
+        self.check(False, fen, "restriction", "c3", piece="f5", square="e3")
+        self.check(False, "4k3/8/8/5n2/8/2P5/8/4K3 w - - 0 1", "restriction", "Kf1", piece="f5", square="d4")
+
+    def test_minority_attack(self):
+        fen = "4k3/pp6/2p5/3p4/1P1P4/P7/8/4K3 w - - 0 1"
+        self.check(True, fen, "minorityAttack", "b5", own=["a3", "b5"], rivals=["a7", "b7", "c6"])
+        self.check(False, "4k3/pp6/2p5/3p4/1P1P4/P1P5/8/4K3 w - - 0 1", "minorityAttack", "b5", own=["b5"], rivals=["c6"])
+        self.check(False, fen, "minorityAttack", "a4", own=["a4", "b4"], rivals=["a7", "b7", "c6"])
 
 
 if __name__ == "__main__":
