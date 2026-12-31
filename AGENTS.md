@@ -63,7 +63,7 @@ impl Coach { pub async fn explain(&self, request: &ExplainRequest) -> Result<Exp
 | raíz        | `pnpm lint:ci`            | Tipos, formato, estilo y traducciones                       |
 | raíz        | `pnpm dev` / `pnpm build` | Arrancar o compilar la app; la primera vez tarda por DuckDB |
 
-El flujo `Windows` de GitHub Actions compila el instalador y pasa las pruebas de Rust de En Croissant. Tarda mucho, así que solo salta si cambia algo que afecte a la compilación.
+El flujo `Windows` de GitHub Actions compila el instalador y pasa las pruebas de Rust de En Croissant. Sin caché tarda hora y media, así que solo salta en `main` y si cambia algo que afecte a la compilación. En otra rama se lanza a mano, con «Run workflow».
 
 ## Archivos de En Croissant modificados
 

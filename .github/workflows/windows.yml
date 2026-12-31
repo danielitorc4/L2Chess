@@ -1,7 +1,10 @@
 name: Windows
-# Tarda bastante: solo se lanza cuando cambia algo que afecta a la compilación.
+# Sin caché tarda hora y media. Solo salta en main, cuya caché aprovechan las
+# demás ramas; en ellas se lanza a mano cuando haga falta.
 on:
   push:
+    branches:
+      - main
     paths:
       - "src-tauri/**"
       - "!src-tauri/src/coach/**"
