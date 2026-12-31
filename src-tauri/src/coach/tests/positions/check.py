@@ -128,7 +128,9 @@ def holds(kind, start, moves):
             square = piece(kind["piece"])
             enemy = not board.color_at(square)
             attackers = {piece(a) for a in kind["attackers"]}
-            return attackers == set(board.attackers(enemy, square)) and exchange_gain(board, square, enemy) > 0
+            # Solo las que pueden capturar: ni clavadas ni un rey ante una pieza defendida.
+            able = {m.from_square for m in with_turn(board, enemy).legal_moves if m.to_square == square}
+            return attackers == able and exchange_gain(board, square, enemy) > 0
         case "fork":
             attacker = piece(kind["attacker"])
             targets = [piece(t) for t in kind["targets"]]
@@ -202,6 +204,19 @@ def holds(kind, start, moves):
         case "openFileNearKing":
             king, file = piece(kind["king"]), "abcdefgh".index(kind["file"])
             return abs(chess.square_file(king) - file) <= 1 and not has_own_pawn(board, board.color_at(king), file)
+        case "missingKingShield":
+            king = piece(kind["king"])
+            color, file = board.color_at(king), chess.square_file(king)
+            home, step = (0, 1) if color else (7, -1)
+            own = board.pieces(chess.PAWN, color)
+            missing = {
+                chess.square_name(chess.square(f, home + step))
+                for f in range(max(0, file - 1), min(7, file + 1) + 1)
+                if chess.square(f, home + step) not in own and chess.square(f, home + 2 * step) not in own
+            }
+            # En d y e el rey no se ha enrocado: la falta de escudo no describe nada.
+            castled_side = chess.square_rank(king) == home and file not in (3, 4)
+            return castled_side and bool(kind["squares"]) and set(kind["squares"]) <= missing
         case "kingUnderAttack":
             king = piece(kind["king"])
             ring = chess.SquareSet(chess.BB_KING_ATTACKS[king]) | chess.SquareSet([king])
