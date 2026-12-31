@@ -138,7 +138,19 @@ fn new_influence(index: usize, line: &Line, moved: Square, found: &mut Vec<Found
             found.push(Found::new(kind, side.into(), 0.22, index, 1));
         }
     }
-    for square in gained.into_iter().filter(|sq| is_weak(after, *sq, !side)) {
+    // Controlar una casilla que ya se controlaba, o la que se acaba de dejar, no
+    // es una mejora.
+    let is_new = |square: Square| {
+        Some(square) != line.moves[0].from()
+            && after.piece_at(square).is_none()
+            && before
+                .attacks_to(square, side, before.occupied())
+                .is_empty()
+    };
+    for square in gained
+        .into_iter()
+        .filter(|sq| is_weak(after, *sq, !side) && is_new(*sq))
+    {
         let kind = FactKind::WeakSquare {
             square: square.into(),
             controllers: vec![piece.clone()],

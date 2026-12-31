@@ -382,6 +382,25 @@ fn two_good_moves_can_share_a_reason() {
 }
 
 #[test]
+fn a_square_already_controlled_is_not_a_gain() {
+    let gains = |fen, uci| {
+        let case = Case::new(fen, &[(uci, Score::Cp(0))]);
+        let found = case.find(|kind| matches!(kind, FactKind::WeakSquare { .. }));
+        found.is_some()
+    };
+    assert!(gains("4k3/8/3p4/8/8/8/4B3/4K3 w - - 0 1", "e2f3"));
+    assert!(!gains("4k3/8/3p4/8/8/2N5/4B3/4K3 w - - 0 1", "e2f3"));
+}
+
+#[test]
+fn a_mistake_is_not_blamed_for_developing() {
+    let fen = "r2qkb1r/pp3ppp/2n1pn2/3p1b2/3P4/P1N1PN2/1P3PPP/R1BQKB1R w KQkq - 0 8";
+    let case = Case::new(fen, &[("f1d3", Score::Cp(-300)), ("f3e5", Score::Cp(0))]);
+    let fact = case.find(|kind| matches!(kind, FactKind::Undeveloped { .. }));
+    assert!(fact.is_none(), "{fact:?}");
+}
+
+#[test]
 fn spanish_contractions() {
     use crate::text::notation::{of, to};
     assert_eq!(to("el rey de g1"), "al rey de g1");

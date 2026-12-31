@@ -63,6 +63,9 @@ pub fn find_facts(
     drop_after_mate(&mut found);
     drop_fork_victims(&mut found);
     let mut found = keep_differences(found, verdict.grade);
+    if !matches!(verdict.grade, Grade::Best | Grade::Good) {
+        found.retain(|fact| !develops(fact));
+    }
     for fact in &mut found {
         fact.weight = (fact.weight * relevance(fact, verdict.grade, mover.into())).clamp(0.0, 1.0);
     }
@@ -125,6 +128,13 @@ fn keep_first_threat(found: &mut Vec<Found>) {
         seen.push(key);
         is_new
     });
+}
+
+/// La jugada consultada desarrolla una pieza. En un error es cierto, pero contarlo
+/// parecería su defecto.
+fn develops(fact: &Found) -> bool {
+    matches!(fact.kind, FactKind::Undeveloped { .. })
+        && (fact.evidence.line, fact.evidence.ply) == (0, 0)
 }
 
 /// Lo que pasa igual con la jugada consultada y con la mejor no explica nada:
