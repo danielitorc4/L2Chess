@@ -62,7 +62,7 @@ pub fn find_facts(
     plan::find(lines, compared, &mut found);
     drop_after_mate(&mut found);
     drop_fork_victims(&mut found);
-    let mut found = keep_differences(found);
+    let mut found = keep_differences(found, verdict.grade);
     for fact in &mut found {
         fact.weight = (fact.weight * relevance(fact, verdict.grade, mover.into())).clamp(0.0, 1.0);
     }
@@ -128,8 +128,9 @@ fn keep_first_threat(found: &mut Vec<Found>) {
 }
 
 /// Lo que pasa igual con la jugada consultada y con la mejor no explica nada:
-/// se queda una sola vez y con menos peso. También quita repeticiones.
-fn keep_differences(found: Vec<Found>) -> Vec<Found> {
+/// se queda una sola vez y con menos peso. Si las dos jugadas son buenas, lo que
+/// comparten sí es un motivo y conserva el suyo. También quita repeticiones.
+fn keep_differences(found: Vec<Found>, grade: Grade) -> Vec<Found> {
     let mut kept: Vec<Found> = Vec::new();
     for fact in found {
         match kept.iter_mut().find(|k| k.kind == fact.kind) {
@@ -137,7 +138,9 @@ fn keep_differences(found: Vec<Found>) -> Vec<Found> {
             // la otra línea no le quita sentido.
             Some(same)
                 if same.evidence.ply == 0 && matches!(same.kind, FactKind::PawnBreak { .. }) => {}
-            Some(same) if same.evidence.line != fact.evidence.line => same.weight *= 0.4,
+            Some(same) if same.evidence.line != fact.evidence.line && grade != Grade::Good => {
+                same.weight *= 0.4;
+            }
             Some(_) => {}
             None => kept.push(fact),
         }

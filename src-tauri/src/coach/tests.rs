@@ -370,6 +370,18 @@ fn an_outpost_is_in_enemy_territory() {
 }
 
 #[test]
+fn two_good_moves_can_share_a_reason() {
+    let fen = "r2qkb1r/pp3ppp/2n1pn2/3p1b2/3P4/P1N1PN2/1P3PPP/R1BQKB1R w KQkq - 0 8";
+    let weight = |best| {
+        let case = Case::new(fen, &[("f1d3", Score::Cp(-20)), ("f1e2", Score::Cp(best))]);
+        let fact = case.find(|kind| matches!(kind, FactKind::Undeveloped { .. }));
+        fact.map_or(0.0, |fact| fact.weight)
+    };
+    assert!(weight(-15) > 0.2);
+    assert!(weight(300) < 0.2);
+}
+
+#[test]
 fn spanish_contractions() {
     use crate::text::notation::{of, to};
     assert_eq!(to("el rey de g1"), "al rey de g1");
