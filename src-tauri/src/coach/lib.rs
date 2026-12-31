@@ -3,16 +3,27 @@
 //! El motor y las reglas deciden; la IA solo redacta. Este crate no depende de
 //! Tauri ni de los módulos de En Croissant, para probarlo sin compilar la app.
 //!
-//! La función pública será una sola, con esta firma:
-//!
-//! ```text
-//! impl Coach { pub async fn explain(&self, request: &ExplainRequest) -> Result<Explanation, CoachError> }
-//! ```
-//!
-//! `Coach` mantiene lo que sobrevive entre consultas: el motor y la IA cargada.
+//! Se usa a través de [`Coach::explain`]. Recorrido de una consulta: `engine`
+//! analiza, `rules` extrae los hechos, `model` o `text::template` los redacta y
+//! `text::verify` comprueba lo que ha escrito la IA.
 
+mod board;
 pub mod contract;
+mod engine;
 mod error;
+mod explain;
+mod line;
+mod model;
+mod process;
+mod prompt;
+mod rules;
+mod text;
+
+#[cfg(test)]
+mod tests;
 
 pub use contract::*;
+pub use engine::{EngineConfig, SearchLimit};
 pub use error::CoachError;
+pub use explain::{Coach, Trace};
+pub use model::{free_gpu_mib, Loaded, ModelConfig};

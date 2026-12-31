@@ -1,0 +1,312 @@
+//! Cada hecho dicho en una frase exacta. La usa la plantilla tal cual y la IA
+//! como materia prima, así que ambos redactores parten de lo mismo.
+
+use super::notation::{count, join, piece, sequence, to};
+use crate::{line::Line, Fact, FactKind, Language, Level, PieceAt, Role, Side};
+
+/// Medias jugadas de una variante que se escriben en cada nivel.
+pub fn shown_plies(level: Level) -> usize {
+    match level {
+        Level::Beginner => 4,
+        Level::Intermediate => 8,
+        Level::Advanced => 12,
+    }
+}
+
+pub struct Phrases<'a> {
+    pub lines: &'a [Line],
+    pub mover: Side,
+    pub language: Language,
+    pub level: Level,
+}
+
+impl Phrases<'_> {
+    /// Frase sin mayúscula inicial ni punto final.
+    pub fn fact(&self, fact: &Fact) -> String {
+        let when = self.when(fact);
+        let what = self.what(fact);
+        if when.is_empty() {
+            what
+        } else {
+            format!("{when}, {what}")
+        }
+    }
+
+    /// Las jugadas que llevan a la posición del hecho.
+    fn when(&self, fact: &Fact) -> String {
+        let line = &self.lines[usize::from(fact.evidence.line)];
+        let ply = usize::from(fact.evidence.ply);
+        if ply == 0 {
+            return String::new();
+        }
+        let shown = ply.min(shown_plies(self.level));
+        let moves = sequence(line, 0, shown, self.language);
+        match (self.language, shown < ply) {
+            (Language::Es, false) => format!("tras {moves}"),
+            (Language::En, false) => format!("after {moves}"),
+            (Language::Es, true) => format!("tras {moves} y las mejores jugadas de ambos"),
+            (Language::En, true) => format!("after {moves} and best play from both sides"),
+        }
+    }
+
+    fn what(&self, fact: &Fact) -> String {
+        let es = self.language == Language::Es;
+        let one = |p: &PieceAt| piece(p, self.mover, self.language);
+        let many = |ps: &[PieceAt]| {
+            let parts: Vec<String> = ps.iter().map(one).collect();
+            join(&parts, self.language)
+        };
+        let to_many = |ps: &[PieceAt]| {
+            let parts: Vec<String> = ps.iter().map(|p| to(&one(p))).collect();
+            join(&parts, self.language)
+        };
+        let mine = fact.favors == self.mover;
+        match &fact.kind {
+            FactKind::HangingPiece { piece, attackers } => {
+                let by = many(attackers);
+                match (es, attackers.len() > 1) {
+                    (true, false) => {
+                        format!("{by} puede capturar {} con ganancia", to(&one(piece)))
+                    }
+                    (true, true) => {
+                        format!("{by} pueden capturar {} con ganancia", to(&one(piece)))
+                    }
+                    (false, _) => format!("{by} can win {}", one(piece)),
+                }
+            }
+            FactKind::Fork { attacker, targets } => {
+                if es {
+                    format!("{} ataca a la vez {}", one(attacker), to_many(targets))
+                } else {
+                    format!("{} attacks {} at once", one(attacker), many(targets))
+                }
+            }
+            FactKind::Pin {
+                attacker,
+                pinned,
+                behind,
+            } => {
+                if es {
+                    format!(
+                        "{} clava {} contra {}",
+                        one(attacker),
+                        to(&one(pinned)),
+                        one(behind)
+                    )
+                } else {
+                    format!(
+                        "{} pins {} against {}",
+                        one(attacker),
+                        one(pinned),
+                        one(behind)
+                    )
+                }
+            }
+            FactKind::DiscoveredAttack {
+                moved,
+                attacker,
+                target,
+            } => {
+                if es {
+                    format!(
+                        "al apartarse {}, {} ataca {} a la descubierta",
+                        one(moved),
+                        one(attacker),
+                        to(&one(target))
+                    )
+                } else {
+                    format!(
+                        "moving {} uncovers a discovered attack from {} on {}",
+                        one(moved),
+                        one(attacker),
+                        one(target)
+                    )
+                }
+            }
+            FactKind::ForcedMate { winner, moves } => self.mate(*winner, *moves),
+            FactKind::MaterialChange {
+                captured_by_white,
+                captured_by_black,
+            } => {
+                let (own, theirs) = match self.mover {
+                    Side::White => (captured_by_white, captured_by_black),
+                    Side::Black => (captured_by_black, captured_by_white),
+                };
+                self.material(own, theirs, mine)
+            }
+            FactKind::TablebaseResult { winner } => match (es, winner) {
+                (true, None) => "el final es tablas con juego perfecto".into(),
+                (false, None) => "the endgame is a draw with perfect play".into(),
+                (true, Some(w)) if *w == self.mover => {
+                    "tienes el final ganado con juego perfecto".into()
+                }
+                (false, Some(w)) if *w == self.mover => {
+                    "you have a won endgame with perfect play".into()
+                }
+                (true, Some(_)) => "tienes el final perdido con juego perfecto".into(),
+                (false, Some(_)) => "you have a lost endgame with perfect play".into(),
+            },
+            FactKind::IsolatedPawn { pawn } => {
+                if es {
+                    format!("{} queda aislado: ningún peón puede defenderlo", one(pawn))
+                } else {
+                    format!("{} is isolated: no pawn can defend it", one(pawn))
+                }
+            }
+            FactKind::DoubledPawns { pawns } => {
+                let squares: Vec<String> =
+                    pawns.iter().map(|p| p.square.as_str().to_owned()).collect();
+                let squares = join(&squares, self.language);
+                match (es, pawns.first().is_some_and(|p| p.side == self.mover)) {
+                    (true, true) => format!("tus peones de {squares} quedan doblados"),
+                    (true, false) => format!("los peones rivales de {squares} quedan doblados"),
+                    (false, true) => format!("your pawns on {squares} are doubled"),
+                    (false, false) => format!("your opponent's pawns on {squares} are doubled"),
+                }
+            }
+            FactKind::BackwardPawn { pawn } => {
+                if es {
+                    format!(
+                        "{} queda retrasado y no puede avanzar sin peligro",
+                        one(pawn)
+                    )
+                } else {
+                    format!("{} is backward and cannot advance safely", one(pawn))
+                }
+            }
+            FactKind::PassedPawn { pawn } => {
+                if es {
+                    format!("{} es un peón pasado", one(pawn))
+                } else {
+                    format!("{} is a passed pawn", one(pawn))
+                }
+            }
+            FactKind::PawnBreak {
+                pawn,
+                to: square,
+                targets,
+            } => {
+                let square = square.as_str();
+                if es {
+                    format!(
+                        "{} puede avanzar a {square} y atacar {}",
+                        one(pawn),
+                        to_many(targets)
+                    )
+                } else {
+                    format!(
+                        "{} can advance to {square} and attack {}",
+                        one(pawn),
+                        many(targets)
+                    )
+                }
+            }
+            FactKind::OpenFileNearKing { king, file } => {
+                if es {
+                    format!("la columna {file} está abierta junto {}", to(&one(king)))
+                } else {
+                    format!("the {file}-file is open next to {}", one(king))
+                }
+            }
+            FactKind::MissingKingShield { king, .. } => {
+                if es {
+                    format!("faltan peones delante de {}", one(king))
+                } else {
+                    format!("pawns are missing in front of {}", one(king))
+                }
+            }
+            FactKind::KingUnderAttack { king, attackers } => {
+                if es {
+                    format!("{} apuntan a la zona de {}", many(attackers), one(king))
+                } else {
+                    format!("{} aim at the area around {}", many(attackers), one(king))
+                }
+            }
+            FactKind::Undeveloped { pieces } => {
+                if es {
+                    format!("siguen sin desarrollar {}", many(pieces))
+                } else {
+                    format!("still undeveloped: {}", many(pieces))
+                }
+            }
+            FactKind::Mobility { piece, squares } => {
+                if es {
+                    format!("{} dispone de {squares} casillas seguras", one(piece))
+                } else {
+                    format!("{} has {squares} safe squares", one(piece))
+                }
+            }
+            FactKind::Outpost { piece } => {
+                if es {
+                    format!("{} ocupa una casilla fuerte", one(piece))
+                } else {
+                    format!("{} sits on an outpost", one(piece))
+                }
+            }
+            FactKind::BadBishop { bishop, .. } => {
+                if es {
+                    format!("{} está encerrado por sus propios peones", one(bishop))
+                } else {
+                    format!("{} is shut in by its own pawns", one(bishop))
+                }
+            }
+            FactKind::PieceOnOpenFile { piece } => {
+                if es {
+                    format!("{} ocupa una columna abierta", one(piece))
+                } else {
+                    format!("{} is on an open file", one(piece))
+                }
+            }
+        }
+    }
+
+    fn mate(&self, winner: Side, moves: u8) -> String {
+        match (self.language, winner == self.mover, moves) {
+            (Language::Es, true, 0) => "das jaque mate".into(),
+            (Language::En, true, 0) => "it is checkmate".into(),
+            (Language::Es, true, n) => format!("tienes mate forzado en {n}"),
+            (Language::En, true, n) => format!("you have a forced mate in {n}"),
+            (Language::Es, false, n) => format!("el rival tiene mate forzado en {n}"),
+            (Language::En, false, n) => format!("your opponent has a forced mate in {n}"),
+        }
+    }
+
+    /// Solo se cuenta el saldo: lo que se ha cambiado por igual se omite.
+    fn material(&self, own: &[Role], theirs: &[Role], mine: bool) -> String {
+        let (won, lost) = cancel(own, theirs);
+        let (gain, price) = if mine { (won, lost) } else { (lost, won) };
+        let gain = count(&gain, self.language);
+        let price = count(&price, self.language);
+        match (self.language, mine, price.is_empty()) {
+            (Language::Es, true, true) => format!("ganas {gain}"),
+            (Language::Es, true, false) => format!("ganas {gain} a cambio de {price}"),
+            (Language::Es, false, true) => format!("pierdes {gain}"),
+            (Language::Es, false, false) => format!("pierdes {gain} a cambio de {price}"),
+            (Language::En, true, true) => format!("you win {gain}"),
+            (Language::En, true, false) => format!("you win {gain} for {price}"),
+            (Language::En, false, true) => format!("you lose {gain}"),
+            (Language::En, false, false) => format!("you lose {gain} for {price}"),
+        }
+    }
+}
+
+/// Quita las piezas que cada bando ha capturado por igual. Alfil y caballo
+/// cuentan como equivalentes.
+pub fn cancel(own: &[Role], theirs: &[Role]) -> (Vec<Role>, Vec<Role>) {
+    let (mut own, mut theirs) = (own.to_vec(), theirs.to_vec());
+    let minor = |r: Role| matches!(r, Role::Bishop | Role::Knight);
+    let rules: [&dyn Fn(Role, Role) -> bool; 2] = [&|a, b| a == b, &|a, b| minor(a) && minor(b)];
+    for equivalent in rules {
+        let mut i = 0;
+        while i < own.len() {
+            match theirs.iter().position(|t| equivalent(own[i], *t)) {
+                Some(j) => {
+                    own.remove(i);
+                    theirs.remove(j);
+                }
+                None => i += 1,
+            }
+        }
+    }
+    (own, theirs)
+}

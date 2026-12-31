@@ -1,0 +1,91 @@
+//! Qué se gana o se pierde cuando la variante se calma.
+
+use shakmaty::{Color, Position, Role};
+
+use super::Found;
+use crate::{
+    board::{balance, loose_pieces, value},
+    line::Line,
+    FactKind, Score, Side,
+};
+
+/// Más allá, la variante del motor es demasiado especulativa para contarla.
+const MAX_PLY: usize = 12;
+
+/// Primera jugada en la que el material deja de estar en el aire. Si la
+/// evaluación dice que un bando sale mejor, prefiere el primer momento de calma
+/// en el que eso ya se ve en el tablero.
+pub fn settled_ply(line: &Line, score: Score, mover: Color) -> usize {
+    // Las capturas no reflejan una coronación: la cuenta se para antes.
+    let last = line
+        .moves
+        .iter()
+        .position(|mv| mv.is_promotion())
+        .unwrap_or(line.moves.len())
+        .min(MAX_PLY);
+    let start = balance(line.board(0), mover);
+    let winning = match score {
+        Score::Cp(cp) if cp.abs() < 100 => 0,
+        Score::Cp(cp) => cp.signum(),
+        Score::Mate(moves) => moves.signum(),
+    };
+    let agrees = |ply: &usize| {
+        winning != 0 && (balance(line.board(*ply), mover) - start).signum() == winning
+    };
+    let calm: Vec<usize> = (1..=last).filter(|ply| is_calm(line, *ply)).collect();
+    calm.iter()
+        .copied()
+        .find(agrees)
+        // En posiciones vivas siempre queda algo atacado: basta con que el
+        // motor deje de capturar.
+        .or_else(|| (1..=last).filter(|ply| is_pause(line, *ply)).find(agrees))
+        .or(calm.first().copied())
+        .unwrap_or(last)
+}
+
+/// Ni la siguiente jugada ni la respuesta son capturas.
+fn is_pause(line: &Line, ply: usize) -> bool {
+    let next = line.moves.get(ply..ply + 2);
+    next.is_some_and(|moves| moves.iter().all(|mv| !mv.is_capture()))
+}
+
+fn is_calm(line: &Line, ply: usize) -> bool {
+    let position = &line.positions[ply];
+    let recaptures = line.moves.get(ply).is_some_and(|mv| mv.is_capture());
+    !position.is_check()
+        && !recaptures
+        && Color::ALL
+            .into_iter()
+            .all(|side| loose_pieces(position.board(), side).is_empty())
+}
+
+pub fn find(index: usize, line: &Line, score: Score, end: usize, found: &mut Vec<Found>) {
+    let (mut by_white, mut by_black) = (Vec::new(), Vec::new());
+    for ply in 0..end {
+        if let Some(role) = line.moves[ply].capture() {
+            match line.positions[ply].turn() {
+                Color::White => by_white.push(role),
+                Color::Black => by_black.push(role),
+            }
+        }
+    }
+    let total = |roles: &[Role]| roles.iter().copied().map(value).sum::<i32>();
+    let net = total(&by_white) - total(&by_black);
+    // Un cambio igualado no explica por qué una jugada es mejor que otra. Y un
+    // peón de diferencia que el motor no valora suele recuperarse después.
+    let even = matches!(score, Score::Cp(cp) if cp.abs() < 100);
+    if net == 0 || (even && net.abs() <= value(Role::Pawn)) {
+        return;
+    }
+    let favors = if net > 0 { Side::White } else { Side::Black };
+    let weight = 0.45 + 0.5 * (net.abs() as f32 / 900.0).min(1.0);
+    let to_contract = |mut roles: Vec<Role>| {
+        roles.sort_by_key(|role| std::cmp::Reverse(value(*role)));
+        roles.into_iter().map(Into::into).collect()
+    };
+    let kind = FactKind::MaterialChange {
+        captured_by_white: to_contract(by_white),
+        captured_by_black: to_contract(by_black),
+    };
+    found.push(Found::new(kind, favors, weight, index, end));
+}
