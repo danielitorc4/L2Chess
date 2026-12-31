@@ -239,7 +239,7 @@ fn verifier_rejects_what_the_facts_do_not_say() {
         "El peón ataca a la vez al alfil de b5 y al caballo de f3.",
         // Lo que se pierde o quién lo pierde.
         "9.h3 es un error grave: pierdes la dama.",
-        "9.h3 es un error grave, pero ganas un caballo.",
+        "9.h3 es un error grave, pero ganas una torre.",
         // Motivos y planes que no constan.
         "El caballo queda clavado y se pierde.",
         "Las negras toman la iniciativa en el centro.",
@@ -292,4 +292,44 @@ fn verifier_needs_known_facts() {
         );
         assert_eq!(problems, [Rejection::NoFact]);
     }
+}
+
+#[test]
+fn skewer_through_the_king() {
+    let case = Case::new(
+        "3k3r/8/8/8/8/8/6K1/R7 w - - 0 1",
+        &[("a1a8 d8e7 a8h8 e7f6", Score::Cp(600))],
+    );
+    let fact = case.find(|k| matches!(k, FactKind::Skewer { .. })).unwrap();
+    let FactKind::Skewer { target, behind, .. } = &fact.kind else {
+        unreachable!()
+    };
+    assert_eq!(
+        (target.square.as_str(), behind.square.as_str()),
+        ("d8", "h8")
+    );
+}
+
+#[test]
+fn a_losing_capture_is_not_called_a_gain() {
+    // La dama se come un peón suelto y deja la última fila.
+    let case = Case::new(
+        "3r2k1/5ppp/8/8/p7/8/5PPP/3Q2K1 w - - 0 1",
+        &[
+            ("d1a4 d8d1 a4d1 g8f8", Score::Cp(-900)),
+            ("d1d8", Score::Mate(1)),
+        ],
+    );
+    assert!(case
+        .facts
+        .iter()
+        .all(|f| f.evidence.line != 0 || f.evidence.ply != 0 || f.weight == 0.0));
+}
+
+#[test]
+fn spanish_contractions() {
+    use crate::text::notation::{of, to};
+    assert_eq!(to("el rey de g1"), "al rey de g1");
+    assert_eq!(of("el rey de g1"), "del rey de g1");
+    assert_eq!(of("tu rey de g1"), "de tu rey de g1");
 }

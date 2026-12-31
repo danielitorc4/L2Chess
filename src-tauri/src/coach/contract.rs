@@ -395,6 +395,19 @@ impl From<shakmaty::Role> for Role {
     }
 }
 
+impl From<Role> for shakmaty::Role {
+    fn from(role: Role) -> Self {
+        match role {
+            Role::Pawn => Self::Pawn,
+            Role::Knight => Self::Knight,
+            Role::Bishop => Self::Bishop,
+            Role::Rook => Self::Rook,
+            Role::Queen => Self::Queen,
+            Role::King => Self::King,
+        }
+    }
+}
+
 /// Frase del texto final. Cita al menos un hecho.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]

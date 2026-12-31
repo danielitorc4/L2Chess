@@ -14,6 +14,8 @@ use crate::{
 const MAX_PLY: usize = 5;
 /// Un mate más largo es cierto, pero no es la razón que ve una persona.
 pub const SHORT_MATE: u8 = 5;
+/// Jugadas en las que una amenaza todavía es consecuencia de la primera.
+const THREAT_PLIES: usize = 4;
 
 pub fn find(index: usize, line: &Line, score: Score, end: usize, found: &mut Vec<Found>) {
     let mover = line.positions[0].turn();
@@ -24,6 +26,7 @@ pub fn find(index: usize, line: &Line, score: Score, end: usize, found: &mut Vec
         let fading = 0.93_f32.powi(ply as i32);
         hanging(index, line, ply, fading, found);
         if ply > 0 {
+            threats(index, line, ply, fading, found);
             double_attack(index, line, ply, fading, found);
             discovered_attack(index, line, ply, fading, found);
             alignments(index, line, ply, fading, found);
@@ -83,6 +86,39 @@ fn hanging(index: usize, line: &Line, ply: usize, fading: f32, found: &mut Vec<F
     found.push(Found::new(kind, side.into(), weight * fading, index, ply));
 }
 
+/// Piezas que quedan amenazadas por la jugada y antes no lo estaban. Le toca al
+/// rival, así que aún puede salvarlas.
+fn threats(index: usize, line: &Line, ply: usize, fading: f32, found: &mut Vec<Found>) {
+    if ply > THREAT_PLIES {
+        return;
+    }
+    let board = line.board(ply);
+    let side = !line.positions[ply].turn();
+    let before = loose_pieces(line.board(ply - 1), !side);
+    for loose in loose_pieces(board, !side) {
+        let is_new = !before.iter().any(|old| old.square == loose.square);
+        if loose.role == Role::Pawn || !is_new {
+            continue;
+        }
+        let falls = line.moves[ply..]
+            .iter()
+            .take(4)
+            .any(|mv| mv.is_capture() && mv.to() == loose.square);
+        let weight = if falls { 0.6 } else { 0.36 };
+        let Some(piece) = at(board, loose.square) else {
+            continue;
+        };
+        let kind = FactKind::HangingPiece {
+            piece,
+            attackers: attackers(board, loose.square, side)
+                .into_iter()
+                .filter_map(|sq| at(board, sq))
+                .collect(),
+        };
+        found.push(Found::new(kind, side.into(), weight * fading, index, ply));
+    }
+}
+
 /// La pieza que acaba de mover amenaza a la vez al rey o a dos piezas, y no se
 /// la puede quitar de encima capturándola.
 fn double_attack(index: usize, line: &Line, ply: usize, fading: f32, found: &mut Vec<Found>) {
@@ -92,14 +128,20 @@ fn double_attack(index: usize, line: &Line, ply: usize, fading: f32, found: &mut
     if exchange(board, square, !side).is_some_and(|gain| gain >= 0) {
         return;
     }
-    let targets = big_targets(board, square);
-    if targets.len() < 2 {
+    // Un peón cuenta como objetivo solo si hay algo más.
+    let targets = real_targets(board, square);
+    let big = big_targets(board, square).len();
+    if targets.len() < 2 || big == 0 {
         return;
     }
     let cashed_in = line.moves.get(ply + 1).is_some_and(|mv| {
         mv.is_capture() && mv.from() == Some(square) && targets.contains(&mv.to())
     });
-    let weight = if cashed_in { 0.9 } else { 0.55 };
+    let weight = match (cashed_in, big) {
+        (true, _) => 0.9,
+        (false, 1) => 0.4,
+        (false, _) => 0.55,
+    };
     let Some(attacker) = at(board, square) else {
         return;
     };

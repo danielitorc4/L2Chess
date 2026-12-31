@@ -3,7 +3,7 @@
 
 use shakmaty::{attacks, Bitboard, Board, Color, File, Position, Rank, Role, Square};
 
-use super::Found;
+use super::{pawns::weak_pawns, Found};
 use crate::{
     board::exchange,
     line::{landing, Line},
@@ -14,6 +14,10 @@ use crate::{
 const OPENING_PIECES: usize = 12;
 /// Casillas que tiene que ganar una pieza para que merezca la pena decirlo.
 const MOBILITY_GAIN: u8 = 4;
+/// Con menos peones casi todas las columnas están abiertas y no significa nada.
+const OPEN_FILE_PAWNS: usize = 8;
+/// Medias jugadas que se esperan a que un peón apoye a la pieza avanzada.
+const OUTPOST_PLIES: usize = 5;
 
 pub fn find(index: usize, line: &Line, grade: Grade, found: &mut Vec<Found>) {
     let (before, after) = (line.board(0), line.board(1));
@@ -27,17 +31,33 @@ pub fn find(index: usize, line: &Line, grade: Grade, found: &mut Vec<Found>) {
             };
             found.push(Found::new(kind, side.into(), 0.35, index, 1));
         }
-        if is_outpost(after, moved, side) {
+        // El apoyo del peón puede llegar un par de jugadas después.
+        let outpost = (1..=line.moves.len().min(OUTPOST_PLIES)).find(|ply| {
+            let board = line.board(*ply);
+            board.piece_at(moved) == after.piece_at(moved) && is_outpost(board, moved, side)
+        });
+        if let Some(ply) = outpost {
             let kind = FactKind::Outpost {
                 piece: piece.clone(),
             };
-            found.push(Found::new(kind, side.into(), 0.38, index, 1));
+            found.push(Found::new(kind, side.into(), 0.38, index, ply));
         }
+        weak_targets(index, line, moved, found);
+        king_attack(index, line, found);
         if line.moves[0].is_castle() {
-            let kind = FactKind::Castling { king: piece.clone() };
+            let kind = FactKind::Castling {
+                king: piece.clone(),
+            };
             found.push(Found::new(kind, side.into(), 0.32, index, 1));
         }
         mobility(index, line, piece, found);
+    }
+    if is_opening(before) {
+        let pieces = undeveloped(before, side);
+        if pieces.len() > undeveloped(after, side).len() {
+            let kind = FactKind::Undeveloped { pieces };
+            found.push(Found::new(kind, (!side).into(), 0.28, index, 0));
+        }
     }
     // Solo se reprocha no desarrollar si la jugada ha costado algo.
     let costly = matches!(grade, Grade::Inaccuracy | Grade::Mistake | Grade::Blunder);
@@ -56,8 +76,65 @@ pub fn find(index: usize, line: &Line, grade: Grade, found: &mut Vec<Found>) {
     }
 }
 
+/// La pieza pasa a atacar un peón rival con un defecto de estructura.
+fn weak_targets(index: usize, line: &Line, moved: Square, found: &mut Vec<Found>) {
+    let (before, after) = (line.board(0), line.board(1));
+    let side = line.positions[0].turn();
+    let Some(from) = line.moves[0].from() else {
+        return;
+    };
+    if after.role_at(moved) == Some(Role::Pawn) {
+        return;
+    }
+    let attacked = after.attacks_from(moved) & !before.attacks_from(from);
+    for kind in weak_pawns(after, !side, attacked) {
+        found.push(Found::new(kind, side.into(), 0.3, index, 1));
+    }
+}
+
+/// La jugada, o la respuesta, suma una pieza al ataque contra el rey. Hacen
+/// falta al menos dos y que una sea la dama.
+fn king_attack(index: usize, line: &Line, found: &mut Vec<Found>) {
+    for ply in 1..=line.moves.len().min(2) {
+        let board = line.board(ply);
+        let side = !line.positions[ply].turn();
+        let Some(king) = board.king_of(!side) else {
+            continue;
+        };
+        let ring = attacks::king_attacks(king) | Bitboard::from_square(king);
+        let pressing = |board: &Board, square: Square| (board.attacks_from(square) & ring).any();
+        let moved = landing(line.moves[ply - 1]);
+        let joined = line.moves[ply - 1]
+            .from()
+            .is_some_and(|from| !pressing(line.board(ply - 1), from));
+        let pieces = board.by_color(side) & !board.pawns() & !board.kings();
+        let attackers: Bitboard = pieces
+            .into_iter()
+            .filter(|sq| pressing(board, *sq))
+            .collect();
+        let strong = attackers.count() >= 2 && (attackers & board.queens()).any();
+        let (true, true, true, Some(king)) = (
+            joined,
+            strong,
+            attackers.contains(moved),
+            piece_at(board, king),
+        ) else {
+            continue;
+        };
+        let kind = FactKind::KingUnderAttack {
+            king,
+            attackers: attackers
+                .into_iter()
+                .filter_map(|sq| piece_at(board, sq))
+                .collect(),
+        };
+        found.push(Found::new(kind, side.into(), 0.36, index, ply));
+    }
+}
+
 fn on_open_file(board: &Board, square: Square) -> bool {
     matches!(board.role_at(square), Some(Role::Rook | Role::Queen))
+        && board.pawns().count() >= OPEN_FILE_PAWNS
         && (board.pawns() & Bitboard::from_file(square.file())).is_empty()
 }
 

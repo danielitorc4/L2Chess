@@ -33,8 +33,21 @@ pub fn settled_ply(line: &Line, score: Score, mover: Color) -> usize {
         // En posiciones vivas siempre queda algo atacado: basta con que el
         // motor deje de capturar.
         .or_else(|| (1..=last).filter(|ply| is_pause(line, *ply)).find(agrees))
+        .or_else(|| (1..=last).find(|ply| is_lasting(line, *ply, last) && agrees(ply)))
         .or(calm.first().copied())
         .unwrap_or(last)
+}
+
+/// Desde aquí hasta el final, la diferencia de material ya no baja de lo que
+/// hay, y la siguiente jugada no recaptura.
+fn is_lasting(line: &Line, ply: usize, last: usize) -> bool {
+    let side = Color::White;
+    let start = balance(line.board(0), side);
+    let now = balance(line.board(ply), side) - start;
+    let recaptured = line.moves.get(ply).map(|mv| mv.to()) == Some(line.moves[ply - 1].to());
+    !recaptured
+        && (ply..=last)
+            .all(|later| (balance(line.board(later), side) - start).signum() == now.signum())
 }
 
 /// Ni la siguiente jugada ni la respuesta son capturas.
@@ -72,20 +85,48 @@ pub fn find(index: usize, line: &Line, score: Score, end: usize, found: &mut Vec
     // Un cambio igualado no explica por qué una jugada es mejor que otra. Y un
     // peón de diferencia que el motor no valora suele recuperarse después.
     let even = matches!(score, Score::Cp(cp) if cp.abs() < 100);
+    if net == 0 && captured == 0 {
+        equal_trade(index, line, score, end, by_white, by_black, found);
+        return;
+    }
     if net.signum() != captured.signum() || net == 0 || (even && net.abs() <= value(Role::Pawn)) {
         return;
     }
     let favors = if net > 0 { Side::White } else { Side::Black };
     let weight = 0.45 + 0.5 * (net.abs() as f32 / 900.0).min(1.0);
-    let to_contract = |mut roles: Vec<Role>| {
-        roles.sort_by_key(|role| std::cmp::Reverse(value(*role)));
-        roles.into_iter().map(Into::into).collect()
-    };
+    let to_contract = |roles: Vec<Role>| roles.into_iter().map(Into::into).collect();
     let kind = FactKind::MaterialChange {
         captured_by_white: to_contract(by_white),
         captured_by_black: to_contract(by_black),
     };
     found.push(Found::new(kind, favors, weight, index, end));
+}
+
+/// Cambio igualado que empieza la propia jugada o la respuesta. No decide nada,
+/// pero en una jugada tranquila suele ser lo que ocurre.
+fn equal_trade(
+    index: usize,
+    line: &Line,
+    score: Score,
+    end: usize,
+    by_white: Vec<Role>,
+    by_black: Vec<Role>,
+    found: &mut Vec<Found>,
+) {
+    let starts_now = line.moves.iter().take(2).any(|mv| mv.is_capture());
+    let one_each = by_white.len() == 1 && by_black.len() == 1;
+    if !starts_now || !one_each || by_white[0] == Role::Pawn {
+        return;
+    }
+    let mover = line.positions[0].turn();
+    let worse =
+        matches!(score, Score::Cp(cp) if cp < 0) || matches!(score, Score::Mate(n) if n < 0);
+    let kind = FactKind::MaterialChange {
+        captured_by_white: by_white.into_iter().map(Into::into).collect(),
+        captured_by_black: by_black.into_iter().map(Into::into).collect(),
+    };
+    let favors = if worse { !mover } else { mover };
+    found.push(Found::new(kind, favors.into(), 0.24, index, end));
 }
 
 fn promotion(index: usize, line: &Line, ply: usize, found: &mut Vec<Found>) {

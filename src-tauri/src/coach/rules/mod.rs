@@ -65,6 +65,7 @@ pub fn find_facts(
         fact.weight = (fact.weight * relevance(fact, verdict.grade, mover.into())).clamp(0.0, 1.0);
     }
     found.sort_by(|a, b| b.weight.total_cmp(&a.weight));
+    keep_first_threat(&mut found);
     found.truncate(MAX_FACTS);
     found
         .into_iter()
@@ -109,6 +110,21 @@ fn drop_fork_victims(found: &mut Vec<Found>) {
     });
 }
 
+/// La misma pieza puede seguir amenazada varias jugadas: basta con decirlo una
+/// vez. Espera los hechos ordenados por peso.
+fn keep_first_threat(found: &mut Vec<Found>) {
+    let mut seen = Vec::new();
+    found.retain(|f| {
+        let FactKind::HangingPiece { piece, .. } = &f.kind else {
+            return true;
+        };
+        let key = (f.evidence.line, piece.clone());
+        let is_new = !seen.contains(&key);
+        seen.push(key);
+        is_new
+    });
+}
+
 /// Lo que pasa igual con la jugada consultada y con la mejor no explica nada:
 /// se queda una sola vez y con menos peso. También quita repeticiones.
 fn keep_differences(found: Vec<Found>) -> Vec<Found> {
@@ -128,14 +144,27 @@ fn keep_differences(found: Vec<Found>) -> Vec<Found> {
 /// que consigue la propia jugada.
 fn relevance(fact: &Found, grade: Grade, mover: Side) -> f32 {
     let good_for_mover = fact.favors == mover;
+    // El defecto que arregla la propia jugada es la razón para jugarla.
+    if fact.evidence.ply == 0 && matches!(fact.kind, FactKind::Undeveloped { .. }) {
+        return 1.0;
+    }
+    // Una captura que pierde la partida no era «con ganancia», aunque la pieza
+    // estuviera sin defender.
+    let is_capture = matches!(fact.kind, FactKind::HangingPiece { .. });
+    let costly = matches!(grade, Grade::Inaccuracy | Grade::Mistake | Grade::Blunder);
+    if costly && is_capture && fact.evidence == (Evidence { line: 0, ply: 0 }) {
+        return 0.0;
+    }
     let expected = match (grade, fact.evidence.line) {
         (Grade::Best | Grade::Good, _) | (_, 1) => good_for_mover,
         _ => !good_for_mover,
     };
-    match (expected, grade) {
-        (true, _) => 1.0,
+    if expected {
+        1.0
+    } else if costly {
         // De una jugada mala también importa qué buscaba.
-        (false, Grade::Inaccuracy | Grade::Mistake | Grade::Blunder) => 0.5,
-        (false, _) => 0.3,
+        0.5
+    } else {
+        0.3
     }
 }

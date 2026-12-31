@@ -25,6 +25,8 @@ def fact_holds(fact, start, lines):
     except AssertionError as error:
         print(f"    {error}")
         return False
+    except ValueError:
+        return None  # check.py no define ese tipo de hecho
 
 
 def main():

@@ -129,3 +129,11 @@ pub fn to(object: &str) -> String {
         None => format!("a {object}"),
     }
 }
+
+/// «de» + «el rey» = «del rey».
+pub fn of(object: &str) -> String {
+    match object.strip_prefix("el ") {
+        Some(rest) => format!("del {rest}"),
+        None => format!("de {object}"),
+    }
+}

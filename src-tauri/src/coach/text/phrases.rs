@@ -1,7 +1,9 @@
 //! Cada hecho dicho en una frase exacta. La usa la plantilla tal cual y la IA
 //! como materia prima, así que ambos redactores parten de lo mismo.
 
-use super::notation::{count, join, piece, sequence, to};
+use super::notation::{count, join, of, piece, sequence, to};
+use shakmaty::Position;
+
 use crate::{line::Line, Fact, FactKind, Language, Level, PieceAt, Role, Side};
 
 /// Medias jugadas de una variante que se escriben en cada nivel.
@@ -64,7 +66,16 @@ impl Phrases<'_> {
         match &fact.kind {
             FactKind::HangingPiece { piece, attackers } => {
                 let by = many(attackers);
-                match (es, attackers.len() > 1) {
+                let several = attackers.len() > 1;
+                if self.can_still_move_away(fact, piece) {
+                    return match (es, several) {
+                        (true, false) => format!("{by} amenaza capturar {}", to(&one(piece))),
+                        (true, true) => format!("{by} amenazan capturar {}", to(&one(piece))),
+                        (false, false) => format!("{by} threatens to win {}", one(piece)),
+                        (false, true) => format!("{by} threaten to win {}", one(piece)),
+                    };
+                }
+                match (es, several) {
                     (true, false) => {
                         format!("{by} puede capturar {} con ganancia", to(&one(piece)))
                     }
@@ -247,23 +258,32 @@ impl Phrases<'_> {
             }
             FactKind::MissingKingShield { king, .. } => {
                 if es {
-                    format!("faltan peones delante de {}", one(king))
+                    format!("faltan peones delante {}", of(&one(king)))
                 } else {
                     format!("pawns are missing in front of {}", one(king))
                 }
             }
             FactKind::KingUnderAttack { king, attackers } => {
                 if es {
-                    format!("{} apuntan a la zona de {}", many(attackers), one(king))
+                    format!("{} apuntan a la zona {}", many(attackers), of(&one(king)))
                 } else {
                     format!("{} aim at the area around {}", many(attackers), one(king))
                 }
             }
             FactKind::Undeveloped { pieces } => {
-                if es {
-                    format!("siguen sin desarrollar {}", many(pieces))
-                } else {
-                    format!("still undeveloped: {}", many(pieces))
+                // En la posición de partida son las que había antes de mover.
+                let before = fact.evidence.ply == 0;
+                let one_piece = pieces.len() == 1;
+                let list = many(pieces);
+                match (es, before, one_piece) {
+                    (true, true, true) => format!("faltaba desarrollar {list}"),
+                    (true, true, false) => format!("faltaban por desarrollar {list}"),
+                    (true, false, true) => format!("sigue sin desarrollar {list}"),
+                    (true, false, false) => format!("siguen sin desarrollar {list}"),
+                    (false, true, true) => format!("{list} was still undeveloped"),
+                    (false, true, false) => format!("{list} were still undeveloped"),
+                    (false, false, true) => format!("{list} is still undeveloped"),
+                    (false, false, false) => format!("{list} are still undeveloped"),
                 }
             }
             FactKind::Mobility { piece, squares } => {
@@ -297,6 +317,13 @@ impl Phrases<'_> {
         }
     }
 
+    /// Le toca mover al dueño de la pieza: es una amenaza, no una pérdida.
+    fn can_still_move_away(&self, fact: &Fact, piece: &PieceAt) -> bool {
+        let line = &self.lines[usize::from(fact.evidence.line)];
+        let turn: Side = line.positions[usize::from(fact.evidence.ply)].turn().into();
+        turn == piece.side
+    }
+
     fn mate(&self, winner: Side, moves: u8) -> String {
         match (self.language, winner == self.mover, moves) {
             (Language::Es, true, 0) => "das jaque mate".into(),
@@ -310,6 +337,17 @@ impl Phrases<'_> {
 
     /// Solo se cuenta el saldo: lo que se ha cambiado por igual se omite.
     fn material(&self, own: &[Role], theirs: &[Role], mine: bool) -> String {
+        if let ([won], [lost]) = (own, theirs) {
+            let value = |r: Role| crate::board::value(r.into());
+            if value(*won) == value(*lost) {
+                let won = count(&[*won], self.language);
+                let lost = count(&[*lost], self.language);
+                return match self.language {
+                    Language::Es => format!("cambias {lost} por {won}"),
+                    Language::En => format!("you trade {lost} for {won}"),
+                };
+            }
+        }
         let (won, lost) = cancel(own, theirs);
         let (gain, price) = if mine { (won, lost) } else { (lost, won) };
         let gain = count(&gain, self.language);

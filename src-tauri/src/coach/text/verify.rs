@@ -467,7 +467,10 @@ fn winners(text: &str, cited: &[&Fact], phrases: &Phrases, problems: &mut Vec<Re
                 role(singular)
             });
         if let Some(role) = named {
-            if !cited.iter().any(|fact| at_stake(fact, role, phrases)) {
+            if !cited
+                .iter()
+                .any(|fact| (fact.favors == phrases.mover) == wins && at_stake(fact, role, phrases))
+            {
                 problems.push(Rejection::WrongSide(format!("{} {role:?}", found.as_str())));
             }
         }

@@ -129,6 +129,15 @@ impl Feature {
     }
 }
 
+/// Peones de `color` aislados, doblados o retrasados entre los de `squares`.
+pub fn weak_pawns(board: &Board, color: Color, squares: Bitboard) -> Vec<FactKind> {
+    features(board)
+        .into_iter()
+        .filter(|f| f.color == color && f.shape != Shape::Passed && squares.contains(f.square))
+        .map(|f| f.kind(board))
+        .collect()
+}
+
 fn features(board: &Board) -> Vec<Feature> {
     let mut found = Vec::new();
     for color in Color::ALL {

@@ -143,7 +143,9 @@ async fn main() -> Result<(), Error> {
 
     let mut runs = Vec::new();
     for model in writers {
-        let writer = model.as_ref().map_or("template".to_owned(), |m| m.name.clone());
+        let writer = model
+            .as_ref()
+            .map_or("template".to_owned(), |m| m.name.clone());
         let mut coach = Coach::new(EngineConfig::new(options.engine.clone()), model);
         if let Some(folder) = &options.syzygy {
             coach = coach.with_tablebases(folder)?;
@@ -253,7 +255,10 @@ fn report(runs: &[Run]) -> Result<String, std::fmt::Error> {
          hecho que contar.\n"
     )?;
     writeln!(text, "| Redactor | Idioma | Veredicto (s) | Texto (s) | Carga (s) | En menos de 30 s | Propios | Vacíos | En GPU | RAM máx. (MiB) | GPU máx. (MiB) |")?;
-    writeln!(text, "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")?;
+    writeln!(
+        text,
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"
+    )?;
     for ((writer, language), runs) in groups {
         let count = |test: &dyn Fn(&Run) -> bool| runs.iter().filter(|r| test(r)).count();
         let total = runs.len();
@@ -261,7 +266,12 @@ fn report(runs: &[Run]) -> Result<String, std::fmt::Error> {
             !r.explanation.sentences.is_empty()
                 && (writer == "template") == (r.explanation.writer == Writer::Template)
         });
-        let max = |values: Vec<u64>| values.into_iter().max().map_or("-".into(), |v| v.to_string());
+        let max = |values: Vec<u64>| {
+            values
+                .into_iter()
+                .max()
+                .map_or("-".into(), |v| v.to_string())
+        };
         writeln!(
             text,
             "| {writer} | {language} | {} | {} | {} | {}/{total} | {own}/{total} | {}/{total} | {}/{total} | {} | {} |",
