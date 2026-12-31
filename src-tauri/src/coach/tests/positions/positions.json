@@ -30,7 +30,7 @@
       "san": "e6",
       "opening": {"eco": "E78", "name": "King's Indian Defense: Four Pawns Attack, Fluid Attack"},
       "themes": ["jaque intermedio", "ataque al rey"],
-      "verdict": {"grade": "blunder", "accepted": ["blunder"], "winChanceBest": 33.5, "winChancePlayed": 10.8, "equivalentMoves": ["Re8"]},
+      "verdict": {"grade": "blunder", "accepted": ["blunder"], "winChanceBest": 33.5, "winChancePlayed": 10.8, "equivalentMoves": ["Qd8", "Re8"]},
       "lines": [
         {"moves": ["e7e6", "d5f6", "g8h8", "f3g5", "h7h6", "g5h7", "g7f6", "h7f8", "f6g7", "f8d7", "c8d7", "d1d7"], "score": {"type": "cp", "value": -573}, "depth": 24},
         {"moves": ["f8e8", "f3g5", "h7h6", "g5f7", "g8f7", "f4f5", "c8f5", "e5e6", "f7g8", "g2g4", "a5a2", "g4f5"], "score": {"type": "cp", "value": -186}, "depth": 20}

@@ -35,6 +35,7 @@ Una afirmación es la parte más pequeña de una frase que puede ser cierta o fa
 | Material                    | Coincide con las capturas y coronaciones de la línea, contadas cuando ya no quedan cambios pendientes |
 | Un final de 7 piezas o menos | Coincide con las tablas. Mandan sobre el motor                                                   |
 | Una causa                   | Sus dos partes son ciertas, y la consecuencia no ocurre igual en la línea de la mejor jugada      |
+| La causa de una buena jugada | Sus dos partes son ciertas, y el hecho no se daba ya antes de jugarla                            |
 
 - **Lo que no se puede comprobar cuenta como error.** «Mejora la coordinación», sin decir de qué piezas ni para qué, no está respaldado por ningún hecho, y el plan prefiere menos texto a texto inventado.
 - No cuentan los consejos generales, como «antes de mover, mira los jaques», ni las frases de enlace.
@@ -72,4 +73,4 @@ El 95 % se puede alcanzar diciendo muy poco. Por eso el informe añade tres dato
 
 Sin opciones comprueba la legalidad, los hechos y las jugadas citadas en `reason`. `--syzygy` contrasta los finales de hasta 4 piezas. `--engine` repite las valoraciones y los mates, en cerca de un minuto. Los resultados de 5 y 6 piezas no se vuelven a consultar.
 
-`cargo test -p coach` comprueba que el archivo sigue el contrato.
+`cargo test -p coach` comprueba que el archivo sigue el contrato. `python -m unittest test_check` prueba las definiciones posicionales de `check.py`.
