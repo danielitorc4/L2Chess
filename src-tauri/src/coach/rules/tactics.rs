@@ -26,7 +26,7 @@ pub fn find(index: usize, line: &Line, score: Score, end: usize, found: &mut Vec
         if ply > 0 {
             double_attack(index, line, ply, fading, found);
             discovered_attack(index, line, ply, fading, found);
-            pins(index, line, ply, fading, found);
+            alignments(index, line, ply, fading, found);
         }
     }
 }
@@ -141,52 +141,78 @@ fn discovered_attack(index: usize, line: &Line, ply: usize, fading: f32, found: 
     }
 }
 
-/// Clavadas que crea la jugada, no las que ya estaban.
-fn pins(index: usize, line: &Line, ply: usize, fading: f32, found: &mut Vec<Found>) {
+/// Clavadas y enfiladas que crea la jugada, no las que ya estaban.
+fn alignments(index: usize, line: &Line, ply: usize, fading: f32, found: &mut Vec<Found>) {
     let board = line.board(ply);
     let side = !line.positions[ply].turn();
     let before = xrays(line.board(ply - 1), !side);
     for xray in xrays(board, !side) {
-        if before.contains(&xray) || !is_pin(board, xray) {
+        if before.contains(&xray) {
             continue;
         }
-        let (Some(attacker), Some(pinned), Some(behind)) = (
+        let (Some(attacker), Some(front), Some(behind)) = (
             at(board, xray.slider),
             at(board, xray.front),
             at(board, xray.back),
         ) else {
             continue;
         };
-        let to_king = board.role_at(xray.back) == Some(Role::King);
-        let weight = if to_king { 0.5 } else { 0.4 };
-        let kind = FactKind::Pin {
-            attacker,
-            pinned,
-            behind,
+        let (kind, weight) = if is_pin(board, xray) {
+            let to_king = board.role_at(xray.back) == Some(Role::King);
+            let kind = FactKind::Pin {
+                attacker,
+                pinned: front,
+                behind,
+            };
+            (kind, if to_king { 0.5 } else { 0.4 })
+        } else if is_skewer(board, xray) {
+            let kind = FactKind::Skewer {
+                attacker,
+                target: front,
+                behind,
+            };
+            (kind, 0.7)
+        } else {
+            continue;
         };
         found.push(Found::new(kind, side.into(), weight * fading, index, ply));
     }
 }
 
 fn is_pin(board: &Board, xray: Xray) -> bool {
-    let (Some(slider), Some(front), Some(back)) = (
-        board.piece_at(xray.slider),
-        board.piece_at(xray.front),
-        board.piece_at(xray.back),
-    ) else {
+    let (Some(front), Some(back)) = (board.piece_at(xray.front), board.piece_at(xray.back)) else {
         return false;
     };
-    if front.role == Role::Pawn || value(back.role) <= value(front.role) {
+    // Un peón clavado casi nunca importa. Y si la pieza puede comerse a la que
+    // la clava, no está inmovilizada.
+    front.role != Role::Pawn
+        && value(back.role) > value(front.role)
+        && !board.attacks_from(xray.front).contains(xray.slider)
+        && falls_if_exposed(board, xray, back)
+}
+
+/// La pieza de delante está amenazada y vale más: tiene que irse, y entonces
+/// cae la de detrás.
+fn is_skewer(board: &Board, xray: Xray) -> bool {
+    let (Some(front), Some(back)) = (board.piece_at(xray.front), board.piece_at(xray.back)) else {
         return false;
-    }
-    // Si la pieza puede comerse a la que la clava, no está inmovilizada.
-    if board.attacks_from(xray.front).contains(xray.slider) {
+    };
+    back.role != Role::Pawn
+        && value(front.role) > value(back.role)
+        && real_targets(board, xray.slider).contains(&xray.front)
+        && falls_if_exposed(board, xray, back)
+}
+
+/// Quien amenaza está a salvo y la pieza de detrás se perdería sin la de
+/// delante.
+fn falls_if_exposed(board: &Board, xray: Xray, back: Piece) -> bool {
+    let Some(slider) = board.role_at(xray.slider) else {
         return false;
-    }
+    };
     let worth_it = back.role == Role::King
-        || value(back.role) > value(slider.role)
+        || value(back.role) > value(slider)
         || !defended(board, xray.back, back);
-    let slider_is_safe = exchange(board, xray.slider, front.color).is_none_or(|gain| gain <= 0);
+    let slider_is_safe = exchange(board, xray.slider, back.color).is_none_or(|gain| gain <= 0);
     worth_it && slider_is_safe
 }
 

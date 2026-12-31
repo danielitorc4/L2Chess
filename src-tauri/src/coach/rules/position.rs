@@ -33,6 +33,10 @@ pub fn find(index: usize, line: &Line, grade: Grade, found: &mut Vec<Found>) {
             };
             found.push(Found::new(kind, side.into(), 0.38, index, 1));
         }
+        if line.moves[0].is_castle() {
+            let kind = FactKind::Castling { king: piece.clone() };
+            found.push(Found::new(kind, side.into(), 0.32, index, 1));
+        }
         mobility(index, line, piece, found);
     }
     // Solo se reprocha no desarrollar si la jugada ha costado algo.

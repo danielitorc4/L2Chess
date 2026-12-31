@@ -4,7 +4,8 @@
 //! ```text
 //! cargo run --release -p coach --example phase0 -- --engine <stockfish> --out <carpeta>
 //!     [--server <llama-server> --model <nombre>=<archivo.gguf> ...]
-//!     [--only <texto del id>] [--warm] [--patient]
+//!     [--syzygy <carpeta>] [--only <texto del id>] [--language es|en]
+//!     [--warm] [--patient]
 //! ```
 //!
 //! La plantilla se prueba siempre. Cada explicación carga la IA desde cero, que
@@ -35,16 +36,19 @@ struct Options {
     engine: PathBuf,
     server: Option<PathBuf>,
     models: Vec<(String, PathBuf)>,
+    syzygy: Option<PathBuf>,
     out: PathBuf,
     only: String,
+    languages: Vec<Language>,
     warm: bool,
     patient: bool,
 }
 
 impl Options {
     fn parse() -> Result<Self, Error> {
-        let (mut engine, mut server, mut out) = (None, None, None);
+        let (mut engine, mut server, mut syzygy, mut out) = (None, None, None, None);
         let (mut models, mut only) = (Vec::new(), String::new());
+        let mut languages = vec![Language::Es, Language::En];
         let (mut warm, mut patient) = (false, false);
         let mut args = std::env::args().skip(1);
         while let Some(flag) = args.next() {
@@ -52,8 +56,10 @@ impl Options {
             match flag.as_str() {
                 "--engine" => engine = Some(value()?.into()),
                 "--server" => server = Some(value()?.into()),
+                "--syzygy" => syzygy = Some(value()?.into()),
                 "--out" => out = Some(value()?.into()),
                 "--only" => only = value()?,
+                "--language" => languages = vec![serde_json::from_value(value()?.into())?],
                 "--warm" => warm = true,
                 "--patient" => patient = true,
                 "--model" => {
@@ -71,8 +77,10 @@ impl Options {
             engine: engine.ok_or("--engine is required")?,
             out: out.ok_or("--out is required")?,
             server,
+            syzygy,
             models,
             only,
+            languages,
             warm,
             patient,
         })
@@ -137,10 +145,13 @@ async fn main() -> Result<(), Error> {
     for model in writers {
         let writer = model.as_ref().map_or("template".to_owned(), |m| m.name.clone());
         let mut coach = Coach::new(EngineConfig::new(options.engine.clone()), model);
+        if let Some(folder) = &options.syzygy {
+            coach = coach.with_tablebases(folder)?;
+        }
         if options.patient {
             coach = coach.with_time_limit(Duration::from_secs(600));
         }
-        for language in [Language::Es, Language::En] {
+        for &language in &options.languages {
             for case in &cases {
                 let run = explain(&coach, case, &writer, language, options.warm).await?;
                 println!(

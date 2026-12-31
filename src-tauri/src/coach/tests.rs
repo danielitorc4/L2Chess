@@ -50,7 +50,7 @@ impl Case {
             .collect();
         let best = engine.get(1).unwrap_or(&engine[0]);
         let verdict = Verdict::new(best.score, engine[0].score, engine.len() == 1);
-        let facts = find_facts(&engine, &replayed, &verdict);
+        let facts = find_facts(&engine, &replayed, &verdict, None);
         Self {
             lines: replayed,
             verdict,

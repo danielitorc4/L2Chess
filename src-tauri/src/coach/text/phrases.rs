@@ -102,6 +102,27 @@ impl Phrases<'_> {
                     )
                 }
             }
+            FactKind::Skewer {
+                attacker,
+                target,
+                behind,
+            } => {
+                if es {
+                    format!(
+                        "{} ataca {} y, si se aparta, cae {}",
+                        one(attacker),
+                        to(&one(target)),
+                        one(behind)
+                    )
+                } else {
+                    format!(
+                        "{} attacks {}, and if it moves away {} falls",
+                        one(attacker),
+                        one(target),
+                        one(behind)
+                    )
+                }
+            }
             FactKind::DiscoveredAttack {
                 moved,
                 attacker,
@@ -134,6 +155,22 @@ impl Phrases<'_> {
                 };
                 self.material(own, theirs, mine)
             }
+            FactKind::Promotion { piece } => {
+                let new = count(&[piece.role], self.language);
+                let square = piece.square.as_str();
+                match (es, mine) {
+                    (true, true) => format!("coronas {new} en {square}"),
+                    (true, false) => format!("el rival corona {new} en {square}"),
+                    (false, true) => format!("you promote to {new} on {square}"),
+                    (false, false) => format!("your opponent promotes to {new} on {square}"),
+                }
+            }
+            FactKind::Castling { king } => match (es, king.side == self.mover) {
+                (true, true) => "tu rey queda enrocado".into(),
+                (true, false) => "el rey rival queda enrocado".into(),
+                (false, true) => "your king is castled".into(),
+                (false, false) => "your opponent's king is castled".into(),
+            },
             FactKind::TablebaseResult { winner } => match (es, winner) {
                 (true, None) => "el final es tablas con juego perfecto".into(),
                 (false, None) => "the endgame is a draw with perfect play".into(),

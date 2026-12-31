@@ -4,9 +4,9 @@ use shakmaty::{Color, Position, Role};
 
 use super::Found;
 use crate::{
-    board::{balance, loose_pieces, value},
+    board::{balance, exchange, loose_pieces, value},
     line::Line,
-    FactKind, Score, Side,
+    FactKind, PieceAt, Score, Side,
 };
 
 /// Más allá, la variante del motor es demasiado especulativa para contarla.
@@ -16,13 +16,7 @@ const MAX_PLY: usize = 12;
 /// evaluación dice que un bando sale mejor, prefiere el primer momento de calma
 /// en el que eso ya se ve en el tablero.
 pub fn settled_ply(line: &Line, score: Score, mover: Color) -> usize {
-    // Las capturas no reflejan una coronación: la cuenta se para antes.
-    let last = line
-        .moves
-        .iter()
-        .position(|mv| mv.is_promotion())
-        .unwrap_or(line.moves.len())
-        .min(MAX_PLY);
+    let last = line.moves.len().min(MAX_PLY);
     let start = balance(line.board(0), mover);
     let winning = match score {
         Score::Cp(cp) if cp.abs() < 100 => 0,
@@ -62,6 +56,7 @@ fn is_calm(line: &Line, ply: usize) -> bool {
 pub fn find(index: usize, line: &Line, score: Score, end: usize, found: &mut Vec<Found>) {
     let (mut by_white, mut by_black) = (Vec::new(), Vec::new());
     for ply in 0..end {
+        promotion(index, line, ply, found);
         if let Some(role) = line.moves[ply].capture() {
             match line.positions[ply].turn() {
                 Color::White => by_white.push(role),
@@ -70,11 +65,14 @@ pub fn find(index: usize, line: &Line, score: Score, end: usize, found: &mut Vec
         }
     }
     let total = |roles: &[Role]| roles.iter().copied().map(value).sum::<i32>();
-    let net = total(&by_white) - total(&by_black);
+    let captured = total(&by_white) - total(&by_black);
+    // El saldo real incluye las coronaciones. Si contradice a las capturas,
+    // contar solo estas engañaría.
+    let net = balance(line.board(end), Color::White) - balance(line.board(0), Color::White);
     // Un cambio igualado no explica por qué una jugada es mejor que otra. Y un
     // peón de diferencia que el motor no valora suele recuperarse después.
     let even = matches!(score, Score::Cp(cp) if cp.abs() < 100);
-    if net == 0 || (even && net.abs() <= value(Role::Pawn)) {
+    if net.signum() != captured.signum() || net == 0 || (even && net.abs() <= value(Role::Pawn)) {
         return;
     }
     let favors = if net > 0 { Side::White } else { Side::Black };
@@ -88,4 +86,20 @@ pub fn find(index: usize, line: &Line, score: Score, end: usize, found: &mut Vec
         captured_by_black: to_contract(by_black),
     };
     found.push(Found::new(kind, favors, weight, index, end));
+}
+
+fn promotion(index: usize, line: &Line, ply: usize, found: &mut Vec<Found>) {
+    let mv = line.moves[ply];
+    let (Some(role), side) = (mv.promotion(), line.positions[ply].turn()) else {
+        return;
+    };
+    // Si la capturan enseguida, no se ha coronado nada que contar.
+    if exchange(line.board(ply + 1), mv.to(), !side).is_some() {
+        return;
+    }
+    let kind = FactKind::Promotion {
+        piece: PieceAt::new(role.of(side), mv.to()),
+    };
+    let weight = 0.9 * 0.97_f32.powi(ply as i32);
+    found.push(Found::new(kind, side.into(), weight, index, ply + 1));
 }

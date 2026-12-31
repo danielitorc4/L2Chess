@@ -3,13 +3,15 @@
 //! Cada regla mira las dos líneas que importan, la consultada y la mejor, y
 //! anota solo lo que se puede comprobar en el tablero.
 
+mod endgame;
 mod material;
 mod pawns;
 mod position;
 mod tactics;
 
 use crate::{line::Line, EngineLine, Evidence, Fact, FactKind, Grade, PieceAt, Side, Verdict};
-use shakmaty::Position;
+use shakmaty::{Chess, Position};
+use shakmaty_syzygy::Tablebase;
 
 /// Hechos que se guardan como mucho. Al redactor solo llegan los primeros.
 const MAX_FACTS: usize = 8;
@@ -36,7 +38,12 @@ impl Found {
     }
 }
 
-pub fn find_facts(engine: &[EngineLine], lines: &[Line], verdict: &Verdict) -> Vec<Fact> {
+pub fn find_facts(
+    engine: &[EngineLine],
+    lines: &[Line],
+    verdict: &Verdict,
+    tables: Option<&Tablebase<Chess>>,
+) -> Vec<Fact> {
     let mover = lines[0].positions[0].turn();
     let compared = if verdict.grade == Grade::Best { 1 } else { 2 };
 
@@ -46,6 +53,9 @@ pub fn find_facts(engine: &[EngineLine], lines: &[Line], verdict: &Verdict) -> V
         tactics::find(index, line, engine[index].score, end, &mut found);
         material::find(index, line, engine[index].score, end, &mut found);
         pawns::find(index, line, end, &mut found);
+        if let Some(tables) = tables {
+            endgame::find(index, line, tables, &mut found);
+        }
         position::find(index, line, verdict.grade, &mut found);
     }
     drop_after_mate(&mut found);

@@ -1,8 +1,12 @@
 //! La función Explicar: motor, reglas, redacción y verificación.
 
-use std::time::{Duration, Instant};
+use std::{
+    path::Path,
+    time::{Duration, Instant},
+};
 
-use shakmaty::Position;
+use shakmaty::{Chess, Position};
+use shakmaty_syzygy::Tablebase;
 use tokio::time::timeout_at;
 
 use crate::{
@@ -27,6 +31,7 @@ const ATTEMPTS: usize = 2;
 pub struct Coach {
     engine: EngineConfig,
     model: Option<Model>,
+    tables: Option<Tablebase<Chess>>,
     time_limit: Duration,
 }
 
@@ -50,8 +55,18 @@ impl Coach {
         Self {
             engine,
             model: model.map(Model::new),
+            tables: None,
             time_limit: TIME_LIMIT,
         }
+    }
+
+    /// Usa las tablas Syzygy de una carpeta para dar el resultado exacto de los
+    /// finales. Sin ellas, solo opina el motor.
+    pub fn with_tablebases(mut self, folder: &Path) -> std::io::Result<Self> {
+        let mut tables = Tablebase::new();
+        tables.add_directory(folder)?;
+        self.tables = Some(tables);
+        Ok(self)
     }
 
     /// Cambia la espera máxima. Sirve para medir cuánto tarda la IA de verdad
@@ -100,7 +115,7 @@ impl Coach {
         } else {
             Verdict::new(best, analysis.lines[0].score, false)
         };
-        let facts = find_facts(&analysis.lines, &lines, &verdict);
+        let facts = find_facts(&analysis.lines, &lines, &verdict, self.tables.as_ref());
         let mut trace = Trace {
             verdict: start.elapsed(),
             ..Trace::default()

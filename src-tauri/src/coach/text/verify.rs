@@ -196,6 +196,13 @@ fn fact_pieces(kind: &FactKind) -> Vec<&PieceAt> {
             pinned,
             behind,
         } => vec![attacker, pinned, behind],
+        FactKind::Skewer {
+            attacker,
+            target,
+            behind,
+        } => vec![attacker, target, behind],
+        FactKind::Promotion { piece } => vec![piece],
+        FactKind::Castling { king } => vec![king],
         FactKind::DiscoveredAttack {
             moved,
             attacker,
@@ -274,6 +281,9 @@ static ES: LazyLock<Lexicon> = LazyLock::new(|| Lexicon {
         (regex(r"\bclav(?:a|ada|ado|adas|ados|ar|ando)\b"), &["pin"]),
         (regex(r"descubiert"), &["discovered"]),
         (regex(r"\bmate\b"), &["mate"]),
+        (regex(r"enfilad|rayos x"), &["skewer"]),
+        (regex(r"\bcoron"), &["promotion", "passed"]),
+        (regex(r"enro[cq]"), &["castling"]),
         (regex(r"aislad"), &["isolated"]),
         (regex(r"doblad"), &["doubled"]),
         (regex(r"retrasad"), &["backward"]),
@@ -294,7 +304,7 @@ static ES: LazyLock<Lexicon> = LazyLock::new(|| Lexicon {
         ),
         (
             regex(
-                r"sacrifi|zugzwang|iniciativa|compensaci|\bcentro\b|espacio|rayos x|enfilad|coronar|coronaci|igualad|ventaja decisiva|sin compensación",
+                r"sacrifi|zugzwang|iniciativa|compensaci|\bcentro\b|espacio|igualad|ventaja decisiva|sin compensación",
             ),
             &[],
         ),
@@ -315,6 +325,9 @@ static EN: LazyLock<Lexicon> = LazyLock::new(|| Lexicon {
         (regex(r"\bpin(?:s|ned|ning)?\b"), &["pin"]),
         (regex(r"discover|uncover"), &["discovered"]),
         (regex(r"\b(?:check)?mat(?:e|es|ing)\b"), &["mate"]),
+        (regex(r"skewer|x-ray"), &["skewer"]),
+        (regex(r"promot"), &["promotion", "passed"]),
+        (regex(r"castl"), &["castling"]),
         (regex(r"isolated"), &["isolated"]),
         (regex(r"doubled"), &["doubled"]),
         (regex(r"backward"), &["backward"]),
@@ -332,7 +345,7 @@ static EN: LazyLock<Lexicon> = LazyLock::new(|| Lexicon {
         ),
         (
             regex(
-                r"sacrific|zugzwang|initiative|compensation|\bcent(?:er|re)\b|\bspace\b|skewer|x-ray|promot|\bequal\b",
+                r"sacrific|zugzwang|initiative|compensation|\bcent(?:er|re)\b|\bspace\b|\bequal\b",
             ),
             &[],
         ),
@@ -351,6 +364,9 @@ fn tag(kind: &FactKind) -> &'static str {
         FactKind::HangingPiece { .. } => "hanging",
         FactKind::Fork { .. } => "fork",
         FactKind::Pin { .. } => "pin",
+        FactKind::Skewer { .. } => "skewer",
+        FactKind::Promotion { .. } => "promotion",
+        FactKind::Castling { .. } => "castling",
         FactKind::DiscoveredAttack { .. } => "discovered",
         FactKind::ForcedMate { .. } => "mate",
         FactKind::MaterialChange { .. } => "material",
@@ -426,6 +442,8 @@ fn winners(text: &str, cited: &[&Fact], phrases: &Phrases, problems: &mut Vec<Re
                         | FactKind::HangingPiece { .. }
                         | FactKind::Fork { .. }
                         | FactKind::DiscoveredAttack { .. }
+                        | FactKind::Skewer { .. }
+                        | FactKind::Promotion { .. }
                         | FactKind::ForcedMate { .. }
                         | FactKind::TablebaseResult { .. }
                 )
