@@ -198,6 +198,13 @@ pub enum FactKind {
         pinned: PieceAt,
         behind: PieceAt,
     },
+    /// `attacker` ataca a `target`, que al apartarse deja expuesta a `behind`.
+    /// Al revés que en `Pin`, la pieza valiosa va delante.
+    Skewer {
+        attacker: PieceAt,
+        target: PieceAt,
+        behind: PieceAt,
+    },
     /// `moved` se ha apartado y `attacker` ataca ahora a `target`.
     DiscoveredAttack {
         moved: PieceAt,
@@ -217,6 +224,11 @@ pub enum FactKind {
     MaterialChange {
         captured_by_white: Vec<Role>,
         captured_by_black: Vec<Role>,
+    },
+    /// Coronación en la última jugada de `evidence`. `piece` es la pieza nueva.
+    /// `MaterialChange` no la incluye, porque solo cuenta capturas.
+    Promotion {
+        piece: PieceAt,
     },
 
     // Finales
@@ -246,6 +258,10 @@ pub enum FactKind {
     },
 
     // Rey
+    /// Enroque en la última jugada de `evidence`. `king` ya está en su casilla final.
+    Castling {
+        king: PieceAt,
+    },
     /// Columna sin peones propios junto al rey o en la suya. `file` va de `a` a `h`.
     OpenFileNearKing {
         king: PieceAt,

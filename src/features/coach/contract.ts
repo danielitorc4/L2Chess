@@ -62,6 +62,11 @@ export type FactKind =
  */
 { type: "hangingPiece"; piece: PieceAt; attackers: PieceAt[] } | { type: "fork"; attacker: PieceAt; targets: PieceAt[] } | { type: "pin"; attacker: PieceAt; pinned: PieceAt; behind: PieceAt } | 
 /**
+ * `attacker` ataca a `target`, que al apartarse deja expuesta a `behind`.
+ * Al revés que en `Pin`, la pieza valiosa va delante.
+ */
+{ type: "skewer"; attacker: PieceAt; target: PieceAt; behind: PieceAt } | 
+/**
  * `moved` se ha apartado y `attacker` ataca ahora a `target`.
  */
 { type: "discoveredAttack"; moved: PieceAt; attacker: PieceAt; target: PieceAt } | 
@@ -75,6 +80,11 @@ export type FactKind =
  */
 { type: "materialChange"; capturedByWhite: Role[]; capturedByBlack: Role[] } | 
 /**
+ * Coronación en la última jugada de `evidence`. `piece` es la pieza nueva.
+ * `MaterialChange` no la incluye, porque solo cuenta capturas.
+ */
+{ type: "promotion"; piece: PieceAt } | 
+/**
  * Resultado exacto según las tablas. `winner` es nulo si son tablas.
  */
 { type: "tablebaseResult"; winner: Side | null } | { type: "isolatedPawn"; pawn: PieceAt } | { type: "doubledPawns"; pawns: PieceAt[] } | { type: "backwardPawn"; pawn: PieceAt } | { type: "passedPawn"; pawn: PieceAt } | 
@@ -82,6 +92,10 @@ export type FactKind =
  * Avance disponible que ataca la cadena de peones rival.
  */
 { type: "pawnBreak"; pawn: PieceAt; to: Square; targets: PieceAt[] } | 
+/**
+ * Enroque en la última jugada de `evidence`. `king` ya está en su casilla final.
+ */
+{ type: "castling"; king: PieceAt } | 
 /**
  * Columna sin peones propios junto al rey o en la suya. `file` va de `a` a `h`.
  */
