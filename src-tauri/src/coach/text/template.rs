@@ -66,14 +66,28 @@ pub fn write(facts: &[&Fact], all: &[Fact], verdict: &Verdict, phrases: &Phrases
         let more = previous == Some(fact.evidence);
         previous = Some(fact.evidence);
         let phrase = phrases.fact(fact, known, more);
-        let phrase = match (but, phrases.language) {
-            (false, _) => phrase,
-            (true, Language::Es) => format!("aunque {phrase}"),
-            (true, Language::En) => format!("though {phrase}"),
+        // Detrás de la jugada va en la misma frase; detrás de una razón, aparte.
+        let joined = text.ends_with(". ");
+        let phrase = if but && !joined {
+            // Tras «eso sí» sobra el otro enlace.
+            ["así, ", "además, ", "with that, ", "also, "]
+                .into_iter()
+                .find_map(|link| phrase.strip_prefix(link))
+                .unwrap_or(&phrase)
+                .to_owned()
+        } else {
+            phrase
+        };
+        let phrase = match (but, joined, phrases.language) {
+            (false, ..) => phrase,
+            (true, true, Language::Es) => format!("aunque {phrase}"),
+            (true, true, Language::En) => format!("though {phrase}"),
+            (true, false, Language::Es) => format!("eso sí, {phrase}"),
+            (true, false, Language::En) => format!("however, {phrase}"),
         };
         if causal {
             text.push_str(&as_cause(&phrase, phrases.language));
-        } else if but && text.ends_with(". ") {
+        } else if but && joined {
             text.truncate(text.len() - 2);
             text.push_str(", ");
             text.push_str(&phrase);

@@ -104,7 +104,13 @@ fn threats(index: usize, line: &Line, ply: usize, fading: f32, found: &mut Vec<F
             .iter()
             .take(4)
             .any(|mv| mv.is_capture() && mv.to() == loose.square);
-        let weight = if falls { 0.6 } else { 0.36 };
+        // En un cambio, la pieza que amenaza desaparece con la recaptura.
+        let trade = is_trade(line, ply);
+        let weight = match (falls, trade) {
+            (true, _) => 0.6,
+            (false, false) => 0.36,
+            (false, true) => 0.15,
+        };
         let Some(piece) = at(board, loose.square) else {
             continue;
         };
@@ -117,6 +123,17 @@ fn threats(index: usize, line: &Line, ply: usize, fading: f32, found: &mut Vec<F
         };
         found.push(Found::new(kind, side.into(), weight * fading, index, ply));
     }
+}
+
+/// La última jugada cambia una pieza por otra de su valor o más.
+fn is_trade(line: &Line, ply: usize) -> bool {
+    let mv = line.moves[ply - 1];
+    let recaptured = line.moves.get(ply).map(|next| next.to()) == Some(mv.to());
+    recaptured
+        && mv.role() != Role::Pawn
+        && mv
+            .capture()
+            .is_some_and(|taken| value(taken) >= value(mv.role()))
 }
 
 /// La pieza que acaba de mover amenaza a la vez al rey o a dos piezas, y no se

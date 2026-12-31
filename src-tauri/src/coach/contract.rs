@@ -333,6 +333,29 @@ pub enum FactKind {
         given: PieceAt,
         taken: PieceAt,
     },
+    /// `blocker` está justo delante de `pawn`, un peón rival aislado, retrasado o
+    /// pasado, y ningún peón puede echarlo.
+    Blockade {
+        blocker: PieceAt,
+        pawn: PieceAt,
+    },
+    /// La jugada inicia un recorrido de `piece`, en su casilla de la posición
+    /// consultada, que en `evidence` llega a `to` y ataca a `targets`.
+    Maneuver {
+        piece: PieceAt,
+        to: Square,
+        targets: Vec<PieceAt>,
+    },
+    /// `piece` podía ir a `square` sin perder nada y ya no puede.
+    Restriction {
+        piece: PieceAt,
+        square: Square,
+    },
+    /// Avance en un flanco con menos peones, `own`, que los del rival, `rivals`.
+    MinorityAttack {
+        own: Vec<PieceAt>,
+        rivals: Vec<PieceAt>,
+    },
     /// `side` conserva los dos alfiles y el otro bando no.
     BishopPair {
         side: Side,

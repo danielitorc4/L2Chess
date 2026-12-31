@@ -148,6 +148,24 @@ export type FactKind =
  */
 { type: "badBishopTraded"; given: PieceAt; taken: PieceAt } | 
 /**
+ * `blocker` está justo delante de `pawn`, un peón rival aislado, retrasado o
+ * pasado, y ningún peón puede echarlo.
+ */
+{ type: "blockade"; blocker: PieceAt; pawn: PieceAt } | 
+/**
+ * La jugada inicia un recorrido de `piece`, en su casilla de la posición
+ * consultada, que en `evidence` llega a `to` y ataca a `targets`.
+ */
+{ type: "maneuver"; piece: PieceAt; to: Square; targets: PieceAt[] } | 
+/**
+ * `piece` podía ir a `square` sin perder nada y ya no puede.
+ */
+{ type: "restriction"; piece: PieceAt; square: Square } | 
+/**
+ * Avance en un flanco con menos peones, `own`, que los del rival, `rivals`.
+ */
+{ type: "minorityAttack"; own: PieceAt[]; rivals: PieceAt[] } | 
+/**
  * `side` conserva los dos alfiles y el otro bando no.
  */
 { type: "bishopPair"; side: Side }

@@ -6,7 +6,7 @@ use super::Found;
 use crate::{
     board::{balance, exchange, loose_pieces, value},
     line::Line,
-    FactKind, PieceAt, Score, Side,
+    FactKind, Grade, PieceAt, Score, Side,
 };
 
 /// Más allá, la variante del motor es demasiado especulativa para contarla.
@@ -74,7 +74,14 @@ fn is_calm(line: &Line, ply: usize) -> bool {
             .all(|side| loose_pieces(position.board(), side).is_empty())
 }
 
-pub fn find(index: usize, line: &Line, score: Score, end: usize, found: &mut Vec<Found>) {
+pub fn find(
+    index: usize,
+    line: &Line,
+    score: Score,
+    grade: Grade,
+    end: usize,
+    found: &mut Vec<Found>,
+) {
     let (mut by_white, mut by_black) = (Vec::new(), Vec::new());
     for ply in 0..end {
         promotion(index, line, ply, found);
@@ -94,10 +101,16 @@ pub fn find(index: usize, line: &Line, score: Score, end: usize, found: &mut Vec
     // peón de diferencia que el motor no valora suele recuperarse después.
     let even = matches!(score, Score::Cp(cp) if cp.abs() < 100);
     if net == 0 && captured == 0 {
-        equal_trade(index, line, score, end, by_white, by_black, found);
+        // Un cambio que un error permite le viene bien al rival, aunque quien
+        // mueve siga mejor.
+        let allowed = index == 0 && !matches!(grade, Grade::Best | Grade::Good);
+        let worse = matches!(score, Score::Cp(n) | Score::Mate(n) if n < 0);
+        let mover = line.positions[0].turn();
+        let favors = if allowed || worse { !mover } else { mover };
+        equal_trade(index, line, favors, end, by_white, by_black, found);
         return;
     }
-    if has_pending_capture(line, end) {
+    if has_pending_capture(line, end) || is_recovered(line, end, net) {
         return;
     }
     if net.signum() != captured.signum() || net == 0 || (even && net.abs() <= value(Role::Pawn)) {
@@ -113,12 +126,21 @@ pub fn find(index: usize, line: &Line, score: Score, end: usize, found: &mut Vec
     found.push(Found::new(kind, favors, weight, index, end));
 }
 
+/// Más adelante en la variante, con el tablero en calma, esa diferencia ya no está.
+fn is_recovered(line: &Line, end: usize, net: i32) -> bool {
+    let start = balance(line.board(0), Color::White);
+    (end + 1..=line.moves.len()).any(|ply| {
+        let now = balance(line.board(ply), Color::White) - start;
+        now.signum() != net.signum() && (is_calm(line, ply) || is_pause(line, ply))
+    })
+}
+
 /// Cambio igualado que empieza la propia jugada o la respuesta. No decide nada,
 /// pero en una jugada tranquila suele ser lo que ocurre.
 fn equal_trade(
     index: usize,
     line: &Line,
-    score: Score,
+    favors: Color,
     end: usize,
     by_white: Vec<Role>,
     by_black: Vec<Role>,
@@ -129,14 +151,10 @@ fn equal_trade(
     if !starts_now || !one_each || by_white[0] == Role::Pawn {
         return;
     }
-    let mover = line.positions[0].turn();
-    let worse =
-        matches!(score, Score::Cp(cp) if cp < 0) || matches!(score, Score::Mate(n) if n < 0);
     let kind = FactKind::MaterialChange {
         captured_by_white: by_white.into_iter().map(Into::into).collect(),
         captured_by_black: by_black.into_iter().map(Into::into).collect(),
     };
-    let favors = if worse { !mover } else { mover };
     found.push(Found::new(kind, favors.into(), 0.24, index, end));
 }
 

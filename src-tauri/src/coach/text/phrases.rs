@@ -385,6 +385,63 @@ impl Phrases<'_> {
                     format!("{} gains space and controls {squares}", one(pawn))
                 }
             }
+            FactKind::Blockade { blocker, pawn } => {
+                if es {
+                    format!(
+                        "{} bloquea {} y ningún peón puede echarlo",
+                        one(blocker),
+                        to(&one(pawn))
+                    )
+                } else {
+                    format!(
+                        "{} blocks {} and no pawn can chase it away",
+                        one(blocker),
+                        one(pawn)
+                    )
+                }
+            }
+            FactKind::Maneuver {
+                piece,
+                to: square,
+                targets,
+            } => {
+                let square = square.as_str();
+                if es {
+                    format!(
+                        "{} llega a {square} y presiona {}",
+                        one(piece),
+                        to_many(targets)
+                    )
+                } else {
+                    format!(
+                        "{} reaches {square} and puts pressure on {}",
+                        one(piece),
+                        many(targets)
+                    )
+                }
+            }
+            FactKind::Restriction { piece, square } => {
+                let square = square.as_str();
+                let safely = match (es, piece.role) {
+                    (_, Role::King) => "",
+                    (true, _) => " sin perder material",
+                    (false, _) => " without losing material",
+                };
+                if es {
+                    format!("{} ya no puede ir a {square}{safely}", one(piece))
+                } else {
+                    format!("{} can no longer go to {square}{safely}", one(piece))
+                }
+            }
+            FactKind::MinorityAttack { own, rivals } => {
+                let (own, rivals) = (own.len(), rivals.len());
+                match (es, mine) {
+                    (true, true) => format!("lanzas un ataque de minoría: {own} peones contra {rivals} en ese flanco"),
+                    (true, false) => format!("el rival lanza un ataque de minoría: {own} peones contra {rivals} en ese flanco"),
+                    (false, true) => format!("you launch a minority attack: {own} pawns against {rivals} on that wing"),
+                    (false, false) => format!("your opponent launches a minority attack: {own} pawns against {rivals} on that wing"),
+                }
+            }
             FactKind::BishopPair { side } => match (es, *side == self.mover) {
                 (true, true) => "conservas la pareja de alfiles y el rival no".into(),
                 (true, false) => "el rival conserva la pareja de alfiles y tú no".into(),

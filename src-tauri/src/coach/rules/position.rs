@@ -3,7 +3,10 @@
 
 use shakmaty::{attacks, Bitboard, Board, Color, File, Position, Rank, Role, Square};
 
-use super::{pawns::weak_pawns, Found};
+use super::{
+    pawns::{blockaded, weak_pawns},
+    Found,
+};
 use crate::{
     board::exchange,
     line::{landing, Line},
@@ -44,6 +47,7 @@ pub fn find(index: usize, line: &Line, grade: Grade, found: &mut Vec<Found>) {
             };
             found.push(Found::new(kind, side.into(), 0.38, index, ply));
         }
+        blockade(index, line, moved, found);
         weak_targets(index, line, moved, found);
         new_influence(index, line, moved, found);
         king_attack(index, line, found);
@@ -75,8 +79,37 @@ pub fn find(index: usize, line: &Line, grade: Grade, found: &mut Vec<Found>) {
     if line.moves[0].is_castle() || line.moves[0].role() == Role::Pawn || line.moves[0].is_capture()
     {
         for color in Color::ALL {
-            king_shelter(index, before, after, color, found);
+            king_shelter(index, before, after, 1, color, found);
         }
+    }
+    let Some(reply) = line.moves.get(1) else {
+        return;
+    };
+    if reply.role() == Role::Pawn {
+        // Recapturar con un peón del enroque también lo abre.
+        if line.moves[0].is_capture() && reply.is_capture() && reply.to() == moved {
+            king_shelter(index, before, line.board(2), 2, !side, found);
+        }
+        // Permitir que el rival gane espacio es un motivo del error.
+        if index == 0 && costly {
+            space(index, line, 2, found);
+        }
+    }
+}
+
+/// La pieza se planta delante de un peón débil o pasado.
+fn blockade(index: usize, line: &Line, moved: Square, found: &mut Vec<Found>) {
+    let after = line.board(1);
+    let side = line.positions[0].turn();
+    let safe = exchange(after, moved, !side).is_none_or(|gain| gain <= 0);
+    let minor = matches!(line.moves[0].role(), Role::Knight | Role::Bishop);
+    if !minor || !safe || can_be_chased(after, moved, side) {
+        return;
+    }
+    let pawn = blockaded(after, !side, moved).and_then(|pawn| piece_at(after, pawn));
+    if let (Some(blocker), Some(pawn)) = (piece_at(after, moved), pawn) {
+        let kind = FactKind::Blockade { blocker, pawn };
+        found.push(Found::new(kind, side.into(), 0.37, index, 1));
     }
 }
 
@@ -121,7 +154,7 @@ fn new_influence(index: usize, line: &Line, moved: Square, found: &mut Vec<Found
         }
     }
     if after.role_at(moved) == Some(Role::Pawn) {
-        space(index, line, moved, piece, found);
+        space(index, line, 1, found);
         return;
     }
     // La dama y las torres atacan peones defendidos sin que signifique nada.
@@ -174,13 +207,17 @@ fn is_weak(board: &Board, square: Square, owner: Color) -> bool {
     matches!(depth(square), 2 | 3) && behind(0) && !behind(1)
 }
 
-fn space(index: usize, line: &Line, moved: Square, pawn: PieceAt, found: &mut Vec<Found>) {
-    let after = line.board(1);
-    let side = line.positions[0].turn();
+/// El peón que mueve en la jugada `ply` queda a salvo en campo rival.
+fn space(index: usize, line: &Line, ply: usize, found: &mut Vec<Found>) {
+    let (mv, after) = (line.moves[ply - 1], line.board(ply));
+    let (moved, side) = (mv.to(), line.positions[ply - 1].turn());
+    let Some(pawn) = piece_at(after, moved) else {
+        return;
+    };
     let first = side.fold_wb(Rank::First, Rank::Eighth);
     let safe = exchange(after, moved, !side).is_none_or(|gain| gain <= 0);
     let advanced = matches!(moved.rank().distance(first), 4 | 5);
-    if line.moves[0].is_capture() || !advanced || !safe {
+    if mv.is_capture() || !advanced || !safe {
         return;
     }
     let squares = attacks::pawn_attacks(side, moved)
@@ -188,7 +225,7 @@ fn space(index: usize, line: &Line, moved: Square, pawn: PieceAt, found: &mut Ve
         .map(Into::into)
         .collect();
     let kind = FactKind::SpaceGain { pawn, squares };
-    found.push(Found::new(kind, side.into(), 0.3, index, 1));
+    found.push(Found::new(kind, side.into(), 0.3, index, ply));
 }
 
 /// La jugada, o la respuesta, suma una pieza al ataque contra el rey. Hacen
@@ -244,13 +281,18 @@ pub fn is_outpost(board: &Board, square: Square, side: Color) -> bool {
     let first = side.fold_wb(Rank::First, Rank::Eighth);
     let advanced = (4..=5).contains(&square.rank().distance(first));
     let own_pawns = board.pawns() & board.by_color(side);
-    let enemy_pawns = board.pawns() & board.by_color(!side);
     let defended = (attacks::pawn_attacks(!side, square) & own_pawns).any();
-    let can_be_chased = enemy_pawns.into_iter().any(|pawn| {
+    minor && advanced && defended && !can_be_chased(board, square, side)
+}
+
+/// Un peón rival puede llegar a atacar la casilla.
+fn can_be_chased(board: &Board, square: Square, side: Color) -> bool {
+    let first = side.fold_wb(Rank::First, Rank::Eighth);
+    let enemy_pawns = board.pawns() & board.by_color(!side);
+    enemy_pawns.into_iter().any(|pawn| {
         pawn.file().distance(square.file()) == 1
             && pawn.rank().distance(first) > square.rank().distance(first)
-    });
-    minor && advanced && defended && !can_be_chased
+    })
 }
 
 /// Casillas a las que puede ir la pieza sin que la capturen con ganancia.
@@ -334,7 +376,14 @@ fn undeveloped(board: &Board, side: Color) -> Vec<PieceAt> {
 }
 
 /// Peones que dejan de cubrir a un rey enrocado o en el flanco.
-fn king_shelter(index: usize, before: &Board, after: &Board, color: Color, found: &mut Vec<Found>) {
+fn king_shelter(
+    index: usize,
+    before: &Board,
+    after: &Board,
+    ply: usize,
+    color: Color,
+    found: &mut Vec<Found>,
+) {
     let (Some(old), Some(new)) = (missing_shield(before, color), missing_shield(after, color))
     else {
         return;
@@ -352,14 +401,14 @@ fn king_shelter(index: usize, before: &Board, after: &Board, color: Color, found
                 king: king.clone(),
                 file: square.file().char().to_string(),
             };
-            found.push(Found::new(kind, (!color).into(), 0.35, index, 1));
+            found.push(Found::new(kind, (!color).into(), 0.35, index, ply));
         }
     }
     let kind = FactKind::MissingKingShield {
         king,
         squares: squares.into_iter().map(Into::into).collect(),
     };
-    found.push(Found::new(kind, (!color).into(), 0.32, index, 1));
+    found.push(Found::new(kind, (!color).into(), 0.32, index, ply));
 }
 
 /// Casillas de segunda fila junto al rey sin peón ni ahí ni un paso delante.

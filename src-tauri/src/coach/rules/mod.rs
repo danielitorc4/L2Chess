@@ -52,7 +52,14 @@ pub fn find_facts(
     for (index, line) in lines.iter().enumerate().take(compared) {
         let end = material::settled_ply(line, engine[index].score, mover);
         tactics::find(index, line, engine[index].score, end, &mut found);
-        material::find(index, line, engine[index].score, end, &mut found);
+        material::find(
+            index,
+            line,
+            engine[index].score,
+            verdict.grade,
+            end,
+            &mut found,
+        );
         pawns::find(index, line, end, &mut found);
         if let Some(tables) = tables {
             endgame::find(index, line, verdict.grade, tables, &mut found);
@@ -62,6 +69,7 @@ pub fn find_facts(
     plan::find(lines, compared, &mut found);
     drop_after_mate(&mut found);
     drop_fork_victims(&mut found);
+    drop_plain_trade(&mut found);
     let mut found = keep_differences(found, verdict.grade);
     if !matches!(verdict.grade, Grade::Best | Grade::Good) {
         found.retain(|fact| !develops(fact));
@@ -111,6 +119,19 @@ fn drop_fork_victims(found: &mut Vec<Found>) {
         FactKind::HangingPiece { piece, .. } => {
             !victims.contains(&(f.evidence.line, piece.clone()))
         }
+        _ => true,
+    });
+}
+
+/// Decir que se cambia un alfil malo ya cuenta el cambio.
+fn drop_plain_trade(found: &mut Vec<Found>) {
+    let told: Vec<Evidence> = found
+        .iter()
+        .filter(|f| matches!(f.kind, FactKind::BadBishopTraded { .. }))
+        .map(|f| f.evidence)
+        .collect();
+    found.retain(|f| match f.kind {
+        FactKind::MaterialChange { .. } => !told.contains(&f.evidence),
         _ => true,
     });
 }

@@ -228,7 +228,7 @@ fn verifier_rejects_another_meaning() {
 
 #[test]
 fn the_price_of_the_best_move_is_not_its_reason() {
-    let case = Case::new(
+    let mut case = Case::new(
         "rn2k2r/pbqpbp1p/1p3npB/2pp4/2P4N/2N3P1/PP2PPBP/R2Q1RK1 b kq - 1 10",
         &[
             (
@@ -238,6 +238,9 @@ fn the_price_of_the_best_move_is_not_its_reason() {
             ("a7a6 c4d5 d7d6 e2e4 b8d7 f1e1", Score::Cp(-229)),
         ],
     );
+    // Quitar b5 al caballo sí es una razón, y se contaría en lugar del precio.
+    case.facts
+        .retain(|fact| !matches!(fact.kind, FactKind::Restriction { .. }));
     let chosen = template::choose(&case.facts, Level::Advanced);
     let sentences = template::write(
         &chosen,
@@ -398,6 +401,57 @@ fn a_mistake_is_not_blamed_for_developing() {
     let case = Case::new(fen, &[("f1d3", Score::Cp(-300)), ("f3e5", Score::Cp(0))]);
     let fact = case.find(|kind| matches!(kind, FactKind::Undeveloped { .. }));
     assert!(fact.is_none(), "{fact:?}");
+}
+
+#[test]
+fn plans_of_quiet_moves() {
+    // De las posiciones positional-05, 08, 06, 13 y 02.
+    let has = |fen, moves, matches: fn(&FactKind) -> bool| {
+        let case = Case::new(fen, &[(moves, Score::Cp(0))]);
+        assert!(case.find(matches).is_some(), "{fen}: {:?}", case.facts);
+    };
+    has(
+        "8/2n1k2p/4p1p1/6P1/3PN1P1/3K1P2/8/8 b - - 18 54",
+        "c7d5",
+        |kind| matches!(kind, FactKind::Blockade { pawn, .. } if pawn.square.as_str() == "d4"),
+    );
+    has(
+        "1r2kb1r/p3nppp/1q2p3/n2pP3/b2P4/Pp1B1N2/1B2QPPP/1NR1K2R b Kk - 3 16",
+        "a4b5 b1d2 e7c6 h2h4 f8e7 h4h5 b5d3 e2d3",
+        |kind| matches!(kind, FactKind::BadBishopTraded { given, .. } if given.square.as_str() == "a4"),
+    );
+    has(
+        "rnb1k2r/1p2qpbp/p2p1np1/2pP4/P4B2/2N2N1P/1P2PPP1/R2QKB1R w KQkq - 1 10",
+        "f3d2 b8d7 d2c4 d7e5 f4e5 d6e5",
+        |kind| matches!(kind, FactKind::Maneuver { to, .. } if to.as_str() == "c4"),
+    );
+    has(
+        "2r2rk1/pp2qpp1/2p4p/3p1n2/1P1P4/P3PN2/1Q3PPP/2R2RK1 w - - 0 19",
+        "b4b5",
+        |kind| matches!(kind, FactKind::MinorityAttack { own, rivals } if own.len() < rivals.len()),
+    );
+    has(
+        "r1b2rk1/1pq2ppp/p2ppn2/2b5/3BP3/2N3P1/PPP2PBP/R2QR1K1 w - - 1 12",
+        "d4f6 g7f6",
+        |kind| matches!(kind, FactKind::MissingKingShield { king, .. } if king.side == Side::Black),
+    );
+}
+
+#[test]
+fn a_pawn_move_can_take_a_square_away() {
+    // Posición positional-19: sin ...a6, el rey blanco entra por b5.
+    let fen = "8/p2k3p/1p1b2p1/3PBp2/P1K2P2/5P2/7P/8 b - - 4 39";
+    let matches = |kind: &FactKind| matches!(kind, FactKind::Restriction { .. });
+    let entry = ("d6e5 f4e5 g6g5 c4b5", Score::Cp(0));
+    let case = Case::new(fen, &[("a7a6", Score::Cp(100)), entry]);
+    let fact = case.find(matches).expect("b5 is taken away");
+    assert!(matches!(&fact.kind, FactKind::Restriction { square, .. } if square.as_str() == "b5"));
+    // Si el motor no lleva allí al rey, no se sabe si importaba.
+    let case = Case::new(
+        fen,
+        &[("a7a6", Score::Cp(100)), ("d6e5 f4e5", Score::Cp(0))],
+    );
+    assert!(case.find(matches).is_none());
 }
 
 #[test]

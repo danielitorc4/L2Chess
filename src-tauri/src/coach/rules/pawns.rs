@@ -34,6 +34,48 @@ pub fn find(index: usize, line: &Line, end: usize, found: &mut Vec<Found>) {
         }
     }
     pushed_passer(index, line, found);
+    minority_attack(index, line, found);
+}
+
+/// La propia jugada es una ruptura en un flanco donde el rival tiene más peones
+/// y no está su rey: busca dejarle uno débil.
+fn minority_attack(index: usize, line: &Line, found: &mut Vec<Found>) {
+    let (mv, board) = (line.moves[0], line.board(1));
+    let side = line.positions[0].turn();
+    let wings = [[File::A, File::B, File::C], [File::F, File::G, File::H]];
+    let Some(wing) = wings.iter().find(|wing| wing.contains(&mv.to().file())) else {
+        return;
+    };
+    let on_wing = |color| -> Vec<PieceAt> {
+        pawns(board, color)
+            .into_iter()
+            .filter(|pawn| wing.contains(&pawn.file()))
+            .map(|pawn| PieceAt::new(Color::pawn(color), pawn))
+            .collect()
+    };
+    let (own, rivals) = (on_wing(side), on_wing(!side));
+    let hits = (attacks::pawn_attacks(side, mv.to()) & pawns(board, !side))
+        .into_iter()
+        .any(|target| wing.contains(&target.file()));
+    let rival_king = board
+        .king_of(!side)
+        .is_some_and(|king| wing.contains(&king.file()));
+    if mv.role() != Role::Pawn || mv.is_capture() || !hits || rival_king {
+        return;
+    }
+    if own.len() >= 2 && own.len() < rivals.len() {
+        let kind = FactKind::MinorityAttack { own, rivals };
+        found.push(Found::new(kind, side.into(), 0.34, index, 1));
+    }
+}
+
+/// Peón de `color` aislado, retrasado o pasado que tiene `square` justo delante.
+pub fn blockaded(board: &Board, color: Color, square: Square) -> Option<Square> {
+    let pawn = square.offset(color.fold_wb(-8, 8))?;
+    features(board)
+        .into_iter()
+        .any(|f| f.color == color && f.shape != Shape::Doubled && f.square == pawn)
+        .then_some(pawn)
 }
 
 /// La variante avanza un peón que ataca a otro rival.
@@ -109,6 +151,8 @@ impl Feature {
     fn value(self) -> (Color, f32) {
         match self.shape {
             Shape::Passed => (self.color, passer_weight(self.square, self.color)),
+            // Dice más que sus peones aislados, que suelen venir a la vez.
+            Shape::Doubled => (!self.color, 0.27),
             _ => (!self.color, 0.25),
         }
     }
