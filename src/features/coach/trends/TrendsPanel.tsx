@@ -3,11 +3,15 @@ import type { TFunction } from "i18next";
 import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "../coach.tokens.css";
+import type { Exercise } from "../contract";
 import { gameWeight, type Pace } from "../games/pace";
+import { type Pattern, StyleNotes } from "./StyleNotes";
 import {
   averageWeight,
+  type Belongs,
   byTime,
   type ClockLeft,
+  equally,
   equivalentGames,
   type Group,
   MIN_GAMES,
@@ -21,8 +25,8 @@ import {
 import classes from "./TrendsPanel.module.css";
 import { useTrendGames } from "./useTrendGames";
 
-/** En qué falla más el usuario, con las partidas ya analizadas. */
-export function TrendsPanel() {
+/** Cómo juega el usuario y en qué falla más, con las partidas ya analizadas. */
+export function TrendsPanel({ onPractise }: { onPractise?: (exercises: Exercise[]) => void }) {
   const { t } = useTranslation();
   const { games, error } = useTrendGames();
   return (
@@ -40,23 +44,28 @@ export function TrendsPanel() {
           {t("Coach.Trends.Empty.Hint")}
         </p>
       ) : (
-        <TrendsView games={games} />
+        <TrendsView games={games} onPractise={onPractise} />
       )}
     </section>
   );
 }
 
-function TrendsView({ games }: { games: TrendGame[] }) {
+function TrendsView({
+  games,
+  onPractise,
+}: {
+  games: TrendGame[];
+  onPractise?: (exercises: Exercise[]) => void;
+}) {
   const { t, i18n } = useTranslation();
   const paces = useMemo(() => groupByPace(games), [games]);
   const [scope, setScope] = useState<Pace | "all">("all");
-  const shown = useMemo(
-    () =>
-      scope === "all"
-        ? findTrends(games, byTime)
-        : findTrends(games.filter(({ pace }) => pace === scope)),
+  const weigh = scope === "all" ? byTime : equally;
+  const scoped = useMemo(
+    () => (scope === "all" ? games : games.filter(({ pace }) => pace === scope)),
     [games, scope],
   );
+  const shown = useMemo(() => findTrends(scoped, weigh), [scoped, weigh]);
 
   const number = new Intl.NumberFormat(i18n.language, {
     minimumFractionDigits: 1,
@@ -80,19 +89,46 @@ function TrendsView({ games }: { games: TrendGame[] }) {
     />
   );
   // Cada barra roja tiene aquí su frase: el color no es lo único que lo dice.
-  const findings = [
-    ...shown.phases.map((phase) => ({ ...phase, where: t(`Coach.Phase.${phase.key}`) })),
-    ...shown.clocks.map((clock) => ({ ...clock, where: clockName(clock.key, t) })),
-    ...shown.openings.map((opening) => ({ ...opening, where: openingName(opening.key) })),
-  ].flatMap(({ where, rate, worseThan }) =>
+  const finding = (
+    { rate, worseThan }: Group<unknown>,
+    where: string,
+    belongs: Belongs,
+    puzzles?: string,
+  ): Pattern[] =>
     rate === null || worseThan === null
       ? []
-      : t("Coach.Trends.Finding", {
-          where,
-          rate: number.format(rate),
-          rest: number.format(worseThan),
-        }),
-  );
+      : [
+          {
+            text: t("Coach.Trends.Finding", {
+              where,
+              rate: number.format(rate),
+              rest: number.format(worseThan),
+            }),
+            belongs,
+            puzzles: puzzles === undefined ? undefined : { theme: puzzles, name: where },
+          },
+        ];
+  const findings = [
+    ...shown.phases.flatMap((group) =>
+      finding(
+        group,
+        t(`Coach.Phase.${group.key}`),
+        (move) => move.phase === group.key,
+        // Las fases se llaman igual en los temas de Lichess.
+        group.key,
+      ),
+    ),
+    ...shown.clocks.flatMap((group) =>
+      finding(group, clockName(group.key, t), (move) => move.clock === group.key),
+    ),
+    ...shown.openings.flatMap((group) =>
+      finding(
+        group,
+        openingName(group.key),
+        (_, game) => game.opening === group.key.name && game.side === group.key.side,
+      ),
+    ),
+  ];
 
   return (
     <>
@@ -135,7 +171,6 @@ function TrendsView({ games }: { games: TrendGame[] }) {
               one: weightOf("60"),
               three: weightOf("180"),
               five: weightOf("300"),
-              thirty: weightOf("1800"),
               days: weightOf("1/172800"),
             })}
           </p>
@@ -157,15 +192,13 @@ function TrendsView({ games }: { games: TrendGame[] }) {
         </p>
       ) : (
         <>
-          <div className={classes.findings}>
-            <h3>{t("Coach.Trends.Findings")}</h3>
-            {findings.length === 0 && <p>{t("Coach.Trends.NoFindings")}</p>}
-            <ul>
-              {findings.map((text) => (
-                <li key={text}>{text}</li>
-              ))}
-            </ul>
-          </div>
+          <StyleNotes
+            games={scoped}
+            weigh={weigh}
+            trends={shown}
+            findings={findings}
+            onPractise={onPractise}
+          />
           <div className={classes.groups}>
             <Section title={t("Coach.Trends.Phase")}>
               {shown.phases.map((phase) => (

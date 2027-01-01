@@ -9,6 +9,7 @@
 }
 .panel h2,
 .panel h3,
+.panel h4,
 .panel p,
 .panel ul {
   margin: 0;
@@ -109,16 +110,28 @@
 .track > .strong {
   background: var(--l2-mark-blunder);
 }
-.findings {
+.notes {
   display: grid;
-  gap: 8px;
+  gap: 16px;
   padding: 12px 16px;
   border-left: 3px solid var(--l2-accent-fill);
   background: var(--l2-sunken);
 }
-.findings ul {
+.panel h4 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--l2-text-2);
+}
+.notes ul {
   display: grid;
-  gap: 4px;
+  gap: 8px;
+  margin-top: 4px;
+}
+.practice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 4px;
 }
 .panel .warning {
   color: var(--l2-text);

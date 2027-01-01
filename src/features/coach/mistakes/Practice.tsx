@@ -7,16 +7,21 @@ import type { ImportedGame } from "../games";
 import { ExerciseView, type Result } from "./ExerciseView";
 import { localDay, nextReview } from "./schedule";
 
-/** Una tanda de ejercicios. Los que se saltan siguen pendientes para hoy. */
+/**
+ * Una tanda de ejercicios. Los que se saltan siguen pendientes para hoy. Con
+ * `scheduled` a falso es práctica libre: no se apunta ni mueve los repasos.
+ */
 export function Practice({
   exercises,
   engine,
   games,
+  scheduled = true,
   onExit,
 }: {
   exercises: Exercise[];
   engine: string;
   games: ImportedGame[];
+  scheduled?: boolean;
   onExit: () => void;
 }) {
   const { t } = useTranslation();
@@ -26,6 +31,10 @@ export function Practice({
   const { key } = exercise;
 
   const save = async (correct: boolean) => {
+    if (!scheduled) {
+      setResults((current) => ({ ...current, [key]: { correct, due: null } }));
+      return;
+    }
     const today = localDay(new Date());
     const { card, due } = nextReview(exercise.card, correct, today);
     setResults((current) => ({ ...current, [key]: { correct, due } }));
