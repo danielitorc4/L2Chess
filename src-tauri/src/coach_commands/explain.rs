@@ -1,7 +1,9 @@
 use std::path::PathBuf;
 
-use coach::{Coach, CoachError, EngineConfig, ExplainRequest, Store, StoredExplanation};
+use coach::{Coach, CoachError, EngineConfig, ExplainRequest, StoredExplanation};
 use tauri::State;
+
+use super::CoachStore;
 
 /// Explica una jugada. Si ya se explicó, devuelve lo guardado.
 #[tauri::command]
@@ -9,8 +11,9 @@ use tauri::State;
 pub async fn explain_move(
     engine: PathBuf,
     request: ExplainRequest,
-    store: State<'_, Store>,
+    store: State<'_, CoachStore>,
 ) -> Result<StoredExplanation, CoachError> {
+    let store = store.get()?;
     if let Some(stored) = store.find_explanation(&request)? {
         return Ok(stored);
     }
@@ -29,7 +32,7 @@ pub async fn explain_move(
 pub async fn flag_explanation(
     id: u32,
     doubtful: bool,
-    store: State<'_, Store>,
+    store: State<'_, CoachStore>,
 ) -> Result<(), CoachError> {
-    store.flag_explanation(id, doubtful)
+    store.get()?.flag_explanation(id, doubtful)
 }

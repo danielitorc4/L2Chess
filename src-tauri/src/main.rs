@@ -294,7 +294,7 @@ fn main() {
             // set_shadow(&app.get_webview_window("main").unwrap(), true).unwrap();
 
             specta_builder.mount_events(app);
-            coach_commands::open_store(app)?;
+            coach_commands::open_store(app);
 
             #[cfg(target_os = "linux")]
             {

@@ -57,11 +57,16 @@ export function useBackgroundReviews() {
 }
 
 /** Las 200 últimas partidas de cada origen, de la más reciente a la más antigua. */
-export function useImportedGames(): { games: ImportedGame[]; isLoading: boolean } {
+export function useImportedGames(): {
+    games: ImportedGame[];
+    isLoading: boolean;
+    /** No se han podido leer los análisis guardados. */
+    reviewsError: Error | undefined;
+} {
     const sessions = useAtomValue(sessionsAtom);
     const { waiting, reviewing, failed } = useAtomValue(queueAtom);
     const { data: stored, isLoading } = useSWR([GAMES_KEY, sessions], () => storedGames(sessions));
-    const { data: reviews } = useSWR(REVIEWS_KEY, loadReviews);
+    const { data: reviews, error: reviewsError } = useSWR(REVIEWS_KEY, loadReviews);
 
     const games = useMemo(() => {
         const summaries = new Map(reviews?.map((summary) => [summary.key, summary]));
@@ -78,7 +83,7 @@ export function useImportedGames(): { games: ImportedGame[]; isLoading: boolean 
         return (stored ?? []).map((game) => ({ ...game, review: state(game.key) }));
     }, [stored, reviews, waiting, reviewing, failed]);
 
-    return { games, isLoading };
+    return { games, isLoading, reviewsError };
 }
 
 export function useImportStatus() {

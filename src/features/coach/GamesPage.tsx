@@ -42,7 +42,7 @@ import { ReviewLimit } from "./ReviewLimit";
 export function GamesPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { games, isLoading } = useImportedGames();
+  const { games, isLoading, reviewsError } = useImportedGames();
   const { importing, error, paused, engineMissing, waiting } = useImportStatus();
   const hasAccounts = useAtomValue(sessionsAtom).length > 0;
   const setTabs = useSetAtom(tabsAtom);
@@ -124,6 +124,11 @@ export function GamesPage() {
       {engineMissing && (
         <Alert color="yellow">
           {t("Coach.Games.NoEngine")} <Link to="/engines">{t("Coach.NoEngine.Install")}</Link>
+        </Alert>
+      )}
+      {reviewsError && (
+        <Alert color="red" title={t("Coach.Games.ReviewsUnavailable")}>
+          {t("Coach.Games.ReviewsUnavailable.Text")} <small>{reviewsError.message}</small>
         </Alert>
       )}
       {error && (

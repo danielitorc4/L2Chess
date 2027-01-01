@@ -250,3 +250,23 @@ fn reopening_keeps_data_and_newer_databases_are_rejected() {
     ));
     std::fs::remove_file(&path).unwrap();
 }
+
+#[test]
+fn a_database_that_cannot_be_opened_is_left_untouched() {
+    let path = std::env::temp_dir().join(format!("coach-untouched-{}.db", std::process::id()));
+    let _ = std::fs::remove_file(&path);
+    let store = Store::open(&path).unwrap();
+    store.save_review(&review("a")).unwrap();
+    store
+        .connection()
+        .pragma_update(None, "user_version", 99)
+        .unwrap();
+    drop(store);
+    let newer = std::fs::read(&path).unwrap();
+    for content in [newer, b"this is not a database".repeat(100)] {
+        std::fs::write(&path, &content).unwrap();
+        assert!(Store::open(&path).is_err());
+        assert!(std::fs::read(&path).unwrap() == content);
+    }
+    std::fs::remove_file(&path).unwrap();
+}
