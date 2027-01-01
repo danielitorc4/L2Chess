@@ -267,7 +267,8 @@ impl Store {
         Ok(rows.collect::<Result<_, _>>()?)
     }
 
-    /// Busca la jugada entre los momentos ya analizados a fondo.
+    /// Busca la jugada entre los fallos ya analizados a fondo, que son los que
+    /// tienen hechos.
     pub fn find_analysis(
         &self,
         request: &ExplainRequest,
@@ -277,7 +278,7 @@ impl Store {
         let mut statement = connection.prepare(
             "SELECT grade, win_chance_best, win_chance_played, lines, facts
              FROM mistake JOIN game_review ON key = game_key
-             WHERE fen = ?1 AND move = ?2 AND moment AND rules_version = ?3
+             WHERE fen = ?1 AND move = ?2 AND facts <> '[]' AND rules_version = ?3
              ORDER BY reviewed_at DESC LIMIT 1",
         )?;
         let mut rows = statement.query(params![fen, uci, RULES_VERSION])?;

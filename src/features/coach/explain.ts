@@ -1,0 +1,87 @@
+import { useAtomValue } from "jotai";
+import { atomWithStorage } from "jotai/utils";
+import { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
+import useSWRImmutable from "swr/immutable";
+import { commands } from "@/bindings";
+import { enginesAtom } from "@/state/atoms";
+import type { TreeStoreState } from "@/state/store/tree";
+import type { Engine, LocalEngine } from "@/utils/engines";
+import { unwrap } from "@/utils/unwrap";
+import type { Language, Level } from "./contract";
+
+/** Etiqueta PGN de las partidas contra el motor en las que se ha pedido ayuda. */
+const ASSISTED_TAG = "Assisted";
+
+export const coachLevelAtom = atomWithStorage<Level>("coach-level", "intermediate");
+
+/** El Stockfish instalado más reciente. Las reglas están ajustadas a sus valoraciones. */
+export function findStockfish(engines: Engine[]): LocalEngine | undefined {
+    return engines
+        .filter((e): e is LocalEngine => e.type === "local" && /stockfish/i.test(e.name))
+        .sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }))[0];
+}
+
+/** Fuera del castellano se explica en inglés: son los dos idiomas de `coach`. */
+export function coachLanguage(appLanguage: string): Language {
+    return appLanguage.startsWith("es") ? "es" : "en";
+}
+
+/** La marca va en la propia partida para que se conserve al guardarla. */
+export function markAssisted({ headers, setHeaders }: TreeStoreState) {
+    if (isAssisted(headers)) return;
+    setHeaders({ ...headers, other: { ...headers.other, [ASSISTED_TAG]: "1" } });
+}
+
+export function isAssisted(headers: TreeStoreState["headers"]): boolean {
+    return headers.other?.[ASSISTED_TAG] === "1";
+}
+
+/**
+ * Explicación de `move` (UCI) jugada en `fen`. No pide nada hasta llamar a
+ * `explain`, y al cambiar de jugada deja de mostrar la anterior.
+ */
+export function useExplain(fen: string, move: string | null) {
+    const { i18n } = useTranslation();
+    const level = useAtomValue(coachLevelAtom);
+    const language = coachLanguage(i18n.language);
+    const engine = findStockfish(useAtomValue(enginesAtom) ?? [])?.path;
+
+    const key = [fen, move, level, language, engine].join("|");
+    const [asked, setAsked] = useState<string | null>(null);
+    const ready = move !== null && engine !== undefined;
+    const { data, error, isValidating, mutate } = useSWRImmutable(
+        ready && asked === key ? ["explain", key] : null,
+        async () => {
+            const result = await commands.explainMove(engine!, {
+                fen,
+                move: move!,
+                level,
+                language,
+            });
+            if (result.status === "error") throw new Error(result.error);
+            return result.data;
+        },
+        { shouldRetryOnError: false },
+    );
+
+    const setDoubtful = async (doubtful: boolean) => {
+        if (!data) return;
+        unwrap(await commands.flagExplanation(data.id, doubtful));
+        await mutate({ ...data, doubtful }, { revalidate: false });
+    };
+
+    return {
+        explain: useCallback(() => {
+            setAsked(key);
+            // Volver a pulsar tras un fallo lo intenta otra vez.
+            if (error) void mutate();
+        }, [key, error, mutate]),
+        /** `StoredExplanation`: trae también `reasonFound` y `doubtful`. */
+        result: data,
+        setDoubtful,
+        error: error as Error | undefined,
+        isLoading: isValidating,
+        hasEngine: engine !== undefined,
+    };
+}

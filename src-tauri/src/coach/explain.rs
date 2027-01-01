@@ -7,7 +7,7 @@ use std::{
 
 use shakmaty::{Chess, Position};
 use shakmaty_syzygy::Tablebase;
-use tokio::time::timeout_at;
+use tokio::{task::JoinHandle, time::timeout_at};
 
 use crate::{
     engine::{analyze, Analysis, EngineConfig},
@@ -15,13 +15,16 @@ use crate::{
     model::{Loaded, Model, ModelConfig, ModelError},
     prompt,
     rules::find_facts,
+    store::StoredAnalysis,
     text::{phrases::Phrases, template, verify::check},
-    CoachError, ExplainRequest, Explanation, Fact, Sentence, Verdict, Writer,
+    CoachError, EngineLine, ExplainRequest, Explanation, Fact, Sentence, Verdict, Writer,
 };
 
 /// Espera máxima desde que se pulsa el botón. Al agotarse se entrega la
 /// plantilla, con margen para no pasar de los 30 s prometidos.
 const TIME_LIMIT: Duration = Duration::from_secs(28);
+
+type Preload = JoinHandle<Result<Loaded, ModelError>>;
 
 pub struct Coach {
     pub(crate) engine: EngineConfig,
@@ -89,21 +92,62 @@ impl Coach {
         let start = Instant::now();
         let (position, played) = request.parse()?;
         // La IA se carga mientras el motor piensa.
-        let preload = self.model.as_ref().map(|model| {
-            let model = model.clone();
-            tokio::spawn(async move { model.load().await })
-        });
+        let preload = self.preload();
 
         let analysis = analyze(&self.engine, &position, played).await?;
         let (verdict, lines, facts) = judge(&analysis, &position, self.tables.as_ref())?;
+        let analysis = StoredAnalysis {
+            verdict,
+            lines: analysis.lines,
+            facts,
+        };
+        self.write(request, analysis, &lines, preload, start).await
+    }
+
+    /// Explica a partir de un análisis ya hecho, sin volver a llamar al motor.
+    pub async fn explain_analysis(
+        &self,
+        request: &ExplainRequest,
+        analysis: StoredAnalysis,
+    ) -> Result<Explanation, CoachError> {
+        let start = Instant::now();
+        let (position, _) = request.parse()?;
+        let preload = self.preload();
+        let lines = replay_all(&position, &analysis.lines)?;
+        let (explanation, _) = self
+            .write(request, analysis, &lines, preload, start)
+            .await?;
+        Ok(explanation)
+    }
+
+    fn preload(&self) -> Option<Preload> {
+        self.model.as_ref().map(|model| {
+            let model = model.clone();
+            tokio::spawn(async move { model.load().await })
+        })
+    }
+
+    /// Redacta los hechos. `lines` son las del análisis, ya reproducidas.
+    async fn write(
+        &self,
+        request: &ExplainRequest,
+        analysis: StoredAnalysis,
+        lines: &[Line],
+        preload: Option<Preload>,
+        start: Instant,
+    ) -> Result<(Explanation, Trace), CoachError> {
+        let StoredAnalysis {
+            verdict,
+            lines: engine_lines,
+            facts,
+        } = analysis;
         let mut trace = Trace {
             verdict: start.elapsed(),
             ..Trace::default()
         };
-
         let phrases = Phrases {
-            lines: &lines,
-            mover: position.turn().into(),
+            lines,
+            mover: lines[0].positions[0].turn().into(),
             language: request.language,
             level: request.level,
         };
@@ -134,7 +178,7 @@ impl Coach {
         let explanation = Explanation {
             request: request.clone(),
             verdict,
-            lines: analysis.lines,
+            lines: engine_lines,
             facts,
             sentences,
             writer,
@@ -143,17 +187,20 @@ impl Coach {
     }
 }
 
+fn replay_all(position: &Chess, lines: &[EngineLine]) -> Result<Vec<Line>, CoachError> {
+    lines
+        .iter()
+        .map(|line| Line::replay(position, line))
+        .collect()
+}
+
 /// Veredicto y hechos de un análisis, con sus variantes ya reproducidas.
 pub fn judge(
     analysis: &Analysis,
     position: &Chess,
     tables: Option<&Tablebase<Chess>>,
 ) -> Result<(Verdict, Vec<Line>, Vec<Fact>), CoachError> {
-    let lines = analysis
-        .lines
-        .iter()
-        .map(|line| Line::replay(position, line))
-        .collect::<Result<Vec<_>, _>>()?;
+    let lines = replay_all(position, &analysis.lines)?;
     let played = analysis.lines[0].score;
     let verdict = if analysis.played_is_best {
         Verdict::new(played, played, true)
