@@ -24,6 +24,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 | `src-tauri/src/coach/`                             | **Propio.** Crate `coach`: contrato, reglas, motor, redactor y verificador |
 | `src-tauri/src/coach_commands/`                    | **Propio.** Comandos de Tauri que llaman a `coach`                         |
 | `src/features/coach/`                              | **Propio.** Interfaz de Explicar; `contract.ts` se genera desde Rust       |
+| `src/features/coach/games/`                        | **Propio.** Importar partidas y analizarlas en segundo plano               |
 | `src-tauri/src/main.rs`                            | Registro de comandos y eventos de Tauri, estado global                     |
 | `src-tauri/src/engine/`, `chess.rs`                | Procesos UCI, análisis en directo y de partidas                            |
 | `src-tauri/src/db/`                                | Bases de partidas (DuckDB) y búsqueda por posición                         |
@@ -99,6 +100,7 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src-tauri/Cargo.toml`, `Cargo.lock` | Workspace con el crate `coach`, y la app depende de él         |
 | `src-tauri/src/main.rs`              | Registro de los comandos de `coach` y apertura de `coach.db`   |
 | `src/bindings/generated.ts`          | Generado: incluye los comandos de `coach`                      |
+| `src/App.tsx`                        | Arranque de la importación y el análisis en segundo plano      |
 | `src/state/atoms.ts`                 | Telemetría apagada por defecto: sus datos irían a En Croissant |
 
 Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml` y `src-tauri/tauri.windows.conf.json`. Este último da a L2Chess nombre y carpeta de datos propios y apaga el actualizador, que instalaría En Croissant encima.

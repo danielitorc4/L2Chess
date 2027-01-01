@@ -60,7 +60,7 @@ impl Coach {
                 }
             });
         }
-        let mut moves = compare(&game.moves, &evaluations);
+        let mut moves = compare(&played.uci, &evaluations);
 
         let mut mistakes = Vec::new();
         for ply in 0..moves.len() {
@@ -83,7 +83,7 @@ impl Coach {
             mistakes.push(Mistake {
                 ply: ply as u16,
                 fen: Fen::from_position(position, EnPassantMode::Legal).to_string(),
-                uci: game.moves[ply].clone(),
+                uci: played.uci[ply].clone(),
                 phase: phase(game, ply),
                 clock: game.clocks.get(ply).copied().flatten(),
                 missed_opportunity: ply > 0
@@ -109,15 +109,17 @@ impl Coach {
 }
 
 /// La partida reproducida. `positions[n]` es la posición tras `n` jugadas.
-struct Played<'a> {
-    game: &'a GameToReview,
+struct Played {
     start: String,
     positions: Vec<Chess>,
     moves: Vec<Move>,
+    /// En UCI estándar: la app también escribe el enroque como `e1h1`, que el
+    /// motor no entiende.
+    uci: Vec<String>,
 }
 
-impl<'a> Played<'a> {
-    fn replay(game: &'a GameToReview) -> Result<Self, CoachError> {
+impl Played {
+    fn replay(game: &GameToReview) -> Result<Self, CoachError> {
         let invalid = |e: String| CoachError::InvalidPosition(e);
         let mut position: Chess = match &game.initial_fen {
             Some(fen) => fen
@@ -130,6 +132,7 @@ impl<'a> Played<'a> {
         let start = Fen::from_position(&position, EnPassantMode::Legal).to_string();
         let mut positions = vec![position.clone()];
         let mut moves = Vec::with_capacity(game.moves.len());
+        let mut normalized = Vec::with_capacity(game.moves.len());
         for uci in &game.moves {
             let mv = uci
                 .parse::<UciMove>()
@@ -139,12 +142,13 @@ impl<'a> Played<'a> {
             position.play_unchecked(mv);
             positions.push(position.clone());
             moves.push(mv);
+            normalized.push(mv.to_uci(CastlingMode::Standard).to_string());
         }
         Ok(Self {
-            game,
             start,
             positions,
             moves,
+            uci: normalized,
         })
     }
 
@@ -152,7 +156,7 @@ impl<'a> Played<'a> {
         if ply == 0 {
             return self.start.clone();
         }
-        format!("{} moves {}", self.start, self.game.moves[..ply].join(" "))
+        format!("{} moves {}", self.start, self.uci[..ply].join(" "))
     }
 
     /// Evaluación, para quien tendría que mover, si la partida acaba ahí por las
@@ -331,6 +335,13 @@ mod tests {
         assert_eq!(played.final_score(8), None);
         assert_eq!(played.final_score(9), None);
         assert!(played.uci_position(2).ends_with("0 1 moves g1f3 g8f6"));
+    }
+
+    #[test]
+    fn castling_is_sent_as_the_engine_expects() {
+        let game = game("e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 e1h1");
+        let played = Played::replay(&game).unwrap();
+        assert!(played.uci_position(7).ends_with(" e1g1"));
     }
 
     #[test]
