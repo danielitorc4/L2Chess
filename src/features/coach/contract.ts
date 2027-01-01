@@ -290,12 +290,12 @@ middlegamePly: number | null; endgamePly: number | null; opening: string | null;
 assisted: boolean }
 
 /**
- * Cuánto cuenta cada partida al elegir ejercicios, según su ritmo. Lo decide la
+ * Cuánto cuenta cada partida al elegir ejercicios, según su tiempo. Lo decide la
  * interfaz, que es la que lo conoce.
  */
 export type GameWeights = { 
 /**
- * Por clave de partida, de 0 a 1.
+ * Por clave de partida. Una de 10 minutos vale 1.
  */
 games: Partial<{ [key in string]: number }>; 
 /**

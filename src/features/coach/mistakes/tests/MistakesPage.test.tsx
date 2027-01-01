@@ -38,9 +38,11 @@ vi.mock("react-i18next", () => ({
 vi.mock("@tanstack/react-router", () => ({ Link: () => null, useNavigate: () => vi.fn() }));
 vi.mock("../../trends/TrendsPanel", () => ({ TrendsPanel: () => null }));
 vi.mock("../../games", () => ({
-  PACE_WEIGHT: { bullet: 0.1, unknown: 0.5 },
-  paceOf: () => "bullet",
-  useImportedGames: () => ({ games: [{ key: "game", game: {} }], isLoading: false }),
+  gameWeight: (control?: string) => (control ? 0.1 : 0.5),
+  useImportedGames: () => ({
+    games: [{ key: "game", game: { time_control: "60" } }],
+    isLoading: false,
+  }),
   useImportStatus: () => ({ waiting: 0 }),
 }));
 vi.mock("../../explain", async (original) => ({

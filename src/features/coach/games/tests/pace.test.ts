@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import type { NormalizedGame } from "@/bindings";
 import type { Source } from "../library";
-import { PACE_WEIGHT, paceOf } from "../pace";
+import { gameWeight, paceOf, reviewInterest } from "../pace";
 
 const pace = (source: Source, time_control: string | null) =>
     paceOf({ source, game: { time_control } as NormalizedGame });
@@ -16,12 +16,45 @@ test("each site classifies its own games, and games without a clock have their p
     expect(pace("pgn", null)).toBe("unknown");
 });
 
-test("games of 10 minutes or more count in full on both sites; faster ones, less", () => {
-    for (const source of ["chesscom", "lichess"] as const) {
-        const weight = (control: string) => PACE_WEIGHT[pace(source, control)];
-        expect(weight("600")).toBe(1);
-        expect(weight("1800+0")).toBe(1);
-        expect(weight("180+2")).toBeLessThan(1);
-        expect(weight("60")).toBeLessThan(weight("180+2"));
+test("the weight grows with the time of the game, ever more slowly", () => {
+    const controls = [
+        "30",
+        "60",
+        "120+1",
+        "180",
+        "180+2",
+        "300",
+        "600",
+        "600+5",
+        "1800",
+        "5400+30",
+    ];
+    const weights = [...controls, "1/86400", "1/172800", "-"].map(gameWeight);
+    expect(weights).toEqual(weights.toSorted((a, b) => a - b));
+    expect(new Set(weights).size).toBe(weights.length);
+    expect(gameWeight("600")).toBe(1);
+    expect(gameWeight("60")).toBeCloseTo(0.13);
+    expect(gameWeight("180")).toBeCloseTo(0.36);
+    expect(gameWeight("1800")).toBe(2);
+    expect(Math.max(...weights)).toBeLessThan(4);
+    // El incremento cuenta: 3+2 dura como 4 minutos y 20 segundos.
+    expect(gameWeight("180+2")).toBe(gameWeight("260"));
+    expect(gameWeight("40/7200:3600")).toBe(gameWeight("7200"));
+});
+
+test("an unknown time control has a middling weight", () => {
+    for (const control of [null, undefined, "", "?", "0", "*60", "0/60"]) {
+        expect(gameWeight(control), String(control)).toBe(0.5);
     }
+});
+
+test("a long game goes first for review, unless it is much older", () => {
+    const interest = (time_control: string, date: string | null) =>
+        reviewInterest({ time_control, date, time: "10:00:00" } as NormalizedGame);
+    const recent = interest("600", "2026.12.31");
+    expect(interest("1800", "2026.12.01")).toBeGreaterThan(recent);
+    expect(interest("1800", "2025.12.31")).toBeLessThan(recent);
+    expect(interest("60", "2026.12.31")).toBeLessThan(interest("600", "2026.06.01"));
+    expect(interest("600", "2026.12.30")).toBeLessThan(recent);
+    expect(interest("1800", null)).toBeLessThan(interest("60", "2020.01.01"));
 });

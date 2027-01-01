@@ -13,7 +13,7 @@ const NEW_PER_DAY: u32 = 10;
 /// Un ejercicio por posición, con el fallo más reciente. `weight` suma lo que
 /// pesan las partidas donde se falló: con poco tiempo, un error suelto dice más
 /// de la prisa que de lo que se sabe. Solo pasan los errores graves y los
-/// repetidos que pesen bastante: uno grave en blitz basta, en bullet no. Lo ya
+/// repetidos que pesen bastante: uno grave en tres minutos basta, en uno no. Lo ya
 /// practicado sigue aunque se repita el análisis.
 const EXERCISES: &str = "
     SELECT grade, win_chance_best, win_chance_played, lines, position, game_key, ply,
@@ -31,8 +31,8 @@ const EXERCISES: &str = "
       WINDOW same AS (PARTITION BY position)
     )
     LEFT JOIN study_item ON kind = ?1 AND study_item.key = position
-    WHERE recency = 1 AND (serious AND weight >= 0.5
-                           OR times > 1 AND weight >= 1
+    WHERE recency = 1 AND (serious AND weight >= 0.35
+                           OR times > 1 AND weight >= 0.7
                            OR due IS NOT NULL)
     ORDER BY due, weight DESC, reviewed_at DESC, game_key, ply";
 
@@ -235,25 +235,25 @@ mod tests {
     }
 
     #[test]
-    fn fast_games_weigh_less() {
+    fn short_games_weigh_less() {
         let store = store();
-        let games = [("bullet", 0.1), ("blitz", 0.5), ("slow", 1.0)];
+        let games = [("1 min", 0.129), ("3 min", 0.364), ("30 min", 2.0)];
         let weights = GameWeights {
             games: games.map(|(key, weight)| (key.to_owned(), weight)).into(),
-            other: 0.1,
+            other: 0.129,
         };
         let keys = || -> Vec<String> {
             let queue = store.study_queue(TODAY, &weights).unwrap();
             queue.exercises.into_iter().map(|e| e.game_key).collect()
         };
-        for (n, key) in ["bullet", "blitz", "slow"].into_iter().enumerate() {
+        for (n, key) in ["1 min", "3 min", "30 min"].into_iter().enumerate() {
             let mut review = other_position(n);
             review.key = key.into();
             store.save_review(&review).unwrap();
         }
-        assert_eq!(keys(), ["slow", "blitz"]);
-        // Repetido cinco veces en bullet, ya no es casualidad.
-        for n in 0..4 {
+        assert_eq!(keys(), ["30 min", "3 min"]);
+        // Repetido tres veces en un minuto, ya no es casualidad.
+        for n in 0..2 {
             let mut review = other_position(0);
             review.key = format!("other {n}");
             store.save_review(&review).unwrap();
