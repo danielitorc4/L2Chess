@@ -28,4 +28,4 @@ pub use engine::{EngineConfig, SearchLimit};
 pub use error::CoachError;
 pub use explain::{Coach, Trace};
 pub use model::{free_gpu_mib, Loaded, ModelConfig};
-pub use store::Store;
+pub use store::{Store, StoredAnalysis};
