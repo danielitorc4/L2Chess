@@ -1,0 +1,31 @@
+use std::path::PathBuf;
+
+use coach::{Coach, CoachError, EngineConfig, ExplainRequest, Store, StoredExplanation};
+use tauri::State;
+
+/// Explica una jugada. Si ya se explicó, devuelve lo guardado.
+#[tauri::command]
+#[specta::specta]
+pub async fn explain_move(
+    engine: PathBuf,
+    request: ExplainRequest,
+    store: State<'_, Store>,
+) -> Result<StoredExplanation, CoachError> {
+    if let Some(stored) = store.find_explanation(&request)? {
+        return Ok(stored);
+    }
+    let coach = Coach::new(EngineConfig::new(engine), None);
+    let explanation = coach.explain(&request).await?;
+    store.save_explanation(&explanation)
+}
+
+/// Pone o quita la marca de texto dudoso.
+#[tauri::command]
+#[specta::specta]
+pub async fn flag_explanation(
+    id: u32,
+    doubtful: bool,
+    store: State<'_, Store>,
+) -> Result<(), CoachError> {
+    store.flag_explanation(id, doubtful)
+}

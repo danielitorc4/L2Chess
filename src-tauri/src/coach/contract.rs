@@ -126,6 +126,8 @@ impl Grade {
 /// todas las líneas y con independencia de a quién le toque al final.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(tag = "type", content = "value", rename_all = "camelCase")]
+// En Croissant ya exporta otro `Score` a los mismos bindings.
+#[specta(rename = "CoachScore")]
 pub enum Score {
     /// Centésimas de peón.
     Cp(i32),
@@ -495,6 +497,113 @@ pub enum Writer {
     Model { name: String },
 }
 
+/// Explicación guardada en `coach.db`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct StoredExplanation {
+    pub id: u32,
+    pub explanation: Explanation,
+    /// Falso si las reglas no encontraron nada que contar. Verdadero no
+    /// garantiza que el texto dé el motivo principal.
+    pub reason_found: bool,
+    /// Daniel ha marcado el texto como dudoso.
+    pub doubtful: bool,
+}
+
+/// Partida terminada que se quiere analizar.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct GameToReview {
+    /// Identifica la partida aunque se vuelva a descargar. Los id de las bases
+    /// de En Croissant no sirven: empiezan de nuevo en cada base.
+    pub key: String,
+    /// Nulo si empieza en la posición inicial.
+    pub initial_fen: Option<String>,
+    /// Jugadas en UCI.
+    pub moves: Vec<String>,
+    /// Segundos que quedaban tras cada jugada. Vacío si la partida no los trae.
+    pub clocks: Vec<Option<f32>>,
+    /// Bando del usuario. Solo se buscan sus fallos.
+    pub player: Side,
+    /// Primera media jugada del medio juego y del final, si los hubo.
+    pub middlegame_ply: Option<u16>,
+    pub endgame_ply: Option<u16>,
+    pub opening: Option<String>,
+    /// Jugada contra el bot con ayuda de Explicar.
+    pub assisted: bool,
+}
+
+/// Análisis completo de una partida. `ply` empieza en 0 en todos los campos.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct GameReview {
+    pub key: String,
+    pub player: Side,
+    pub opening: Option<String>,
+    pub assisted: bool,
+    /// Nombre y versión del motor.
+    pub engine: String,
+    /// Todas las jugadas, de los dos bandos.
+    pub moves: Vec<ReviewedMove>,
+    /// Fallos del usuario, en el orden de la partida.
+    pub mistakes: Vec<Mistake>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct ReviewedMove {
+    pub ply: u16,
+    /// En UCI, como `best`.
+    #[serde(rename = "move")]
+    pub uci: String,
+    pub best: String,
+    pub verdict: Verdict,
+    /// Evaluación tras la jugada, desde el punto de vista de quien la hace.
+    pub score: Score,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct Mistake {
+    pub ply: u16,
+    /// Posición antes de la jugada.
+    pub fen: String,
+    #[serde(rename = "move")]
+    pub uci: String,
+    pub verdict: Verdict,
+    pub phase: GamePhase,
+    /// Segundos que quedaban tras la jugada.
+    pub clock: Option<f32>,
+    /// El rival acababa de fallar y no se aprovechó.
+    pub missed_opportunity: bool,
+    /// Uno de los momentos, cinco como mucho, que merece la pena estudiar.
+    pub moment: bool,
+    /// Como en `Explanation`. `facts` va vacío si la jugada no ha pasado por
+    /// el análisis profundo.
+    pub lines: Vec<EngineLine>,
+    pub facts: Vec<Fact>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub enum GamePhase {
+    Opening,
+    Middlegame,
+    Endgame,
+}
+
+/// Lo que hace falta para la lista de partidas.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct ReviewSummary {
+    pub key: String,
+    /// Fecha y hora UTC en ISO 8601.
+    pub reviewed_at: String,
+    pub mistakes: u16,
+    pub moments: u16,
+    pub assisted: bool,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -575,7 +684,10 @@ mod tests {
     #[test]
     fn typescript_contract_is_up_to_date() {
         let mut types = specta::TypeCollection::default();
-        types.register::<Explanation>();
+        types.register::<StoredExplanation>();
+        types.register::<GameToReview>();
+        types.register::<GameReview>();
+        types.register::<ReviewSummary>();
         let generated = specta_typescript::Typescript::default()
             .header("// Generado desde src-tauri/src/coach/contract.rs. No editar.\n")
             .export(&types)

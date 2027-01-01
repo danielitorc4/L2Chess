@@ -2,11 +2,11 @@
 
 App de escritorio para estudiar ajedrez, para uso personal en Windows. Es un fork de En Croissant (Tauri 2, React, Rust; GPL-3.0). Lo propio es el botón Explicar y el estudio construido a su alrededor.
 
-El plan de diseño manda: https://claude.ai/code/artifact/146443b1-5599-4258-af49-d03a393be438. No se empieza una fase sin aceptar la anterior. Fase actual: **0**, la función Explicar sin interfaz sobre 60 posiciones.
+El plan de diseño manda: https://claude.ai/code/artifact/146443b1-5599-4258-af49-d03a393be438. No se empieza una fase sin aceptar la anterior. Fase actual: **1**, analizar las partidas importadas y el botón Explicar en todos los tableros, con la plantilla sin IA.
 
 ## Reglas
 
-1. Lo nuevo vive en `src-tauri/src/coach` y `src/features/coach`.
+1. Lo nuevo vive en `src-tauri/src/coach` y `src/features/coach`. `src-tauri/src/coach_commands` solo conecta los dos.
 2. Los archivos de En Croissant solo se tocan para menús, rutas, el botón y la configuración. Cada archivo tocado se anota en la lista de abajo, en el mismo commit.
 3. El motor y las reglas deciden; la IA solo redacta. Ningún texto afirma algo que no esté en la lista de hechos.
 4. `coach` no depende de Tauri ni de los módulos de En Croissant. Quien lo use le pasa rutas y configuración.
@@ -22,6 +22,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 | Ruta                                               | Qué hay                                                                    |
 | -------------------------------------------------- | -------------------------------------------------------------------------- |
 | `src-tauri/src/coach/`                             | **Propio.** Crate `coach`: contrato, reglas, motor, redactor y verificador |
+| `src-tauri/src/coach_commands/`                    | **Propio.** Comandos de Tauri que llaman a `coach`                         |
 | `src/features/coach/`                              | **Propio.** Interfaz de Explicar; `contract.ts` se genera desde Rust       |
 | `src-tauri/src/main.rs`                            | Registro de comandos y eventos de Tauri, estado global                     |
 | `src-tauri/src/engine/`, `chess.rs`                | Procesos UCI, análisis en directo y de partidas                            |
@@ -52,16 +53,38 @@ impl Coach { pub async fn explain(&self, request: &ExplainRequest) -> Result<Exp
 - Cada frase cita los `id` de sus hechos.
 - Tras cambiar el contrato: `UPDATE_CONTRACT=1 cargo test -p coach` regenera los tipos de TypeScript.
 
-`coach.db` no existe todavía: la fase 0 no guarda nada.
+En TypeScript, los tipos se importan de `@/features/coach/contract` y los comandos de `@/bindings`.
+
+## Comandos de la app
+
+Están en `src-tauri/src/coach_commands/`. `engine` es la ruta del motor: la elige la interfaz, como en `getBestMoves`.
+
+| Comando                          | Qué hace                                                                     |
+| -------------------------------- | ---------------------------------------------------------------------------- |
+| `explain_move(engine, request)`  | Explica una jugada y la guarda; si ya lo estaba, responde al momento         |
+| `flag_explanation(id, doubtful)` | Pone o quita la marca de texto dudoso                                        |
+| `review_game(engine, game)`      | Analiza una partida y la guarda. La cola la lleva la interfaz, de una en una |
+| `get_game_review(key)`           | Análisis guardado de una partida, o nulo                                     |
+| `reviewed_games()`               | Resumen de todas las analizadas                                              |
+
+## Datos: `coach.db`
+
+SQLite en la carpeta de datos de la app. Todo el SQL está en `src-tauri/src/coach/store/`, y se usa a través de `Store`. Los cambios de esquema se añaden a `MIGRATIONS`; los pasos ya publicados no se editan.
+
+- Las partidas siguen en las bases de En Croissant. Se enlazan con una clave propia (`GameToReview.key`), porque sus id empiezan de nuevo en cada base.
+- `explanation` guarda cada explicación. `reason_found = 0` señala las posiciones sin motivo y `doubtful = 1` los textos que Daniel ha marcado: son la materia prima para mejorar las reglas. Un motivo encontrado puede no ser el principal.
+- Al cambiar reglas o frases, sube `RULES_VERSION` para que no se reutilicen los textos anteriores.
+- El nivel del usuario es un ajuste más de la interfaz; no está en la base.
 
 ## Comandos
 
-| Dónde       | Comando                   | Para qué                                                    |
-| ----------- | ------------------------- | ----------------------------------------------------------- |
-| `src-tauri` | `cargo test -p coach`     | Pruebas de lo propio, en segundos y sin compilar la app     |
-| raíz        | `pnpm test`               | Pruebas de la interfaz                                      |
-| raíz        | `pnpm lint:ci`            | Tipos, formato, estilo y traducciones                       |
-| raíz        | `pnpm dev` / `pnpm build` | Arrancar o compilar la app; la primera vez tarda por DuckDB |
+| Dónde       | Comando                   | Para qué                                                                                                                                                    |
+| ----------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src-tauri` | `cargo test -p coach`     | Pruebas de lo propio, en segundos y sin compilar la app                                                                                                     |
+| `src-tauri` | `cargo run`               | Regenera `generated.ts` al arrancar, aunque no haya pantalla. En la nube necesita `libwebkit2gtk-4.1-dev` y un `aixchess.duckdb_extension` vacío en la raíz |
+| raíz        | `pnpm test`               | Pruebas de la interfaz                                                                                                                                      |
+| raíz        | `pnpm lint:ci`            | Tipos, formato, estilo y traducciones                                                                                                                       |
+| raíz        | `pnpm dev` / `pnpm build` | Arrancar o compilar la app; la primera vez tarda por DuckDB                                                                                                 |
 
 El flujo `Windows` de GitHub Actions compila el instalador y pasa las pruebas de Rust de En Croissant. Sin caché tarda hora y media, así que solo salta en `main` y si cambia algo que afecte a la compilación. En otra rama se lanza a mano, con «Run workflow».
 
@@ -73,7 +96,9 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | ------------------------------------ | -------------------------------------------------------------- |
 | `README.md`                          | Presentación propia, con la autoría original                   |
 | `.oxfmtrc.json`                      | No formatear `contract.ts`, que es generado                    |
-| `src-tauri/Cargo.toml`, `Cargo.lock` | Workspace con el crate `coach`                                 |
+| `src-tauri/Cargo.toml`, `Cargo.lock` | Workspace con el crate `coach`, y la app depende de él         |
+| `src-tauri/src/main.rs`              | Registro de los comandos de `coach` y apertura de `coach.db`   |
+| `src/bindings/generated.ts`          | Generado: incluye los comandos de `coach`                      |
 | `src/state/atoms.ts`                 | Telemetría apagada por defecto: sus datos irían a En Croissant |
 
 Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml` y `src-tauri/tauri.windows.conf.json`. Este último da a L2Chess nombre y carpeta de datos propios y apaga el actualizador, que instalaría En Croissant encima.
