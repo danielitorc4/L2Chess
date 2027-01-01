@@ -100,7 +100,7 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src-tauri/Cargo.toml`, `Cargo.lock`                                         | Workspace con el crate `coach`, y la app depende de él                                                                     |
 | `src-tauri/src/main.rs`                                                      | Registro de los comandos de `coach` y apertura de `coach.db`                                                               |
 | `src/bindings/generated.ts`                                                  | Generado: incluye los comandos de `coach`                                                                                  |
-| `src/App.tsx`                                                                | Arranque de la importación y el análisis en segundo plano, y tono de los botones                                           |
+| `src/App.tsx`                                                                | Arranque de la importación y el análisis en segundo plano, y tono de los botones. Sin telemetría no se carga PostHog       |
 | `src/state/atoms.ts`                                                         | Telemetría apagada por defecto: sus datos irían a En Croissant. Piezas Cburnett, tablero pizarra y coordenadas por defecto |
 | `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`  | Barra lateral con rótulos y la sección Partidas                                                                            |
 | `src/components/tabs/BoardsPage.tsx`, `boards/BoardAnalysis.tsx`             | Panel Explicar junto al tablero y herramientas solo en modo experto                                                        |
