@@ -136,7 +136,10 @@ export function GamesPage() {
       {games.length === 0 ? (
         <div className={classes.empty}>
           {isLoading || importing ? (
-            <Loader />
+            <>
+              <Loader />
+              {importing && <p role="status">{t("Coach.Games.Importing")}</p>}
+            </>
           ) : (
             <>
               <h2>{t("Coach.Games.Empty.Title")}</h2>

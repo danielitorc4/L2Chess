@@ -223,6 +223,7 @@
     "Coach.Games.Imported_one": "{{count}} new game",
     "Coach.Games.Imported_other": "{{count}} new games",
     "Coach.Games.ImportFailed": "The games could not be imported",
+    "Coach.Games.Importing": "Importing your games. The first time can take several minutes; the list will appear when it finishes.",
     "Coach.Games.ImportPgn": "Import PGN",
     "Coach.Games.Missed": "Missed chance",
     "Coach.Games.Mistakes": "Key moments and other mistakes",

@@ -225,6 +225,7 @@
     "Coach.Games.Imported_one": "{{count}} partida nueva",
     "Coach.Games.Imported_other": "{{count}} partidas nuevas",
     "Coach.Games.ImportFailed": "No se han podido traer las partidas",
+    "Coach.Games.Importing": "Importando tus partidas. La primera vez puede tardar varios minutos; la lista aparecerá al terminar.",
     "Coach.Games.ImportPgn": "Importar PGN",
     "Coach.Games.Missed": "Ocasión perdida",
     "Coach.Games.Mistakes": "Momentos críticos y demás fallos",
