@@ -114,7 +114,7 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src/bindings/generated.ts`                                                  | Generado: incluye los comandos de `coach`                                                                                  |
 | `src/App.tsx`                                                                | Arranque de la importación y el análisis en segundo plano, y tono de los botones. Sin telemetría no se carga PostHog       |
 | `src/state/atoms.ts`                                                         | Telemetría apagada por defecto: sus datos irían a En Croissant. Piezas Cburnett, tablero pizarra y coordenadas por defecto |
-| `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`  | Barra lateral con rótulos y la sección Partidas                                                                            |
+| `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`  | Barra lateral con rótulos y las secciones Partidas y Errores                                                               |
 | `src/components/tabs/BoardsPage.tsx`, `boards/BoardAnalysis.tsx`             | Panel Explicar junto al tablero y herramientas solo en modo experto                                                        |
 | `src/components/boards/Board.tsx`, `puzzles/PuzzleBoard.tsx`                 | Enseñar en el tablero las posiciones y flechas de Explicar, y la clase de cada jugada                                      |
 | `src/components/puzzles/Puzzles.tsx`, `AddPuzzle.tsx`                        | Qué hacer sin base de ejercicios, elegirla al descargarla y botones bajo el tablero (ajuste en `atoms.ts`)                 |
@@ -122,9 +122,9 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src/components/boards/EvalBar.tsx`                                          | Porcentaje de cada bando en lugar de peones                                                                                |
 | `src/components/settings/BoardSelect.tsx`, `src/chessground/Chessground.tsx` | Tablero pizarra                                                                                                            |
 | `src/translation/es-ES.json`, `en-US.json`, `i18next.config.ts`              | Textos propios, solo en los dos idiomas                                                                                    |
-| `src/routeTree.gen.ts`                                                       | Generado: incluye la ruta `/games`                                                                                         |
+| `src/routeTree.gen.ts`                                                       | Generado: incluye las rutas `/games` y `/mistakes`                                                                         |
 
-Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml`, `src/routes/games.tsx`, `public/board/slate.svg` y `src-tauri/tauri.windows.conf.json`. Este último da a L2Chess nombre y carpeta de datos propios y apaga el actualizador, que instalaría En Croissant encima.
+Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml`, `src/routes/games.tsx`, `src/routes/mistakes.tsx`, `public/board/slate.svg` y `src-tauri/tauri.windows.conf.json`. Este último da a L2Chess nombre y carpeta de datos propios y apaga el actualizador, que instalaría En Croissant encima.
 
 ## Incorporar mejoras de En Croissant
 
