@@ -3,11 +3,12 @@ import { beforeEach, expect, test, vi } from "vitest";
 import type { StoredGame } from "../library";
 import {
     cancelReview,
+    chooseReviews,
     importAtom,
     queueAtom,
     requestReview,
     reviewLimitAtom,
-    setReviewLimit,
+    selectionAtom,
     setReviewsPaused,
     syncGames,
 } from "../queue";
@@ -36,8 +37,8 @@ vi.mock("../library", () => ({
     storedGames: async () => mocks.games,
     syncAccounts: mocks.syncAccounts,
 }));
-vi.mock("../pgn", () => ({
-    startTime: () => null,
+vi.mock("../pgn", async (original) => ({
+    startTime: (await original<typeof import("../pgn")>()).startTime,
     toReview: (game: unknown, player: string) => ({
         review: { game, player, moves: ["e2e4"] },
         fens: [],
@@ -61,6 +62,7 @@ const idle = () =>
 
 beforeEach(() => {
     store.set(reviewLimitAtom, 50);
+    store.set(selectionAtom, null);
     store.set(queueAtom, { waiting: [], reviewing: null, failed: {} });
     setReviewsPaused(false);
     mocks.games = [];
@@ -94,16 +96,45 @@ test("only the latest games are reviewed without asking", async () => {
     expect(order().at(-1)).toBe("g49");
 });
 
-test("changing the limit rebuilds the queue and keeps what was requested", async () => {
+/** Una partida con fecha: `day` cuenta desde el 1 de enero. */
+const dated = (key: string, day: number, control?: string) => {
+    const stored = game(key, "white", control);
+    const date = `2027.01.${String(day).padStart(2, "0")}`;
+    return { ...stored, game: { ...stored.game, date, time: "12:00:00" } };
+};
+const waiting = () => store.get(queueAtom).waiting.map(({ stored }) => stored.key);
+
+test("only the chosen games are reviewed, in the chosen order, and the ones played later", async () => {
     setReviewsPaused(true);
-    mocks.games = [game("a"), game("ajena", null), game("b"), game("c"), game("vieja")];
-    mocks.reviewed = [{ key: "a" }];
-    const waiting = () => store.get(queueAtom).waiting.map(({ stored }) => stored.key);
-    requestReview(game("vieja"));
-    setReviewLimit(3);
-    await vi.waitFor(() => expect(waiting()).toEqual(["vieja", "b", "c"]));
-    setReviewLimit(2);
-    await vi.waitFor(() => expect(waiting()).toEqual(["vieja", "b"]));
+    const [a, b, c, d] = [dated("a", 4), dated("b", 3), dated("c", 2), dated("d", 1)];
+    mocks.games = [a, b, c, d];
+    requestReview(c);
+    chooseReviews([d, a], mocks.games);
+    await vi.waitFor(() => expect(waiting()).toEqual(["d", "a"]));
+
+    // Al volver a abrir la app la cola empieza vacía, pero se recuerda lo elegido.
+    store.set(queueAtom, { waiting: [], reviewing: null, failed: {} });
+    mocks.reviewed = [{ key: "d" }];
+    mocks.games = [dated("nueva", 5), ...mocks.games];
+    await syncGames();
+    await vi.waitFor(() => expect(waiting()).toEqual(["a", "nueva"]));
+});
+
+test("repeating old reviews does not use up what was asked for", async () => {
+    setReviewsPaused(true);
+    mocks.games = [dated("vieja", 4), dated("a", 3), dated("b", 2)];
+    mocks.reviewed = [{ key: "vieja", outdated: true }];
+    chooseReviews([mocks.games[1], mocks.games[2]], mocks.games);
+    await vi.waitFor(() => expect(waiting()).toEqual(["a", "b", "vieja"]));
+});
+
+test("choosing a failed game tries it again", async () => {
+    setReviewsPaused(true);
+    mocks.games = [dated("a", 2), dated("b", 1)];
+    store.set(queueAtom, { waiting: [], reviewing: null, failed: { a: "x", b: "x" } });
+    chooseReviews([mocks.games[0]], mocks.games);
+    await vi.waitFor(() => expect(waiting()).toEqual(["a"]));
+    expect(Object.keys(store.get(queueAtom).failed)).toEqual(["b"]);
 });
 
 test("requested games go first, and can be cancelled or paused", async () => {

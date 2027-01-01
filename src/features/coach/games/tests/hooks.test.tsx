@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { getDefaultStore } from "jotai";
 import { mutate } from "swr";
 import { expect, onTestFinished, test, vi } from "vitest";
-import { useImportedGames, useReviewEstimate } from "..";
+import { useImportedGames, useReviewable, useReviewEstimate } from "..";
 import { REVIEWS_KEY, reviewSpeedAtom } from "../queue";
 
 const mocks = vi.hoisted(() => ({ reviewed: [] as { key: string; outdated?: boolean }[] }));
@@ -32,17 +32,21 @@ vi.mock("@/bindings", () => ({
 test("the list and the estimate follow each finished review", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   let states: string[] = [];
+  let offered: string[] = [];
   let estimate: unknown;
   function Probe() {
     states = useImportedGames().games.map(({ review }) => review.type);
-    estimate = useReviewEstimate(2);
+    const games = useReviewable("recent");
+    offered = games.map(({ key }) => key);
+    estimate = useReviewEstimate(games);
     return null;
   }
   const root = createRoot(document.createElement("div"));
   onTestFinished(() => act(async () => root.unmount()));
   await act(async () => root.render(<Probe />));
   await vi.waitFor(() => expect(states).toEqual(Array(4).fill("pending")));
-  expect(estimate).toEqual({ games: 2, seconds: 100, measured: false });
+  expect(offered).toEqual(["a", "b", "c"]);
+  expect(estimate).toEqual({ seconds: 180, measured: false });
 
   // Antes la lista se quedaba con los análisis que había al abrir la página.
   mocks.reviewed = [{ key: "a" }];
@@ -51,15 +55,16 @@ test("the list and the estimate follow each finished review", async () => {
     await mutate(REVIEWS_KEY);
   });
   expect(states).toEqual(["reviewed", "pending", "pending", "pending"]);
-  expect(estimate).toEqual({ games: 1, seconds: 20, measured: true });
+  expect(offered).toEqual(["b", "c"]);
+  expect(estimate).toEqual({ seconds: 60, measured: true });
   mocks.reviewed = [{ key: "a" }, { key: "b" }];
   await act(async () => mutate(REVIEWS_KEY));
   expect(states[2]).toBe("reviewed");
 
-  // Repetir un análisis cuenta como trabajo, pero el anterior sigue a la vista.
+  // Mientras se repite un análisis, el anterior sigue a la vista.
   mocks.reviewed = [{ key: "a", outdated: true }, { key: "b" }];
   await act(async () => mutate(REVIEWS_KEY));
   expect(states[0]).toBe("reviewed");
-  expect(estimate).toMatchObject({ games: 1 });
+  expect(offered).toEqual(["c"]);
   await act(async () => root.unmount());
 });

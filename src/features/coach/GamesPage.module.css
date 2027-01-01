@@ -221,3 +221,13 @@
   background: var(--l2-sunken);
   color: var(--l2-text);
 }
+
+.picker {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picker li {
+  padding: 6px 0;
+}
