@@ -1,15 +1,13 @@
 name: Windows
-# Sin caché tarda hora y media. Solo salta en main, cuya caché aprovechan las
-# demás ramas; en ellas se lanza a mano cuando haga falta.
+# Cada cambio en main publica una versión firmada, que es la que instala el botón
+# «Actualizar». En otra rama se lanza a mano: solo compila y no publica nada.
+# Sin caché tarda hora y media; la de main la aprovechan las demás ramas.
 on:
   push:
     branches:
       - main
-    paths:
-      - "src-tauri/**"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - ".github/workflows/windows.yml"
+    paths-ignore:
+      - "**.md"
   workflow_dispatch:
 
 concurrency:
@@ -20,6 +18,10 @@ jobs:
   build:
     runs-on: windows-latest
     timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      PUBLISH: ${{ github.ref == 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v4
       - uses: swatinem/rust-cache@v2
@@ -34,10 +36,20 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: ./scripts/prepare-windows-runtime.ps1
+      # El actualizador compara versiones, así que cada publicación necesita una mayor.
+      - name: Number the release
+        run: |
+          $config = @{}
+          if ($env:PUBLISH -eq 'true') {
+            $config.version = "1.0.${{ github.run_number }}"
+            $config.bundle = @{ createUpdaterArtifacts = $true }
+          }
+          $config | ConvertTo-Json | Set-Content src-tauri/target/release.json
       - name: Build installer
-        run: pnpm tauri build --bundles nsis --config src-tauri/target/windows-runtime.json
+        run: pnpm tauri build --bundles nsis --config src-tauri/target/windows-runtime.json --config src-tauri/target/release.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_PRIVATE_KEY }}
       # En modo release para reutilizar lo que acaba de compilar el paso anterior.
       - name: Rust tests
         run: cargo test --release --locked
@@ -48,3 +60,8 @@ jobs:
           path: src-tauri/target/release/bundle/nsis/*.exe
           retention-days: 14
           if-no-files-found: error
+      - name: Publish release
+        if: env.PUBLISH == 'true'
+        run: ./scripts/publish-windows-release.ps1 "1.0.${{ github.run_number }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
