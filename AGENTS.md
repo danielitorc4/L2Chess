@@ -101,15 +101,15 @@ El flujo `Windows` de GitHub Actions compila el instalador y pasa las pruebas de
 
 Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta lista crece, algo va mal.
 
-| Archivo                              | Cambio                                                         |
-| ------------------------------------ | -------------------------------------------------------------- |
-| `README.md`                          | Presentación propia, con la autoría original                   |
-| `.oxfmtrc.json`                      | No formatear `contract.ts`, que es generado                    |
-| `src-tauri/Cargo.toml`, `Cargo.lock` | Workspace con el crate `coach`, y la app depende de él         |
-| `src-tauri/src/main.rs`              | Registro de los comandos de `coach` y apertura de `coach.db`   |
-| `src/bindings/generated.ts`          | Generado: incluye los comandos de `coach`                      |
-| `src/App.tsx`                        | Arranque de la importación y el análisis en segundo plano      |
-| `src/state/atoms.ts`                 | Telemetría apagada por defecto: sus datos irían a En Croissant |
+| Archivo                              | Cambio                                                                |
+| ------------------------------------ | --------------------------------------------------------------------- |
+| `README.md`                          | Presentación propia, con la autoría original                          |
+| `.oxfmtrc.json`                      | No formatear `contract.ts`, que es generado                           |
+| `src-tauri/Cargo.toml`, `Cargo.lock` | Workspace con el crate `coach`, y la app depende de él                |
+| `src-tauri/src/main.rs`              | Registro de los comandos de `coach` y apertura de `coach.db`          |
+| `src/bindings/generated.ts`          | Generado: incluye los comandos de `coach`                             |
+| `src/App.tsx`                        | PostHog solo con telemetría; arranque de la importación y el análisis |
+| `src/state/atoms.ts`                 | Telemetría apagada por defecto: sus datos irían a En Croissant        |
 
 Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml` y `src-tauri/tauri.windows.conf.json`. Este último da a L2Chess nombre y carpeta de datos propios y apaga el actualizador, que instalaría En Croissant encima.
 
