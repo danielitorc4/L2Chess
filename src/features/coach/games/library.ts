@@ -158,7 +158,13 @@ export async function storedGames(sessions: Session[]): Promise<StoredGame[]> {
         ),
     );
     const played = ({ game }: StoredGame) => `${game.date ?? ""} ${game.time ?? ""}`;
-    return lists.flat().sort((a, b) => played(b).localeCompare(played(a)));
+    // La misma partida puede estar en una cuenta y en un PGN importado. Queda la de
+    // la cuenta, que va antes y conserva el origen.
+    const unique = new Map<string, StoredGame>();
+    for (const game of lists.flat()) {
+        if (!unique.has(game.key)) unique.set(game.key, game);
+    }
+    return [...unique.values()].sort((a, b) => played(b).localeCompare(played(a)));
 }
 
 function check<T>(result: { status: "ok"; data: T } | { status: "error"; error: string }): T {
