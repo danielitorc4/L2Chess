@@ -24,6 +24,24 @@ test("every reference can be checked", () => {
     }
 });
 
+test("editions link to European shops", () => {
+    const shops = [
+        "blackwells.co.uk",
+        "books-express.ro",
+        "casadellibro.com",
+        "chesscul.com",
+        "foyles.co.uk",
+        "iberlibro.com",
+        "newinchess.com",
+        "polifemo.com",
+        "schachversand.de",
+        "tiendaajedrezescacimat.es",
+    ];
+    const paid = BOOKS.flatMap(({ editions }) => editions).filter(({ free }) => !free);
+    const hosts = paid.map(({ source }) => new URL(source).hostname.replace(/^www\./, ""));
+    expect(hosts.filter((host) => !shops.includes(host))).toEqual([]);
+});
+
 test("topics, openings and titles have a name", () => {
     for (const { topics, opening, authors } of BOOKS) {
         for (const topic of topics) expect(spanish[`Coach.Library.Topic.${topic}`]).toBeTruthy();
