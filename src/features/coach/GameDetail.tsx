@@ -1,30 +1,25 @@
 import { Button, Loader } from "@mantine/core";
 import { IconArrowRight, IconChessFilled } from "@tabler/icons-react";
-import { useNavigate } from "@tanstack/react-router";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import useSWR from "swr";
 import { commands } from "@/bindings";
-import { activeTabAtom, tabsAtom } from "@/state/atoms";
-import { createTab } from "@/utils/tabs";
 import { unwrap } from "@/utils/unwrap";
 import type { GameReview, Mistake, Side } from "./contract";
 import { coachLanguage } from "./explain";
 import { formatClock } from "./format";
 import { GradeMark } from "./GradeMark";
 import classes from "./GamesPage.module.css";
-import { cancelReview, gamePgn, type ImportedGame, requestReview, useGameNotes } from "./games";
+import { cancelReview, type ImportedGame, requestReview, useGameNotes } from "./games";
 import { coachModeAtom } from "./layout";
 import { replayLine } from "./lines";
 import { useMoveText } from "./MoveChip";
-import { gradeOf, tabReviewsAtom } from "./review";
+import { useOpenGame } from "./openGame";
+import { gradeOf } from "./review";
 
 export function GameDetail({ imported }: { imported: ImportedGame }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const setTabs = useSetAtom(tabsAtom);
-  const setActiveTab = useSetAtom(activeTabAtom);
-  const setTabReviews = useSetAtom(tabReviewsAtom);
+  const openInBoard = useOpenGame();
   const expert = useAtomValue(coachModeAtom) === "expert";
   const { game, key, player, review } = imported;
   const { data, error } = useSWR(
@@ -33,19 +28,7 @@ export function GameDetail({ imported }: { imported: ImportedGame }) {
   );
   const mistakes = data?.mistakes.filter((mistake) => expert || mistake.moment) ?? [];
 
-  /** Abre la partida en el tablero, en la posición que deja la media jugada `ply`. */
-  const openGame = async (ply?: number) => {
-    const id = await createTab({
-      tab: { name: `${game.white} - ${game.black}`, type: "analysis" },
-      setTabs,
-      setActiveTab,
-      pgn: gamePgn(imported),
-      headers: { ...game, orientation: data?.player ?? player ?? "white" },
-      position: ply === undefined ? [] : Array(ply + 1).fill(0),
-    });
-    setTabReviews((current) => ({ ...current, [id]: key }));
-    navigate({ to: "/" });
-  };
+  const openGame = (ply?: number) => openInBoard(imported, data?.player ?? player ?? "white", ply);
 
   return (
     <section className={classes.detail}>

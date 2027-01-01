@@ -1,0 +1,61 @@
+import { notifications } from "@mantine/notifications";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { commands } from "@/bindings";
+import type { Exercise } from "../contract";
+import type { ImportedGame } from "../games";
+import { ExerciseView, type Result } from "./ExerciseView";
+import { localDay, nextReview } from "./schedule";
+
+/** Una tanda de ejercicios. Los que se saltan siguen pendientes para hoy. */
+export function Practice({
+  exercises,
+  engine,
+  games,
+  onExit,
+}: {
+  exercises: Exercise[];
+  engine: string;
+  games: ImportedGame[];
+  onExit: () => void;
+}) {
+  const { t } = useTranslation();
+  const [index, setIndex] = useState(0);
+  const [results, setResults] = useState<Record<string, Result>>({});
+  const exercise = exercises[index];
+  const { key } = exercise;
+
+  const save = async (correct: boolean) => {
+    const today = localDay(new Date());
+    const { card, due } = nextReview(exercise.card, correct, today);
+    setResults((current) => ({ ...current, [key]: { correct, due } }));
+    const saved = await commands.answerExercise({
+      key,
+      today,
+      correct,
+      card,
+      due,
+    });
+    if (saved.status === "ok") return;
+    notifications.show({
+      color: "red",
+      title: t("Coach.Practice.SaveFailed"),
+      message: saved.error,
+    });
+  };
+
+  return (
+    <ExerciseView
+      key={key}
+      exercise={exercise}
+      engine={engine}
+      game={games.find((game) => game.key === exercise.gameKey)}
+      progress={{ number: index + 1, total: exercises.length }}
+      result={results[key]}
+      onResult={save}
+      onPrevious={index > 0 ? () => setIndex(index - 1) : undefined}
+      onNext={index + 1 < exercises.length ? () => setIndex(index + 1) : undefined}
+      onExit={onExit}
+    />
+  );
+}

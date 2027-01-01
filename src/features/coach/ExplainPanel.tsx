@@ -54,7 +54,14 @@ function useUnsolvedPuzzle(tab: Tab): boolean {
   return tab.type === "puzzles" && puzzles[current]?.completion === "incomplete";
 }
 
-export function ExplainPanel({ tab }: { tab: Tab }) {
+export function ExplainPanel({
+  tab,
+  unsolved: locked = false,
+}: {
+  tab: Tab;
+  /** Hay un ejercicio sin resolver fuera de la pestaña de Ejercicios. */
+  unsolved?: boolean;
+}) {
   const { t, i18n } = useTranslation();
   const store = useContext(TreeStateContext)!;
   const root = useStore(store, (s) => s.root);
@@ -70,8 +77,8 @@ export function ExplainPanel({ tab }: { tab: Tab }) {
   const players = useAtomValue(currentPlayersAtom);
   const againstBot =
     tab.type === "play" && gameState === "playing" && players.white.type !== players.black.type;
-  const unsolved = useUnsolvedPuzzle(tab);
-  const moveClass = useReviewedPosition()?.moveClass;
+  const unsolved = useUnsolvedPuzzle(tab) || locked;
+  const moveClass = useReviewedPosition(tab.value)?.moveClass;
   const moveText = useMoveText(coachLanguage(i18n.language));
 
   const { explain, result, setDoubtful, error, isLoading, hasEngine } = useExplain(
@@ -196,7 +203,13 @@ export function ExplainPanel({ tab }: { tab: Tab }) {
                   {name ?? t("Coach.Start.Title")}
                   {name && moveClass && <> · {t(`Coach.Grade.${moveClass}`)}</>}
                 </h2>
-                <p>{name ? t("Coach.Ask.Text") : t("Coach.Start.Text")}</p>
+                <p>
+                  {name
+                    ? t("Coach.Ask.Text")
+                    : unsolved
+                      ? t("Coach.Unsolved")
+                      : t("Coach.Start.Text")}
+                </p>
               </div>
             </header>
             {name && (

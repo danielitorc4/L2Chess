@@ -1,4 +1,6 @@
-//! `coach.db`: análisis de partidas y explicaciones ya hechas.
+//! `coach.db`: análisis de partidas, explicaciones ya hechas y cola de repaso.
+
+mod study;
 
 use std::{
     path::Path,
@@ -24,9 +26,10 @@ const REVIEW_VERSION: u32 = 2;
 
 /// Cada paso lleva la base de una versión a la siguiente. Los publicados no se
 /// editan: los cambios de esquema se añaden al final.
-const MIGRATIONS: [&str; 2] = [
+const MIGRATIONS: [&str; 3] = [
     include_str!("schema.sql"),
     "ALTER TABLE game_review ADD COLUMN review_version INTEGER NOT NULL DEFAULT 1;",
+    include_str!("study.sql"),
 ];
 
 pub struct Store {

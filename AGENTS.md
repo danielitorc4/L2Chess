@@ -2,7 +2,7 @@
 
 App de escritorio para estudiar ajedrez, para uso personal en Windows. Es un fork de En Croissant (Tauri 2, React, Rust; GPL-3.0). Lo propio es el botón Explicar y el estudio construido a su alrededor.
 
-El plan de diseño manda: https://claude.ai/code/artifact/146443b1-5599-4258-af49-d03a393be438. No se empieza una fase sin aceptar la anterior. Fase actual: **1**, analizar las partidas importadas y el botón Explicar en todos los tableros, con la plantilla sin IA.
+El plan de diseño manda: https://claude.ai/code/artifact/146443b1-5599-4258-af49-d03a393be438. No se empieza una fase sin aceptar la anterior. Fase actual: **2**, ejercicios con los errores propios, tendencias y Biblioteca. Daniel ha pedido avanzar con ella aunque la 1 sigue sin aceptar.
 
 ## Reglas
 
@@ -26,6 +26,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 | `src/features/coach/`                              | **Propio.** Panel Explicar y página Partidas; `contract.ts` se genera desde Rust |
 | `src/features/coach/games/`                        | **Propio.** Importar partidas y analizarlas en segundo plano                     |
 | `src/features/coach/trends/`                       | **Propio.** Panel de tendencias de la sección Errores                            |
+| `src/features/coach/mistakes/`                     | **Propio.** Sección Errores: la práctica de hoy y la fecha de cada repaso        |
 | `src-tauri/src/main.rs`                            | Registro de comandos y eventos de Tauri, estado global                           |
 | `src-tauri/src/engine/`, `chess.rs`                | Procesos UCI, análisis en directo y de partidas                                  |
 | `src-tauri/src/db/`                                | Bases de partidas (DuckDB) y búsqueda por posición                               |
@@ -61,13 +62,16 @@ En TypeScript, los tipos se importan de `@/features/coach/contract` y los comand
 
 Están en `src-tauri/src/coach_commands/`. `engine` es la ruta del motor: la elige la interfaz, como en `getBestMoves`.
 
-| Comando                          | Qué hace                                                                     |
-| -------------------------------- | ---------------------------------------------------------------------------- |
-| `explain_move(engine, request)`  | Explica una jugada y la guarda; si ya lo estaba, responde al momento         |
-| `flag_explanation(id, doubtful)` | Pone o quita la marca de texto dudoso                                        |
-| `review_game(engine, game)`      | Analiza una partida y la guarda. La cola la lleva la interfaz, de una en una |
-| `get_game_review(key)`           | Análisis guardado de una partida, o nulo                                     |
-| `reviewed_games()`               | Resumen de todas las analizadas                                              |
+| Comando                                        | Qué hace                                                                     |
+| ---------------------------------------------- | ---------------------------------------------------------------------------- |
+| `explain_move(engine, request)`                | Explica una jugada y la guarda; si ya lo estaba, responde al momento         |
+| `flag_explanation(id, doubtful)`               | Pone o quita la marca de texto dudoso                                        |
+| `review_game(engine, game)`                    | Analiza una partida y la guarda. La cola la lleva la interfaz, de una en una |
+| `get_game_review(key)`                         | Análisis guardado de una partida, o nulo                                     |
+| `reviewed_games()`                             | Resumen de todas las analizadas                                              |
+| `study_queue(today, weights)`                  | Ejercicios que tocan hoy, cuántos esperan y el próximo repaso                |
+| `check_exercise_move(engine, fen, uci, lines)` | Dice si una jugada resuelve un ejercicio                                     |
+| `answer_exercise(answer)`                      | Apunta el resultado y cuándo vuelve                                          |
 
 ## Datos: `coach.db`
 
@@ -97,6 +101,14 @@ Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan l
 - Se miden errores cada 100 jugadas en las que aún se podía fallar, no errores sueltos: así una fase más larga no parece peor.
 - Ningún grupo da su dato con menos de 20 partidas. «Fallas más» exige además una diferencia clara, medida entre partidas.
 - Al juntar ritmos, cada partida pesa según el suyo: las lentas mandan y las de bullet apenas cuentan. Los pesos están solo en `games/pace.ts`, también para elegir ejercicios. El mínimo de 20 se mide con esos pesos. Cada ritmo se puede ver por separado, sin pesos.
+
+## Ejercicios y cola de repaso
+
+- La cola está en `store/study.rs`. Pasan a ejercicio los errores graves y los errores repetidos en la misma posición, sin contar los contadores de jugadas del FEN. Cada partida pesa según su ritmo (`games/pace.ts`): van primero los de partidas lentas, y un error grave suelto en bullet no entra.
+- `study_item` solo guarda lo ya practicado, con una clase (`kind`) para que aperturas y finales usen la misma cola. Los errores sin practicar se deducen de `mistake`, y `study_log` es el historial.
+- Entran 10 nuevos al día como máximo, y ninguno el día en que hay repasos atrasados, aunque se pongan al día.
+- La fecha la calcula la interfaz con `ts-fsrs` (`mistakes/schedule.ts`), por días enteros. Solo cuenta la primera respuesta.
+- Vale cualquier jugada a menos de 3 puntos de la mejor. Si no está en las líneas guardadas, `exercise.rs` la analiza el mismo tiempo que ellas; si cambia el de `review.rs`, cambia también ese.
 
 ## Comandos
 
