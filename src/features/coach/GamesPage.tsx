@@ -195,6 +195,7 @@ function GameRow({
     game.date?.replaceAll(".", "-"),
     { lichess: "Lichess", chesscom: "Chess.com", pgn: "PGN" }[source],
     formatTimeControl(game.time_control),
+    review.type === "reviewed" && review.summary.opening,
   ];
   return (
     <button

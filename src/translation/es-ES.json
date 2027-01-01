@@ -309,6 +309,7 @@
     "Coach.Notes.OpeningWorse": "Saliste de la apertura peor, con un {{chance}} % de probabilidad de ganar.",
     "Coach.Notes.Positional_one": "{{count}} error fue posicional.",
     "Coach.Notes.Positional_other": "{{count}} errores fueron posicionales.",
+    "Coach.Notes.Title": "Notas de la partida",
     "Coach.Notes.TurningPoint": "El momento decisivo fue {{move}}: pasaste de un {{before}} % a un {{after}} % de probabilidad de ganar y ya no volviste a la igualdad.",
     "Coach.Notes.WinMissed": "La victoria se te escapó en {{move}}: pasaste de un {{before}} % a un {{after}} % de probabilidad de ganar.",
     "Coach.Outcome.draw": "Tablas",

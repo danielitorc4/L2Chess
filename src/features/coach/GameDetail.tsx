@@ -13,7 +13,7 @@ import { coachLanguage } from "./explain";
 import { formatClock } from "./format";
 import { GradeMark } from "./GradeMark";
 import classes from "./GamesPage.module.css";
-import { cancelReview, gamePgn, type ImportedGame, requestReview } from "./games";
+import { cancelReview, gamePgn, type ImportedGame, requestReview, useGameNotes } from "./games";
 import { coachModeAtom } from "./layout";
 import { replayLine } from "./lines";
 import { useMoveText } from "./MoveChip";
@@ -54,9 +54,7 @@ export function GameDetail({ imported }: { imported: ImportedGame }) {
           <h2>
             {game.white} – {game.black}
           </h2>
-          <p>
-            {[data?.opening, game.result.replace("1/2-1/2", "½–½")].filter(Boolean).join(" · ")}
-          </p>
+          <p>{game.result.replace("1/2-1/2", "½–½")}</p>
         </div>
         <Button
           variant="default"
@@ -73,6 +71,7 @@ export function GameDetail({ imported }: { imported: ImportedGame }) {
           {!data && !error && <Loader size="sm" />}
           {data && (
             <>
+              <Notes imported={imported} review={data} />
               <h3>{expert ? t("Coach.Games.Mistakes") : t("Coach.Games.MomentsTitle")}</h3>
               {mistakes.length === 0 && <p>{t("Coach.Games.NoMoments")}</p>}
               <ul className={classes.moments}>
@@ -93,6 +92,23 @@ export function GameDetail({ imported }: { imported: ImportedGame }) {
         <ReviewRequest imported={imported} />
       )}
     </section>
+  );
+}
+
+function Notes({ imported, review }: { imported: ImportedGame; review: GameReview }) {
+  const { t, i18n } = useTranslation();
+  const moveText = useMoveText(coachLanguage(i18n.language));
+  const { texts, explanation } = useGameNotes(imported, review, moveText);
+  return (
+    <div className={classes.notes}>
+      <h3>{t("Coach.Notes.Title")}</h3>
+      <ul>
+        {texts.map((text) => (
+          <li key={text}>{text}</li>
+        ))}
+      </ul>
+      {explanation && <p>{explanation}</p>}
+    </div>
   );
 }
 

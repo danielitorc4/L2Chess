@@ -307,6 +307,7 @@
     "Coach.Notes.OpeningWorse": "You came out of the opening worse, with a {{chance}}% chance of winning.",
     "Coach.Notes.Positional_one": "{{count}} mistake was positional.",
     "Coach.Notes.Positional_other": "{{count}} mistakes were positional.",
+    "Coach.Notes.Title": "Game notes",
     "Coach.Notes.TurningPoint": "The turning point was {{move}}: you went from a {{before}}% to a {{after}}% chance of winning and never got back to equality.",
     "Coach.Notes.WinMissed": "The win slipped away on {{move}}: you went from a {{before}}% to a {{after}}% chance of winning.",
     "Coach.Outcome.draw": "Draw",
