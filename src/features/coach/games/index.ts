@@ -9,15 +9,26 @@ import {
     engineAtom,
     GAMES_KEY,
     importAtom,
+    latestOwn,
     loadReviews,
     pausedAtom,
     queueAtom,
+    reviewLimitAtom,
+    reviewSpeedAtom,
     REVIEWS_KEY,
     reviewPending,
     syncGames,
 } from "./queue";
 
-export { cancelReview, importPgn, requestReview, setReviewsPaused, syncGames } from "./queue";
+export {
+    cancelReview,
+    importPgn,
+    MAX_REVIEW_LIMIT,
+    requestReview,
+    setReviewLimit,
+    setReviewsPaused,
+    syncGames,
+} from "./queue";
 
 export type ReviewState =
     | { type: "pending" }
@@ -52,12 +63,13 @@ export function useImportedGames(): { games: ImportedGame[]; isLoading: boolean 
     const { data: reviews } = useSWR(REVIEWS_KEY, loadReviews);
 
     const games = useMemo(() => {
+        const summaries = new Map(reviews?.map((summary) => [summary.key, summary]));
         const queued = new Set(waiting.map((job) => job.stored.key));
         const state = (key: string): ReviewState => {
             if (key === reviewing) return { type: "reviewing" };
             if (queued.has(key)) return { type: "queued" };
             if (key in failed) return { type: "failed", error: failed[key] };
-            const summary = reviews?.get(key);
+            const summary = summaries.get(key);
             return summary ? { type: "reviewed", summary } : { type: "pending" };
         };
         return (stored ?? []).map((game) => ({ ...game, review: state(game.key) }));
@@ -71,5 +83,31 @@ export function useImportStatus() {
         ...useAtomValue(importAtom),
         paused: useAtomValue(pausedAtom),
         engineMissing: useAtomValue(engineAtom) === undefined,
+    };
+}
+
+/** Cuántas de las partidas más recientes se analizan solas. */
+export const useReviewLimit = () => useAtomValue(reviewLimitAtom);
+
+/** Medido en la nube, con cuatro núcleos. Solo se usa hasta la primera partida. */
+const TYPICAL_SPEED = 1;
+
+/** Lo que falta para tener analizadas las `count` más recientes, y cuánto tardaría. */
+export function useReviewEstimate(count: number): {
+    games: number;
+    seconds: number;
+    /** Falso si aún no se ha medido este equipo. */
+    measured: boolean;
+} {
+    const { games } = useImportedGames();
+    const speed = useAtomValue(reviewSpeedAtom);
+    const missing = latestOwn(games, count).filter(
+        ({ review }) => review.type !== "reviewed" && review.type !== "failed",
+    );
+    const moves = missing.reduce((total, { game }) => total + (game.ply_count ?? 0), 0);
+    return {
+        games: missing.length,
+        seconds: moves * (speed ?? TYPICAL_SPEED),
+        measured: speed !== null,
     };
 }
