@@ -90,7 +90,7 @@ SQLite en la carpeta de datos de la app. Todo el SQL está en `src-tauri/src/coa
 
 ## Importar y analizar partidas
 
-Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan las partidas nuevas, y entran en la cola de análisis 50 por defecto, ajustable: antes las de 10 minutos o más y las más recientes (`reviewInterest`, en `pace.ts`).
+Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan las partidas nuevas, y se analizan las que el usuario ha marcado (`ReviewPicker.tsx`) y las que juegue después. Mientras no elija, 50: antes las de 10 minutos o más y las más recientes (`reviewInterest`, en `pace.ts`).
 
 - Cada partida tiene una pasada rápida por todas las posiciones y otra profunda donde el usuario pudo fallar. Los umbrales están en `src-tauri/src/coach/review.rs`.
 - Las jugadas brillantes y geniales las decide `src-tauri/src/coach/highlight.rs`, con las dos mejores jugadas de la posición. Chess.com no publica su criterio.

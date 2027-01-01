@@ -1,5 +1,9 @@
+import type { TFunction } from "i18next";
 import { expect, test } from "vitest";
 import { formatClock, formatDuration, formatTimeControl, outcomeFor } from "../format";
+
+const t = ((key: string, { count }: { count: number }) => `${key} ${count}`) as TFunction;
+const timeControl = (control: string | null) => formatTimeControl(control, t);
 
 test("reads the result from the player's side", () => {
     expect(outcomeFor("1-0", "white")).toBe("win");
@@ -10,12 +14,14 @@ test("reads the result from the player's side", () => {
 });
 
 test("writes time controls in minutes", () => {
-    expect(formatTimeControl("600+5")).toBe("10+5");
-    expect(formatTimeControl("600")).toBe("10+0");
-    expect(formatTimeControl("30+0")).toBe("0.5+0");
-    expect(formatTimeControl("1/86400")).toBe("1/86400");
-    expect(formatTimeControl("-")).toBeNull();
-    expect(formatTimeControl(null)).toBeNull();
+    expect(timeControl("600+5")).toBe("10+5");
+    expect(timeControl("600")).toBe("10+0");
+    expect(timeControl("30+0")).toBe("0.5+0");
+    expect(timeControl("1/86400")).toBe("Coach.Games.DaysPerMove 1");
+    expect(timeControl("1/259200")).toBe("Coach.Games.DaysPerMove 3");
+    expect(timeControl("40/7200:3600")).toBe("40/7200:3600");
+    expect(timeControl("-")).toBeNull();
+    expect(timeControl(null)).toBeNull();
 });
 
 test("writes clocks", () => {
