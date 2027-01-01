@@ -10,7 +10,7 @@ import { enginesAtom } from "@/state/atoms";
 import "../coach.tokens.css";
 import type { Exercise, StudyQueue } from "../contract";
 import { findStockfish } from "../explain";
-import { PACE_WEIGHT, paceOf, useImportedGames, useImportStatus } from "../games";
+import { gameWeight, useImportedGames, useImportStatus } from "../games";
 import { TrendsPanel } from "../trends/TrendsPanel";
 import classes from "./MistakesPage.module.css";
 import { Practice } from "./Practice";
@@ -25,8 +25,10 @@ export function MistakesPage() {
     isLoading ? null : ["coach-study", waiting, games.length],
     async () => {
       const queue = await commands.studyQueue(localDay(new Date()), {
-        games: Object.fromEntries(games.map((game) => [game.key, PACE_WEIGHT[paceOf(game)]])),
-        other: PACE_WEIGHT.unknown,
+        games: Object.fromEntries(
+          games.map((game) => [game.key, gameWeight(game.game.time_control)]),
+        ),
+        other: gameWeight(null),
       });
       if (queue.status === "error") throw new Error(queue.error);
       return queue.data;

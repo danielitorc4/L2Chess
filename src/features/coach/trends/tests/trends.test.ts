@@ -2,7 +2,15 @@ import { expect, test, vi } from "vitest";
 import type { NormalizedGame } from "@/bindings";
 import type { Fact, GameReview, Grade, Mistake } from "../../contract";
 import type { StoredGame } from "../../games/library";
-import { byPace, paces, slowShare, type TrendGame, trendGame, trends } from "../trends";
+import {
+    byTime,
+    equivalentGames,
+    paces,
+    shortShare,
+    type TrendGame,
+    trendGame,
+    trends,
+} from "../trends";
 
 vi.mock("@tauri-apps/plugin-log", () => ({ error: vi.fn(async () => {}) }));
 vi.mock("@/state/atoms", async () => {
@@ -27,6 +35,7 @@ const moves = (count: number, move: Partial<Move> = {}): Move[] =>
     }));
 const game = (own: Move[], rest: Partial<TrendGame> = {}): TrendGame => ({
     pace: "blitz",
+    weight: 1,
     opening: null,
     side: "white",
     moves: own,
@@ -78,6 +87,7 @@ test("summarizes an analyzed game without losing what each move was", () => {
 
     expect(trendGame(stored, review)).toEqual({
         pace: "bullet",
+        weight: expect.closeTo(0.129),
         opening: "Italian Game",
         side: "black",
         moves: [
@@ -171,41 +181,42 @@ test("counts kinds of mistakes and time controls", () => {
     ]);
 });
 
-test("slow games lead: fast ones barely move the result or what stands out", () => {
+test("long games lead: short ones barely move the result or what stands out", () => {
     const clean = [...moves(10), ...moves(10, { phase: "endgame" })];
     const failing = [
         ...moves(10),
         ...moves(9, { phase: "endgame" }),
         ...error({ phase: "endgame" }),
     ];
-    const slow = repeat(25, () => game(clean, { pace: "rapid" }));
-    const bullet = repeat(100, () => game(failing, { pace: "bullet" }));
-    const endgame = (weigh?: typeof byPace) => trends([...slow, ...bullet], weigh).phases[2];
+    const long = repeat(25, () => game(clean));
+    const short = repeat(100, () => game(failing, { weight: 0.1 }));
+    const endgame = (weigh?: typeof byTime) => trends([...long, ...short], weigh).phases[2];
     expect(endgame()).toMatchObject({ rate: 8, worseThan: 0 });
-    // Cien de bullet cuentan como diez lentas.
-    expect(endgame(byPace).rate).toBeCloseTo((10 * 10) / 35);
+    // Cien de peso 0,1 cuentan como diez.
+    expect(endgame(byTime).rate).toBeCloseTo((10 * 10) / 35);
     const [theme] = trends(
         [
-            ...slow,
-            ...repeat(5, () => game(error({ error: "positional" }), { pace: "rapid" })),
-            ...repeat(20, () => game(error(), { pace: "bullet" })),
+            ...long,
+            ...repeat(5, () => game(error({ error: "positional" }))),
+            ...repeat(20, () => game(error(), { weight: 0.1 })),
         ],
-        byPace,
+        byTime,
     ).themes;
     expect(theme).toMatchObject({ theme: "positional", errors: 5 });
 });
 
-test("bullet does not make up for missing slow games", () => {
-    const own = (count: number, pace: TrendGame["pace"]) =>
-        repeat(count, () => game(moves(10), { pace }));
-    const games = [...own(3, "rapid"), ...own(4, "blitz"), ...own(50, "bullet")];
-    const { missing, themes, phases } = trends(games, byPace);
+test("the minimum is measured in ten-minute games, and none counts as more than one", () => {
+    const own = (count: number, weight: number) => repeat(count, () => game(moves(10), { weight }));
+    const games = [...own(3, 1), ...own(4, 0.5), ...own(50, 0.1)];
+    const { missing, themes, phases } = trends(games, byTime);
     expect({ missing, themes, rate: phases[0].rate }).toEqual({
         missing: 10,
         themes: [],
         rate: null,
     });
-    expect(slowShare(games)).toBeCloseTo(0.3);
-    expect(trends(own(200, "bullet"), byPace).missing).toBe(0);
-    expect(trends(own(50, "bullet")).missing).toBe(0);
+    expect(shortShare(games)).toBeCloseTo(0.7);
+    expect(trends(own(50, 0.1)).missing).toBe(0);
+    expect(trends(own(200, 0.1), byTime).missing).toBe(0);
+    expect(trends(own(19, 4), byTime).missing).toBe(1);
+    expect(equivalentGames([4, 4, 0.5, 0.5])).toBe(3);
 });

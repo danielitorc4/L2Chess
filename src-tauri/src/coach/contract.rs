@@ -632,12 +632,12 @@ pub struct ReviewSummary {
     pub outdated: bool,
 }
 
-/// Cuánto cuenta cada partida al elegir ejercicios, según su ritmo. Lo decide la
+/// Cuánto cuenta cada partida al elegir ejercicios, según su tiempo. Lo decide la
 /// interfaz, que es la que lo conoce.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub struct GameWeights {
-    /// Por clave de partida, de 0 a 1.
+    /// Por clave de partida. Una de 10 minutos vale 1.
     pub games: HashMap<String, f64>,
     /// Para las que no están en `games`.
     pub other: f64,

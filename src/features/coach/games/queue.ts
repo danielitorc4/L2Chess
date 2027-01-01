@@ -7,7 +7,7 @@ import { databaseConversionStateAtom, enginesAtom, sessionsAtom } from "@/state/
 import type { ReviewSummary, Side } from "../contract";
 import { findStockfish } from "../explain";
 import { importPgnText, type StoredGame, storedGames, syncAccounts } from "./library";
-import { PACE_WEIGHT, paceOf } from "./pace";
+import { reviewInterest } from "./pace";
 import { toReview } from "./pgn";
 
 /** La lista enseña las 200 últimas de cada origen: más allá tardaría horas. */
@@ -106,14 +106,13 @@ export async function loadReviews(): Promise<ReviewSummary[]> {
 }
 
 /**
- * Las `count` que más interesa analizar: primero las de ritmo con más
- * peso, las lentas, y a igual peso las más recientes. Solo si se sabe con qué bando jugó el usuario.
+ * Las `count` que más interesa analizar: las de más tiempo y
+ * las más recientes. Solo si se sabe con qué bando jugó el usuario.
  */
 export function gamesToReview<T extends StoredGame>(games: T[], count: number) {
-    const weight = (game: StoredGame) => PACE_WEIGHT[paceOf(game)];
     return games
         .filter((game): game is T & { player: Side } => game.player !== null)
-        .sort((a, b) => weight(b) - weight(a))
+        .sort((a, b) => reviewInterest(b.game) - reviewInterest(a.game))
         .slice(0, count);
 }
 

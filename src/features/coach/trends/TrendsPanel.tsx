@@ -3,16 +3,17 @@ import type { TFunction } from "i18next";
 import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "../coach.tokens.css";
-import { PACE_WEIGHT, type Pace } from "../games/pace";
+import { gameWeight, type Pace } from "../games/pace";
 import {
-  byPace,
+  averageWeight,
+  byTime,
   type ClockLeft,
+  equivalentGames,
   type Group,
   MIN_GAMES,
   type OpeningKey,
   paces as groupByPace,
-  slowShare,
-  totalWeight,
+  shortShare,
   type TrendGame,
   type Trends,
   trends as findTrends,
@@ -52,7 +53,7 @@ function TrendsView({ games }: { games: TrendGame[] }) {
   const shown = useMemo(
     () =>
       scope === "all"
-        ? findTrends(games, byPace)
+        ? findTrends(games, byTime)
         : findTrends(games.filter(({ pace }) => pace === scope)),
     [games, scope],
   );
@@ -61,6 +62,8 @@ function TrendsView({ games }: { games: TrendGame[] }) {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   });
+  const weight = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2 });
+  const weightOf = (control: string) => weight.format(gameWeight(control));
   const paceName = (pace: Pace) => t(`Coach.Trends.Pace.${pace}`);
   const openingName = ({ name, side }: OpeningKey) => t(`Coach.Trends.With.${side}`, { name });
   // La misma escala en todas las barras, para poder compararlas.
@@ -117,7 +120,7 @@ function TrendsView({ games }: { games: TrendGame[] }) {
             <RateRow
               group={pace}
               label={paceName(pace.key)}
-              weight={PACE_WEIGHT[pace.key]}
+              weight={weight.format(averageWeight(games.filter((game) => game.pace === pace.key)))}
               max={max}
               format={number.format}
             />
@@ -126,19 +129,30 @@ function TrendsView({ games }: { games: TrendGame[] }) {
       </fieldset>
 
       {scope === "all" && (
-        <p className={classes.warning}>
-          {t("Coach.Trends.Weighted", {
-            count: games.filter((game) => byPace(game) === 1).length,
-            total: Math.floor(totalWeight(games, byPace)),
-          })}{" "}
-          {shown.missing === 0 && slowShare(games) < 0.5 && t("Coach.Trends.MostlyFast")}
-        </p>
+        <>
+          <p>
+            {t("Coach.Trends.Weights", {
+              one: weightOf("60"),
+              three: weightOf("180"),
+              five: weightOf("300"),
+              thirty: weightOf("1800"),
+              days: weightOf("1/172800"),
+            })}
+          </p>
+          <p className={classes.warning}>
+            {t("Coach.Trends.Equivalent", {
+              min: MIN_GAMES,
+              count: equivalentGames(games.map(byTime)),
+            })}{" "}
+            {shown.missing === 0 && shortShare(games) > 0.5 && t("Coach.Trends.MostlyShort")}
+          </p>
+        </>
       )}
 
       {shown.missing > 0 ? (
         <p>
           {scope === "all"
-            ? t("Coach.Trends.NotEnoughSlow", { count: shown.missing })
+            ? t("Coach.Trends.NotEnoughWeighted", { count: shown.missing })
             : t("Coach.Trends.Missing", { count: shown.missing })}
         </p>
       ) : (
@@ -174,7 +188,7 @@ function TrendsView({ games }: { games: TrendGame[] }) {
               {shown.otherOpenings > 0 && (
                 <li className={classes.note}>
                   {scope === "all"
-                    ? t("Coach.Trends.OtherOpeningsSlow", {
+                    ? t("Coach.Trends.OtherOpeningsWeighted", {
                         count: shown.otherOpenings,
                         min: MIN_GAMES,
                       })
@@ -213,9 +227,9 @@ function RateRow({
 }: {
   group: Group<unknown>;
   label: string;
-  /** Lo que cuenta cada partida, si hay que decirlo. */
-  weight?: number;
-  /** Las partidas que faltan son de las que cuentan enteras. */
+  /** Lo que cuenta de media cada partida, si hay que decirlo. */
+  weight?: string;
+  /** Las partidas que faltan son de las de 10 minutos. */
   weighted?: boolean;
   max: number;
   format: (value: number) => string;
@@ -228,14 +242,12 @@ function RateRow({
     >
       <span>
         {label}
-        {weight !== undefined && (
-          <small> · {t("Coach.Trends.Weight", { percent: Math.round(weight * 100) })}</small>
-        )}
+        {weight !== undefined && <small> · {t("Coach.Trends.Weight", { weight })}</small>}
       </span>
       <small>
         {missing > 0
           ? weighted
-            ? t("Coach.Trends.MissingSlow", { count: missing })
+            ? t("Coach.Trends.MissingWeighted", { count: missing })
             : t("Coach.Trends.Missing", { count: missing })
           : t("Coach.Trends.Games", { count: games })}
       </small>

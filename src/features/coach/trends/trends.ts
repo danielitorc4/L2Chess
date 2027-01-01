@@ -1,7 +1,7 @@
 import type { GamePhase, GameReview, Side } from "../contract";
 import type { StoredGame } from "../games/library";
 import { initialClock, isError, LOW_CLOCK, type Theme, themeOf } from "../games/notes";
-import { PACE_WEIGHT, type Pace, PACES, paceOf } from "../games/pace";
+import { gameWeight, type Pace, PACES, paceOf } from "../games/pace";
 import { toReview } from "../games/pgn";
 
 /** Con menos partidas, una tendencia sería ruido. */
@@ -30,6 +30,8 @@ type OwnMove = { phase: GamePhase; clock: ClockLeft | null; error: Theme | null 
 /** Lo que hace falta de una partida analizada, sin las líneas ni los hechos. */
 export type TrendGame = {
     pace: Pace;
+    /** Lo que cuenta, según su tiempo: una de 10 minutos vale 1. */
+    weight: number;
     /** Apertura sin la variante, para que se junten partidas suficientes. */
     opening: string | null;
     side: Side;
@@ -64,6 +66,7 @@ export function trendGame(stored: StoredGame, review: GameReview): TrendGame {
         });
     return {
         pace: paceOf(stored),
+        weight: gameWeight(game.time_control),
         opening: review.opening?.split(/[:,]/)[0] ?? null,
         side: review.player,
         moves,
@@ -83,7 +86,7 @@ export type Group<K> = {
     errors: number;
     /** Errores cada 100 jugadas. Nulo si faltan partidas. */
     rate: number | null;
-    /** Partidas que faltan. Con pesos, de las que cuentan enteras. */
+    /** Partidas que faltan. Con pesos, de las de 10 minutos. */
     missing: number;
     /** Los del resto, si en este grupo falla claramente más. */
     worseThan: number | null;
@@ -108,14 +111,14 @@ export type Trends = {
 /** Lo que cuenta cada partida. */
 type Weigh = (game: TrendGame) => number;
 
-/** Para juntar ritmos sin que manden los rápidos. */
-export const byPace: Weigh = ({ pace }) => PACE_WEIGHT[pace];
+/** Para juntar ritmos sin que manden los más cortos. */
+export const byTime: Weigh = ({ weight }) => weight;
 
 const equally: Weigh = () => 1;
 
 /** `weigh` también decide cuántas partidas hacen falta y qué destaca. */
 export function trends(games: TrendGame[], weigh: Weigh = equally): Trends {
-    const missing = missingGames(totalWeight(games, weigh));
+    const missing = missingGames(games.map(weigh));
     const id = ({ opening, side }: TrendGame) => `${side}|${opening}`;
     const firsts = new Map(games.filter((game) => game.opening).map((game) => [id(game), game]));
     const openings = [...firsts.values()]
@@ -152,19 +155,29 @@ export function paces(games: TrendGame[]): Group<Pace>[] {
     }));
 }
 
-/** Cuánto pesan las partidas que cuentan enteras, de 0 a 1. */
-export function slowShare(games: TrendGame[]): number {
-    const slow = games.filter((game) => byPace(game) === 1);
-    return slow.length / totalWeight(games, byPace);
+const add = (values: number[]) => values.reduce((total, value) => total + value, 0);
+
+/** Parte del peso que sale de partidas de menos de 10 minutos, de 0 a 1. */
+export function shortShare(games: TrendGame[]): number {
+    const weights = games.map(byTime);
+    return add(weights.filter((weight) => weight < 1)) / add(weights);
 }
 
-export function totalWeight(games: TrendGame[], weigh: Weigh): number {
-    return games.reduce((total, game) => total + weigh(game), 0);
+export function averageWeight(games: TrendGame[]): number {
+    return add(games.map(byTime)) / games.length;
 }
 
-/** El margen evita que la suma de décimas pida una partida de más. */
-function missingGames(weight: number): number {
-    return Math.max(0, Math.ceil(MIN_GAMES - weight - 1e-6));
+/**
+ * Partidas de 10 minutos a las que equivalen. Ninguna cuenta aquí como más de
+ * una: cinco muy largas siguen siendo solo cinco partidas.
+ */
+export function equivalentGames(weights: number[]): number {
+    // El margen evita que la suma de decimales pida una partida de más.
+    return Math.floor(add(weights.map((weight) => Math.min(weight, 1))) + 1e-6);
+}
+
+function missingGames(weights: number[]): number {
+    return Math.max(0, MIN_GAMES - equivalentGames(weights));
 }
 
 /** Las jugadas sin reloj no dicen nada del tiempo: tampoco cuentan en el resto. */
@@ -233,7 +246,7 @@ function sample(games: TrendGame[], belongs: Belongs, weigh: Weigh) {
         games: count,
         moves: sum(({ moves }) => moves),
         errors: sum(({ errors }) => errors),
-        missing: missingGames(sum(({ weight }) => weight)),
+        missing: missingGames(tallies.map(({ weight }) => weight)),
         rate,
         variance: count > 1 ? (squares / weighted ** 2) * (count / (count - 1)) : 0,
     };

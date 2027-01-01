@@ -5,7 +5,7 @@ import { createRoot } from "react-dom/client";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 import { expect, onTestFinished, test, vi } from "vitest";
 import es from "@/translation/es-ES.json";
-import type { Pace } from "../../games/pace";
+import { gameWeight, type Pace } from "../../games/pace";
 import type { TrendGame } from "../trends";
 import { TrendsPanel } from "../TrendsPanel";
 
@@ -19,9 +19,10 @@ vi.mock("../../games/notes", () => ({}));
 vi.mock("../../games/pgn", () => ({}));
 
 /** Falla siempre una vez en el final. */
-const played = (count: number, pace: Pace): TrendGame[] =>
+const played = (count: number, pace: Pace, control: string): TrendGame[] =>
   Array.from({ length: count }, () => ({
     pace,
+    weight: gameWeight(control),
     opening: null,
     side: "white",
     moves: [
@@ -66,19 +67,20 @@ async function mountPanel(games: TrendGame[] | undefined, error?: Error) {
 }
 
 test("says how many games are missing instead of showing noise", async () => {
-  const container = await mountPanel(played(19, "blitz"));
+  const container = await mountPanel(played(19, "blitz", "300"));
   expect(container.textContent).toContain("Falta 1 partida analizada");
   expect(container.textContent).not.toContain("Por fase");
 });
 
-test("slow games lead, and a single time control can be seen apart", async () => {
-  const container = await mountPanel([...played(25, "bullet"), ...played(5, "rapid")]);
+test("long games lead, and a single time control can be seen apart", async () => {
+  const container = await mountPanel([...played(25, "bullet", "60"), ...played(5, "rapid", "600")]);
   const finding =
     "Final: fallas más. 10,0 errores importantes cada 100 jugadas, frente a 0,0 en el resto.";
-  expect(container.textContent).toContain("Tienes 5 partidas lentas");
-  expect(container.textContent).toContain("equivalen a 7 lentas");
-  expect(container.textContent).toContain("cada partida cuenta un 10 %");
-  expect(container.textContent).toContain("Falta el equivalente a 13 partidas lentas");
+  expect(container.textContent).toContain("una de 1 minuto vale 0,13; de 3, 0,36; de 5, 0,57");
+  expect(container.textContent).toContain("de 30, 2, y una de 2 días por jugada, 4.");
+  expect(container.textContent).toContain("20 partidas de 10 minutos y tienes 8");
+  expect(container.textContent).toContain("peso medio 0,13");
+  expect(container.textContent).toContain("Falta el equivalente a 12 partidas de 10 minutos");
   expect(container.textContent).not.toContain("Por fase");
 
   await act(async () =>
@@ -87,15 +89,15 @@ test("slow games lead, and a single time control can be seen apart", async () =>
       .click(),
   );
   expect(container.textContent).toContain(finding);
-  expect(container.textContent).not.toContain("equivalen");
+  expect(container.textContent).not.toContain("equivalente");
 });
 
-test("warns when enough weight comes mostly from fast games", async () => {
-  const mostly = await mountPanel([...played(8, "rapid"), ...played(30, "blitz")]);
-  expect(mostly.textContent).toContain("más de la mitad de ese peso");
+test("warns when enough weight comes mostly from short games", async () => {
+  const mostly = await mountPanel([...played(8, "rapid", "600"), ...played(30, "blitz", "300")]);
+  expect(mostly.textContent).toContain("Más de la mitad del peso");
   expect(mostly.textContent).toContain("Por fase");
-  const slow = await mountPanel([...played(20, "rapid"), ...played(30, "blitz")]);
-  expect(slow.textContent).not.toContain("más de la mitad de ese peso");
+  const slow = await mountPanel([...played(20, "rapid", "600"), ...played(30, "blitz", "300")]);
+  expect(slow.textContent).not.toContain("Más de la mitad del peso");
 });
 
 test("says why the analyses cannot be read", async () => {

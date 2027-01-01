@@ -30,7 +30,7 @@ export {
     syncGames,
 } from "./queue";
 export { type GameNotes, useGameNotes } from "./notes";
-export { PACE_WEIGHT, paceOf } from "./pace";
+export { gameWeight } from "./pace";
 
 export type ReviewState =
     | { type: "pending" }
@@ -57,7 +57,7 @@ export function useBackgroundReviews() {
     }, [engine]);
 }
 
-/** Las 200 últimas partidas de cada origen y las últimas lentas, de la más reciente a la más antigua. */
+/** Las 200 últimas partidas de cada origen y las que más interesa analizar, de la más reciente a la más antigua. */
 export function useImportedGames(): {
     games: ImportedGame[];
     isLoading: boolean;

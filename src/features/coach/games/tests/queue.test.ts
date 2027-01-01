@@ -37,6 +37,7 @@ vi.mock("../library", () => ({
     syncAccounts: mocks.syncAccounts,
 }));
 vi.mock("../pgn", () => ({
+    startTime: () => null,
     toReview: (game: unknown, player: string) => ({
         review: { game, player, moves: ["e2e4"] },
         fens: [],
@@ -146,7 +147,7 @@ test("outdated reviews are repeated after the games without any", async () => {
     await vi.waitFor(() => expect(order()).toEqual(["c", "a"]));
 });
 
-test("slow games are reviewed before blitz, and bullet goes last", async () => {
+test("the more time a game has, the sooner it is reviewed", async () => {
     const games = {
         bullet: "60+0",
         blitz1: "180+2",
@@ -158,5 +159,5 @@ test("slow games are reviewed before blitz, and bullet goes last", async () => {
     await syncGames();
     await vi.waitFor(() => expect(mocks.reviewGame).toHaveBeenCalledTimes(5));
     await idle();
-    expect(order()).toEqual(["lenta1", "lenta2", "blitz1", "blitz2", "bullet"]);
+    expect(order()).toEqual(["lenta1", "lenta2", "blitz2", "blitz1", "bullet"]);
 });
