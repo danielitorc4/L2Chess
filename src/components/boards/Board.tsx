@@ -22,6 +22,7 @@ import { match } from "ts-pattern";
 import { useStore } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 import { Chessground, type ChessgroundRef } from "@/chessground/Chessground";
+import { BoardEnding } from "@/features/coach/BoardEnding";
 import { BoardMark } from "@/features/coach/BoardMark";
 import { useBoardPreview } from "@/features/coach/preview";
 import { useReviewedPosition } from "@/features/coach/review";
@@ -624,6 +625,9 @@ function Board({
                   square={square}
                   moveClass={reviewed.moveClass}
                 />
+              )}
+              {!editingMode && !practicing && !preview?.position && (
+                <BoardEnding orientation={orientation} />
               )}
             </Box>
           </Group>

@@ -55,6 +55,7 @@ import {
   gameSameTimeControlAtom,
   tabsAtom,
 } from "@/state/atoms";
+import { noteTermination } from "@/features/coach/ending";
 import { positionFromFen } from "@/utils/chessops";
 import type { GameHeaders } from "@/utils/treeReducer";
 import { unwrap } from "@/utils/unwrap";
@@ -497,6 +498,7 @@ function BoardGame() {
       syncTreeWithMovesRef.current(mapBackendMoves(payload.moves));
 
       setGameState("gameOver");
+      noteTermination(store.getState(), payload.result);
       setResult(gameResultToOutcome(payload.result));
     });
 
@@ -509,7 +511,7 @@ function BoardGame() {
       unlistenClock.then((f) => f());
       unlistenGameOver.then((f) => f());
     };
-  }, [gameId, gameState, scheduleUpdate, setGameState, setResult]);
+  }, [gameId, gameState, scheduleUpdate, setGameState, setResult, store]);
 
   useEffect(() => {
     if (gameState === "playing" && gameId) {
@@ -525,13 +527,14 @@ function BoardGame() {
           if (state.status !== "playing") {
             setGameState("gameOver");
             if (typeof state.status === "object" && "finished" in state.status) {
+              noteTermination(store.getState(), state.status.finished.result);
               setResult(gameResultToOutcome(state.status.finished.result));
             }
           }
         }
       });
     }
-  }, [gameId, gameState, setGameState, setResult]);
+  }, [gameId, gameState, setGameState, setResult, store]);
 
   const movable = useMemo(() => {
     if (players.white.type === "human" && players.black.type === "human") {

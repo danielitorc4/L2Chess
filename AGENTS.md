@@ -98,6 +98,13 @@ Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan l
 - Las repetidas se reconocen por `gameKey`. Si cambia su formato, los análisis guardados dejan de encontrarse.
 - En las partidas por días, Chess.com anota en `%clk` el tiempo gastado, no el restante: se descarta.
 
+## Final de la partida
+
+`BoardEnding.tsx` anima el mate, el abandono, el tiempo agotado y las tablas al llegar a la última jugada, en cualquier tablero que use `Board`. Qué final es lo decide `ending.ts`.
+
+- El mate, el ahogado y el material insuficiente se ven en la posición. Lo demás sale de la etiqueta PGN `Termination`; sin ella solo se dice quién ganó.
+- Las bases de En Croissant no guardan `Termination`. Para las partidas importadas se pregunta a Lichess o a Chess.com al llegar a la última jugada (`games/termination.ts`).
+
 ## Tendencias
 
 `src/features/coach/trends/` agrupa los errores por ritmo, fase, tipo, apertura y tiempo restante. Se deducen de los análisis guardados, sin tablas ni comandos propios; los cálculos están en `trends.ts`.
@@ -156,7 +163,8 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src/state/atoms.ts`                                                         | Telemetría apagada por defecto: sus datos irían a En Croissant. Piezas Cburnett, tablero pizarra y coordenadas por defecto                                            |
 | `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`  | Barra lateral con rótulos, las secciones Partidas, Errores y Biblioteca, y el botón «Actualizar»                                                                      |
 | `src/components/tabs/BoardsPage.tsx`, `boards/BoardAnalysis.tsx`             | Panel Explicar junto al tablero y herramientas solo en modo experto                                                                                                   |
-| `src/components/boards/Board.tsx`, `puzzles/PuzzleBoard.tsx`                 | Enseñar en el tablero las posiciones y flechas de Explicar, y la clase de cada jugada                                                                                 |
+| `src/components/boards/Board.tsx`, `puzzles/PuzzleBoard.tsx`                 | Enseñar en el tablero las posiciones y flechas de Explicar, la clase de cada jugada y el final de la partida                                                          |
+| `src/components/boards/BoardGame.tsx`                                        | Anotar cómo acaba la partida contra el motor                                                                                                                          |
 | `src/components/puzzles/Puzzles.tsx`, `AddPuzzle.tsx`                        | Qué hacer sin base de ejercicios, elegirla al descargarla y botones bajo el tablero (ajuste en `atoms.ts`)                                                            |
 | `src/utils/puzzles.ts`                                                       | Descargar la base de ejercicios y detectar si falla                                                                                                                   |
 | `src/components/boards/EvalBar.tsx`                                          | Porcentaje de cada bando en lugar de peones                                                                                                                           |
