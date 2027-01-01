@@ -7,9 +7,10 @@ import { databaseConversionStateAtom, enginesAtom, sessionsAtom } from "@/state/
 import type { ReviewSummary, Side } from "../contract";
 import { findStockfish } from "../explain";
 import { importPgnText, type StoredGame, storedGames, syncAccounts } from "./library";
+import { PACE_WEIGHT, paceOf } from "./pace";
 import { toReview } from "./pgn";
 
-/** La lista enseña 200 de cada origen: más allá no se vería qué se analiza. */
+/** La lista enseña las 200 últimas de cada origen: más allá tardaría horas. */
 export const MAX_REVIEW_LIMIT = 200;
 /** Fallos seguidos que indican que el problema es el motor, no la partida. */
 const MAX_FAILURES = 3;
@@ -32,7 +33,7 @@ export const importAtom = atom<{ importing: boolean; error: string | null }>({
 export const pausedAtom = atomWithStorage("coach-reviews-paused", false, undefined, {
     getOnInit: true,
 });
-/** Cuántas de las partidas más recientes se analizan sin pedirlo. */
+/** Cuántas partidas se analizan sin pedirlo. */
 export const reviewLimitAtom = atomWithStorage("coach-review-limit", 50, undefined, {
     getOnInit: true,
 });
@@ -104,10 +105,15 @@ export async function loadReviews(): Promise<ReviewSummary[]> {
     return result.data;
 }
 
-/** Las `count` más recientes en las que se sabe con qué bando jugó el usuario. */
-export function latestOwn<T extends StoredGame>(games: T[], count: number) {
+/**
+ * Las `count` que más interesa analizar: primero las de ritmo con más
+ * peso, las lentas, y a igual peso las más recientes. Solo si se sabe con qué bando jugó el usuario.
+ */
+export function gamesToReview<T extends StoredGame>(games: T[], count: number) {
+    const weight = (game: StoredGame) => PACE_WEIGHT[paceOf(game)];
     return games
         .filter((game): game is T & { player: Side } => game.player !== null)
+        .sort((a, b) => weight(b) - weight(a))
         .slice(0, count);
 }
 
@@ -128,7 +134,7 @@ async function enqueueRecent() {
             running,
             reviewing,
         ]);
-        const automatic = latestOwn(games, store.get(reviewLimitAtom))
+        const automatic = gamesToReview(games, store.get(reviewLimitAtom))
             .filter((stored) => !skip.has(stored.key))
             // Las que no tienen ningún análisis van antes que las que solo se repiten.
             .sort((a, b) => Number(outdated.has(a.key)) - Number(outdated.has(b.key)))

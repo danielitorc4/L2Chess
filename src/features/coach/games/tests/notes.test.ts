@@ -41,6 +41,12 @@ const game = (result: string, time_control: string | null = "300+0") =>
         moves: "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5",
     }) as unknown as NormalizedGame;
 
+/** Una partida de Lichess. */
+const stored = (...args: Parameters<typeof game>) => ({
+    game: game(...args),
+    source: "lichess" as const,
+});
+
 const fact = (kind: FactKind["type"], line: number, favors: Side, weight = 0.8) =>
     ({ id: "f1", kind: { type: kind }, favors, weight, evidence: { line, ply: 1 } }) as Fact;
 
@@ -97,7 +103,7 @@ function review(chances: number[], facts: Record<number, Fact[]> = {}): GameRevi
 }
 
 const texts = (result: string, analysed: GameReview) =>
-    noteTexts(gameNotes(game(result), analysed), t, (san) => san);
+    noteTexts(gameNotes(stored(result), analysed), t, (san) => san);
 
 test("tells where a lost game was decided and why", () => {
     const analysed = review([52, 52, 50, 30, 55, 20, 20], {
@@ -109,26 +115,26 @@ test("tells where a lost game was decided and why", () => {
         "Apertura: Italian Game.",
         "El momento decisivo fue 3.Bc4: pasaste de un 55 % a un 20 % de probabilidad de ganar y ya no volviste a la igualdad.",
         "Cometiste 2 errores importantes.",
-        "1 vez se te escapó un mate.",
-        "1 error permitió una táctica del rival.",
-        "La fase con más errores fue la apertura.",
         "1 error llegó con menos de 30 segundos en el reloj.",
+        "Los siguientes datos solo cuentan los errores con tiempo para pensar.",
+        // Ni el mate que se escapó ni la fase: uno de los dos errores fue por apuro.
+        "1 error permitió una táctica del rival.",
     ]);
-    expect(keyMistake(gameNotes(game("0-1"), analysed))?.ply).toBe(4);
+    expect(keyMistake(gameNotes(stored("0-1"), analysed))?.ply).toBe(4);
 });
 
 test("does not invent a turning point", () => {
     // Se pierde la igualdad poco a poco: ninguna jugada la explica sola.
-    expect(gameNotes(game("0-1"), review([44, 41, 41, 38, 38, 35, 35])).turningPoint).toBeNull();
+    expect(gameNotes(stored("0-1"), review([44, 41, 41, 38, 38, 35, 35])).turningPoint).toBeNull();
     // Perdió por otra causa: la posición seguía igualada.
-    const even = gameNotes(game("0-1"), review([50, 50, 50, 50, 50, 50, 50]));
+    const even = gameNotes(stored("0-1"), review([50, 50, 50, 50, 50, 50, 50]));
     expect(even).toMatchObject({ turningPoint: null, notLostAtEnd: 50, errors: [] });
 });
 
 test("notices missed wins and comebacks", () => {
-    const slipped = gameNotes(game("1/2-1/2"), review([50, 50, 80, 50, 50, 50, 50]));
+    const slipped = gameNotes(stored("1/2-1/2"), review([50, 50, 80, 50, 50, 50, 50]));
     expect(slipped.turningPoint).toMatchObject({ type: "winMissed", mistake: { ply: 2 } });
-    const comeback = gameNotes(game("1-0"), review([50, 50, 50, 20, 60, 60, 90]));
+    const comeback = gameNotes(stored("1-0"), review([50, 50, 50, 20, 60, 60, 90]));
     expect(comeback).toMatchObject({ comebackFrom: 20, turningPoint: null });
     // Sin jugada decisiva se explica el error más caro.
     expect(keyMistake(comeback)?.ply).toBe(2);
@@ -137,7 +143,7 @@ test("notices missed wins and comebacks", () => {
 test("the clock only counts in games with a clock", () => {
     const analysed = review([50, 50, 50, 50, 50, 20, 20]);
     const hurried = (control: string | null) =>
-        gameNotes(game("0-1", control), analysed).errors.map((error) => error.lowClock);
+        gameNotes(stored("0-1", control), analysed).errors.map((error) => error.lowClock);
     expect(hurried("300+3")).toEqual([true]);
     expect(hurried("60")).toEqual([false]);
     expect(hurried("1/86400")).toEqual([false]);
@@ -155,4 +161,17 @@ test("the kind of mistake comes from the facts that explain it", () => {
     );
     // Lo que favorece al jugador en su propia jugada no explica el fallo.
     expect(theme(fact("fork", 0, "white"), fact("fork", 1, "white", 0.1))).toBe("unclear");
+});
+
+test("mistakes without time to think weigh less", () => {
+    // El más caro llega con 20 segundos de 300: se explica el otro.
+    const analysed = review([50, 50, 50, 35, 50, 10, 90]);
+    const notes = gameNotes(stored("1-0"), analysed);
+    expect(notes.errors.map(({ lowClock }) => lowClock)).toEqual([false, true]);
+    expect(keyMistake(notes)?.ply).toBe(2);
+    const bullet = noteTexts(gameNotes(stored("1-0", "60"), analysed), t, (san) => san);
+    expect(bullet).toContain(
+        "Es una partida bullet: con tan poco tiempo, los fallos dicen menos de tu juego.",
+    );
+    expect(noteTexts(notes, t, (san) => san).join()).not.toContain("bullet");
 });

@@ -9,7 +9,7 @@ import {
     engineAtom,
     GAMES_KEY,
     importAtom,
-    latestOwn,
+    gamesToReview,
     loadReviews,
     pausedAtom,
     queueAtom,
@@ -56,7 +56,7 @@ export function useBackgroundReviews() {
     }, [engine]);
 }
 
-/** Las 200 últimas partidas de cada origen, de la más reciente a la más antigua. */
+/** Las 200 últimas partidas de cada origen y las últimas lentas, de la más reciente a la más antigua. */
 export function useImportedGames(): {
     games: ImportedGame[];
     isLoading: boolean;
@@ -97,13 +97,13 @@ export function useImportStatus() {
     };
 }
 
-/** Cuántas de las partidas más recientes se analizan solas. */
+/** Cuántas partidas se analizan solas. */
 export const useReviewLimit = () => useAtomValue(reviewLimitAtom);
 
 /** Medido en la nube, con cuatro núcleos. Solo se usa hasta la primera partida. */
 const TYPICAL_SPEED = 1;
 
-/** Lo que falta para tener analizadas las `count` más recientes, y cuánto tardaría. */
+/** Lo que falta para tener analizadas las `count` que van antes, y cuánto tardaría. */
 export function useReviewEstimate(count: number): {
     games: number;
     seconds: number;
@@ -112,7 +112,7 @@ export function useReviewEstimate(count: number): {
 } {
     const { games } = useImportedGames();
     const speed = useAtomValue(reviewSpeedAtom);
-    const missing = latestOwn(games, count).filter(({ review }) =>
+    const missing = gamesToReview(games, count).filter(({ review }) =>
         review.type === "reviewed" ? review.summary.outdated : review.type !== "failed",
     );
     const moves = missing.reduce((total, { game }) => total + (game.ply_count ?? 0), 0);
