@@ -36,6 +36,7 @@ vi.mock("react-i18next", () => ({
   }),
 }));
 vi.mock("@tanstack/react-router", () => ({ Link: () => null, useNavigate: () => vi.fn() }));
+vi.mock("../../trends/TrendsPanel", () => ({ TrendsPanel: () => null }));
 vi.mock("../../games", () => ({
   PACE_WEIGHT: { bullet: 0.1, unknown: 0.5 },
   paceOf: () => "bullet",

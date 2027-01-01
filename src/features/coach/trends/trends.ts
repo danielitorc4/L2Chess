@@ -1,0 +1,240 @@
+import type { GamePhase, GameReview, Side } from "../contract";
+import type { StoredGame } from "../games/library";
+import { initialClock, isError, LOW_CLOCK, type Theme, themeOf } from "../games/notes";
+import { PACE_WEIGHT, type Pace, PACES, paceOf } from "../games/pace";
+import { toReview } from "../games/pgn";
+
+/** Con menos partidas, una tendencia sería ruido. */
+export const MIN_GAMES = 20;
+/** Por debajo, en probabilidad de ganar, ya no queda caída para llegar a un error. */
+const AT_STAKE = 10;
+/** Errores típicos de diferencia para darla por clara. Alto porque se comparan muchos grupos. */
+const CLEAR = 2.5;
+
+const PHASES: GamePhase[] = ["opening", "middlegame", "endgame"];
+/** Parte del tiempo inicial que quedaba: más de la mitad, hasta el 10 % o menos. */
+const CLOCKS = ["plenty", "some", "low"] as const;
+export type ClockLeft = (typeof CLOCKS)[number];
+
+const THEMES: Theme[] = [
+    "allowedMate",
+    "missedMate",
+    "allowedTactic",
+    "missedTactic",
+    "positional",
+    "unclear",
+];
+
+type OwnMove = { phase: GamePhase; clock: ClockLeft | null; error: Theme | null };
+
+/** Lo que hace falta de una partida analizada, sin las líneas ni los hechos. */
+export type TrendGame = {
+    pace: Pace;
+    /** Apertura sin la variante, para que se junten partidas suficientes. */
+    opening: string | null;
+    side: Side;
+    /** Jugadas del usuario en las que aún se podía fallar. */
+    moves: OwnMove[];
+};
+
+export function trendGame(stored: StoredGame, review: GameReview): TrendGame {
+    const { game } = stored;
+    const { initialFen, clocks, middlegamePly, endgamePly } = toReview(game, review.player).review;
+    const starts = initialFen?.split(" ")[1] === "b" ? "black" : "white";
+    const firstOwnPly = starts === review.player ? 0 : 1;
+    const initial = initialClock(game.time_control);
+    const errors = new Map(
+        review.mistakes.filter(isError).map((mistake) => [mistake.ply, themeOf(mistake, review)]),
+    );
+
+    const moves = review.moves
+        .filter(({ ply, verdict }) => ply % 2 === firstOwnPly && verdict.winChanceBest >= AT_STAKE)
+        .map(({ ply }): OwnMove => {
+            const reached = (start: number | null) => start !== null && ply >= start;
+            const left = clocks[ply] ?? null;
+            return {
+                phase: reached(endgamePly)
+                    ? "endgame"
+                    : reached(middlegamePly)
+                      ? "middlegame"
+                      : "opening",
+                clock: left === null || initial === null ? null : clockLeft(left / initial),
+                error: errors.get(ply) ?? null,
+            };
+        });
+    return {
+        pace: paceOf(stored),
+        opening: review.opening?.split(/[:,]/)[0] ?? null,
+        side: review.player,
+        moves,
+    };
+}
+
+function clockLeft(share: number): ClockLeft {
+    if (share < LOW_CLOCK) return "low";
+    return share < 0.5 ? "some" : "plenty";
+}
+
+export type Group<K> = {
+    key: K;
+    /** Partidas con alguna jugada en el grupo. */
+    games: number;
+    moves: number;
+    errors: number;
+    /** Errores cada 100 jugadas. Nulo si faltan partidas. */
+    rate: number | null;
+    /** Partidas que faltan. Con pesos, de las que cuentan enteras. */
+    missing: number;
+    /** Los del resto, si en este grupo falla claramente más. */
+    worseThan: number | null;
+};
+
+export type OpeningKey = { name: string; side: Side };
+
+export type Trends = {
+    games: number;
+    /** Lo mismo que `Group.missing`, para todo el panel. */
+    missing: number;
+    phases: Group<GamePhase>[];
+    clocks: Group<ClockLeft>[];
+    /** Solo las que tienen partidas suficientes, de más a menos errores. */
+    openings: Group<OpeningKey>[];
+    /** Partidas de las demás aperturas. */
+    otherOpenings: number;
+    /** De más a menos frecuente. Vacío si faltan partidas. */
+    themes: { theme: Theme; errors: number; share: number }[];
+};
+
+/** Lo que cuenta cada partida. */
+type Weigh = (game: TrendGame) => number;
+
+/** Para juntar ritmos sin que manden los rápidos. */
+export const byPace: Weigh = ({ pace }) => PACE_WEIGHT[pace];
+
+const equally: Weigh = () => 1;
+
+/** `weigh` también decide cuántas partidas hacen falta y qué destaca. */
+export function trends(games: TrendGame[], weigh: Weigh = equally): Trends {
+    const missing = missingGames(totalWeight(games, weigh));
+    const id = ({ opening, side }: TrendGame) => `${side}|${opening}`;
+    const firsts = new Map(games.filter((game) => game.opening).map((game) => [id(game), game]));
+    const openings = [...firsts.values()]
+        .map((first) =>
+            group(
+                { name: first.opening!, side: first.side },
+                games.filter((game) => game.opening !== null),
+                (_, game) => id(game) === id(first),
+                weigh,
+            ),
+        )
+        .filter(({ rate }) => rate !== null)
+        .sort((a, b) => b.rate! - a.rate!);
+    return {
+        games: games.length,
+        missing,
+        phases: PHASES.map((phase) => group(phase, games, (move) => move.phase === phase, weigh)),
+        clocks: games.some(({ moves }) => moves.some(({ clock }) => clock !== null))
+            ? CLOCKS.map((clock) =>
+                  group(clock, timed(games), (move) => move.clock === clock, weigh),
+              )
+            : [],
+        openings,
+        otherOpenings: games.length - openings.reduce((total, { games }) => total + games, 0),
+        themes: missing === 0 ? themes(games, weigh) : [],
+    };
+}
+
+/** Los ritmos que ha jugado. No se señala el peor: con menos tiempo es normal fallar más. */
+export function paces(games: TrendGame[]): Group<Pace>[] {
+    return PACES.filter((pace) => games.some((game) => game.pace === pace)).map((pace) => ({
+        ...group(pace, games, (_, game) => game.pace === pace, equally),
+        worseThan: null,
+    }));
+}
+
+/** Cuánto pesan las partidas que cuentan enteras, de 0 a 1. */
+export function slowShare(games: TrendGame[]): number {
+    const slow = games.filter((game) => byPace(game) === 1);
+    return slow.length / totalWeight(games, byPace);
+}
+
+export function totalWeight(games: TrendGame[], weigh: Weigh): number {
+    return games.reduce((total, game) => total + weigh(game), 0);
+}
+
+/** El margen evita que la suma de décimas pida una partida de más. */
+function missingGames(weight: number): number {
+    return Math.max(0, Math.ceil(MIN_GAMES - weight - 1e-6));
+}
+
+/** Las jugadas sin reloj no dicen nada del tiempo: tampoco cuentan en el resto. */
+function timed(games: TrendGame[]): TrendGame[] {
+    return games.map((game) => ({
+        ...game,
+        moves: game.moves.filter(({ clock }) => clock !== null),
+    }));
+}
+
+function themes(games: TrendGame[], weigh: Weigh): Trends["themes"] {
+    const errors = games.flatMap((game) =>
+        game.moves.flatMap(({ error }) => (error ? [{ theme: error, weight: weigh(game) }] : [])),
+    );
+    const weight = (list: typeof errors) => list.reduce((total, error) => total + error.weight, 0);
+    return THEMES.map((theme) => {
+        const own = errors.filter((error) => error.theme === theme);
+        return { theme, errors: own.length, share: weight(own) / weight(errors) };
+    })
+        .filter((theme) => theme.errors > 0)
+        .sort((a, b) => b.share - a.share);
+}
+
+type Belongs = (move: OwnMove, game: TrendGame) => boolean;
+
+function group<K>(key: K, games: TrendGame[], belongs: Belongs, weigh: Weigh): Group<K> {
+    const inside = sample(games, belongs, weigh);
+    const rest = sample(games, (move, game) => !belongs(move, game), weigh);
+    const enough = inside.missing === 0;
+    const clear =
+        enough &&
+        rest.missing === 0 &&
+        inside.rate - rest.rate > CLEAR * Math.sqrt(inside.variance + rest.variance);
+    return {
+        key,
+        games: inside.games,
+        moves: inside.moves,
+        errors: inside.errors,
+        missing: inside.missing,
+        rate: enough ? inside.rate : null,
+        worseThan: clear ? rest.rate : null,
+    };
+}
+
+/**
+ * Errores cada 100 jugadas y la varianza de ese dato. Se mide entre partidas, no
+ * entre jugadas, porque los errores de una misma partida suelen venir juntos.
+ */
+function sample(games: TrendGame[], belongs: Belongs, weigh: Weigh) {
+    const tallies = games
+        .map((game) => {
+            const moves = game.moves.filter((move) => belongs(move, game));
+            const errors = moves.filter(({ error }) => error).length;
+            return { moves: moves.length, errors, weight: weigh(game) };
+        })
+        .filter(({ moves }) => moves > 0);
+    const sum = (value: (tally: (typeof tallies)[number]) => number) =>
+        tallies.reduce((total, tally) => total + value(tally), 0);
+    const count = tallies.length;
+    const weighted = sum(({ weight, moves }) => weight * moves);
+    const rate = count > 0 ? (100 * sum(({ weight, errors }) => weight * errors)) / weighted : 0;
+    const squares = sum(
+        ({ weight, errors, moves }) => (weight * (100 * errors - rate * moves)) ** 2,
+    );
+    return {
+        games: count,
+        moves: sum(({ moves }) => moves),
+        errors: sum(({ errors }) => errors),
+        missing: missingGames(sum(({ weight }) => weight)),
+        rate,
+        variance: count > 1 ? (squares / weighted ** 2) * (count / (count - 1)) : 0,
+    };
+}

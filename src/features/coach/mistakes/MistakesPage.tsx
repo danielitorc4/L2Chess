@@ -11,6 +11,7 @@ import "../coach.tokens.css";
 import type { Exercise, StudyQueue } from "../contract";
 import { findStockfish } from "../explain";
 import { PACE_WEIGHT, paceOf, useImportedGames, useImportStatus } from "../games";
+import { TrendsPanel } from "../trends/TrendsPanel";
 import classes from "./MistakesPage.module.css";
 import { Practice } from "./Practice";
 import { formatDay, localDay } from "./schedule";
@@ -68,7 +69,7 @@ export function MistakesPage() {
           <Loader size="sm" />
         )}
       </section>
-      {/* Las tendencias van aquí: <TrendsPanel /> */}
+      <TrendsPanel />
     </div>
   );
 }

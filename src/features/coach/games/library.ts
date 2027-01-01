@@ -6,6 +6,7 @@ import { query_games } from "@/utils/db";
 import type { Session } from "@/utils/session";
 import type { Side } from "../contract";
 import { downloadChessComGames, downloadLichessGames } from "./download";
+import { PACE_WEIGHT, paceOf } from "./pace";
 import { type DownloadedGame, gameKey, readGames, sideOf, startTime } from "./pgn";
 
 export type Source = "lichess" | "chesscom" | "pgn";
@@ -21,6 +22,8 @@ export type StoredGame = {
 
 /** Lo que se enseña de cada origen. Las anteriores siguen en la base. */
 const LIST_SIZE = 200;
+/** Hasta dónde se buscan partidas lentas: entre muchas bullet, las últimas no bastan. */
+const SLOW_SEARCH = 1000;
 
 type Library = { source: Source; title: string; file: string };
 
@@ -136,7 +139,7 @@ async function lastGameDate(target: Library): Promise<number | null> {
     return startTime(game.date, game.time);
 }
 
-/** Las últimas partidas de cada origen, de la más reciente a la más antigua. */
+/** Las últimas partidas de cada origen y las últimas lentas, de la más reciente a la más antigua. */
 export async function storedGames(sessions: Session[]): Promise<StoredGame[]> {
     const own = accounts(sessions);
     const names = [
@@ -148,14 +151,20 @@ export async function storedGames(sessions: Session[]): Promise<StoredGame[]> {
         library("pgn", "PGN"),
     ]);
     const lists = await Promise.all(
-        libraries.map(async (target) =>
-            (await latest(target, LIST_SIZE)).map((game) => ({
+        libraries.map(async (target) => {
+            const { source } = target;
+            const games = await latest(target, SLOW_SEARCH);
+            const slow = games
+                .slice(LIST_SIZE)
+                .filter((game) => PACE_WEIGHT[paceOf({ game, source })] === 1)
+                .slice(0, LIST_SIZE);
+            return [...games.slice(0, LIST_SIZE), ...slow].map((game) => ({
                 key: gameKey(game),
-                source: target.source,
+                source,
                 game,
                 player: sideOf(game, names),
-            })),
-        ),
+            }));
+        }),
     );
     const played = ({ game }: StoredGame) => `${game.date ?? ""} ${game.time ?? ""}`;
     // La misma partida puede estar en una cuenta y en un PGN importado. Queda la de

@@ -5,11 +5,12 @@ import type { TFunction } from "i18next";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import useSWRImmutable from "swr/immutable";
-import { commands, type NormalizedGame } from "@/bindings";
+import { commands } from "@/bindings";
 import { positionFromFen } from "@/utils/chessops";
 import type { FactKind, GamePhase, GameReview, Mistake } from "../contract";
 import { coachLanguage, coachLevelAtom } from "../explain";
 import type { StoredGame } from "./library";
+import { paceOf } from "./pace";
 import { toReview } from "./pgn";
 import { engineAtom } from "./queue";
 
@@ -19,7 +20,7 @@ const BETTER = 60;
 /** Ventaja que se da por ganada, y su contraria. */
 const WINNING = 70;
 /** Parte del tiempo inicial que se considera apuro. */
-const LOW_CLOCK = 0.1;
+export const LOW_CLOCK = 0.1;
 /** El mismo peso mínimo que exige la plantilla de Explicar para contar un hecho. */
 const MIN_WEIGHT = 0.2;
 
@@ -50,6 +51,8 @@ export type TurningPoint = { type: "lost" | "winMissed"; mistake: Mistake };
  */
 export type GameNotes = {
     opening: string | null;
+    /** Casi todo se juega deprisa: los fallos dicen poco. */
+    bullet: boolean;
     /** Probabilidad de ganar del usuario al acabar la apertura, si acabó. */
     afterOpening: number | null;
     turningPoint: TurningPoint | null;
@@ -59,14 +62,17 @@ export type GameNotes = {
     comebackFrom: number | null;
     /** Errores y errores graves. Las imprecisiones no cuentan. */
     errors: { mistake: Mistake; theme: Theme; lowClock: boolean }[];
-    /** La fase con más errores que las demás, si la hay. */
+    /** La fase con más errores que las demás, si la hay. Sin contar los apuros de reloj. */
     worstPhase: GamePhase | null;
     missedOpportunities: number;
     /** Segundos por debajo de los cuales se considera que hay apuro. */
     lowClockLimit: number | null;
 };
 
-export function gameNotes(game: NormalizedGame, review: GameReview): GameNotes {
+export function gameNotes(
+    { game, source }: Pick<StoredGame, "game" | "source">,
+    review: GameReview,
+): GameNotes {
     const isOwn = (ply: number) => ply % 2 === firstOwnPly;
     const { initialFen, middlegamePly } = toReview(game, review.player).review;
     const starts = initialFen?.split(" ")[1] === "b" ? "black" : "white";
@@ -91,23 +97,23 @@ export function gameNotes(game: NormalizedGame, review: GameReview): GameNotes {
     const lowest = Math.min(...chances);
 
     const lowClockLimit = lowClock(game.time_control);
-    const errors = review.mistakes
-        .filter(({ verdict }) => verdict.grade === "mistake" || verdict.grade === "blunder")
-        .map((mistake) => ({
-            mistake,
-            theme: themeOf(mistake, review),
-            lowClock:
-                lowClockLimit !== null && mistake.clock !== null && mistake.clock < lowClockLimit,
-        }));
+    const errors = review.mistakes.filter(isError).map((mistake) => ({
+        mistake,
+        theme: themeOf(mistake, review),
+        lowClock: lowClockLimit !== null && mistake.clock !== null && mistake.clock < lowClockLimit,
+    }));
 
     return {
         opening: review.opening,
+        bullet: paceOf({ game, source }) === "bullet",
         afterOpening: middlegamePly ? (chances[middlegamePly - 1] ?? null) : null,
         turningPoint: decisive ? { type: lost ? "lost" : "winMissed", mistake: decisive } : null,
         notLostAtEnd: lost && last >= LOST ? last : null,
         comebackFrom: won && lowest <= 100 - WINNING ? lowest : null,
         errors,
-        worstPhase: worstPhase(errors.map(({ mistake }) => mistake.phase)),
+        worstPhase: worstPhase(
+            errors.filter((e) => !e.lowClock).map(({ mistake }) => mistake.phase),
+        ),
         missedOpportunities: review.mistakes.filter((m) => m.missedOpportunity).length,
         lowClockLimit,
     };
@@ -129,10 +135,20 @@ export function themeOf({ facts }: Mistake, { player }: GameReview): Theme {
     return "positional";
 }
 
-/** Nulo en las partidas sin reloj o por días. */
-function lowClock(control: string | null | undefined): number | null {
+/** Las imprecisiones no cuentan como error. */
+export function isError({ verdict }: Mistake): boolean {
+    return verdict.grade === "mistake" || verdict.grade === "blunder";
+}
+
+/** Segundos iniciales. Nulo en las partidas sin reloj o por días. */
+export function initialClock(control: string | null | undefined): number | null {
     const match = /^(\d+)(?:\+\d+)?$/.exec(control ?? "");
-    return match && Number(match[1]) > 0 ? Number(match[1]) * LOW_CLOCK : null;
+    return match && Number(match[1]) > 0 ? Number(match[1]) : null;
+}
+
+function lowClock(control: string | null | undefined): number | null {
+    const initial = initialClock(control);
+    return initial === null ? null : initial * LOW_CLOCK;
 }
 
 function worstPhase(phases: GamePhase[]): GamePhase | null {
@@ -143,11 +159,15 @@ function worstPhase(phases: GamePhase[]): GamePhase | null {
     return first.errors >= 2 && first.errors > second.errors ? first.phase : null;
 }
 
-/** El fallo que más interesa explicar: el decisivo o, si no lo hubo, el más caro. */
+/**
+ * El fallo que más interesa explicar: el decisivo o, si no lo hubo, el más caro.
+ * Los cometidos sin tiempo solo se eligen si no hay otros.
+ */
 export function keyMistake({ turningPoint, errors }: GameNotes): Mistake | null {
     if (turningPoint) return turningPoint.mistake;
     const drop = ({ verdict }: Mistake) => verdict.winChanceBest - verdict.winChancePlayed;
-    return errors
+    const calm = errors.filter((error) => !error.lowClock);
+    return (calm.length > 0 ? calm : errors)
         .map(({ mistake }) => mistake)
         .reduce<Mistake | null>((a, b) => (a && drop(a) >= drop(b) ? a : b), null);
 }
@@ -194,7 +214,14 @@ export function noteTexts(
         return texts;
     }
     texts.push(t("Coach.Notes.Errors", { count: errors.length }));
-    const times = (theme: Theme) => errors.filter((error) => error.theme === theme).length;
+    if (notes.missedOpportunities > 0) {
+        texts.push(t("Coach.Notes.Missed", { count: notes.missedOpportunities }));
+    }
+    if (notes.bullet) texts.push(t("Coach.Notes.Bullet"));
+
+    // Un fallo sin tiempo para pensar no dice en qué falla el usuario: se cuenta aparte.
+    const calm = errors.filter((error) => !error.lowClock);
+    const times = (theme: Theme) => calm.filter((error) => error.theme === theme).length;
     const themes = [
         [times("allowedMate"), "Coach.Notes.AllowedMate"],
         [times("missedMate"), "Coach.Notes.MissedMate"],
@@ -202,19 +229,18 @@ export function noteTexts(
         [times("missedTactic"), "Coach.Notes.MissedTactic"],
         [times("positional"), "Coach.Notes.Positional"],
     ] as const;
-    for (const [count, key] of themes) if (count > 0) texts.push(t(key, { count }));
-    if (phase === "opening") texts.push(t("Coach.Notes.MostInOpening"));
-    if (phase === "middlegame") texts.push(t("Coach.Notes.MostInMiddlegame"));
-    if (phase === "endgame") texts.push(t("Coach.Notes.MostInEndgame"));
-    if (notes.missedOpportunities > 0) {
-        texts.push(t("Coach.Notes.Missed", { count: notes.missedOpportunities }));
-    }
-    const hurried = errors.filter((error) => error.lowClock).length;
+    const details = themes.flatMap(([count, key]) => (count > 0 ? [t(key, { count })] : []));
+    if (phase === "opening") details.push(t("Coach.Notes.MostInOpening"));
+    if (phase === "middlegame") details.push(t("Coach.Notes.MostInMiddlegame"));
+    if (phase === "endgame") details.push(t("Coach.Notes.MostInEndgame"));
+
+    const hurried = errors.length - calm.length;
     if (hurried > 0) {
         const seconds = Math.round(notes.lowClockLimit ?? 0);
         texts.push(t("Coach.Notes.LowClock", { count: hurried, seconds }));
+        if (details.length > 0) texts.push(t("Coach.Notes.WithTime"));
     }
-    return texts;
+    return [...texts, ...details];
 }
 
 /** `23.Rd1` o `23...Rd8`. */
@@ -231,7 +257,7 @@ function moveName({ fen, move }: Mistake, moveText: (san: string) => string): st
  * importó, con el texto de Explicar, que aprovecha el análisis guardado.
  */
 export function useGameNotes(
-    { game }: StoredGame,
+    stored: StoredGame,
     review: GameReview,
     moveText: (san: string) => string,
 ): { notes: GameNotes; texts: string[]; explanation: string | null } {
@@ -239,7 +265,7 @@ export function useGameNotes(
     const level = useAtomValue(coachLevelAtom);
     const engine = useAtomValue(engineAtom);
     const language = coachLanguage(i18n.language);
-    const notes = useMemo(() => gameNotes(game, review), [game, review]);
+    const notes = useMemo(() => gameNotes(stored, review), [stored, review]);
     const mistake = keyMistake(notes);
 
     const { data } = useSWRImmutable(
