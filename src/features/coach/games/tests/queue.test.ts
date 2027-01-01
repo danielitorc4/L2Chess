@@ -14,7 +14,7 @@ import {
 
 const mocks = vi.hoisted(() => ({
     games: [] as StoredGame[],
-    reviewed: [] as { key: string }[],
+    reviewed: [] as { key: string; outdated?: boolean }[],
     reviewGame: vi.fn(),
     syncAccounts: vi.fn(async (): Promise<string[]> => []),
 }));
@@ -137,4 +137,11 @@ test("sync errors are shown, and the pending games are still reviewed", async ()
     await syncGames();
     expect(store.get(importAtom)).toEqual({ importing: false, error: "Ana: 429" });
     await vi.waitFor(() => expect(order()).toEqual(["a"]));
+});
+
+test("outdated reviews are repeated after the games without any", async () => {
+    mocks.games = ["a", "b", "c"].map((key) => game(key));
+    mocks.reviewed = [{ key: "a", outdated: true }, { key: "b" }];
+    await syncGames();
+    await vi.waitFor(() => expect(order()).toEqual(["c", "a"]));
 });

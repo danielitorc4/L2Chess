@@ -9,7 +9,7 @@ import { GamesPage } from "../GamesPage";
 const { status } = vi.hoisted(() => ({ status: { importing: false } }));
 vi.mock("../games", () => ({
   useImportedGames: () => ({ games: [], isLoading: false }),
-  useImportStatus: () => ({ ...status, paused: false, engineMissing: false }),
+  useImportStatus: () => ({ ...status, paused: false, engineMissing: false, waiting: 0 }),
 }));
 vi.mock("../GameDetail", () => ({ GameDetail: () => null }));
 vi.mock("../explain", () => ({ findStockfish: () => undefined }));

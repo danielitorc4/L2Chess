@@ -6,7 +6,7 @@ import { expect, test, vi } from "vitest";
 import { useImportedGames, useReviewEstimate } from "..";
 import { REVIEWS_KEY, reviewSpeedAtom } from "../queue";
 
-const mocks = vi.hoisted(() => ({ reviewed: [] as { key: string }[] }));
+const mocks = vi.hoisted(() => ({ reviewed: [] as { key: string; outdated?: boolean }[] }));
 
 vi.mock("@tauri-apps/plugin-log", () => ({ error: vi.fn(async () => {}) }));
 vi.mock("@/state/atoms", async () => {
@@ -54,5 +54,11 @@ test("the list and the estimate follow each finished review", async () => {
   mocks.reviewed = [{ key: "a" }, { key: "b" }];
   await act(async () => mutate(REVIEWS_KEY));
   expect(states[2]).toBe("reviewed");
+
+  // Repetir un análisis cuenta como trabajo, pero el anterior sigue a la vista.
+  mocks.reviewed = [{ key: "a", outdated: true }, { key: "b" }];
+  await act(async () => mutate(REVIEWS_KEY));
+  expect(states[0]).toBe("reviewed");
+  expect(estimate).toMatchObject({ games: 1 });
   await act(async () => root.unmount());
 });

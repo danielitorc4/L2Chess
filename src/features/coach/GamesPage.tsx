@@ -37,12 +37,13 @@ import {
   useImportedGames,
   useImportStatus,
 } from "./games";
+import { ReviewLimit } from "./ReviewLimit";
 
 export function GamesPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { games, isLoading } = useImportedGames();
-  const { importing, error, paused, engineMissing } = useImportStatus();
+  const { importing, error, paused, engineMissing, waiting } = useImportStatus();
   const hasAccounts = useAtomValue(sessionsAtom).length > 0;
   const setTabs = useSetAtom(tabsAtom);
   const setActiveTab = useSetAtom(activeTabAtom);
@@ -51,9 +52,6 @@ export function GamesPage() {
   const [player2, setPlayer2] = useAtom(gamePlayer2SettingsAtom);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const selected = games.find((game) => game.key === selectedKey);
-  const waiting = games.filter(
-    ({ review }) => review.type === "queued" || review.type === "reviewing",
-  ).length;
 
   const importFile = async () => {
     const path = await open({ filters: [{ name: "PGN", extensions: ["pgn"] }] });
@@ -96,6 +94,7 @@ export function GamesPage() {
             {paused ? t("Coach.Games.Resume") : t("Coach.Games.Pause")}
           </Button>
         )}
+        {games.length > 0 && <ReviewLimit />}
         <span className={classes.spacer} />
         {hasAccounts && (
           <Button

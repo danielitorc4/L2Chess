@@ -26,3 +26,12 @@ export function formatClock(seconds: number): string {
         ? `${hours}:${padded(minutes)}:${padded(whole % 60)}`
         : `${minutes}:${padded(whole % 60)}`;
 }
+
+/** Tiempo de espera aproximado, en minutos enteros. */
+export function formatDuration(seconds: number): string {
+    const minutes = Math.round(seconds / 60);
+    if (minutes < 1) return "< 1 min";
+    const hours = Math.floor(minutes / 60);
+    if (hours === 0) return `${minutes} min`;
+    return minutes % 60 === 0 ? `${hours} h` : `${hours} h ${minutes % 60} min`;
+}

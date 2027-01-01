@@ -116,7 +116,9 @@ async function enqueueRecent() {
     // Puede terminar mientras se consulta qué hay analizado.
     const { reviewing: running } = store.get(queueAtom);
     const games = await storedGames(store.get(sessionsAtom));
-    const reviewed = (await loadReviews()).map((review) => review.key);
+    const reviews = await loadReviews();
+    const reviewed = reviews.filter((review) => !review.outdated).map((review) => review.key);
+    const outdated = new Set(reviews.filter((r) => r.outdated).map((review) => review.key));
     store.set(queueAtom, ({ waiting, reviewing, failed }) => {
         const manual = waiting.filter((job) => job.manual);
         const skip = new Set([
@@ -128,6 +130,8 @@ async function enqueueRecent() {
         ]);
         const automatic = latestOwn(games, store.get(reviewLimitAtom))
             .filter((stored) => !skip.has(stored.key))
+            // Las que no tienen ningún análisis van antes que las que solo se repiten.
+            .sort((a, b) => Number(outdated.has(a.key)) - Number(outdated.has(b.key)))
             .map((stored) => ({ stored, player: stored.player, manual: false }));
         return { waiting: [...manual, ...automatic], reviewing, failed };
     });
