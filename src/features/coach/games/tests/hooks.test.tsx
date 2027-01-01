@@ -4,6 +4,7 @@ import { getDefaultStore } from "jotai";
 import { mutate } from "swr";
 import { expect, onTestFinished, test, vi } from "vitest";
 import { useImportedGames, useReviewable, useReviewEstimate } from "..";
+import { threadsAtom } from "../../resources";
 import { REVIEWS_KEY, reviewSpeedAtom } from "../queue";
 
 const mocks = vi.hoisted(() => ({ reviewed: [] as { key: string; outdated?: boolean }[] }));
@@ -57,6 +58,9 @@ test("the list and the estimate follow each finished review", async () => {
   expect(states).toEqual(["reviewed", "pending", "pending", "pending"]);
   expect(offered).toEqual(["b", "c"]);
   expect(estimate).toEqual({ seconds: 60, measured: true });
+  // Con el doble de hilos, la mitad de tiempo.
+  await act(async () => getDefaultStore().set(threadsAtom, 8));
+  expect(estimate).toMatchObject({ seconds: 30 });
   mocks.reviewed = [{ key: "a" }, { key: "b" }];
   await act(async () => mutate(REVIEWS_KEY));
   expect(states[2]).toBe("reviewed");

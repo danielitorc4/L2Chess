@@ -6,7 +6,8 @@ import { GamesPage } from "../GamesPage";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-const { status } = vi.hoisted(() => ({
+const { status, navigate } = vi.hoisted(() => ({
+  navigate: vi.fn(),
   status: { importing: false, reviewsError: undefined as Error | undefined },
 }));
 vi.mock("../games", () => ({
@@ -28,7 +29,7 @@ vi.mock("@/state/atoms", async () => {
   };
 });
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock("@tanstack/react-router", () => ({ Link: () => null, useNavigate: () => vi.fn() }));
+vi.mock("@tanstack/react-router", () => ({ Link: () => null, useNavigate: () => navigate }));
 
 async function mountPage() {
   vi.stubGlobal("matchMedia", () => ({
@@ -66,4 +67,11 @@ test("says why the saved reviews cannot be read", async () => {
   const container = await mountPage();
   expect(container.textContent).toContain("Coach.Games.ReviewsUnavailable");
   expect(container.textContent).toContain("newer version (3)");
+});
+
+test("the gear opens the resource settings", async () => {
+  const container = await mountPage();
+  const gear = container.querySelector<HTMLButtonElement>('[aria-label="Coach.Resources"]');
+  await act(async () => gear?.click());
+  expect(navigate).toHaveBeenCalledWith({ to: "/settings", search: { tab: "resources" } });
 });

@@ -12,12 +12,18 @@ use tokio::{
     time::timeout,
 };
 
-use crate::{process::background, CoachError, EngineLine, Score};
+use crate::{process::background, CoachError, EngineLine, EngineSettings, Score};
 
 /// Margen sobre el tiempo pedido antes de dar el motor por colgado.
 const GRACE: Duration = Duration::from_secs(10);
 /// Tope de una búsqueda limitada por profundidad.
 const MAX_DEPTH_SEARCH: Duration = Duration::from_secs(120);
+
+/// Los tiempos de búsqueda están pensados para estos hilos. Con otros se alargan
+/// o se acortan en proporción: así el trabajo es parecido, y lo guardado con unos
+/// ajustes se puede comparar con lo que se analice con otros. La interfaz usa el
+/// mismo número (`BASE_THREADS`) para estimar lo que falta.
+const BASE_THREADS: u32 = 4;
 
 /// Variantes que se piden en la posición consultada.
 const MULTI_PV: usize = 3;
@@ -34,14 +40,24 @@ impl EngineConfig {
     pub fn new(path: PathBuf) -> Self {
         Self {
             path,
-            threads: 4,
+            threads: BASE_THREADS,
             hash_mb: 256,
             limit: SearchLimit::Time(Duration::from_millis(1200)),
         }
     }
 }
 
-/// La app limita por tiempo. Las pruebas, por profundidad y con un hilo, para
+impl From<EngineSettings> for EngineConfig {
+    fn from(settings: EngineSettings) -> Self {
+        Self {
+            threads: settings.threads.max(1),
+            hash_mb: settings.memory_mb.max(1),
+            ..Self::new(settings.path)
+        }
+    }
+}
+
+/// La app limita por tiempo, contado con [`BASE_THREADS`]. Las pruebas, por profundidad y con un hilo, para
 /// que el resultado se repita.
 #[derive(Debug, Clone, Copy)]
 pub enum SearchLimit {
@@ -98,6 +114,7 @@ pub async fn analyze(
 pub struct Engine {
     /// Nombre y versión, tal como se presenta.
     pub name: String,
+    threads: u32,
     stdin: ChildStdin,
     stdout: Lines<BufReader<ChildStdout>>,
     /// Se conserva porque al soltarlo se cierra el proceso.
@@ -116,6 +133,7 @@ impl Engine {
         };
         let mut engine = Self {
             name: String::new(),
+            threads: config.threads,
             stdin,
             stdout: BufReader::new(stdout).lines(),
             _child: child,
@@ -180,7 +198,10 @@ impl Engine {
         limit: SearchLimit,
     ) -> Result<Vec<EngineLine>, CoachError> {
         let (mut go, wait) = match limit {
-            SearchLimit::Time(t) => (format!("go movetime {}", t.as_millis()), t + GRACE),
+            SearchLimit::Time(t) => {
+                let t = movetime(t, self.threads);
+                (format!("go movetime {}", t.as_millis()), t + GRACE)
+            }
             SearchLimit::Depth(d) => (format!("go depth {d}"), MAX_DEPTH_SEARCH),
         };
         if let Some(uci) = only {
@@ -229,6 +250,10 @@ impl Engine {
             .await
             .unwrap_or_else(|_| Err(CoachError::Engine("timed out".into())))
     }
+}
+
+fn movetime(limit: Duration, threads: u32) -> Duration {
+    limit * BASE_THREADS / threads
 }
 
 /// El motor manda las variantes por tandas, de la mejor a la peor. Mezclar dos
@@ -327,6 +352,13 @@ mod tests {
         rounds.read("info depth 11 multipv 1 score cp 26 pv d2d4");
         rounds.read("info depth 11 multipv 2 score cp 22 pv e2e4");
         assert_eq!(rounds.complete[0].moves, ["d2d4"]);
+    }
+
+    #[test]
+    fn fewer_threads_get_more_time() {
+        let limit = Duration::from_millis(1200);
+        let times = [1, 4, 16].map(|threads| movetime(limit, threads).as_millis());
+        assert_eq!(times, [4800, 1200, 300]);
     }
 
     #[test]

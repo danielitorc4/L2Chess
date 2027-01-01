@@ -1,6 +1,6 @@
-use std::path::PathBuf;
-
-use coach::{Attempt, Coach, CoachError, EngineConfig, EngineLine, GameWeights, StudyAnswer, StudyQueue};
+use coach::{
+    Attempt, Coach, CoachError, EngineLine, EngineSettings, GameWeights, StudyAnswer, StudyQueue,
+};
 use tauri::State;
 
 use super::CoachStore;
@@ -30,12 +30,12 @@ pub async fn answer_exercise(
 #[tauri::command]
 #[specta::specta]
 pub async fn check_exercise_move(
-    engine: PathBuf,
+    engine: EngineSettings,
     fen: String,
     uci: String,
     lines: Vec<EngineLine>,
 ) -> Result<Attempt, CoachError> {
-    Coach::new(EngineConfig::new(engine), None)
+    Coach::new(engine.into(), None)
         .check_move(&fen, &uci, &lines)
         .await
 }

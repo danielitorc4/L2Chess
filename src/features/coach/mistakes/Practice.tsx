@@ -2,7 +2,7 @@ import { notifications } from "@mantine/notifications";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { commands } from "@/bindings";
-import type { Exercise } from "../contract";
+import type { EngineSettings, Exercise } from "../contract";
 import type { ImportedGame } from "../games";
 import { ExerciseView, type Result } from "./ExerciseView";
 import { localDay, nextReview } from "./schedule";
@@ -19,7 +19,7 @@ export function Practice({
   onExit,
 }: {
   exercises: Exercise[];
-  engine: string;
+  engine: EngineSettings;
   games: ImportedGame[];
   scheduled?: boolean;
   onExit: () => void;

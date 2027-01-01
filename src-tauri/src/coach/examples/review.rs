@@ -1,7 +1,7 @@
 //! Analiza una partida desde la terminal:
-//! `STOCKFISH=ruta cargo run -p coach --example review -- white|black e2e4 e7e5 ...`
+//! `STOCKFISH=ruta THREADS=4 cargo run -p coach --example review -- white|black e2e4 e7e5 ...`
 
-use coach::{Coach, EngineConfig, GameToReview, Side};
+use coach::{Coach, EngineSettings, GameToReview, Side};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -12,6 +12,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         _ => return Err("usage: review white|black <uci>...".into()),
     };
     let engine = std::env::var("STOCKFISH").unwrap_or_else(|_| "stockfish".into());
+    let threads = std::env::var("THREADS").map_or(Ok(4), |n| n.parse())?;
+    let settings = EngineSettings {
+        path: engine.into(),
+        threads,
+        memory_mb: 256,
+    };
     let game = GameToReview {
         key: "example".into(),
         initial_fen: None,
@@ -24,9 +30,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         assisted: false,
     };
     let start = std::time::Instant::now();
-    let review = Coach::new(EngineConfig::new(engine.into()), None)
-        .review(&game)
-        .await?;
+    let review = Coach::new(settings.into(), None).review(&game).await?;
     println!(
         "{}: {} moves in {:.1} s",
         review.engine,

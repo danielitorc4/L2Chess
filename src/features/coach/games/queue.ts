@@ -3,9 +3,10 @@ import { atom, getDefaultStore } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { mutate } from "swr";
 import { commands } from "@/bindings";
-import { databaseConversionStateAtom, enginesAtom, sessionsAtom } from "@/state/atoms";
-import type { ReviewSummary, Side } from "../contract";
-import { findStockfish } from "../explain";
+import { databaseConversionStateAtom, sessionsAtom } from "@/state/atoms";
+import type { EngineSettings, ReviewSummary, Side } from "../contract";
+import { engineAtom } from "../explain";
+import { timeFactor } from "../resources";
 import { importPgnText, type StoredGame, storedGames, syncAccounts } from "./library";
 import { reviewInterest } from "./pace";
 import { startTime, toReview } from "./pgn";
@@ -48,14 +49,13 @@ export const selectionAtom = atomWithStorage<{ keys: string[]; since: number } |
 export const reviewLimitAtom = atomWithStorage("coach-review-limit", 50, undefined, {
     getOnInit: true,
 });
-/** Segundos por media jugada en este equipo. Nulo hasta analizar una partida. */
+/** Segundos por media jugada en este equipo, con `timeFactor` 1. Nulo hasta analizar una partida. */
 export const reviewSpeedAtom = atomWithStorage<number | null>(
     "coach-review-speed",
     null,
     undefined,
     { getOnInit: true },
 );
-export const engineAtom = atom((get) => findStockfish(get(enginesAtom) ?? []));
 
 const store = getDefaultStore();
 
@@ -224,7 +224,7 @@ export async function reviewPending() {
         const { key } = job.stored;
         store.set(queueAtom, (queue) => ({ ...queue, waiting, reviewing: key }));
         try {
-            await review(engine.path, job);
+            await review(engine, job);
             failures = 0;
             store.set(queueAtom, (queue) => ({ ...queue, reviewing: null }));
         } catch (cause) {
@@ -242,7 +242,7 @@ export async function reviewPending() {
     }
 }
 
-async function review(engine: string, { stored, player }: Job) {
+async function review(engine: EngineSettings, { stored, player }: Job) {
     const { review: game, fens } = toReview(stored.game, player);
     const opening = await commands.getOpeningFromFens(fens);
     if (opening.status === "ok") game.opening = opening.data;
@@ -250,7 +250,8 @@ async function review(engine: string, { stored, player }: Job) {
     const result = await commands.reviewGame(engine, game);
     if (result.status === "error") throw new Error(result.error);
     if (game.moves.length === 0) return;
-    const speed = (performance.now() - start) / 1000 / game.moves.length;
+    const seconds = (performance.now() - start) / 1000;
+    const speed = seconds / game.moves.length / timeFactor(engine.threads);
     // Pesa más lo reciente, por si cambia el motor o lo ocupado que está el equipo.
     store.set(reviewSpeedAtom, (known) => (known === null ? speed : known * 0.8 + speed * 0.2));
 }

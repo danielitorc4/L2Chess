@@ -123,7 +123,7 @@ test("shows the explanation only when asked, and its moves on the board", async 
 
   await click(ASK);
   expect(explainMove).toHaveBeenCalledWith(
-    "/sf",
+    expect.objectContaining({ path: "/sf" }),
     expect.objectContaining({ fen: explanation.request.fen, move: "h2h3" }),
   );
   expect(container.textContent).toContain("Coach.Grade.blunder");

@@ -62,7 +62,7 @@ En TypeScript, los tipos se importan de `@/features/coach/contract` y los comand
 
 ## Comandos de la app
 
-Están en `src-tauri/src/coach_commands/`. `engine` es la ruta del motor: la elige la interfaz, como en `getBestMoves`.
+Están en `src-tauri/src/coach_commands/`. `engine` es el motor con sus hilos y su memoria (`EngineSettings`): los pone la interfaz con `engineAtom`, en `explain.ts`.
 
 | Comando                                        | Qué hace                                                                     |
 | ---------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -105,6 +105,13 @@ Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan l
 
 - El mate, el ahogado y el material insuficiente se ven en la posición. Lo demás sale de la etiqueta PGN `Termination`; sin ella solo se dice quién ganó.
 - Las bases de En Croissant no guardan `Termination`. Para las partidas importadas se pregunta a Lichess o a Chess.com al llegar a la última jugada (`games/termination.ts`).
+
+## Recursos
+
+Daniel elige hilos y memoria en Ajustes > Recursos (`resources.ts`). Valen para las partidas, Explicar y los ejercicios; el análisis en directo usa los de cada motor.
+
+- Los tiempos de búsqueda se escriben para 4 hilos (`BASE_THREADS`) y `engine.rs` los ajusta en proporción. Así los hilos cambian lo que se tarda, pero no cuánto se analiza, y lo guardado sigue valiendo. No se compensa en ningún otro sitio.
+- `reviewSpeedAtom` guarda la velocidad como si fueran 4 hilos; `useReviewSpeed` la da con los elegidos.
 
 ## Tendencias
 
@@ -180,6 +187,7 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src/utils/puzzles.ts`                                                       | Descargar la base de ejercicios y detectar si falla                                                                                                                   |
 | `src/components/boards/EvalBar.tsx`                                          | Porcentaje de cada bando en lugar de peones                                                                                                                           |
 | `src/components/settings/BoardSelect.tsx`, `src/chessground/Chessground.tsx` | Tablero pizarra                                                                                                                                                       |
+| `src/components/settings/SettingsPage.tsx`, `src/routes/settings.tsx`        | Pestaña Recursos, y abrir Ajustes en ella                                                                                                                             |
 | `src/translation/es-ES.json`, `en-US.json`, `i18next.config.ts`              | Textos propios, solo en los dos idiomas                                                                                                                               |
 | `src/routeTree.gen.ts`                                                       | Generado: incluye las rutas `/games`, `/mistakes` y `/library`                                                                                                        |
 

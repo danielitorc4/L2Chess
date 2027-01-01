@@ -51,7 +51,7 @@ vi.mock("../../games", () => ({
 }));
 vi.mock("../../explain", async (original) => ({
   ...(await original<object>()),
-  findStockfish: () => ({ path: "/sf" }),
+  engineAtom: (await import("jotai")).atom({ path: "/sf", threads: 4, memoryMb: 256 }),
 }));
 
 const verdict = { grade: "blunder", winChanceBest: 60, winChancePlayed: 20 } as const;

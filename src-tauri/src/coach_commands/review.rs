@@ -1,6 +1,4 @@
-use std::path::PathBuf;
-
-use coach::{Coach, CoachError, EngineConfig, GameReview, GameToReview, ReviewSummary};
+use coach::{Coach, CoachError, EngineSettings, GameReview, GameToReview, ReviewSummary};
 use tauri::State;
 
 use super::CoachStore;
@@ -10,15 +8,13 @@ use super::CoachStore;
 #[tauri::command]
 #[specta::specta]
 pub async fn review_game(
-    engine: PathBuf,
+    engine: EngineSettings,
     game: GameToReview,
     store: State<'_, CoachStore>,
 ) -> Result<GameReview, CoachError> {
     // Antes de analizar: sin base se perdería un minuto de trabajo.
     let store = store.get()?;
-    let review = Coach::new(EngineConfig::new(engine), None)
-        .review(&game)
-        .await?;
+    let review = Coach::new(engine.into(), None).review(&game).await?;
     store.save_review(&game, &review)
 }
 

@@ -6,10 +6,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import useSWR from "swr";
 import { commands } from "@/bindings";
-import { enginesAtom } from "@/state/atoms";
 import "../coach.tokens.css";
 import type { Exercise, StudyQueue } from "../contract";
-import { findStockfish } from "../explain";
+import { engineAtom } from "../explain";
 import { gameWeight, useImportedGames, useImportStatus } from "../games";
 import { TrendsPanel } from "../trends/TrendsPanel";
 import classes from "./MistakesPage.module.css";
@@ -35,7 +34,7 @@ export function MistakesPage() {
     },
     { keepPreviousData: true },
   );
-  const engine = findStockfish(useAtomValue(enginesAtom) ?? [])?.path;
+  const engine = useAtomValue(engineAtom);
   // Copia de la cola al empezar: no cambia a mitad de la práctica.
   const [practising, setPractising] = useState<{
     exercises: Exercise[];

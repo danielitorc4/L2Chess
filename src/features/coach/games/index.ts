@@ -3,11 +3,12 @@ import { useEffect, useMemo } from "react";
 import useSWR from "swr";
 import { sessionsAtom } from "@/state/atoms";
 import type { ReviewSummary } from "../contract";
+import { engineAtom } from "../explain";
+import { threadsAtom, timeFactor } from "../resources";
 import { type StoredGame, storedGames } from "./library";
 import { gameWeight } from "./pace";
 import { gamePgn as makeGamePgn } from "./pgn";
 import {
-    engineAtom,
     GAMES_KEY,
     importAtom,
     loadReviews,
@@ -99,6 +100,13 @@ export function useImportStatus() {
 /** Medido en la nube, con cuatro núcleos. Solo se usa hasta la primera partida. */
 const TYPICAL_SPEED = 1;
 
+/** Segundos por media jugada con los núcleos elegidos. Falta medirla si `measured` es falso. */
+export function useReviewSpeed() {
+    const speed = useAtomValue(reviewSpeedAtom);
+    const threads = useAtomValue(threadsAtom);
+    return { speed: (speed ?? TYPICAL_SPEED) * timeFactor(threads), measured: speed !== null };
+}
+
 export type Order = "recent" | "weight";
 
 /** Las partidas que se pueden marcar para analizar, en el orden elegido. */
@@ -123,7 +131,7 @@ export function useReviewEstimate(games: StoredGame[]): {
     /** Falso si aún no se ha medido este equipo. */
     measured: boolean;
 } {
-    const speed = useAtomValue(reviewSpeedAtom);
+    const { speed, measured } = useReviewSpeed();
     const moves = games.reduce((total, { game }) => total + (game.ply_count ?? 0), 0);
-    return { seconds: moves * (speed ?? TYPICAL_SPEED), measured: speed !== null };
+    return { seconds: moves * speed, measured };
 }
