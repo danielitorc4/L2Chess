@@ -16,10 +16,10 @@ test("every reference can be checked", () => {
     expect(isbns.filter((isbn) => !validIsbn(isbn))).toEqual([]);
     expect(new Set(isbns).size).toBe(isbns.length);
     for (const { id, authors, editions } of BOOKS) {
-        expect(authors[0].title, id).not.toBeNull();
         expect(editions.length, id).toBeGreaterThan(0);
         for (const { title, source } of authors)
-            if (title === "GM" || title === "IM") expect(source, id).toMatch(/^https:/);
+            if (title && title !== "champion" && title !== "elite")
+                expect(source, id).toMatch(/^https:/);
         for (const { source } of editions) expect(source, id).toMatch(/^https:/);
     }
 });
@@ -33,6 +33,7 @@ test("editions link to European shops", () => {
         "foyles.co.uk",
         "iberlibro.com",
         "newinchess.com",
+        "planetadelibros.com",
         "polifemo.com",
         "schachversand.de",
         "tiendaajedrezescacimat.es",

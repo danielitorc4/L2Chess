@@ -3,10 +3,10 @@ import type { Language, Level } from "../contract";
 /**
  * Catálogo de la Biblioteca: solo referencias, nunca contenido.
  *
- * Para añadir un libro, su autor principal tiene que ser GM, MI o de la élite
- * anterior a esos títulos, y cada edición lleva en `source` la página de la
- * editorial o librería europea donde se ha comprobado. El `id` no se cambia nunca: es
- * lo que enlaza con las notas del usuario.
+ * Caben libros agotados y autores sin título, pero no de memoria: cada edición
+ * lleva en `source` la página de la editorial o librería europea donde se ha
+ * comprobado. El `id` no se cambia nunca: es lo que enlaza con las notas del
+ * usuario.
  */
 export type Topic =
     | "fundamentals"
@@ -32,15 +32,20 @@ export type Opening =
     | "pircModern"
     | "queensGambitDeclined"
     | "slav"
+    | "london"
     | "colle"
+    | "catalan"
     | "nimzoIndian"
     | "kingsIndian"
     | "grunfeld"
     | "dutch"
     | "english";
 
-/** `champion` y `elite` son de antes de que la FIDE diera títulos. */
-export type AuthorTitle = "GM" | "IM" | "champion" | "elite";
+/**
+ * `champion`, para campeones del mundo sin ficha en la FIDE; `elite`, para quien
+ * jugó antes de que hubiera títulos.
+ */
+export type AuthorTitle = "GM" | "IM" | "FM" | "CM" | "WIM" | "champion" | "elite";
 
 export type Author = {
     name: string;
@@ -71,7 +76,11 @@ export type Book = {
     editions: Edition[];
 };
 
-const fide = (name: string, title: "GM" | "IM", id: number): Author => ({
+const fide = (
+    name: string,
+    title: Exclude<AuthorTitle, "champion" | "elite">,
+    id: number,
+): Author => ({
     name,
     title,
     source: `https://ratings.fide.com/profile/${id}`,
@@ -84,6 +93,30 @@ const mcDonald = fide("Neil McDonald", "GM", 400629);
 const muller = fide("Karsten Müller", "GM", 4600347);
 const nunn = fide("John Nunn", "GM", 400017);
 const watson = fide("John Watson", "IM", 2000768);
+const rozman = fide("Levy Rozman", "IM", 2039877);
+const chandler = fide("Murray Chandler", "GM", 400050);
+const illescas = fide("Miguel Illescas", "GM", 2200015);
+const smith = fide("Axel Smith", "GM", 1707930);
+const flores = fide("Mauricio Flores Ríos", "GM", 3408027);
+const villa = fide("Jesús de la Villa", "GM", 2200040);
+const yusupov = fide("Artur Yusupov", "GM", 4618777);
+const polgar = fide("Judit Polgár", "GM", 700070);
+const naroditsky = fide("Daniel Naroditsky", "GM", 2026961);
+const toth = fide("András Tóth", "IM", 716405);
+const marin = fide("Mihail Marin", "GM", 1200020);
+const seirawan = fide("Yasser Seirawan", "GM", 2000032);
+const kravtsiv = fide("Martyn Kravtsiv", "GM", 14113147);
+const rowson = fide("Jonathan Rowson", "GM", 2400561);
+const sterren = fide("Paul van der Sterren", "GM", 1000071);
+const vigorito = fide("David Vigorito", "IM", 2007002);
+const golubev = fide("Mikhail Golubev", "GM", 14100983);
+const dvoretsky: Author = {
+    name: "Mark Dvoretsky",
+    title: "IM",
+    source: "https://www.europechess.org/in-memoriam-mark-dvoretsky/",
+};
+const fischer: Author = { name: "Bobby Fischer", title: "champion" };
+const gude: Author = { name: "Antonio Gude", title: null };
 const silman: Author = {
     name: "Jeremy Silman",
     title: "IM",
@@ -93,7 +126,7 @@ const silman: Author = {
 export const BOOKS: Book[] = [
     {
         id: "curso-completo-de-ajedrez",
-        authors: [fide("Miguel Illescas", "GM", 2200015)],
+        authors: [illescas],
         topics: ["fundamentals"],
         levels: ["beginner"],
         editions: [
@@ -182,7 +215,7 @@ export const BOOKS: Book[] = [
     },
     {
         id: "woodpecker-method",
-        authors: [fide("Axel Smith", "GM", 1707930), fide("Hans Tikkanen", "GM", 1706446)],
+        authors: [smith, fide("Hans Tikkanen", "GM", 1706446)],
         topics: ["tactics"],
         levels: ["intermediate"],
         editions: [
@@ -278,7 +311,7 @@ export const BOOKS: Book[] = [
     },
     {
         id: "chess-structures",
-        authors: [fide("Mauricio Flores Ríos", "GM", 3408027)],
+        authors: [flores],
         topics: ["pawnStructures", "strategy"],
         levels: ["intermediate"],
         editions: [
@@ -368,7 +401,7 @@ export const BOOKS: Book[] = [
     },
     {
         id: "100-endgames",
-        authors: [fide("Jesús de la Villa", "GM", 2200040)],
+        authors: [villa],
         topics: ["endgame", "rookEndgame"],
         levels: ["intermediate"],
         editions: [
@@ -424,13 +457,7 @@ export const BOOKS: Book[] = [
     },
     {
         id: "dvoretsky-endgame-manual",
-        authors: [
-            {
-                name: "Mark Dvoretsky",
-                title: "IM",
-                source: "https://www.europechess.org/in-memoriam-mark-dvoretsky/",
-            },
-        ],
+        authors: [dvoretsky],
         topics: ["endgame", "rookEndgame"],
         levels: ["advanced"],
         editions: [
@@ -471,7 +498,7 @@ export const BOOKS: Book[] = [
     },
     {
         id: "fundamental-chess-openings",
-        authors: [fide("Paul van der Sterren", "GM", 1000071)],
+        authors: [sterren],
         topics: ["opening"],
         levels: ["beginner", "intermediate"],
         opening: "encyclopedia",
@@ -665,7 +692,7 @@ export const BOOKS: Book[] = [
     },
     {
         id: "main-line-slav",
-        authors: [fide("David Vigorito", "IM", 2007002)],
+        authors: [vigorito],
         topics: ["opening"],
         levels: ["intermediate", "advanced"],
         opening: "slav",
@@ -724,7 +751,7 @@ export const BOOKS: Book[] = [
     },
     {
         id: "understanding-kings-indian",
-        authors: [fide("Mikhail Golubev", "GM", 14100983)],
+        authors: [golubev],
         topics: ["opening"],
         levels: ["intermediate", "advanced"],
         opening: "kingsIndian",
@@ -741,7 +768,7 @@ export const BOOKS: Book[] = [
     },
     {
         id: "understanding-grunfeld",
-        authors: [fide("Jonathan Rowson", "GM", 2400561)],
+        authors: [rowson],
         topics: ["opening"],
         levels: ["advanced"],
         opening: "grunfeld",
@@ -775,7 +802,7 @@ export const BOOKS: Book[] = [
     },
     {
         id: "gm-repertoire-english-1",
-        authors: [fide("Mihail Marin", "GM", 1200020)],
+        authors: [marin],
         topics: ["opening"],
         levels: ["advanced"],
         opening: "english",
@@ -787,6 +814,1483 @@ export const BOOKS: Book[] = [
                 year: 2009,
                 isbn: "9781906552046",
                 source: "https://www.newinchess.com/grandmaster-repertoire-3-the-english-opening-vol-1",
+            },
+        ],
+    },
+    {
+        id: "how-to-win-at-chess",
+        authors: [rozman],
+        topics: ["fundamentals"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "es",
+                title: "Cómo ganar al ajedrez",
+                publisher: "Arpa",
+                year: 2023,
+                isbn: "9788419558329",
+                source: "https://www.casadellibro.com/libro-como-ganar-al-ajedrez/9788419558329/13948740",
+            },
+            {
+                language: "en",
+                title: "How to Win at Chess",
+                publisher: "Particular Books",
+                year: 2023,
+                isbn: "9780241676738",
+                source: "https://blackwells.co.uk/bookshop/product/How-to-Win-at-Chess-by-Levy-Rozman/9780241676738",
+            },
+        ],
+    },
+    {
+        id: "how-to-win-at-chess-next-level",
+        authors: [rozman],
+        topics: ["fundamentals", "strategy"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "es",
+                title: "Cómo ganar al ajedrez. Siguiente nivel",
+                publisher: "Arpa",
+                year: 2026,
+                isbn: "9791388182334",
+                source: "https://www.casadellibro.com/libro-como-ganar-al-ajedrez-siguiente-nivel/9791388182334/18504649",
+            },
+            {
+                language: "en",
+                title: "How to Win at Chess, Next Level",
+                publisher: "Particular Books",
+                year: 2026,
+                isbn: "9780241835845",
+                source: "https://blackwells.co.uk/bookshop/product/How-to-Win-at-Chess-Next-Level-by-Levy-Rozman/9780241835845",
+            },
+        ],
+    },
+    {
+        id: "jaque-mate-ibarra",
+        authors: [fide("José Carlos Ibarra", "GM", 2226332)],
+        topics: ["fundamentals", "strategy"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "es",
+                title: "Jaque mate: Las ocho estrategias definitivas para dominar el ajedrez",
+                publisher: "Temas de Hoy",
+                year: 2026,
+                isbn: "9791387869182",
+                source: "https://www.planetadelibros.com/libro-jaque-mate-las-ocho-estrategias-definitivas-para-dominar-el-ajedrez/429435",
+            },
+        ],
+    },
+    {
+        id: "how-to-beat-your-dad",
+        authors: [chandler],
+        topics: ["tactics", "attack"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "es",
+                title: "Cómo ganar a tu papá al ajedrez",
+                publisher: "La Casa del Ajedrez",
+                year: 2026,
+                isbn: "9791399289206",
+                source: "https://www.casadellibro.com/libro-como-ganar-a-tu-papa-al-ajedrez-reedicion-color/9791399289206/18775923",
+            },
+            {
+                language: "en",
+                title: "How to Beat Your Dad at Chess",
+                publisher: "Gambit",
+                year: 1999,
+                isbn: "9781901983050",
+                source: "https://blackwells.co.uk/bookshop/product/How-to-Beat-Your-Dad-at-Chess-by-Murray-Chandler/9781901983050",
+            },
+        ],
+    },
+    {
+        id: "chess-tactics-for-kids",
+        authors: [chandler],
+        topics: ["tactics"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "es",
+                title: "Tácticas de ajedrez para niños",
+                publisher: "La Casa del Ajedrez",
+                year: 2026,
+                isbn: "9791399289213",
+                source: "https://www.casadellibro.com/libro-tacticas-de-ajedrez-para-ninos-reedicion-color/9791399289213/18775924",
+            },
+            {
+                language: "en",
+                title: "Chess Tactics for Kids",
+                publisher: "Gambit",
+                year: 2003,
+                isbn: "9781901983999",
+                source: "https://blackwells.co.uk/bookshop/product/Chess-Tactics-for-Kids-by-Murray-Chandler/9781901983999",
+            },
+        ],
+    },
+    {
+        id: "logical-chess",
+        authors: [{ name: "Irving Chernev", title: null }],
+        topics: ["annotatedGames", "fundamentals"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "es",
+                title: "Ajedrez lógico. Jugada a jugada",
+                publisher: "Paidotribo",
+                year: 2021,
+                isbn: "9788499109527",
+                source: "https://www.casadellibro.com/libro-ajedrez-logico-jugada-a-jugada-contenido-online/9788499109527/12397122",
+            },
+            {
+                language: "en",
+                title: "Logical Chess",
+                publisher: "Batsford",
+                year: null,
+                isbn: "9780713484649",
+                source: "https://blackwells.co.uk/bookshop/product/Logical-Chess-by-Irving-Chernev/9780713484649",
+            },
+        ],
+    },
+    {
+        id: "escuela-de-ajedrez",
+        authors: [gude],
+        topics: ["fundamentals"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "es",
+                title: "Escuela de ajedrez",
+                publisher: "La Casa del Ajedrez",
+                year: 2018,
+                isbn: "9788492517886",
+                source: "https://www.casadellibro.com/libro-escuela-de-ajedrez/9788492517886/5995955",
+            },
+        ],
+    },
+    {
+        id: "tratado-general-1",
+        authors: [{ name: "Roberto Grau", title: null }],
+        topics: ["fundamentals"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "es",
+                title: "Tratado general de ajedrez, vol. 1: Rudimentos",
+                publisher: "La Casa del Ajedrez",
+                year: 2006,
+                isbn: "9788493478629",
+                source: "https://www.casadellibro.com/libro-tratado-general-de-ajedrez-vol-i--rudimentos-2-edicion/9788493478629/1225941",
+            },
+        ],
+    },
+    {
+        id: "bobby-fischer-teaches-chess",
+        authors: [fischer],
+        topics: ["tactics", "attack"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "es",
+                title: "Bobby Fischer enseña ajedrez",
+                publisher: "La Casa del Ajedrez",
+                year: 2023,
+                isbn: "9788412510096",
+                source: "https://www.casadellibro.com/libro-bobby-fischer-ensena-ajedrez/9788412510096/13500788",
+            },
+        ],
+    },
+    {
+        id: "500-problemas-de-ajedrez",
+        authors: [illescas],
+        topics: ["tactics"],
+        levels: ["beginner", "intermediate"],
+        editions: [
+            {
+                language: "es",
+                title: "500 problemas de ajedrez",
+                publisher: "RBA",
+                year: 2025,
+                isbn: "9788411326438",
+                source: "https://www.casadellibro.com/libro-500-problemas-de-ajedrez/9788411326438/4663505",
+            },
+        ],
+    },
+    {
+        id: "entrena-la-tactica",
+        authors: [illescas],
+        topics: ["tactics"],
+        levels: ["beginner", "intermediate"],
+        editions: [
+            {
+                language: "es",
+                title: "Entrena la táctica",
+                publisher: "RBA",
+                year: 2026,
+                isbn: "9788411326421",
+                source: "https://www.casadellibro.com/libro-entrena-la-tactica/9788411326421/18595291",
+            },
+        ],
+    },
+    {
+        id: "yusupov-fundamentals-1",
+        authors: [yusupov],
+        topics: ["fundamentals", "tactics", "strategy", "endgame"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "es",
+                title: "El método Yusupov. Fundamentos 1",
+                publisher: "La Casa del Ajedrez",
+                year: 2018,
+                isbn: "9788492517923",
+                source: "https://www.casadellibro.com/libro-el-metodo-yusupov-fundamentos-1-curso-completo/9788492517923/6554820",
+            },
+        ],
+    },
+    {
+        id: "perfect-your-chess",
+        authors: [
+            fide("Andrei Volokitin", "GM", 14107090),
+            fide("Vladimir Grabinsky", "IM", 14107074),
+        ],
+        topics: ["tactics", "calculation"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "es",
+                title: "Perfeccione su ajedrez",
+                publisher: "La Casa del Ajedrez",
+                year: 2009,
+                isbn: "9788492517091",
+                source: "https://chesscul.com/tienda/perfeccione-su-ajedrez/",
+            },
+        ],
+    },
+    {
+        id: "invisible-chess-moves",
+        authors: [fide("Yochanan Afek", "IM", 2800462), fide("Emmanuel Neiman", "FM", 601616)],
+        topics: ["tactics", "calculation"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "es",
+                title: "Las jugadas invisibles en ajedrez",
+                publisher: "La Casa del Ajedrez",
+                year: 2011,
+                isbn: "9788492517329",
+                source: "https://chesscul.com/tienda/las-jugadas-invisibles-en-ajedrez/",
+            },
+        ],
+    },
+    {
+        id: "foundations-of-chess-strategy",
+        authors: [fide("Lars Bo Hansen", "GM", 1400037)],
+        topics: ["strategy"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "es",
+                title: "Fundamentos de la estrategia ajedrecística",
+                publisher: "La Casa del Ajedrez",
+                year: 2007,
+                isbn: "9788493545444",
+                source: "https://chesscul.com/tienda/fundamentos-de-la-estrategia-ajedrecistica/",
+            },
+        ],
+    },
+    {
+        id: "woodpecker-positional",
+        authors: [smith],
+        topics: ["strategy"],
+        levels: ["intermediate", "advanced"],
+        editions: [
+            {
+                language: "es",
+                title: "El método del pájaro carpintero. Ajedrez posicional",
+                publisher: "La Casa del Ajedrez",
+                year: 2025,
+                isbn: "9791399021608",
+                source: "https://www.casadellibro.com/libro-el-metodo-del-pajaro-carpintero-ajedrez-posicional/9791399021608/17462591",
+            },
+        ],
+    },
+    {
+        id: "chess-imbalances",
+        authors: [flores],
+        topics: ["strategy", "middlegame"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "es",
+                title: "Desequilibrios en ajedrez",
+                publisher: "La Casa del Ajedrez",
+                year: 2026,
+                isbn: "9791399021660",
+                source: "https://www.casadellibro.com/libro-desequilibrios-en-ajedrez/9791399021660/18171030",
+            },
+            {
+                language: "en",
+                title: "Chess Imbalances",
+                publisher: "Quality Chess",
+                year: 2025,
+                isbn: "9781784831370",
+                source: "https://blackwells.co.uk/bookshop/product/Chess-Imbalances-by-Mauricio-Rios/9781784831370",
+            },
+        ],
+    },
+    {
+        id: "50-errores",
+        authors: [villa],
+        topics: ["fundamentals"],
+        levels: ["beginner", "intermediate"],
+        editions: [
+            {
+                language: "es",
+                title: "50 errores que debes saber",
+                publisher: "Chessy",
+                year: 2025,
+                isbn: "9788412869651",
+                source: "https://www.casadellibro.com/libro-50-errores-que-debes-saber/9788412869651/17065843",
+            },
+        ],
+    },
+    {
+        id: "positional-decision-making",
+        authors: [fide("Boris Gelfand", "GM", 2805677), aagaard],
+        topics: ["strategy", "annotatedGames"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "es",
+                title: "La toma de decisiones en el ajedrez posicional",
+                publisher: "Chessy",
+                year: 2017,
+                isbn: "9788494561160",
+                source: "https://www.casadellibro.com/libro-la-toma-de-decisiones-en-el-ajedrez-posicional/9788494561160/6005100",
+            },
+            {
+                language: "en",
+                title: "Positional Decision Making in Chess",
+                publisher: "Quality Chess",
+                year: 2015,
+                isbn: "9781784832698",
+                source: "https://blackwells.co.uk/bookshop/product/Positional-Decision-Making-In-Chess-by-Boris-Gelfand-Jacob-Aagaard/9781784832698",
+            },
+        ],
+    },
+    {
+        id: "shereshevsky-method",
+        authors: [{ name: "Mikhail Shereshevsky", title: null }],
+        topics: ["strategy", "endgame"],
+        levels: ["intermediate", "advanced"],
+        editions: [
+            {
+                language: "es",
+                title: "El método Shereshevsky para progresar en ajedrez",
+                publisher: "Chessy",
+                year: 2018,
+                isbn: "9788494817922",
+                source: "https://www.casadellibro.com/libro-el-metodo-shereshevsky-para-progresar-en-ajedrez/9788494817922/6805979",
+            },
+        ],
+    },
+    {
+        id: "art-of-attack",
+        authors: [{ name: "Vladimir Vuković", title: null }],
+        topics: ["attack"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "Art of Attack in Chess",
+                publisher: "Everyman Chess",
+                year: null,
+                isbn: "9781857444001",
+                source: "https://blackwells.co.uk/bookshop/product/Art-of-Attack-in-Chess-by-Ladimir-Vukovic-author/9781857444001",
+            },
+        ],
+    },
+    {
+        id: "how-i-beat-fischers-record",
+        authors: [polgar],
+        topics: ["annotatedGames"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "es",
+                title: "Cómo batí el récord de Bobby Fischer",
+                publisher: "La Casa del Ajedrez",
+                year: 2024,
+                isbn: "9788412835939",
+                source: "https://www.casadellibro.com/libro-como-bati-el-record-de-bobby-fischer/9788412835939/16413151",
+            },
+        ],
+    },
+    {
+        id: "my-60-memorable-games",
+        authors: [fischer],
+        topics: ["annotatedGames"],
+        levels: ["intermediate", "advanced"],
+        editions: [
+            {
+                language: "es",
+                title: "Mis 60 memorables partidas",
+                publisher: "La Casa del Ajedrez",
+                year: 2023,
+                isbn: "9788412510034",
+                source: "https://www.casadellibro.com/libro-mis-60-memorables-partidas/9788412510034/13015253",
+            },
+        ],
+    },
+    {
+        id: "life-and-games-of-tal",
+        authors: [{ name: "Mikhail Tal", title: "champion" }],
+        topics: ["annotatedGames", "attack"],
+        levels: ["intermediate", "advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "The Life and Games of Mikhail Tal",
+                publisher: "New In Chess",
+                year: 2026,
+                isbn: "9789465470108",
+                source: "https://blackwells.co.uk/bookshop/product/The-Life-and-Games-of-Mikhail-Tal-by-Mikhail-Tal/9789465470108",
+            },
+        ],
+    },
+    {
+        id: "my-great-predecessors-4",
+        authors: [fide("Garry Kasparov", "GM", 4100018)],
+        topics: ["annotatedGames"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "es",
+                title: "Mis geniales predecesores, vol. 4",
+                publisher: "Merán",
+                year: 2006,
+                isbn: "9788496279056",
+                source: "https://www.casadellibro.com/libro-mis-geniales-predecesores/9788496279056/1090797",
+            },
+        ],
+    },
+    {
+        id: "magnus-carlsen-most-instructive",
+        authors: [kravtsiv],
+        topics: ["annotatedGames"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "Magnus Carlsen's Most Instructive Games",
+                publisher: "Gambit",
+                year: 2021,
+                isbn: "9781911465669",
+                source: "https://blackwells.co.uk/bookshop/product/Magnus-Carlsens-Most-Instructive-Games-by-Martyn-Kravtsiv-author-Graham-Burgess-translator/9781911465669",
+            },
+        ],
+    },
+    {
+        id: "100-endgame-patterns",
+        authors: [villa],
+        topics: ["endgame"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "es",
+                title: "Los 100 modelos de finales que hay que saber",
+                publisher: "Chessy",
+                year: 2022,
+                isbn: "9788412439151",
+                source: "https://www.casadellibro.com/libro-los-100-modelos-de-finales-que-hay-que-saber/9788412439151/13259376",
+            },
+            {
+                language: "en",
+                title: "100 Endgame Patterns You Must Know",
+                publisher: "New In Chess",
+                year: 2022,
+                isbn: "9789056919726",
+                source: "https://blackwells.co.uk/bookshop/product/100-Endgames-Patterns-You-Must-Know-by-Jess-de-la-Villa-Garca/9789056919726",
+            },
+        ],
+    },
+    {
+        id: "100-endgames-workbook",
+        authors: [villa],
+        topics: ["endgame", "rookEndgame"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "es",
+                title: "Libro de ejercicios de los 100 finales",
+                publisher: "Chessy",
+                year: 2019,
+                isbn: "9788412068627",
+                source: "https://chesscul.com/tienda/libro-de-ejercicios-de-los-100-finales/",
+            },
+        ],
+    },
+    {
+        id: "technique-for-the-tournament-player",
+        authors: [dvoretsky, yusupov],
+        topics: ["endgame", "strategy"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "es",
+                title: "Técnica para el jugador de torneo",
+                publisher: "La Casa del Ajedrez",
+                year: 2003,
+                isbn: "9788493290719",
+                source: "https://chesscul.com/tienda/tecnica-para-el-jugador-de-torneo/",
+            },
+        ],
+    },
+    {
+        id: "mastering-practical-endgames",
+        authors: [naroditsky],
+        topics: ["endgame"],
+        levels: ["intermediate", "advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "Mastering Practical Endgames",
+                publisher: "New In Chess",
+                year: 2026,
+                isbn: "9789465470061",
+                source: "https://blackwells.co.uk/bookshop/product/Mastering-Practical-Endgames-by-Daniel-Naroditsky/9789465470061",
+            },
+        ],
+    },
+    {
+        id: "mastering-positional-chess",
+        authors: [naroditsky],
+        topics: ["strategy"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "Mastering Positional Chess",
+                publisher: "New In Chess",
+                year: 2026,
+                isbn: "9789465470009",
+                source: "https://blackwells.co.uk/bookshop/product/Mastering-Positional-Chess-by-Daniel-Naroditsky/9789465470009",
+            },
+        ],
+    },
+    {
+        id: "move-first-think-later",
+        authors: [fide("Willy Hendriks", "IM", 1000713)],
+        topics: ["strategy"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "Move First, Think Later",
+                publisher: "New In Chess",
+                year: null,
+                isbn: "9789056913984",
+                source: "https://blackwells.co.uk/bookshop/product/Move-First-Think-Later-by-Willy-Hendriks/9789056913984",
+            },
+        ],
+    },
+    {
+        id: "complete-chess-swindler",
+        authors: [fide("David Smerdon", "GM", 3202305)],
+        topics: ["middlegame", "tactics"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "The Complete Chess Swindler",
+                publisher: "New In Chess",
+                year: 2020,
+                isbn: "9789056919115",
+                source: "https://blackwells.co.uk/bookshop/product/The-Complete-Chess-Swindler-by-David-Smerdon/9789056919115",
+            },
+        ],
+    },
+    {
+        id: "everyones-first-chess-workbook",
+        authors: [fide("Peter Giannatos", "FM", 2041650)],
+        topics: ["tactics", "fundamentals"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "en",
+                title: "Everyone's First Chess Workbook",
+                publisher: "New In Chess",
+                year: 2021,
+                isbn: "9789056919887",
+                source: "https://blackwells.co.uk/bookshop/product/Everyones-First-Chess-Workbook-by-Peter-Giannatos/9789056919887",
+            },
+        ],
+    },
+    {
+        id: "master-your-chess-polgar",
+        authors: [polgar, toth],
+        topics: ["fundamentals", "strategy"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "Master Your Chess with Judit Polgar",
+                publisher: "New In Chess",
+                year: 2022,
+                isbn: "9789493257337",
+                source: "https://blackwells.co.uk/bookshop/product/Master-Your-Chess-With-Judit-Polgar-by-Judit-Polgr-Andrs-Tth/9789493257337",
+            },
+        ],
+    },
+    {
+        id: "chess-principles-reloaded",
+        authors: [toth],
+        topics: ["strategy", "middlegame"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "Chess Principles Reloaded",
+                publisher: "New In Chess",
+                year: 2025,
+                isbn: "9789083538549",
+                source: "https://blackwells.co.uk/bookshop/product/Chess-Principles-Reloaded-by-Andras-Toth/9789083538549",
+            },
+        ],
+    },
+    {
+        id: "chess-pattern-recognition",
+        authors: [fide("Arthur van de Oudeweetering", "IM", 1000551)],
+        topics: ["middlegame", "strategy"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "Improve Your Chess Pattern Recognition",
+                publisher: "New In Chess",
+                year: 2014,
+                isbn: "9789056915384",
+                source: "https://blackwells.co.uk/bookshop/product/Improve-Your-Chess-Pattern-Recognition-by-Arthur-van-de-Oudeweetering/9789056915384",
+            },
+        ],
+    },
+    {
+        id: "hidden-laws-of-chess",
+        authors: [fide("Nick Maatman", "IM", 1040391)],
+        topics: ["strategy"],
+        levels: ["intermediate", "advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "The Hidden Laws of Chess",
+                publisher: "New In Chess",
+                year: 2025,
+                isbn: "9789083483320",
+                source: "https://blackwells.co.uk/bookshop/product/The-Hidden-Laws-of-Chess-by-Nick-Maatman/9789083483320",
+            },
+        ],
+    },
+    {
+        id: "100-tactical-patterns-workbook",
+        authors: [fide("Frank Erwich", "FM", 1007076)],
+        topics: ["tactics"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "The 100 Tactical Patterns You Must Know Workbook",
+                publisher: "New In Chess",
+                year: 2024,
+                isbn: "9789083387741",
+                source: "https://blackwells.co.uk/bookshop/product/The-100-Tactical-Patterns-You-Must-Know-Workbook-by-Frank-Erwich/9789083387741",
+            },
+        ],
+    },
+    {
+        id: "1001-endgame-exercises",
+        authors: [fide("Thomas Willemze", "IM", 1007238)],
+        topics: ["endgame"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "1001 Chess Endgame Exercises for Club Players",
+                publisher: "New In Chess",
+                year: 2026,
+                isbn: "9789083602295",
+                source: "https://blackwells.co.uk/bookshop/product/1001-Chess-Endgame-Exercises-for-Club-Players-by-Thomas-Willemze/9789083602295",
+            },
+        ],
+    },
+    {
+        id: "how-to-study-chess-workbook",
+        authors: [fide("Davorin Kuljasevic", "GM", 14506661)],
+        topics: ["tactics", "strategy", "calculation"],
+        levels: ["intermediate", "advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "The How to Study Chess on Your Own Workbook",
+                publisher: "New In Chess",
+                year: 2023,
+                isbn: "9789493257559",
+                source: "https://blackwells.co.uk/bookshop/product/The-How-to-Study-Chess-on-Your-Own-Workbook-by-Davorin-Kuljasevic/9789493257559",
+            },
+        ],
+    },
+    {
+        id: "100-endgame-studies",
+        authors: [fide("Jan Timman", "GM", 1000012)],
+        topics: ["endgame", "calculation"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "100 Endgame Studies You Must Know",
+                publisher: "New In Chess",
+                year: 2024,
+                isbn: "9789083406411",
+                source: "https://blackwells.co.uk/bookshop/product/100-Endgame-Studies-You-Must-Know-by-Jan-Timman/9789083406411",
+            },
+        ],
+    },
+    {
+        id: "under-the-surface",
+        authors: [fide("Ján Markoš", "GM", 14903474)],
+        topics: ["strategy", "middlegame"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "Under the Surface",
+                publisher: "Quality Chess",
+                year: 2025,
+                isbn: "9781784832643",
+                source: "https://blackwells.co.uk/bookshop/product/Under-the-Surface-by-Jan-Markos/9781784832643",
+            },
+        ],
+    },
+    {
+        id: "practical-chess-strategy",
+        authors: [fide("Julen Arizmendi", "GM", 2205092)],
+        topics: ["strategy"],
+        levels: ["intermediate", "advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "Practical Chess Strategy",
+                publisher: "Quality Chess",
+                year: 2025,
+                isbn: "9781784832667",
+                source: "https://blackwells.co.uk/bookshop/product/Practical-Chess-Strategy-by-Julen-Arizmendi/9781784832667",
+            },
+        ],
+    },
+    {
+        id: "gm-training-camp-calculation",
+        authors: [fide("Sam Shankland", "GM", 2004887)],
+        topics: ["calculation"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "Grandmaster Training Camp 1 - Calculation!",
+                publisher: "Quality Chess",
+                year: 2023,
+                isbn: "9781784831899",
+                source: "https://blackwells.co.uk/bookshop/product/Grandmaster-Training-Camp-1-Calculation-by-Sam-Shankland/9781784831899",
+            },
+        ],
+    },
+    {
+        id: "think-like-a-super-gm",
+        authors: [fide("Michael Adams", "GM", 400041), { name: "Philip Hurtado", title: null }],
+        topics: ["calculation"],
+        levels: ["intermediate", "advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "Think Like a Super-GM",
+                publisher: "Quality Chess",
+                year: 2022,
+                isbn: "9781784832582",
+                source: "https://blackwells.co.uk/bookshop/product/Think-Like-a-Super-GM-by-Michael-Adams-Philip-Hurtado/9781784832582",
+            },
+        ],
+    },
+    {
+        id: "pump-up-your-rating",
+        authors: [smith],
+        topics: ["strategy", "tactics"],
+        levels: ["intermediate", "advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "Pump Up Your Rating",
+                publisher: "Quality Chess",
+                year: 2023,
+                isbn: "9781784832735",
+                source: "https://blackwells.co.uk/bookshop/product/Pump-Up-Your-Rating-by-GM-Axel-Smith/9781784832735",
+            },
+        ],
+    },
+    {
+        id: "gm-preparation-positional-play",
+        authors: [aagaard],
+        topics: ["strategy"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "Grandmaster Preparation: Positional Play",
+                publisher: "Quality Chess",
+                year: 2012,
+                isbn: "9781907982262",
+                source: "https://blackwells.co.uk/bookshop/product/Positional-Play-by-Jacob-Aagaard/9781907982262",
+            },
+        ],
+    },
+    {
+        id: "gm-preparation-strategic-play",
+        authors: [aagaard],
+        topics: ["strategy"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "Grandmaster Preparation: Strategic Play",
+                publisher: "Quality Chess",
+                year: 2013,
+                isbn: "9781907982293",
+                source: "https://blackwells.co.uk/bookshop/product/Strategic-Play-by-Jacob-Aagaard/9781907982293",
+            },
+        ],
+    },
+    {
+        id: "killer-guide-to-attacking-chess",
+        authors: [aagaard],
+        topics: ["attack"],
+        levels: ["intermediate", "advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "A Killer Guide to Attacking Chess",
+                publisher: "Quality Chess",
+                year: 2026,
+                isbn: "9781784833152",
+                source: "https://blackwells.co.uk/bookshop/product/A-Killer-Guide-to-Attacking-Chess-by-Jacob-Aagaard/9781784833152",
+            },
+        ],
+    },
+    {
+        id: "matter-of-endgame-technique",
+        authors: [aagaard],
+        topics: ["endgame"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "A Matter of Endgame Technique",
+                publisher: "Quality Chess",
+                year: 2022,
+                isbn: "9781784831622",
+                source: "https://blackwells.co.uk/bookshop/product/A-Matter-of-Endgame-Technique-by-Jacob-Aagaard/9781784831622",
+            },
+        ],
+    },
+    {
+        id: "conceptual-rook-endgames",
+        authors: [aagaard],
+        topics: ["rookEndgame", "endgame"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "Conceptual Rook Endgames",
+                publisher: "Quality Chess",
+                year: 2024,
+                isbn: "9781784831943",
+                source: "https://blackwells.co.uk/bookshop/product/Conceptual-Rook-Endgames-by-Jacob-Aagaard/9781784831943",
+            },
+        ],
+    },
+    {
+        id: "guide-to-chess-improvement",
+        authors: [fide("Dan Heisman", "CM", 2002299)],
+        topics: ["fundamentals"],
+        levels: ["beginner", "intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "A Guide to Chess Improvement",
+                publisher: "Everyman Chess",
+                year: 2010,
+                isbn: "9781857446494",
+                source: "https://blackwells.co.uk/bookshop/product/A-Guide-to-Chess-Improvement-by-Dan-Heisman/9781857446494",
+            },
+        ],
+    },
+    {
+        id: "play-winning-chess",
+        authors: [seirawan],
+        topics: ["fundamentals"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "en",
+                title: "Play Winning Chess",
+                publisher: "Everyman Chess",
+                year: 2003,
+                isbn: "9781857443318",
+                source: "https://blackwells.co.uk/bookshop/product/Play-Winning-Chess-by-Yasser-Seirawan/9781857443318",
+            },
+        ],
+    },
+    {
+        id: "winning-chess-tactics",
+        authors: [seirawan, silman],
+        topics: ["tactics"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "en",
+                title: "Winning Chess Tactics",
+                publisher: "Everyman Chess",
+                year: 2005,
+                isbn: "9781857443868",
+                source: "https://blackwells.co.uk/bookshop/product/Winning-Chess-Tactics-by-Yasser-Seirawan-Jeremy-Silman/9781857443868",
+            },
+        ],
+    },
+    {
+        id: "winning-chess-strategies",
+        authors: [seirawan],
+        topics: ["strategy"],
+        levels: ["beginner", "intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "Winning Chess Strategies",
+                publisher: "Everyman Chess",
+                year: 2005,
+                isbn: "9781857443851",
+                source: "https://blackwells.co.uk/bookshop/product/Winning-Chess-Strategies-by-Yasser-Seirawan/9781857443851",
+            },
+        ],
+    },
+    {
+        id: "winning-chess-endings",
+        authors: [seirawan],
+        topics: ["endgame"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "en",
+                title: "Winning Chess Endings",
+                publisher: "Everyman Chess",
+                year: 2003,
+                isbn: "9781857443486",
+                source: "https://blackwells.co.uk/bookshop/product/Winning-Chess-Endings-by-Yasser-Seirawan/9781857443486",
+            },
+        ],
+    },
+    {
+        id: "attack-mcdonald",
+        authors: [mcDonald],
+        topics: ["attack"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "Attack!",
+                publisher: "Everyman Chess",
+                year: 2021,
+                isbn: "9781781945674",
+                source: "https://blackwells.co.uk/bookshop/product/Attack-by-McDonald-Neil/9781781945674",
+            },
+        ],
+    },
+    {
+        id: "amateurs-mind",
+        authors: [silman],
+        topics: ["strategy"],
+        levels: ["beginner", "intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "The Amateur's Mind",
+                publisher: "Siles Press",
+                year: 1999,
+                isbn: "9781890085025",
+                source: "https://blackwells.co.uk/bookshop/product/The-Amateurs-Mind-by-Jeremy-Silman/9781890085025",
+            },
+        ],
+    },
+    {
+        id: "reassess-your-chess-workbook",
+        authors: [silman],
+        topics: ["strategy"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "The Reassess Your Chess Workbook",
+                publisher: "Siles Press",
+                year: 2000,
+                isbn: "9781890085056",
+                source: "https://blackwells.co.uk/bookshop/product/The-Reassess-Your-Chess-Workbook-by-Jeremy-Silman/9781890085056",
+            },
+        ],
+    },
+    {
+        id: "understanding-chess-middlegames",
+        authors: [nunn],
+        topics: ["middlegame"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "Understanding Chess Middlegames",
+                publisher: "Gambit",
+                year: 2011,
+                isbn: "9781906454272",
+                source: "https://blackwells.co.uk/bookshop/product/Understanding-Chess-Middlegames-by-John-Nunn-Graham-Burgess/9781906454272",
+            },
+        ],
+    },
+    {
+        id: "chess-for-life",
+        authors: [fide("Matthew Sadler", "GM", 400173), fide("Natasha Regan", "WIM", 403067)],
+        topics: ["strategy", "annotatedGames"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "Chess for Life",
+                publisher: "Gambit",
+                year: 2016,
+                isbn: "9781910093832",
+                source: "https://blackwells.co.uk/bookshop/product/Chess-for-Life-by-Matthew-Sadler-Natasha-Regan/9781910093832",
+            },
+        ],
+    },
+    {
+        id: "600-modern-chess-puzzles",
+        authors: [kravtsiv],
+        topics: ["tactics"],
+        levels: ["intermediate", "advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "600 Modern Chess Puzzles",
+                publisher: "Gambit",
+                year: 2020,
+                isbn: "9781911465478",
+                source: "https://blackwells.co.uk/bookshop/product/600-Modern-Chess-Puzzles-by-Martyn-Kravtsiv/9781911465478",
+            },
+        ],
+    },
+    {
+        id: "fundamental-chess-tactics",
+        authors: [gude],
+        topics: ["tactics"],
+        levels: ["intermediate"],
+        editions: [
+            {
+                language: "en",
+                title: "Fundamental Chess Tactics",
+                publisher: "Gambit",
+                year: 2017,
+                isbn: "9781911465171",
+                source: "https://blackwells.co.uk/bookshop/product/Fundamental-Chess-Tactics-by-Antonio-Gude-author-Graham-Burgess-editor-Phil-Adams-translator/9781911465171",
+            },
+        ],
+    },
+    {
+        id: "secrets-of-modern-chess-strategy",
+        authors: [watson],
+        topics: ["strategy"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "Secrets of Modern Chess Strategy",
+                publisher: "Gambit",
+                year: 1999,
+                isbn: "9781901983074",
+                source: "https://blackwells.co.uk/bookshop/product/Secrets-of-Modern-Chess-Strategy-by-John-Watson/9781901983074",
+            },
+        ],
+    },
+    {
+        id: "seven-deadly-chess-sins",
+        authors: [rowson],
+        topics: ["middlegame"],
+        levels: ["advanced"],
+        editions: [
+            {
+                language: "en",
+                title: "The Seven Deadly Chess Sins",
+                publisher: "Gambit",
+                year: 2001,
+                isbn: "9781901983364",
+                source: "https://blackwells.co.uk/bookshop/product/The-Seven-Deadly-Chess-Sins-by-Jonathan-Rowson/9781901983364",
+            },
+        ],
+    },
+    {
+        id: "chess-strategy-for-kids",
+        authors: [fide("Thomas Engqvist", "IM", 1700332)],
+        topics: ["strategy"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "en",
+                title: "Chess Strategy for Kids",
+                publisher: "Gambit",
+                year: 2016,
+                isbn: "9781910093870",
+                source: "https://blackwells.co.uk/bookshop/product/Chess-Strategy-for-Kids-by-Thomas-Engqvist/9781910093870",
+            },
+        ],
+    },
+    {
+        id: "chess-endgames-for-kids",
+        authors: [muller],
+        topics: ["endgame"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "en",
+                title: "Chess Endgames for Kids",
+                publisher: "Gambit",
+                year: 2015,
+                isbn: "9781910093610",
+                source: "https://blackwells.co.uk/bookshop/product/Chess-Endgames-for-Kids-by-Karsten-Muller/9781910093610",
+            },
+        ],
+    },
+    {
+        id: "your-first-chess-lessons",
+        authors: [sterren],
+        topics: ["fundamentals"],
+        levels: ["beginner"],
+        editions: [
+            {
+                language: "en",
+                title: "Your First Chess Lessons",
+                publisher: "Gambit",
+                year: 2016,
+                isbn: "9781910093955",
+                source: "https://blackwells.co.uk/bookshop/product/Your-First-Chess-Lessons-by-Paul-van-der-Sterren/9781910093955",
+            },
+        ],
+    },
+    {
+        id: "my-first-opening-repertoire",
+        authors: [fide("Christof Sielecki", "IM", 4620437)],
+        topics: ["opening"],
+        levels: ["beginner"],
+        opening: "principles",
+        editions: [
+            {
+                language: "en",
+                title: "My First Chess Opening Repertoire",
+                publisher: "New In Chess",
+                year: 2024,
+                isbn: "9789083413990",
+                source: "https://blackwells.co.uk/bookshop/product/My-First-Chess-Opening-Repertoire-by-Christof-Sielecki/9789083413990",
+            },
+        ],
+    },
+    {
+        id: "idiot-proof-opening-repertoire",
+        authors: [fide("Graham Burgess", "FM", 400696)],
+        topics: ["opening"],
+        levels: ["beginner", "intermediate"],
+        opening: "encyclopedia",
+        editions: [
+            {
+                language: "en",
+                title: "An Idiot-Proof Chess Opening Repertoire",
+                publisher: "Gambit",
+                year: 2020,
+                isbn: "9781911465423",
+                source: "https://blackwells.co.uk/bookshop/product/An-Idiot-Proof-Chess-Opening-Repertoire-by-Graham-Burgess/9781911465423",
+            },
+        ],
+    },
+    {
+        id: "practical-chess-openings",
+        authors: [kravtsiv],
+        topics: ["opening"],
+        levels: ["intermediate"],
+        opening: "encyclopedia",
+        editions: [
+            {
+                language: "en",
+                title: "PCO: Practical Chess Openings",
+                publisher: "Gambit",
+                year: 2025,
+                isbn: "9781805041047",
+                source: "https://blackwells.co.uk/bookshop/product/PCO-Practical-Chess-Openings-by-Kravtsiv-Martyn/9781805041047",
+            },
+        ],
+    },
+    {
+        id: "seizing-the-initiative",
+        authors: [fide("Gawain Jones", "GM", 409561)],
+        topics: ["opening"],
+        levels: ["advanced"],
+        opening: "encyclopedia",
+        editions: [
+            {
+                language: "en",
+                title: "Seizing the Initiative: The 1.e4 Repertoire",
+                publisher: "Quality Chess",
+                year: 2026,
+                isbn: "9781784833244",
+                source: "https://blackwells.co.uk/bookshop/product/Seizing-the-Initiative-The-1-E4-Repertoire-by-Gawain-Jones/9781784833244",
+            },
+        ],
+    },
+    {
+        id: "london-system",
+        authors: [fide("Nikola Sedlak", "GM", 922900)],
+        topics: ["opening"],
+        levels: ["intermediate"],
+        opening: "london",
+        editions: [
+            {
+                language: "es",
+                title: "El sistema Londres",
+                publisher: "La Casa del Ajedrez",
+                year: 2023,
+                isbn: "9788412835915",
+                source: "https://www.casadellibro.com/libro-el-sistema-londres/9788412835915/16034620",
+            },
+        ],
+    },
+    {
+        id: "catalan-move-by-move",
+        authors: [mcDonald],
+        topics: ["opening"],
+        levels: ["intermediate"],
+        opening: "catalan",
+        editions: [
+            {
+                language: "en",
+                title: "The Catalan: Move by Move",
+                publisher: "Everyman Chess",
+                year: 2017,
+                isbn: "9781781942635",
+                source: "https://blackwells.co.uk/bookshop/product/The-Catalan-Move-by-Move-by-Neil-McDonald/9781781942635",
+            },
+        ],
+    },
+    {
+        id: "understanding-the-sicilian",
+        authors: [golubev],
+        topics: ["opening"],
+        levels: ["intermediate", "advanced"],
+        opening: "sicilian",
+        editions: [
+            {
+                language: "en",
+                title: "Understanding the Sicilian",
+                publisher: "Gambit",
+                year: 2017,
+                isbn: "9781911465102",
+                source: "https://blackwells.co.uk/bookshop/product/Understanding-the-Sicilian-by-Mikhail-Golubev/9781911465102",
+            },
+        ],
+    },
+    {
+        id: "dragon-sicilian-giri",
+        authors: [fide("Anish Giri", "GM", 24116068)],
+        topics: ["opening"],
+        levels: ["advanced"],
+        opening: "sicilian",
+        editions: [
+            {
+                language: "en",
+                title: "The Dragon Sicilian",
+                publisher: "New In Chess",
+                year: 2022,
+                isbn: "9789493257351",
+                source: "https://blackwells.co.uk/bookshop/product/The-Dragon-Sicilian-by-Anish-Giri/9789493257351",
+            },
+        ],
+    },
+    {
+        id: "rossolimo-for-club-players",
+        authors: [fide("Victor Bologan", "GM", 13900048)],
+        topics: ["opening"],
+        levels: ["intermediate"],
+        opening: "sicilian",
+        editions: [
+            {
+                language: "en",
+                title: "The Rossolimo for Club Players",
+                publisher: "New In Chess",
+                year: 2022,
+                isbn: "9789493257276",
+                source: "https://blackwells.co.uk/bookshop/product/The-Rossolimo-for-Club-Players-by-Victor-Bologan/9789493257276",
+            },
+        ],
+    },
+    {
+        id: "berlin-defence",
+        authors: [fide("Michael Roiz", "GM", 2804158)],
+        topics: ["opening"],
+        levels: ["advanced"],
+        opening: "spanish",
+        editions: [
+            {
+                language: "en",
+                title: "The Berlin Defence",
+                publisher: "Quality Chess",
+                year: 2021,
+                isbn: "9781784831547",
+                source: "https://blackwells.co.uk/bookshop/product/The-Berlin-Defence-by-Michael-Roiz/9781784831547",
+            },
+        ],
+    },
+    {
+        id: "marshall-attack",
+        authors: [vigorito],
+        topics: ["opening"],
+        levels: ["intermediate", "advanced"],
+        opening: "spanish",
+        editions: [
+            {
+                language: "en",
+                title: "Understanding the Marshall Attack",
+                publisher: "Gambit",
+                year: 2010,
+                isbn: "9781906454173",
+                source: "https://blackwells.co.uk/bookshop/product/Understanding-the-Marshall-Attack-by-David-Vigorito-Graham-Burgess/9781906454173",
+            },
+        ],
+    },
+    {
+        id: "win-with-the-french",
+        authors: [fide("Vassilios Kotronias", "GM", 5900212)],
+        topics: ["opening"],
+        levels: ["advanced"],
+        opening: "french",
+        editions: [
+            {
+                language: "en",
+                title: "Win with the French!",
+                publisher: "Quality Chess",
+                year: 2026,
+                isbn: "9781784832902",
+                source: "https://blackwells.co.uk/bookshop/product/Win-With-the-French-by-Vassilios-Kotronias/9781784832902",
+            },
+        ],
+    },
+    {
+        id: "starting-out-slav",
+        authors: [fide("Glenn Flear", "GM", 400165)],
+        topics: ["opening"],
+        levels: ["beginner", "intermediate"],
+        opening: "slav",
+        editions: [
+            {
+                language: "en",
+                title: "Starting Out: Slav & Semi-Slav",
+                publisher: "Everyman Chess",
+                year: 2005,
+                isbn: "9781857443936",
+                source: "https://blackwells.co.uk/bookshop/product/Starting-Out-Slav--Semi-Slav-by-Glenn-Flear/9781857443936",
+            },
+        ],
+    },
+    {
+        id: "grunfeld-davies",
+        authors: [fide("Nigel Davies", "GM", 404420)],
+        topics: ["opening"],
+        levels: ["intermediate"],
+        opening: "grunfeld",
+        editions: [
+            {
+                language: "en",
+                title: "The Grünfeld Defence",
+                publisher: "Everyman Chess",
+                year: 2020,
+                isbn: "9781781945742",
+                source: "https://blackwells.co.uk/bookshop/product/The-Grnfeld-Defence-by-Nigel-Davies/9781781945742",
+            },
+        ],
+    },
+    {
+        id: "killer-dutch",
+        authors: [fide("Simon Williams", "GM", 404454)],
+        topics: ["opening"],
+        levels: ["intermediate"],
+        opening: "dutch",
+        editions: [
+            {
+                language: "en",
+                title: "The Killer Dutch",
+                publisher: "Everyman Chess",
+                year: 2015,
+                isbn: "9781781942420",
+                source: "https://blackwells.co.uk/bookshop/product/The-Killer-Dutch-by-Simon-Williams/9781781942420",
+            },
+        ],
+    },
+    {
+        id: "leningrad-dutch",
+        authors: [marin],
+        topics: ["opening"],
+        levels: ["advanced"],
+        opening: "dutch",
+        editions: [
+            {
+                language: "en",
+                title: "Leningrad Dutch",
+                publisher: "Quality Chess",
+                year: 2021,
+                isbn: "9781784831011",
+                source: "https://blackwells.co.uk/bookshop/product/Leningrad-Dutch-by-Mihail-Marin/9781784831011",
+            },
+        ],
+    },
+    {
+        id: "starting-out-english",
+        authors: [mcDonald],
+        topics: ["opening"],
+        levels: ["beginner", "intermediate"],
+        opening: "english",
+        editions: [
+            {
+                language: "es",
+                title: "La apertura inglesa",
+                publisher: "La Casa del Ajedrez",
+                year: 2009,
+                isbn: "9788492517053",
+                source: "https://www.casadellibro.com/libro-la-apertura-inglesa/9788492517053/1246148",
+            },
+        ],
+    },
+    {
+        id: "win-with-the-english",
+        authors: [{ name: "Nikolaos Ntirlis", title: null }],
+        topics: ["opening"],
+        levels: ["advanced"],
+        opening: "english",
+        editions: [
+            {
+                language: "en",
+                title: "Win with the English!",
+                publisher: "Quality Chess",
+                year: 2026,
+                isbn: "9781784832933",
+                source: "https://blackwells.co.uk/bookshop/product/Win-With-the-English-by-Nikolas-Ntirlis/9781784832933",
             },
         ],
     },
