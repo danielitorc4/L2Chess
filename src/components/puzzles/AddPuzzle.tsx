@@ -1,14 +1,24 @@
-import { Alert, Box, Divider, Group, Modal, Paper, ScrollArea, Stack, Text } from "@mantine/core";
+import {
+  Alert,
+  Box,
+  Divider,
+  Group,
+  Loader,
+  Modal,
+  Paper,
+  ScrollArea,
+  Stack,
+  Text,
+} from "@mantine/core";
 import { IconAlertCircle } from "@tabler/icons-react";
-import { resolve } from "@tauri-apps/api/path";
+import { error } from "@tauri-apps/plugin-log";
 import { type Dispatch, type SetStateAction, useState } from "react";
 import { useTranslation } from "react-i18next";
 import useSWRImmutable from "swr/immutable";
-import { commands, type PuzzleDatabaseInfo } from "@/bindings";
+import type { PuzzleDatabaseInfo } from "@/bindings";
 import { getDefaultPuzzleDatabases } from "@/utils/db";
-import { getPuzzlesDir } from "@/utils/directories";
 import { formatBytes, formatNumber } from "@/utils/format";
-import { getPuzzleDatabases } from "@/utils/puzzles";
+import { getPuzzleDatabases, installPuzzleDatabase } from "@/utils/puzzles";
 import ProgressButton from "../common/ProgressButton";
 
 function AddPuzzle({
@@ -16,14 +26,16 @@ function AddPuzzle({
   opened,
   setOpened,
   setPuzzleDbs,
+  onInstalled,
 }: {
   puzzleDbs: PuzzleDatabaseInfo[];
   opened: boolean;
   setOpened: (opened: boolean) => void;
+  onInstalled: (path: string) => void;
   setPuzzleDbs: Dispatch<SetStateAction<PuzzleDatabaseInfo[]>>;
 }) {
   const { t } = useTranslation();
-  const { data: dbs, error } = useSWRImmutable(
+  const { data: dbs, error: fetchError } = useSWRImmutable(
     "default_puzzle_databases",
     getDefaultPuzzleDatabases,
   );
@@ -38,12 +50,14 @@ function AddPuzzle({
               databaseId={i}
               key={i}
               setPuzzleDbs={setPuzzleDbs}
+              onInstalled={onInstalled}
               initInstalled={puzzleDbs.some(
                 (e) => e.title.replace(/\.(duckdb|db3)$/i, "") === db.title,
               )}
             />
           ))}
-          {error && (
+          {!dbs && !fetchError && <Loader mx="auto" />}
+          {fetchError && (
             <Alert icon={<IconAlertCircle size="1rem" />} title={t("Common.Error")} color="red">
               {t("Databases.Add.ErrorFetch")}
             </Alert>
@@ -59,21 +73,33 @@ function PuzzleDbCard({
   puzzleDb,
   databaseId,
   initInstalled,
+  onInstalled,
 }: {
   setPuzzleDbs: Dispatch<SetStateAction<PuzzleDatabaseInfo[]>>;
   puzzleDb: PuzzleDatabaseInfo & { downloadLink: string };
   databaseId: number;
   initInstalled: boolean;
+  onInstalled: (path: string) => void;
 }) {
   const { t } = useTranslation();
   const [inProgress, setInProgress] = useState<boolean>(false);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   async function downloadDatabase(id: number, url: string, name: string) {
     setInProgress(true);
-    const puzzlesDir = await getPuzzlesDir();
-    const path = await resolve(puzzlesDir, `${name}.duckdb`);
-    await commands.downloadFile(`puzzle_db_${id}`, url, path, null, null, null);
-    setPuzzleDbs(await getPuzzleDatabases());
+    setFailed(false);
+    try {
+      const path = await installPuzzleDatabase(`puzzle_db_${id}`, url, name);
+      setPuzzleDbs(await getPuzzleDatabases());
+      onInstalled(path);
+    } catch (e) {
+      error(`Failed to install puzzle database: ${e}`);
+      setFailed(true);
+    } finally {
+      setInProgress(false);
+      setAttempt((n) => n + 1);
+    }
   }
 
   return (
@@ -105,7 +131,13 @@ function PuzzleDbCard({
               <Text size="xs">{formatNumber(puzzleDb.puzzleCount)}</Text>
             </Stack>
           </Group>
+          {failed && (
+            <Text size="xs" c="red" mb="xs" role="alert">
+              {t("Coach.Puzzles.InstallFailed")}
+            </Text>
+          )}
           <ProgressButton
+            key={attempt}
             id={`puzzle_db_${databaseId}`}
             initInstalled={initInstalled}
             labels={{

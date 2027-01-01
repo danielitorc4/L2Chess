@@ -48,6 +48,7 @@ import {
   tabsAtom,
   trackPuzzleTimeAtom,
 } from "@/state/atoms";
+import { PuzzleStart } from "@/features/coach/PuzzleStart";
 import { positionFromFen } from "@/utils/chessops";
 import { formatThemeLabel, formatTime } from "@/utils/format";
 import { type Completion, getPuzzleDatabases, type Puzzle } from "@/utils/puzzles";
@@ -78,6 +79,7 @@ function Puzzles({ id }: { id: string }) {
   const [currentPuzzle, setCurrentPuzzle] = useAtom(currentPuzzleAtom);
 
   const [puzzleDbs, setPuzzleDbs] = useState<PuzzleDatabaseInfo[]>([]);
+  const [dbsLoaded, setDbsLoaded] = useState(false);
   const [selectedDb, setSelectedDb] = useAtom(selectedPuzzleDbAtom);
 
   const [settingsOpened, setSettingsOpened] = useState(false);
@@ -85,6 +87,7 @@ function Puzzles({ id }: { id: string }) {
   useEffect(() => {
     getPuzzleDatabases().then((databases) => {
       setPuzzleDbs(databases);
+      setDbsLoaded(true);
       setSelectedDb((current) => (databases.some((db) => db.path === current) ? current : null));
     });
   }, [setSelectedDb]);
@@ -318,6 +321,10 @@ function Puzzles({ id }: { id: string }) {
             opened={addOpened}
             setOpened={setAddOpened}
             setPuzzleDbs={setPuzzleDbs}
+            onInstalled={(path) => {
+              setSelectedDb(path);
+              setAddOpened(false);
+            }}
           />
           <ConfirmModal
             title="Delete Puzzle Database"
@@ -520,6 +527,14 @@ function Puzzles({ id }: { id: string }) {
             )}
           </Group>
           <Divider my="sm" />
+          {dbsLoaded && !puzzles[currentPuzzle] && (
+            <PuzzleStart
+              installed={puzzleDbs.length > 0}
+              selected={selectedDb !== null}
+              onInstall={() => setAddOpened(true)}
+              onStart={() => generatePuzzle(selectedDb!, true)}
+            />
+          )}
           {!isPuzzleIncomplete && (puzzles[currentPuzzle]?.themes?.length ?? 0) > 0 && (
             <Group gap="xs" mb="sm">
               {puzzles[currentPuzzle]?.themes?.map((theme) => (
@@ -563,7 +578,7 @@ function Puzzles({ id }: { id: string }) {
               </Tooltip>
               <Tooltip label={t("Puzzle.AnalyzePosition")}>
                 <ActionIcon
-                  disabled={!selectedDb}
+                  disabled={!puzzles[currentPuzzle]}
                   onClick={() =>
                     createTab({
                       tab: {
