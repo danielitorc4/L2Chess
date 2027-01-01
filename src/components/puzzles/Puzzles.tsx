@@ -21,7 +21,6 @@ import {
 import { useSessionStorage } from "@mantine/hooks";
 import {
   IconAlertTriangle,
-  IconArrowRight,
   IconFlame,
   IconPlus,
   IconSettings,
@@ -49,6 +48,7 @@ import {
   tabsAtom,
   trackPuzzleTimeAtom,
 } from "@/state/atoms";
+import { PuzzleBoardArea } from "@/features/coach/PuzzleBoardArea";
 import { PuzzleStart } from "@/features/coach/PuzzleStart";
 import { positionFromFen } from "@/utils/chessops";
 import { formatThemeLabel, formatTime } from "@/utils/format";
@@ -147,6 +147,19 @@ function Puzzles({ id }: { id: string }) {
   function setPuzzle(puzzle: { fen: string; moves: string[] }) {
     setFen(puzzle.fen);
     makeMove({ payload: parseUci(puzzle.moves[0])! });
+  }
+
+  function selectPuzzle(i: number) {
+    if (i === currentPuzzle) return;
+    solutionAbortRef.current?.abort();
+    setIsPlayingSolution(false);
+    setCurrentPuzzle(i);
+    setPuzzle(puzzles[i]);
+    if (puzzles[i].completion === "incomplete") {
+      setTimerStart(Date.now() - (puzzles[i].timeSpent || 0));
+    } else {
+      setTimerStart(null);
+    }
   }
 
   const solutionAbortRef = useRef<AbortController | null>(null);
@@ -299,14 +312,27 @@ function Puzzles({ id }: { id: string }) {
   return (
     <>
       <Portal target="#left" style={{ height: "100%" }}>
-        <PuzzleBoard
-          key={currentPuzzle}
-          puzzles={puzzles}
-          currentPuzzle={currentPuzzle}
-          changeCompletion={changeCompletion}
-          generatePuzzle={generatePuzzle}
-          db={selectedDb}
-        />
+        <PuzzleBoardArea
+          onPrevious={
+            puzzles[currentPuzzle - 1] ? () => selectPuzzle(currentPuzzle - 1) : undefined
+          }
+          onNext={
+            puzzles[currentPuzzle + 1]
+              ? () => selectPuzzle(currentPuzzle + 1)
+              : selectedDb
+                ? () => generatePuzzle(selectedDb, true)
+                : undefined
+          }
+        >
+          <PuzzleBoard
+            key={currentPuzzle}
+            puzzles={puzzles}
+            currentPuzzle={currentPuzzle}
+            changeCompletion={changeCompletion}
+            generatePuzzle={generatePuzzle}
+            db={selectedDb}
+          />
+        </PuzzleBoardArea>
       </Portal>
       <Portal target="#topRight" style={{ height: "100%" }}>
         <Paper
@@ -314,7 +340,7 @@ function Puzzles({ id }: { id: string }) {
           withBorder
           p="md"
           style={{
-            overflow: "hidden",
+            overflow: "auto",
           }}
         >
           <AddPuzzle
@@ -617,17 +643,6 @@ function Puzzles({ id }: { id: string }) {
               </Tooltip>
             </Group>
           </Group>
-          {puzzles[currentPuzzle] && !isPuzzleIncomplete && (
-            <Button
-              mt="sm"
-              fullWidth
-              rightSection={<IconArrowRight size="1rem" />}
-              disabled={!selectedDb}
-              onClick={() => generatePuzzle(selectedDb!)}
-            >
-              {t("Coach.Puzzles.Next")}
-            </Button>
-          )}
           <Group grow>
             <Button
               mt="sm"
@@ -721,18 +736,7 @@ function Puzzles({ id }: { id: string }) {
                   label: p.rating?.toString() ?? "-",
                 }))}
                 current={currentPuzzle}
-                select={(i) => {
-                  if (i === currentPuzzle) return;
-                  solutionAbortRef.current?.abort();
-                  setIsPlayingSolution(false);
-                  setCurrentPuzzle(i);
-                  setPuzzle(puzzles[i]);
-                  if (puzzles[i].completion === "incomplete") {
-                    setTimerStart(Date.now() - (puzzles[i].timeSpent || 0));
-                  } else {
-                    setTimerStart(null);
-                  }
-                }}
+                select={selectPuzzle}
               />
             </ScrollArea>
           </Paper>
