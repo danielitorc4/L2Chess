@@ -64,29 +64,12 @@ pub async fn analyze(
 ) -> Result<Analysis, CoachError> {
     let mut engine = Engine::start(config).await?;
     let fen = Fen::from_position(position, EnPassantMode::Legal).to_string();
-    let played = played.to_uci(CastlingMode::Standard);
-    let mut lines = engine.search(&fen, MULTI_PV, None, config.limit).await?;
-
-    let is_played = |line: &EngineLine| line.moves[0].parse::<UciMove>().ok() == Some(played);
-    let index = match lines.iter().position(is_played) {
-        Some(index) => index,
-        None => {
-            let own = engine
-                .search(&fen, 1, Some(&played.to_string()), config.limit)
-                .await?;
-            lines.extend(own);
-            lines.len() - 1
-        }
-    };
-    let line = lines.remove(index);
-    lines.insert(0, line);
-    Ok(Analysis {
-        lines,
-        played_is_best: index == 0,
-    })
+    engine.analyze(&fen, played, config.limit).await
 }
 
-struct Engine {
+pub struct Engine {
+    /// Nombre y versión, tal como se presenta.
+    pub name: String,
     stdin: ChildStdin,
     stdout: Lines<BufReader<ChildStdout>>,
     /// Se conserva porque al soltarlo se cierra el proceso.
@@ -94,7 +77,7 @@ struct Engine {
 }
 
 impl Engine {
-    async fn start(config: &EngineConfig) -> Result<Self, CoachError> {
+    pub async fn start(config: &EngineConfig) -> Result<Self, CoachError> {
         let mut child = background(&config.path)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -104,12 +87,21 @@ impl Engine {
             return Err(CoachError::Engine("no stdio".into()));
         };
         let mut engine = Self {
+            name: String::new(),
             stdin,
             stdout: BufReader::new(stdout).lines(),
             _child: child,
         };
         engine.send("uci").await?;
-        engine.read_until("uciok", GRACE, |_| ()).await?;
+        let mut name = String::new();
+        engine
+            .read_until("uciok", GRACE, |line| {
+                if let Some(value) = line.strip_prefix("id name ") {
+                    name = value.trim().to_owned();
+                }
+            })
+            .await?;
+        engine.name = name;
         engine
             .send(&format!("setoption name Threads value {}", config.threads))
             .await?;
@@ -121,9 +113,38 @@ impl Engine {
         Ok(engine)
     }
 
+    /// Compara `played` con las mejores jugadas de la posición. `limit` se
+    /// aplica dos veces si la jugada no está entre ellas.
+    pub async fn analyze(
+        &mut self,
+        fen: &str,
+        played: Move,
+        limit: SearchLimit,
+    ) -> Result<Analysis, CoachError> {
+        let played = played.to_uci(CastlingMode::Standard);
+        let mut lines = self.search(fen, MULTI_PV, None, limit).await?;
+
+        let is_played = |line: &EngineLine| line.moves[0].parse::<UciMove>().ok() == Some(played);
+        let index = match lines.iter().position(is_played) {
+            Some(index) => index,
+            None => {
+                let only = played.to_string();
+                lines.extend(self.search(fen, 1, Some(&only), limit).await?);
+                lines.len() - 1
+            }
+        };
+        let line = lines.remove(index);
+        lines.insert(0, line);
+        Ok(Analysis {
+            lines,
+            played_is_best: index == 0,
+        })
+    }
+
     /// Analiza `fen`, o solo la jugada `only`. Las variantes salen de mejor a
-    /// peor y siempre hay al menos una.
-    async fn search(
+    /// peor y siempre hay al menos una. `fen` puede terminar en ` moves ...`,
+    /// para que el motor conozca las repeticiones de la partida.
+    pub async fn search(
         &mut self,
         fen: &str,
         multi_pv: usize,
