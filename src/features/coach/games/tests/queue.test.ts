@@ -23,8 +23,8 @@ vi.mock("@/state/atoms", async () => {
     return {
         databaseConversionStateAtom: atom({}),
         enginesAtom: atom([
-            { type: "local", name: "Otro", path: "otro" },
-            { type: "local", name: "Stockfish 19", path: "sf" },
+            { type: "local", name: "Otro", version: "1", path: "otro" },
+            { type: "local", name: "Stockfish 19", version: "19", path: "sf" },
         ]),
         sessionsAtom: atom([]),
     };
