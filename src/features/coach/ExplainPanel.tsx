@@ -84,7 +84,11 @@ export function ExplainPanel({ tab }: { tab: Tab }) {
 
   const [preview, setPreview] = useAtom(boardPreviewAtom);
   const clearPreview = useSetAtom(boardPreviewAtom);
-  const shown = preview?.nodeFen === node.fen ? preview.position : null;
+  // Al cambiar el nivel, la explicación desaparece un render antes que su vista previa.
+  const shown =
+    preview?.nodeFen === node.fen && preview.position && lines[preview.position.ref.line]
+      ? preview.position
+      : null;
 
   const rest = useCallback(() => {
     setPreview(

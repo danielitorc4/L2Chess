@@ -9,6 +9,7 @@ import { createTreeStore } from "@/state/store/tree";
 import type { Tab } from "@/utils/tabs";
 import type { Explanation, StoredExplanation } from "../contract";
 import { ExplainPanel } from "../ExplainPanel";
+import { coachLevelAtom } from "../explain";
 import { boardPreviewAtom } from "../preview";
 import colleEs from "./fixtures/colle-es.json";
 
@@ -39,6 +40,7 @@ vi.mock("@/state/atoms", async () => {
 const explanation = colleEs as unknown as Explanation;
 
 beforeEach(() => {
+  localStorage.clear();
   sessionStorage.clear();
   vi.stubGlobal("matchMedia", () => ({
     matches: false,
@@ -117,6 +119,15 @@ test("drops the explanation when the game moves on", async () => {
   await click(ASK);
   await click("9...e4");
   await act(async () => tree.getState().makeMove({ payload: "e4" }));
+  expect(atoms.get(boardPreviewAtom)).toBeNull();
+  expect(button(ASK)).toBeDefined();
+});
+
+test("goes back to asking when the level changes with a line on the board", async () => {
+  const { atoms, button, click } = await render("analysis");
+  await click(ASK);
+  await click("9...e4");
+  await act(async () => atoms.set(coachLevelAtom, "beginner"));
   expect(atoms.get(boardPreviewAtom)).toBeNull();
   expect(button(ASK)).toBeDefined();
 });
