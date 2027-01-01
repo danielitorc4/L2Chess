@@ -7,19 +7,29 @@ import { beforeEach, expect, onTestFinished, test, vi } from "vitest";
 import { TreeStateContext } from "@/components/common/TreeStateContext";
 import { createTreeStore } from "@/state/store/tree";
 import type { Tab } from "@/utils/tabs";
-import type { Explanation, StoredExplanation } from "../contract";
+import { BoardMark } from "../BoardMark";
+import type { Explanation, GameReview, StoredExplanation, Verdict } from "../contract";
 import { ExplainPanel } from "../ExplainPanel";
 import { coachLevelAtom } from "../explain";
 import { boardPreviewAtom } from "../preview";
+import { tabReviewsAtom, useReviewedPosition } from "../review";
 import colleEs from "./fixtures/colle-es.json";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-const { explainMove, state } = vi.hoisted(() => ({
+const { explainMove, getGameReview, state } = vi.hoisted(() => ({
   explainMove: vi.fn(),
+  getGameReview: vi.fn(),
   state: { game: "settingUp", rival: "human" },
 }));
-vi.mock("@/bindings", () => ({ commands: { explainMove }, events: {} }));
+vi.mock("@/bindings", () => ({
+  commands: {
+    explainMove,
+    getGameReview,
+    getOpeningFromFen: async () => ({ status: "error", error: "No opening found" }),
+  },
+  events: {},
+}));
 vi.mock("@/utils/sound", () => ({ playSound: () => undefined }));
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ i18n: { language: "es-ES" }, t: (key: string) => key }),
@@ -61,6 +71,12 @@ beforeEach(() => {
   explainMove.mockReset();
 });
 
+/** La marca de la esquina de la pieza, como en el tablero. */
+function Mark() {
+  const moveClass = useReviewedPosition("tab")?.moveClass;
+  return moveClass && <BoardMark square={0} orientation="white" moveClass={moveClass} />;
+}
+
 async function render(type: Tab["type"], result: Partial<StoredExplanation> = {}) {
   explainMove.mockResolvedValue({
     status: "ok",
@@ -84,6 +100,7 @@ async function render(type: Tab["type"], result: Partial<StoredExplanation> = {}
           <Provider store={atoms}>
             <SWRConfig value={{ provider: () => swr }}>
               <TreeStateContext.Provider value={tree}>
+                <Mark />
                 <ExplainPanel key={layout} tab={tab} />
               </TreeStateContext.Provider>
             </SWRConfig>
@@ -192,4 +209,48 @@ test("does not call the second option the best move", async () => {
   expect(text).not.toContain("Coach.Line.Best");
   expect(text.indexOf("Coach.Line.Played")).toBeGreaterThan(-1);
   expect(text.indexOf("Coach.Line.Second")).toBeGreaterThan(text.indexOf("Coach.Line.Played"));
+});
+
+/** La jugada del panel, según la pasada rápida y según lo que se explica. */
+const good: Verdict = { grade: "good", winChanceBest: 54, winChancePlayed: 53.5 };
+const best: Verdict = { grade: "best", winChanceBest: 54, winChancePlayed: 54 };
+const inaccuracy: Verdict = { grade: "inaccuracy", winChanceBest: 54, winChancePlayed: 48 };
+
+test.each([
+  ["better", good, "excellent", best, "best"],
+  ["worse", best, "best", inaccuracy, "inaccuracy"],
+])("board and panel agree when the move turns out %s", async (_, quick, before, deep, after) => {
+  let verdict = quick;
+  getGameReview.mockImplementation(async () => ({
+    status: "ok",
+    data: {
+      mistakes: [],
+      moves: [{ move: "h2h3", verdict, score: { type: "cp", value: 0 }, highlight: null }],
+    } as unknown as GameReview,
+  }));
+  const { atoms, container, click } = await render("analysis", {
+    explanation: { ...explanation, verdict: deep },
+  });
+  await act(async () => atoms.set(tabReviewsAtom, { tab: "game" }));
+  const mark = () => container.querySelector("[role=img]")?.getAttribute("aria-label");
+  const title = () => container.querySelector("h2")?.textContent;
+  await vi.waitFor(() => expect(mark()).toBe(`Coach.Grade.${before}`));
+  expect(title()).toContain(`Coach.Grade.${before}`);
+
+  explainMove.mockImplementation(async () => {
+    // Así lo hace el comando: explicar la jugada corrige el análisis de la partida.
+    verdict = deep;
+    return {
+      status: "ok",
+      data: {
+        id: 1,
+        explanation: { ...explanation, verdict: deep },
+        reasonFound: true,
+        doubtful: false,
+      },
+    };
+  });
+  await click(ASK);
+  await vi.waitFor(() => expect(title()).toBe(`Coach.Grade.${after}`));
+  expect(mark()).toBe(`Coach.Grade.${after}`);
 });

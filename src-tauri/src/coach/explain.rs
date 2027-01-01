@@ -15,7 +15,6 @@ use crate::{
     model::{Loaded, Model, ModelConfig, ModelError},
     prompt,
     rules::find_facts,
-    store::StoredAnalysis,
     text::{phrases::Phrases, template, verify::check},
     CoachError, EngineLine, ExplainRequest, Explanation, Fact, Sentence, Verdict, Writer,
 };
@@ -95,27 +94,21 @@ impl Coach {
         let preload = self.preload();
 
         let analysis = analyze(&self.engine, &position, played).await?;
-        let (verdict, lines, facts) = judge(&analysis, &position, self.tables.as_ref())?;
-        let analysis = StoredAnalysis {
-            verdict,
-            lines: analysis.lines,
-            facts,
-        };
-        self.write(request, analysis, &lines, preload, start).await
+        self.write(request, &position, analysis, preload, start)
+            .await
     }
 
     /// Explica a partir de un análisis ya hecho, sin volver a llamar al motor.
     pub async fn explain_analysis(
         &self,
         request: &ExplainRequest,
-        analysis: StoredAnalysis,
+        analysis: Analysis,
     ) -> Result<Explanation, CoachError> {
         let start = Instant::now();
         let (position, _) = request.parse()?;
         let preload = self.preload();
-        let lines = replay_all(&position, &analysis.lines)?;
         let (explanation, _) = self
-            .write(request, analysis, &lines, preload, start)
+            .write(request, &position, analysis, preload, start)
             .await?;
         Ok(explanation)
     }
@@ -127,26 +120,22 @@ impl Coach {
         })
     }
 
-    /// Redacta los hechos. `lines` son las del análisis, ya reproducidas.
+    /// Saca los hechos del análisis y los redacta.
     async fn write(
         &self,
         request: &ExplainRequest,
-        analysis: StoredAnalysis,
-        lines: &[Line],
+        position: &Chess,
+        analysis: Analysis,
         preload: Option<Preload>,
         start: Instant,
     ) -> Result<(Explanation, Trace), CoachError> {
-        let StoredAnalysis {
-            verdict,
-            lines: engine_lines,
-            facts,
-        } = analysis;
+        let (verdict, lines, facts) = judge(&analysis, position, self.tables.as_ref())?;
         let mut trace = Trace {
             verdict: start.elapsed(),
             ..Trace::default()
         };
         let phrases = Phrases {
-            lines,
+            lines: &lines,
             mover: lines[0].positions[0].turn().into(),
             language: request.language,
             level: request.level,
@@ -178,7 +167,7 @@ impl Coach {
         let explanation = Explanation {
             request: request.clone(),
             verdict,
-            lines: engine_lines,
+            lines: analysis.lines,
             facts,
             sentences,
             writer,

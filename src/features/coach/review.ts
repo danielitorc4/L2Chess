@@ -4,7 +4,7 @@ import { INITIAL_FEN } from "chessops/fen";
 import { useAtomValue } from "jotai";
 import { atomWithStorage, createJSONStorage } from "jotai/utils";
 import { useContext } from "react";
-import useSWR from "swr";
+import useSWR, { type ScopedMutator } from "swr";
 import { useStore } from "zustand";
 import { commands, type Score } from "@/bindings";
 import { TreeStateContext } from "@/components/common/TreeStateContext";
@@ -14,7 +14,7 @@ import { positionFromFen } from "@/utils/chessops";
 import { INITIAL_SCORE } from "@/utils/score";
 import { getNodeAtPath, type TreeNode } from "@/utils/treeReducer";
 import { unwrap } from "@/utils/unwrap";
-import type { GameReview, Grade, Highlight } from "./contract";
+import type { GameReview, Grade, Highlight, Verdict } from "./contract";
 
 /** Las clases de la revisión: las del análisis y las que se deducen de él. */
 export type MoveClass = Grade | Highlight | "excellent" | "book" | "forced" | "miss";
@@ -60,9 +60,21 @@ export function classifyMove(
     if (legalMoves === 1) return "forced";
     const { verdict, highlight } = review.moves[ply];
     if (highlight) return highlight;
-    const { winChanceBest, winChancePlayed } = verdict;
+    return grade === "good" ? verdictClass(verdict) : grade;
+}
+
+/** La clase de una jugada que no es de una partida analizada. */
+export function verdictClass({ grade, winChanceBest, winChancePlayed }: Verdict): MoveClass {
     const isExcellent = grade === "good" && winChanceBest - winChancePlayed <= EXCELLENT_DROP;
     return isExcellent ? "excellent" : grade;
+}
+
+/**
+ * Relee los análisis que están en pantalla. Explicar una jugada puede cambiar su
+ * clase en las partidas donde aparece, y repetir un análisis, también.
+ */
+export async function refreshReviews(mutate: ScopedMutator): Promise<void> {
+    await mutate((key) => Array.isArray(key) && key[0] === "coach-review");
 }
 
 function countLegalMoves(fen: string): number {

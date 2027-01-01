@@ -2,13 +2,14 @@ import { atom, useAtom, useAtomValue } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import useSWRImmutable from "swr/immutable";
+import useSWR, { useSWRConfig } from "swr";
 import { commands } from "@/bindings";
 import { enginesAtom } from "@/state/atoms";
 import type { TreeStoreState } from "@/state/store/tree";
 import type { Engine, LocalEngine } from "@/utils/engines";
 import { unwrap } from "@/utils/unwrap";
 import type { Language, Level } from "./contract";
+import { refreshReviews } from "./review";
 
 /** Etiqueta PGN de las partidas contra el motor en las que se ha pedido ayuda. */
 const ASSISTED_TAG = "Assisted";
@@ -55,7 +56,8 @@ export function useExplain(place: string, fen: string, move: string | null) {
     const question = `${place}|${key}`;
     const [asked, setAsked] = useAtom(askedAtom);
     const ready = move !== null && engine !== undefined;
-    const { data, error, isValidating, mutate } = useSWRImmutable(
+    const { mutate: mutateAll } = useSWRConfig();
+    const { data, error, isValidating, mutate } = useSWR(
         ready && asked === question ? ["explain", key] : null,
         async () => {
             const result = await commands.explainMove(engine!, {
@@ -65,9 +67,13 @@ export function useExplain(place: string, fen: string, move: string | null) {
                 language,
             });
             if (result.status === "error") throw new Error(result.error);
+            // Antes de enseñarla: el tablero tiene que decir lo mismo.
+            await refreshReviews(mutateAll);
             return result.data;
         },
-        { shouldRetryOnError: false },
+        // Al volver a una jugada se pregunta otra vez, sin gasto: está guardada, y
+        // el análisis de la partida puede haberla cambiado mientras tanto.
+        { shouldRetryOnError: false, revalidateOnFocus: false, revalidateOnReconnect: false },
     );
 
     const setDoubtful = async (doubtful: boolean) => {

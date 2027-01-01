@@ -28,7 +28,7 @@ import { type CoachMode, coachModeAtom } from "./layout";
 import { factShapes, type LineMove, type LineRef, replayLine } from "./lines";
 import { useMoveText } from "./MoveChip";
 import { type BoardPreview, boardPreviewAtom } from "./preview";
-import { useReviewedPosition } from "./review";
+import { useReviewedPosition, verdictClass } from "./review";
 import { GradeMark } from "./GradeMark";
 
 const LEVELS: Level[] = ["beginner", "intermediate", "advanced"];
@@ -180,6 +180,7 @@ export function ExplainPanel({
         {result ? (
           <ExplanationView
             result={result}
+            moveClass={moveClass ?? verdictClass(result.explanation.verdict)}
             lines={lines}
             mode={mode}
             active={shown?.ref ?? null}

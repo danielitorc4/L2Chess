@@ -28,8 +28,8 @@ mod text;
 mod tests;
 
 pub use contract::*;
-pub use engine::{EngineConfig, SearchLimit};
+pub use engine::{Analysis, EngineConfig, SearchLimit};
 pub use error::CoachError;
 pub use explain::{Coach, Trace};
 pub use model::{free_gpu_mib, Loaded, ModelConfig};
-pub use store::{Store, StoredAnalysis};
+pub use store::Store;

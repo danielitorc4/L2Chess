@@ -195,7 +195,7 @@ mod tests {
     #[test]
     fn a_mistake_comes_back_on_its_day() {
         let store = store();
-        store.save_review(&game("a", Grade::Blunder, 1)).unwrap();
+        store.save(&game("a", Grade::Blunder, 1)).unwrap();
         let queue = store.study_queue(TODAY, &slow()).unwrap();
         let [exercise] = &queue.exercises[..] else {
             panic!("{queue:?}")
@@ -207,7 +207,7 @@ mod tests {
             .save_answer(&answer(&exercise.key, TODAY, "2027-01-03"))
             .unwrap();
         // Repetir el análisis de la partida no pierde la fecha.
-        store.save_review(&game("a", Grade::Mistake, 1)).unwrap();
+        store.save(&game("a", Grade::Mistake, 1)).unwrap();
         for day in [TODAY, "2027-01-02"] {
             let queue = store.study_queue(day, &slow()).unwrap();
             assert!(queue.exercises.is_empty());
@@ -220,15 +220,15 @@ mod tests {
     #[test]
     fn only_serious_or_repeated_mistakes_are_practised() {
         let store = store();
-        store.save_review(&game("a", Grade::Mistake, 1)).unwrap();
-        store.save_review(&game("b", Grade::Inaccuracy, 1)).unwrap();
+        store.save(&game("a", Grade::Mistake, 1)).unwrap();
+        store.save(&game("b", Grade::Inaccuracy, 1)).unwrap();
         assert!(store
             .study_queue(TODAY, &slow())
             .unwrap()
             .exercises
             .is_empty());
         // La misma posición, aunque en otra jugada.
-        store.save_review(&game("c", Grade::Mistake, 5)).unwrap();
+        store.save(&game("c", Grade::Mistake, 5)).unwrap();
         let queue = store.study_queue(TODAY, &slow()).unwrap();
         assert_eq!(queue.exercises.len(), 1);
         assert_eq!(queue.exercises[0].times, 2);
@@ -249,14 +249,14 @@ mod tests {
         for (n, key) in ["1 min", "3 min", "30 min"].into_iter().enumerate() {
             let mut review = other_position(n);
             review.key = key.into();
-            store.save_review(&review).unwrap();
+            store.save(&review).unwrap();
         }
         assert_eq!(keys(), ["30 min", "3 min"]);
         // Repetido tres veces en un minuto, ya no es casualidad.
         for n in 0..2 {
             let mut review = other_position(0);
             review.key = format!("other {n}");
-            store.save_review(&review).unwrap();
+            store.save(&review).unwrap();
         }
         assert_eq!(keys().len(), 3);
     }
@@ -268,7 +268,7 @@ mod tests {
         let position = "rnbqkbnr/ppp1pppp/8/8/3pP3/7P/PPPP1PP1/RNBQKBNR b KQkq e3";
         review.mistakes[0].fen = format!("{position} 0 13");
         review.mistakes[0].uci = "d4e3".into();
-        store.save_review(&review).unwrap();
+        store.save(&review).unwrap();
         assert_eq!(
             store.study_queue(TODAY, &slow()).unwrap().exercises[0].key,
             position
@@ -279,7 +279,7 @@ mod tests {
     fn new_exercises_are_limited_and_wait_for_late_reviews() {
         let store = store();
         for n in 0..13 {
-            store.save_review(&other_position(n)).unwrap();
+            store.save(&other_position(n)).unwrap();
         }
         let queue = store.study_queue(TODAY, &slow()).unwrap();
         assert_eq!((queue.exercises.len(), queue.waiting), (10, 3));
