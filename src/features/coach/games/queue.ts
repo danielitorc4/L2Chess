@@ -9,10 +9,10 @@ import { engineAtom } from "../explain";
 import { timeFactor } from "../resources";
 import { importPgnText, type StoredGame, storedGames, syncAccounts } from "./library";
 import { reviewInterest } from "./pace";
-import { toReview } from "./pgn";
+import { startTime, toReview } from "./pgn";
 
-/** La lista enseña las 200 últimas de cada origen: más allá tardaría horas. */
-export const MAX_REVIEW_LIMIT = 200;
+/** Cuántas de las jugadas después de elegir se analizan solas. */
+const MAX_AUTOMATIC = 50;
 /** Fallos seguidos que indican que el problema es el motor, no la partida. */
 const MAX_FAILURES = 3;
 
@@ -34,7 +34,18 @@ export const importAtom = atom<{ importing: boolean; error: string | null }>({
 export const pausedAtom = atomWithStorage("coach-reviews-paused", false, undefined, {
     getOnInit: true,
 });
-/** Cuántas partidas se analizan sin pedirlo. */
+/**
+ * Las partidas que ha marcado el usuario, en el orden de la cola, y cuándo empezó
+ * la más nueva que tenía delante: las posteriores se analizan solas. Se guarda
+ * para seguir donde iba al volver a abrir la app. Nulo si nunca ha elegido.
+ */
+export const selectionAtom = atomWithStorage<{ keys: string[]; since: number } | null>(
+    "coach-review-selection",
+    null,
+    undefined,
+    { getOnInit: true },
+);
+/** Cuántas se analizan mientras el usuario no haya elegido. */
 export const reviewLimitAtom = atomWithStorage("coach-review-limit", 50, undefined, {
     getOnInit: true,
 });
@@ -78,7 +89,7 @@ function runImport<T>(task: () => Promise<T>): Promise<T> {
 
 async function refresh() {
     await mutate((key) => Array.isArray(key) && key[0] === GAMES_KEY);
-    await enqueueRecent();
+    await enqueueWanted();
 }
 
 /** Trae las partidas nuevas de las cuentas conectadas. */
@@ -116,37 +127,60 @@ export function gamesToReview<T extends StoredGame>(games: T[], count: number) {
         .slice(0, count);
 }
 
+/** Las que toca analizar sin que el usuario pida nada más. */
+function wanted(games: StoredGame[]): (StoredGame & { player: Side })[] {
+    const selection = store.get(selectionAtom);
+    if (!selection) return gamesToReview(games, store.get(reviewLimitAtom));
+    const { keys, since } = selection;
+    const own = new Map(gamesToReview(games, games.length).map((game) => [game.key, game]));
+    const later = [...own.values()].filter(
+        ({ key, game }) =>
+            !keys.includes(key) && (startTime(game.date ?? "", game.time) ?? 0) > since,
+    );
+    return [...keys.flatMap((key) => own.get(key) ?? []), ...later.slice(0, MAX_AUTOMATIC)];
+}
+
 /** Rehace la parte automática de la cola. Las pedidas a mano no se tocan. */
-async function enqueueRecent() {
+async function enqueueWanted() {
     // Puede terminar mientras se consulta qué hay analizado.
     const { reviewing: running } = store.get(queueAtom);
     const games = await storedGames(store.get(sessionsAtom));
     const reviews = await loadReviews();
-    const reviewed = reviews.filter((review) => !review.outdated).map((review) => review.key);
-    const outdated = new Set(reviews.filter((r) => r.outdated).map((review) => review.key));
+    const reviewed = new Set(reviews.map(({ key }) => key));
+    const outdated = new Set(reviews.filter((r) => r.outdated).map(({ key }) => key));
     store.set(queueAtom, ({ waiting, reviewing, failed }) => {
         const manual = waiting.filter((job) => job.manual);
         const skip = new Set([
-            ...reviewed,
             ...manual.map(({ stored }) => stored.key),
             ...Object.keys(failed),
             running,
             reviewing,
         ]);
-        const automatic = gamesToReview(games, store.get(reviewLimitAtom))
-            .filter((stored) => !skip.has(stored.key))
-            // Las que no tienen ningún análisis van antes que las que solo se repiten.
-            .sort((a, b) => Number(outdated.has(a.key)) - Number(outdated.has(b.key)))
+        // Repetir un análisis antiguo no gasta de lo que ha pedido el usuario, y va después.
+        const automatic = [
+            ...wanted(games).filter(({ key }) => !reviewed.has(key)),
+            ...gamesToReview(games, games.length).filter(({ key }) => outdated.has(key)),
+        ]
+            .filter(({ key }) => !skip.has(key))
             .map((stored) => ({ stored, player: stored.player, manual: false }));
         return { waiting: [...manual, ...automatic], reviewing, failed };
     });
     void reviewPending();
 }
 
-export function setReviewLimit(count: number) {
-    store.set(reviewLimitAtom, Math.min(Math.max(0, Math.round(count)), MAX_REVIEW_LIMIT));
+/** Deja en la cola solo `chosen`, en ese orden. `offered` son las que el usuario tenía delante. */
+export function chooseReviews(chosen: StoredGame[], offered: StoredGame[]) {
+    const keys = chosen.map(({ key }) => key);
+    const starts = offered.map(({ game }) => startTime(game.date ?? "", game.time) ?? 0);
+    store.set(selectionAtom, { keys, since: starts.reduce((a, b) => Math.max(a, b), 0) });
+    store.set(queueAtom, ({ reviewing, failed }) => ({
+        reviewing,
+        waiting: [],
+        // Volver a marcar una que falló es pedir otro intento.
+        failed: Object.fromEntries(Object.entries(failed).filter(([key]) => !keys.includes(key))),
+    }));
     imports = imports
-        .then(enqueueRecent)
+        .then(enqueueWanted)
         .catch((cause) => logError(`Could not update the queue: ${message(cause)}`));
 }
 

@@ -27,7 +27,8 @@ import {
 import { createTab } from "@/utils/tabs";
 import "./coach.tokens.css";
 import { findStockfish } from "./explain";
-import { formatTimeControl, outcomeFor } from "./format";
+import { outcomeFor } from "./format";
+import { GameNames } from "./GameNames";
 import { GameDetail } from "./GameDetail";
 import classes from "./GamesPage.module.css";
 import {
@@ -38,7 +39,7 @@ import {
   useImportedGames,
   useImportStatus,
 } from "./games";
-import { ReviewLimit } from "./ReviewLimit";
+import { ReviewPicker } from "./ReviewPicker";
 
 export function GamesPage() {
   const { t } = useTranslation();
@@ -95,7 +96,7 @@ export function GamesPage() {
             {paused ? t("Coach.Games.Resume") : t("Coach.Games.Pause")}
           </Button>
         )}
-        {games.length > 0 && <ReviewLimit />}
+        {games.length > 0 && <ReviewPicker />}
         <span className={classes.spacer} />
         {hasAccounts && (
           <Button
@@ -196,7 +197,7 @@ export function GamesPage() {
 }
 
 function GameRow({
-  imported: { game, player, source, review },
+  imported,
   selected,
   onSelect,
 }: {
@@ -205,14 +206,8 @@ function GameRow({
   onSelect: () => void;
 }) {
   const { t } = useTranslation();
+  const { game, player, review } = imported;
   const outcome = player && outcomeFor(game.result, player);
-  const rival = player && (player === "white" ? game.black : game.white);
-  const details = [
-    game.date?.replaceAll(".", "-"),
-    { lichess: "Lichess", chesscom: "Chess.com", pgn: "PGN" }[source],
-    formatTimeControl(game.time_control),
-    review.type === "reviewed" && review.summary.opening,
-  ];
   return (
     <button
       type="button"
@@ -223,10 +218,7 @@ function GameRow({
       <span className={cx(classes.result, outcome && classes[outcome])}>
         {outcome ? t(`Coach.Outcome.${outcome}`) : game.result.replace("1/2-1/2", "½–½")}
       </span>
-      <span className={classes.names}>
-        <b>{rival ? t("Coach.Games.Against", { rival }) : `${game.white} – ${game.black}`}</b>
-        <small>{details.filter(Boolean).join(" · ")}</small>
-      </span>
+      <GameNames imported={imported} />
       <ReviewLabel review={review} />
     </button>
   );

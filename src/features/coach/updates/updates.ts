@@ -47,17 +47,23 @@ async function install(update: Update, t: TFunction) {
     }
 }
 
-/** La versión nueva publicada en GitHub, si la hay, y cómo instalarla. */
-export function useUpdate() {
-    const { t } = useTranslation();
-    const progress = useAtomValue(progressAtom, { store });
-    const { data: update } = useSWR(KEY, () => check(), {
-        refreshInterval: progress === null ? HOUR : 0,
+/** La versión nueva publicada en GitHub, si la hay. Se busca al abrir la app y cada hora. */
+export function useAvailableUpdate() {
+    const { data } = useSWR(KEY, () => check(), {
+        refreshInterval: HOUR,
         revalidateOnFocus: false,
         shouldRetryOnError: false,
         // Sin conexión no se avisa: nadie ha pedido nada. Se vuelve a mirar más tarde.
         onError: (cause) => void error(`Failed to check for updates: ${cause}`),
     });
+    return data;
+}
+
+/** La misma versión, con su instalación y cuánto lleva descargado. */
+export function useUpdate() {
+    const { t } = useTranslation();
+    const update = useAvailableUpdate();
+    const progress = useAtomValue(progressAtom, { store });
     return { update, progress, install: (found: Update) => install(found, t) };
 }
 

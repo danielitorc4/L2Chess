@@ -6,15 +6,14 @@ import type { ReviewSummary } from "../contract";
 import { engineAtom } from "../explain";
 import { threadsAtom, timeFactor } from "../resources";
 import { type StoredGame, storedGames } from "./library";
+import { gameWeight } from "./pace";
 import { gamePgn as makeGamePgn } from "./pgn";
 import {
     GAMES_KEY,
     importAtom,
-    gamesToReview,
     loadReviews,
     pausedAtom,
     queueAtom,
-    reviewLimitAtom,
     reviewSpeedAtom,
     REVIEWS_KEY,
     reviewPending,
@@ -23,10 +22,9 @@ import {
 
 export {
     cancelReview,
+    chooseReviews,
     importPgn,
-    MAX_REVIEW_LIMIT,
     requestReview,
-    setReviewLimit,
     setReviewsPaused,
     syncGames,
 } from "./queue";
@@ -99,9 +97,6 @@ export function useImportStatus() {
     };
 }
 
-/** Cuántas partidas se analizan solas. */
-export const useReviewLimit = () => useAtomValue(reviewLimitAtom);
-
 /** Medido en la nube, con cuatro núcleos. Solo se usa hasta la primera partida. */
 const TYPICAL_SPEED = 1;
 
@@ -112,22 +107,31 @@ export function useReviewSpeed() {
     return { speed: (speed ?? TYPICAL_SPEED) * timeFactor(threads), measured: speed !== null };
 }
 
-/** Lo que falta para tener analizadas las `count` que van antes, y cuánto tardaría. */
-export function useReviewEstimate(count: number): {
-    games: number;
+export type Order = "recent" | "weight";
+
+/** Las partidas que se pueden marcar para analizar, en el orden elegido. */
+export function useReviewable(order: Order): ImportedGame[] {
+    const { games } = useImportedGames();
+    return useMemo(() => {
+        const offered = games.filter(
+            ({ player, review }) =>
+                player !== null && review.type !== "reviewed" && review.type !== "reviewing",
+        );
+        if (order === "recent") return offered;
+        // El orden es estable: a igual peso, siguen antes las más recientes.
+        return offered.toSorted(
+            (a, b) => gameWeight(b.game.time_control) - gameWeight(a.game.time_control),
+        );
+    }, [games, order]);
+}
+
+/** Cuánto tardaría en analizar esas partidas. */
+export function useReviewEstimate(games: StoredGame[]): {
     seconds: number;
     /** Falso si aún no se ha medido este equipo. */
     measured: boolean;
 } {
-    const { games } = useImportedGames();
     const { speed, measured } = useReviewSpeed();
-    const missing = gamesToReview(games, count).filter(({ review }) =>
-        review.type === "reviewed" ? review.summary.outdated : review.type !== "failed",
-    );
-    const moves = missing.reduce((total, { game }) => total + (game.ply_count ?? 0), 0);
-    return {
-        games: missing.length,
-        seconds: moves * speed,
-        measured,
-    };
+    const moves = games.reduce((total, { game }) => total + (game.ply_count ?? 0), 0);
+    return { seconds: moves * speed, measured };
 }

@@ -46,7 +46,7 @@ export function ResourceNotes() {
       </Text>
       {!measured && (
         <Text size="xs" c="dimmed">
-          {t("Coach.Limit.NotMeasured")}
+          {t("Coach.Picker.NotMeasured")}
         </Text>
       )}
       <Text size="xs" c="dimmed" mt="lg">

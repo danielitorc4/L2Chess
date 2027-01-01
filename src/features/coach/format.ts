@@ -1,4 +1,7 @@
+import type { TFunction } from "i18next";
 import type { Side } from "./contract";
+
+const DAY = 24 * 60 * 60;
 
 type Outcome = "win" | "loss" | "draw" | "unfinished";
 
@@ -9,9 +12,11 @@ export function outcomeFor(result: string, player: Side): Outcome {
     return (result === "1-0") === (player === "white") ? "win" : "loss";
 }
 
-/** `600+5` es `10+5`. Los formatos que no son minutos e incremento se dejan como están. */
-export function formatTimeControl(control: string | null | undefined): string | null {
+/** `600+5` es `10+5` y `1/86400`, un día por jugada. Los demás formatos se dejan como están. */
+export function formatTimeControl(control: string | null | undefined, t: TFunction): string | null {
     if (!control || control === "-") return null;
+    const days = Number(/^1\/(\d+)$/.exec(control)?.[1]) / DAY;
+    if (days > 0 && Number.isInteger(days)) return t("Coach.Games.DaysPerMove", { count: days });
     const match = /^(\d+)(?:\+(\d+))?$/.exec(control);
     if (!match) return control;
     return `${Number(match[1]) / 60}+${match[2] ?? 0}`;

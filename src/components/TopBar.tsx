@@ -4,6 +4,7 @@ import {
   Center,
   Group,
   Image,
+  Indicator,
   Menu,
   Text,
   useComputedColorScheme,
@@ -76,12 +77,15 @@ function IconX() {
 
 type MenuAction = {
   label: string;
+  /** Punto azul: hay algo nuevo detrás. */
+  dot?: boolean;
   shortcut?: string;
   action?: () => void;
 };
 
 type MenuGroup = {
   label: string;
+  dot?: boolean;
   options: MenuAction[];
 };
 
@@ -115,55 +119,58 @@ function TopBar({ menuActions }: { menuActions: MenuGroup[] }) {
           </Box>
           <Group gap={0}>
             {menuActions.map((action) => (
-              <Menu
-                key={action.label}
-                offset={2}
-                shadow="md"
-                width={200}
-                position="bottom-start"
-                transitionProps={{ duration: 0 }}
-              >
-                <Menu.Target>
-                  <Button
-                    styles={{
-                      root: {
-                        transform: "none",
-                      },
-                      label: {
-                        fontWeight: "normal",
-                      },
-                    }}
-                    fz="0.8rem"
-                    variant="subtle"
-                    color={colorScheme === "dark" ? "gray" : "dark"}
-                    size="compact-xs"
-                  >
-                    {action.label}
-                  </Button>
-                </Menu.Target>
-                <Menu.Dropdown>
-                  {action.options.map((option, i) =>
-                    option.label === "divider" ? (
-                      <Menu.Divider key={i} />
-                    ) : (
-                      <Menu.Item
-                        fz="0.8rem"
-                        key={option.label}
-                        rightSection={
-                          option.shortcut && (
-                            <Text size="xs" c="dimmed">
-                              {option.shortcut}
-                            </Text>
-                          )
-                        }
-                        onClick={option.action}
-                      >
-                        {option.label}
-                      </Menu.Item>
-                    ),
-                  )}
-                </Menu.Dropdown>
-              </Menu>
+              <Indicator key={action.label} disabled={!action.dot} size={7} offset={4}>
+                <Menu
+                  offset={2}
+                  shadow="md"
+                  width={200}
+                  position="bottom-start"
+                  transitionProps={{ duration: 0 }}
+                >
+                  <Menu.Target>
+                    <Button
+                      styles={{
+                        root: {
+                          transform: "none",
+                        },
+                        label: {
+                          fontWeight: "normal",
+                        },
+                      }}
+                      fz="0.8rem"
+                      variant="subtle"
+                      color={colorScheme === "dark" ? "gray" : "dark"}
+                      size="compact-xs"
+                    >
+                      {action.label}
+                    </Button>
+                  </Menu.Target>
+                  <Menu.Dropdown>
+                    {action.options.map((option, i) =>
+                      option.label === "divider" ? (
+                        <Menu.Divider key={i} />
+                      ) : (
+                        <Menu.Item
+                          fz="0.8rem"
+                          key={option.label}
+                          rightSection={
+                            option.shortcut && (
+                              <Text size="xs" c="dimmed">
+                                {option.shortcut}
+                              </Text>
+                            )
+                          }
+                          onClick={option.action}
+                        >
+                          <Indicator inline disabled={!option.dot} size={7} offset={-3}>
+                            {option.label}
+                          </Indicator>
+                        </Menu.Item>
+                      ),
+                    )}
+                  </Menu.Dropdown>
+                </Menu>
+              </Indicator>
             ))}
           </Group>
         </Group>
