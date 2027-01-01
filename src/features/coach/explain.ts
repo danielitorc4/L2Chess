@@ -7,6 +7,7 @@ import { commands } from "@/bindings";
 import { enginesAtom } from "@/state/atoms";
 import type { TreeStoreState } from "@/state/store/tree";
 import type { Engine, LocalEngine } from "@/utils/engines";
+import { unwrap } from "@/utils/unwrap";
 import type { Language, Level } from "./contract";
 
 /** Etiqueta PGN de las partidas contra el motor en las que se ha pedido ayuda. */
@@ -64,13 +65,21 @@ export function useExplain(fen: string, move: string | null) {
         { shouldRetryOnError: false },
     );
 
+    const setDoubtful = async (doubtful: boolean) => {
+        if (!data) return;
+        unwrap(await commands.flagExplanation(data.id, doubtful));
+        await mutate({ ...data, doubtful }, { revalidate: false });
+    };
+
     return {
         explain: useCallback(() => {
             setAsked(key);
             // Volver a pulsar tras un fallo lo intenta otra vez.
             if (error) void mutate();
         }, [key, error, mutate]),
+        /** `StoredExplanation`: trae también `reasonFound` y `doubtful`. */
         result: data,
+        setDoubtful,
         error: error as Error | undefined,
         isLoading: isValidating,
         hasEngine: engine !== undefined,

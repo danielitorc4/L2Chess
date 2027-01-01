@@ -9,11 +9,12 @@ import { coachLanguage, findStockfish, isAssisted, markAssisted, useExplain } fr
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-const { explainMove, engines } = vi.hoisted(() => ({
+const { explainMove, flagExplanation, engines } = vi.hoisted(() => ({
   explainMove: vi.fn(),
+  flagExplanation: vi.fn(),
   engines: { current: [] as unknown[] },
 }));
-vi.mock("@/bindings", () => ({ commands: { explainMove } }));
+vi.mock("@/bindings", () => ({ commands: { explainMove, flagExplanation } }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: "es-ES" } }) }));
 vi.mock("@/state/atoms", async () => {
   const { atom } = await import("jotai");
@@ -96,6 +97,18 @@ test("reports a failure and tries again", async () => {
   await act(async () => seen.current.explain());
   expect(seen.current.result).toBe("done");
   expect(seen.current.error).toBeUndefined();
+});
+
+test("flags a doubtful text without asking for it again", async () => {
+  explainMove.mockResolvedValue({ status: "ok", data: { id: 7, doubtful: false } });
+  flagExplanation.mockResolvedValue({ status: "ok", data: null });
+  const { seen, first } = render("c2c4");
+  await first;
+  await act(async () => seen.current.explain());
+  await act(async () => seen.current.setDoubtful(true));
+  expect(flagExplanation).toHaveBeenCalledWith(7, true);
+  expect(seen.current.result?.doubtful).toBe(true);
+  expect(explainMove).toHaveBeenCalledTimes(1);
 });
 
 test("says when there is no engine", async () => {
