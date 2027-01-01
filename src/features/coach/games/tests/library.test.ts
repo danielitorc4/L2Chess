@@ -70,6 +70,20 @@ test("only the new Lichess games are saved", async () => {
     );
 });
 
+test("the first Lichess download is saved in batches", async () => {
+    const batch = Array.from({ length: 1000 }, (_, i) =>
+        pgn("Eva", new Date(i * 1000).toISOString().slice(11, 19)),
+    );
+    mocks.fetch
+        .mockResolvedValueOnce(new Response(batch.map((g) => `[Event "x"]\n${g}`).join("\n")))
+        .mockResolvedValueOnce(new Response(pgn("Luis", "10:00:00")));
+    expect(await syncAccounts([lichess])).toEqual([]);
+    expect(mocks.convertPgn).toHaveBeenCalledTimes(2);
+    const next = new URL(mocks.fetch.mock.calls[1][0]).searchParams;
+    expect(next.get("sort")).toBe("dateAsc");
+    expect(Number(next.get("since"))).toBe(Date.UTC(2026, 11, 31, 0, 16, 39));
+});
+
 test("reads the Chess.com archives since the last game, without variants", async () => {
     mocks.stored = [inDatabase];
     const base = "https://api.chess.com/pub/player/ana/games";
@@ -95,17 +109,17 @@ test("reads the Chess.com archives since the last game, without variants", async
         "/2026/12",
         "/2027/01",
     ]);
-    expect(mocks.written[0].match(/Eva/g)).toHaveLength(2);
-    expect(mocks.written[0]).not.toContain("Variante");
+    expect(mocks.written).toHaveLength(2);
+    expect(mocks.written.join()).not.toContain("Variante");
 });
 
 test("a failing account does not stop the others", async () => {
     mocks.fetch
-        .mockResolvedValueOnce(new Response("", { status: 429 }))
+        .mockResolvedValueOnce(new Response("", { status: 404 }))
         .mockResolvedValueOnce(Response.json({ archives: [] }));
     const errors = await syncAccounts([lichess, chessCom]);
     expect(errors).toHaveLength(1);
-    expect(errors[0]).toContain("429");
+    expect(errors[0]).toContain("404");
     expect(mocks.convertPgn).not.toHaveBeenCalled();
     expect(mocks.emit).toHaveBeenLastCalledWith({
         id: "chesscom_Ana",
@@ -117,4 +131,27 @@ test("a failing account does not stop the others", async () => {
 test("pasting the same game twice adds it once", async () => {
     const text = `${pgn("Eva", "11:00:00")}\n${pgn("Eva", "11:00:00")}`;
     expect(await importPgnText(text)).toBe(1);
+});
+
+test("waits when the server asks to slow down, but not forever", async () => {
+    vi.useFakeTimers();
+    try {
+        const busy = () => new Response("", { status: 429 });
+        mocks.fetch
+            .mockResolvedValueOnce(busy())
+            .mockResolvedValueOnce(Response.json({ archives: [] }));
+        const sync = syncAccounts([chessCom]);
+        await vi.advanceTimersByTimeAsync(59_000);
+        expect(mocks.fetch).toHaveBeenCalledTimes(1);
+        await vi.advanceTimersByTimeAsync(1_000);
+        expect(await sync).toEqual([]);
+
+        mocks.fetch.mockReset().mockImplementation(async () => busy());
+        const failing = syncAccounts([chessCom]);
+        await vi.advanceTimersByTimeAsync(600_000);
+        expect((await failing)[0]).toContain("429");
+        expect(mocks.fetch).toHaveBeenCalledTimes(4);
+    } finally {
+        vi.useRealTimers();
+    }
 });
