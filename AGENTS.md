@@ -27,6 +27,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 | `src/features/coach/games/`                        | **Propio.** Importar partidas y analizarlas en segundo plano                     |
 | `src/features/coach/trends/`                       | **Propio.** Panel de tendencias de la sección Errores                            |
 | `src/features/coach/mistakes/`                     | **Propio.** Sección Errores: la práctica de hoy y la fecha de cada repaso        |
+| `src/features/coach/books/`                        | **Propio.** Biblioteca: catálogo de libros, filtros y seguimiento                |
 | `src-tauri/src/main.rs`                            | Registro de comandos y eventos de Tauri, estado global                           |
 | `src-tauri/src/engine/`, `chess.rs`                | Procesos UCI, análisis en directo y de partidas                                  |
 | `src-tauri/src/db/`                                | Bases de partidas (DuckDB) y búsqueda por posición                               |
@@ -72,6 +73,8 @@ Están en `src-tauri/src/coach_commands/`. `engine` es la ruta del motor: la eli
 | `study_queue(today, weights)`                  | Ejercicios que tocan hoy, cuántos esperan y el próximo repaso                |
 | `check_exercise_move(engine, fen, uci, lines)` | Dice si una jugada resuelve un ejercicio                                     |
 | `answer_exercise(answer)`                      | Apunta el resultado y cuándo vuelve                                          |
+| `readings()`                                   | Estado y notas de los libros que tienen algo anotado                         |
+| `save_reading(reading)`                        | Guarda el estado y las notas de un libro; vacíos, lo quita                   |
 
 ## Datos: `coach.db`
 
@@ -110,6 +113,15 @@ Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan l
 - La fecha la calcula la interfaz con `ts-fsrs` (`mistakes/schedule.ts`), por días enteros. Solo cuenta la primera respuesta.
 - Vale cualquier jugada a menos de 3 puntos de la mejor. Si no está en las líneas guardadas, `exercise.rs` la analiza el mismo tiempo que ellas; si cambia el de `review.rs`, cambia también ese.
 
+## Biblioteca
+
+El catálogo es `src/features/coach/books/catalog.ts`: viene con la app y solo tiene referencias, nunca contenido. En `coach.db`, la tabla `reading` guarda lo que anota el usuario, enlazado por el `id` del libro, que no se cambia nunca.
+
+- Ningún libro entra de memoria. Cada edición lleva en `source` la página de la editorial o librería donde se comprobó, y cada título de GM o MI, la ficha de la FIDE. La FIDE retira las fichas de los fallecidos: en ese caso vale una federación.
+- El primer autor tiene que ser GM, MI o de la élite anterior a esos títulos.
+- Los temas (`Topic`) sirven para sugerir lecturas según los fallos; `opening`, para enlazar con las fichas de aperturas de la fase 3.
+- El aviso de antigüedad cuenta desde la edición más antigua: una traducción reciente no pone al día la teoría.
+
 ## Comandos
 
 | Dónde       | Comando                   | Para qué                                                                                                                                                    |
@@ -135,7 +147,7 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src/bindings/generated.ts`                                                  | Generado: incluye los comandos de `coach`                                                                                  |
 | `src/App.tsx`                                                                | Arranque de la importación y el análisis en segundo plano, y tono de los botones. Sin telemetría no se carga PostHog       |
 | `src/state/atoms.ts`                                                         | Telemetría apagada por defecto: sus datos irían a En Croissant. Piezas Cburnett, tablero pizarra y coordenadas por defecto |
-| `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`  | Barra lateral con rótulos y las secciones Partidas y Errores                                                               |
+| `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`  | Barra lateral con rótulos y las secciones Partidas, Errores y Biblioteca                                                   |
 | `src/components/tabs/BoardsPage.tsx`, `boards/BoardAnalysis.tsx`             | Panel Explicar junto al tablero y herramientas solo en modo experto                                                        |
 | `src/components/boards/Board.tsx`, `puzzles/PuzzleBoard.tsx`                 | Enseñar en el tablero las posiciones y flechas de Explicar, y la clase de cada jugada                                      |
 | `src/components/puzzles/Puzzles.tsx`, `AddPuzzle.tsx`                        | Qué hacer sin base de ejercicios, elegirla al descargarla y botones bajo el tablero (ajuste en `atoms.ts`)                 |
@@ -143,9 +155,9 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src/components/boards/EvalBar.tsx`                                          | Porcentaje de cada bando en lugar de peones                                                                                |
 | `src/components/settings/BoardSelect.tsx`, `src/chessground/Chessground.tsx` | Tablero pizarra                                                                                                            |
 | `src/translation/es-ES.json`, `en-US.json`, `i18next.config.ts`              | Textos propios, solo en los dos idiomas                                                                                    |
-| `src/routeTree.gen.ts`                                                       | Generado: incluye las rutas `/games` y `/mistakes`                                                                         |
+| `src/routeTree.gen.ts`                                                       | Generado: incluye las rutas `/games`, `/mistakes` y `/library`                                                             |
 
-Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml`, `src/routes/games.tsx`, `src/routes/mistakes.tsx`, `public/board/slate.svg` y `src-tauri/tauri.windows.conf.json`. Este último da a L2Chess nombre y carpeta de datos propios y apaga el actualizador, que instalaría En Croissant encima.
+Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml`, `src/routes/games.tsx`, `src/routes/mistakes.tsx`, `src/routes/library.tsx`, `public/board/slate.svg` y `src-tauri/tauri.windows.conf.json`. Este último da a L2Chess nombre y carpeta de datos propios y apaga el actualizador, que instalaría En Croissant encima.
 
 ## Incorporar mejoras de En Croissant
 

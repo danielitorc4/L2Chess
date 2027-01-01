@@ -2,6 +2,7 @@
 import { AppShellSection, Stack } from "@mantine/core";
 import {
   type Icon,
+  IconBooks,
   IconChess,
   IconCpu,
   IconDatabase,
@@ -50,6 +51,7 @@ const linksdata = [
     url: "/databases",
   },
   { icon: IconCpu, label: "Engines", url: "/engines" },
+  { icon: IconBooks, label: "Library", url: "/library" },
 ];
 
 export function SideBar() {

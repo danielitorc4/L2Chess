@@ -1,0 +1,59 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+.count {
+  padding-bottom: 6px;
+  color: var(--l2-text-2);
+}
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 0;
+}
+.facts dt {
+  color: var(--l2-text-2);
+}
+.facts dd {
+  margin: 0;
+}
+.editions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+.editions li + li {
+  border-top: 1px solid var(--l2-line);
+}
+.editions b,
+.editions small {
+  display: block;
+}
+.editions b {
+  font-weight: 600;
+}
+.editions small {
+  font-size: 0.8125rem;
+  color: var(--l2-text-2);
+}
+.editions button {
+  flex: none;
+}
+.reading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.reading > :last-child,
+.reading > :nth-child(3) {
+  align-self: stretch;
+}
+.outdated {
+  flex: none;
+}

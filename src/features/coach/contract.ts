@@ -360,6 +360,18 @@ lines: EngineLine[]; facts: Fact[] }
 export type PieceAt = { side: Side; role: Role; square: Square }
 
 /**
+ * Lo que el usuario anota de un libro de la Biblioteca. El catálogo no está en
+ * la base: viene con la interfaz.
+ */
+export type Reading = { 
+/**
+ * Identificador del libro en el catálogo.
+ */
+book: string; status: ReadingStatus | null; notes: string }
+
+export type ReadingStatus = "pending" | "reading" | "read"
+
+/**
  * Lo que hace falta para la lista de partidas.
  */
 export type ReviewSummary = { key: string; 
