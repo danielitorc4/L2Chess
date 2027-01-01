@@ -75,7 +75,7 @@ fn review(key: &str) -> GameReview {
     GameReview {
         key: key.into(),
         player: Side::White,
-        opening: None,
+        opening: Some("Grob Opening".into()),
         assisted: true,
         engine: "Stockfish 19".into(),
         moves: vec![ReviewedMove {
@@ -171,10 +171,17 @@ fn lists_reviewed_games_even_without_mistakes() {
         .reviewed_games()
         .unwrap()
         .into_iter()
-        .map(|g| (g.key, g.mistakes, g.moments))
+        .map(|g| (g.key, g.mistakes, g.moments, g.opening))
         .collect();
     counts.sort();
-    assert_eq!(counts, [("a".into(), 2, 1), ("b".into(), 0, 0)]);
+    let opening = review("a").opening;
+    assert_eq!(
+        counts,
+        [
+            ("a".into(), 2, 1, opening.clone()),
+            ("b".into(), 0, 0, opening)
+        ]
+    );
 }
 
 #[test]

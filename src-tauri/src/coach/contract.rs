@@ -599,6 +599,7 @@ pub struct ReviewSummary {
     pub key: String,
     /// Fecha y hora UTC en ISO 8601.
     pub reviewed_at: String,
+    pub opening: Option<String>,
     pub mistakes: u16,
     pub moments: u16,
     pub assisted: bool,

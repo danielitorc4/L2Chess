@@ -251,7 +251,7 @@ impl Store {
     pub fn reviewed_games(&self) -> Result<Vec<ReviewSummary>, CoachError> {
         let connection = self.connection();
         let mut statement = connection.prepare(
-            "SELECT key, reviewed_at, assisted, count(ply), coalesce(sum(moment), 0)
+            "SELECT key, reviewed_at, assisted, count(ply), coalesce(sum(moment), 0), opening
              FROM game_review LEFT JOIN mistake ON game_key = key
              GROUP BY key ORDER BY reviewed_at DESC, key",
         )?;
@@ -262,6 +262,7 @@ impl Store {
                 assisted: r.get(2)?,
                 mistakes: r.get(3)?,
                 moments: r.get(4)?,
+                opening: r.get(5)?,
             })
         })?;
         Ok(rows.collect::<Result<_, _>>()?)

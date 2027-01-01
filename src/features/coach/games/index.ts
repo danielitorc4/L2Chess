@@ -29,6 +29,7 @@ export {
     setReviewsPaused,
     syncGames,
 } from "./queue";
+export { type GameNotes, useGameNotes } from "./notes";
 
 export type ReviewState =
     | { type: "pending" }
