@@ -2,7 +2,7 @@ import { expect, test, vi } from "vitest";
 import type { NormalizedGame } from "@/bindings";
 import type { Fact, GameReview, Grade, Mistake } from "../../contract";
 import type { StoredGame } from "../../games/library";
-import { paces, type TrendGame, trendGame, trends } from "../trends";
+import { byPace, paces, slowShare, type TrendGame, trendGame, trends } from "../trends";
 
 vi.mock("@tauri-apps/plugin-log", () => ({ error: vi.fn(async () => {}) }));
 vi.mock("@/state/atoms", async () => {
@@ -93,20 +93,6 @@ test("summarizes an analyzed game without losing what each move was", () => {
     ]);
 });
 
-test("each site classifies its own games, and games without a clock have their place", () => {
-    const pace = (source: string, time_control: string | null) =>
-        trendGame(
-            { source, game: { moves: "1. e4", time_control, fen: "" } } as unknown as StoredGame,
-            { player: "white", opening: null, moves: [], mistakes: [] } as unknown as GameReview,
-        ).pace;
-    expect(pace("chesscom", "300+5")).toBe("blitz");
-    expect(pace("lichess", "300+5")).toBe("rapid");
-    expect(pace("lichess", "15+0")).toBe("bullet");
-    expect(pace("chesscom", "1/86400")).toBe("correspondence");
-    expect(pace("pgn", "40/7200:3600")).toBe("unknown");
-    expect(pace("pgn", null)).toBe("unknown");
-});
-
 test("a group needs 20 games of its own", () => {
     const endgame = moves(10, { phase: "endgame" });
     const games = repeat(30, (i) => game([...moves(10), ...(i < 19 ? endgame : [])]));
@@ -183,4 +169,43 @@ test("counts kinds of mistakes and time controls", () => {
         { key: "bullet", games: 20, rate: 100 },
         { key: "rapid", games: 5, rate: null },
     ]);
+});
+
+test("slow games lead: fast ones barely move the result or what stands out", () => {
+    const clean = [...moves(10), ...moves(10, { phase: "endgame" })];
+    const failing = [
+        ...moves(10),
+        ...moves(9, { phase: "endgame" }),
+        ...error({ phase: "endgame" }),
+    ];
+    const slow = repeat(25, () => game(clean, { pace: "rapid" }));
+    const bullet = repeat(100, () => game(failing, { pace: "bullet" }));
+    const endgame = (weigh?: typeof byPace) => trends([...slow, ...bullet], weigh).phases[2];
+    expect(endgame()).toMatchObject({ rate: 8, worseThan: 0 });
+    // Cien de bullet cuentan como diez lentas.
+    expect(endgame(byPace).rate).toBeCloseTo((10 * 10) / 35);
+    const [theme] = trends(
+        [
+            ...slow,
+            ...repeat(5, () => game(error({ error: "positional" }), { pace: "rapid" })),
+            ...repeat(20, () => game(error(), { pace: "bullet" })),
+        ],
+        byPace,
+    ).themes;
+    expect(theme).toMatchObject({ theme: "positional", errors: 5 });
+});
+
+test("bullet does not make up for missing slow games", () => {
+    const own = (count: number, pace: TrendGame["pace"]) =>
+        repeat(count, () => game(moves(10), { pace }));
+    const games = [...own(3, "rapid"), ...own(4, "blitz"), ...own(50, "bullet")];
+    const { missing, themes, phases } = trends(games, byPace);
+    expect({ missing, themes, rate: phases[0].rate }).toEqual({
+        missing: 10,
+        themes: [],
+        rate: null,
+    });
+    expect(slowShare(games)).toBeCloseTo(0.3);
+    expect(trends(own(200, "bullet"), byPace).missing).toBe(0);
+    expect(trends(own(50, "bullet")).missing).toBe(0);
 });

@@ -96,7 +96,7 @@ Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan l
 
 - Se miden errores cada 100 jugadas en las que aún se podía fallar, no errores sueltos: así una fase más larga no parece peor.
 - Ningún grupo da su dato con menos de 20 partidas. «Fallas más» exige además una diferencia clara, medida entre partidas.
-- Se abre en el ritmo más jugado. Al juntar todos, la pantalla avisa de la mezcla.
+- Al juntar ritmos, cada partida pesa según el suyo: las lentas mandan y las de bullet apenas cuentan. Los pesos están solo en `games/pace.ts`, también para elegir ejercicios. El mínimo de 20 se mide con esos pesos. Cada ritmo se puede ver por separado, sin pesos.
 
 ## Comandos
 

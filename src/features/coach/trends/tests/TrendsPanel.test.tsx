@@ -5,7 +5,8 @@ import { createRoot } from "react-dom/client";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 import { expect, onTestFinished, test, vi } from "vitest";
 import es from "@/translation/es-ES.json";
-import type { Pace, TrendGame } from "../trends";
+import type { Pace } from "../../games/pace";
+import type { TrendGame } from "../trends";
 import { TrendsPanel } from "../TrendsPanel";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -70,24 +71,31 @@ test("says how many games are missing instead of showing noise", async () => {
   expect(container.textContent).not.toContain("Por fase");
 });
 
-test("starts with the most played time control and warns when they are mixed", async () => {
+test("slow games lead, and a single time control can be seen apart", async () => {
   const container = await mountPanel([...played(25, "bullet"), ...played(5, "rapid")]);
-  expect(container.textContent).toContain(
-    "Final: fallas más. 10,0 errores importantes cada 100 jugadas, frente a 0,0 en el resto.",
-  );
-  expect(container.textContent).not.toContain("se mezclan");
-
-  const choose = (label: string) =>
-    act(async () =>
-      [...container.querySelectorAll("label")]
-        .find(({ textContent }) => textContent?.startsWith(label))!
-        .click(),
-    );
-  await choose("Todos los ritmos");
-  expect(container.textContent).toContain("se mezclan ritmos distintos: Bullet (25) y Rápidas (5)");
-  await choose("Rápidas");
-  expect(container.textContent).toContain("Faltan 15 partidas");
+  const finding =
+    "Final: fallas más. 10,0 errores importantes cada 100 jugadas, frente a 0,0 en el resto.";
+  expect(container.textContent).toContain("Tienes 5 partidas lentas");
+  expect(container.textContent).toContain("equivalen a 7 lentas");
+  expect(container.textContent).toContain("cada partida cuenta un 10 %");
+  expect(container.textContent).toContain("Falta el equivalente a 13 partidas lentas");
   expect(container.textContent).not.toContain("Por fase");
+
+  await act(async () =>
+    [...container.querySelectorAll("label")]
+      .find(({ textContent }) => textContent?.startsWith("Bullet"))!
+      .click(),
+  );
+  expect(container.textContent).toContain(finding);
+  expect(container.textContent).not.toContain("equivalen");
+});
+
+test("warns when enough weight comes mostly from fast games", async () => {
+  const mostly = await mountPanel([...played(8, "rapid"), ...played(30, "blitz")]);
+  expect(mostly.textContent).toContain("más de la mitad de ese peso");
+  expect(mostly.textContent).toContain("Por fase");
+  const slow = await mountPanel([...played(20, "rapid"), ...played(30, "blitz")]);
+  expect(slow.textContent).not.toContain("más de la mitad de ese peso");
 });
 
 test("says why the analyses cannot be read", async () => {

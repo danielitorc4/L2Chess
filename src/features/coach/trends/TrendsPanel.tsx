@@ -3,13 +3,16 @@ import type { TFunction } from "i18next";
 import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "../coach.tokens.css";
+import { PACE_WEIGHT, type Pace } from "../games/pace";
 import {
+  byPace,
   type ClockLeft,
   type Group,
   MIN_GAMES,
   type OpeningKey,
-  type Pace,
   paces as groupByPace,
+  slowShare,
+  totalWeight,
   type TrendGame,
   type Trends,
   trends as findTrends,
@@ -45,10 +48,12 @@ export function TrendsPanel() {
 function TrendsView({ games }: { games: TrendGame[] }) {
   const { t, i18n } = useTranslation();
   const paces = useMemo(() => groupByPace(games), [games]);
-  const [chosen, setChosen] = useState<Pace | "all" | null>(null);
-  const scope = chosen ?? defaultScope(paces);
+  const [scope, setScope] = useState<Pace | "all">("all");
   const shown = useMemo(
-    () => findTrends(scope === "all" ? games : games.filter(({ pace }) => pace === scope)),
+    () =>
+      scope === "all"
+        ? findTrends(games, byPace)
+        : findTrends(games.filter(({ pace }) => pace === scope)),
     [games, scope],
   );
 
@@ -63,11 +68,16 @@ function TrendsView({ games }: { games: TrendGame[] }) {
     ...[...paces, ...shown.phases, ...shown.clocks, ...shown.openings].map(({ rate }) => rate ?? 0),
   );
   const row = (group: Group<unknown>, label: string) => (
-    <RateRow group={group} label={label} max={max} format={number.format} />
+    <RateRow
+      group={group}
+      label={label}
+      max={max}
+      format={number.format}
+      weighted={scope === "all"}
+    />
   );
   // Cada barra roja tiene aquí su frase: el color no es lo único que lo dice.
   const findings = [
-    ...paces.map((pace) => ({ ...pace, where: paceName(pace.key) })),
     ...shown.phases.map((phase) => ({ ...phase, where: t(`Coach.Phase.${phase.key}`) })),
     ...shown.clocks.map((clock) => ({ ...clock, where: clockName(clock.key, t) })),
     ...shown.openings.map((opening) => ({ ...opening, where: openingName(opening.key) })),
@@ -87,42 +97,50 @@ function TrendsView({ games }: { games: TrendGame[] }) {
 
       <fieldset className={classes.group}>
         <legend>{t("Coach.Trends.Pace")}</legend>
-        {paces.length > 1 && (
-          <label className={classes.choice}>
-            <input
-              type="radio"
-              name="coach-trends-pace"
-              checked={scope === "all"}
-              onChange={() => setChosen("all")}
-            />
-            <span>{t("Coach.Trends.Pace.all")}</span>
-          </label>
-        )}
+        <label className={classes.choice}>
+          <input
+            type="radio"
+            name="coach-trends-pace"
+            checked={scope === "all"}
+            onChange={() => setScope("all")}
+          />
+          <span>{t("Coach.Trends.Pace.all")}</span>
+        </label>
         {paces.map((pace) => (
           <label className={classes.choice} key={pace.key}>
             <input
               type="radio"
               name="coach-trends-pace"
               checked={scope === pace.key}
-              onChange={() => setChosen(pace.key)}
+              onChange={() => setScope(pace.key)}
             />
-            {row(pace, paceName(pace.key))}
+            <RateRow
+              group={pace}
+              label={paceName(pace.key)}
+              weight={PACE_WEIGHT[pace.key]}
+              max={max}
+              format={number.format}
+            />
           </label>
         ))}
       </fieldset>
 
-      {scope === "all" && paces.length > 1 && (
+      {scope === "all" && (
         <p className={classes.warning}>
-          {t("Coach.Trends.Mixed", {
-            paces: new Intl.ListFormat(i18n.language).format(
-              paces.map(({ key, games }) => `${paceName(key)} (${games})`),
-            ),
-          })}
+          {t("Coach.Trends.Weighted", {
+            count: games.filter((game) => byPace(game) === 1).length,
+            total: Math.floor(totalWeight(games, byPace)),
+          })}{" "}
+          {shown.missing === 0 && slowShare(games) < 0.5 && t("Coach.Trends.MostlyFast")}
         </p>
       )}
 
-      {shown.games < MIN_GAMES ? (
-        <p>{t("Coach.Trends.Missing", { count: MIN_GAMES - shown.games })}</p>
+      {shown.missing > 0 ? (
+        <p>
+          {scope === "all"
+            ? t("Coach.Trends.NotEnoughSlow", { count: shown.missing })
+            : t("Coach.Trends.Missing", { count: shown.missing })}
+        </p>
       ) : (
         <>
           <div className={classes.findings}>
@@ -155,10 +173,15 @@ function TrendsView({ games }: { games: TrendGame[] }) {
               ))}
               {shown.otherOpenings > 0 && (
                 <li className={classes.note}>
-                  {t("Coach.Trends.OtherOpenings", {
-                    count: shown.otherOpenings,
-                    min: MIN_GAMES,
-                  })}
+                  {scope === "all"
+                    ? t("Coach.Trends.OtherOpeningsSlow", {
+                        count: shown.otherOpenings,
+                        min: MIN_GAMES,
+                      })
+                    : t("Coach.Trends.OtherOpenings", {
+                        count: shown.otherOpenings,
+                        min: MIN_GAMES,
+                      })}
                 </li>
               )}
             </Section>
@@ -167,12 +190,6 @@ function TrendsView({ games }: { games: TrendGame[] }) {
       )}
     </>
   );
-}
-
-/** El ritmo más jugado, para no mezclar. Si ninguno llega al mínimo, todos. */
-function defaultScope(paces: Group<Pace>[]): Pace | "all" {
-  const most = paces.reduce((a, b) => (b.games > a.games ? b : a));
-  return most.rate === null ? "all" : most.key;
 }
 
 const clockName = (clock: ClockLeft, t: TFunction) => t(`Coach.Trends.Clock.${clock}`);
@@ -187,13 +204,19 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function RateRow({
-  group: { games, moves, errors, rate, worseThan },
+  group: { games, moves, errors, missing, rate, worseThan },
   label,
+  weight,
+  weighted = false,
   max,
   format,
 }: {
   group: Group<unknown>;
   label: string;
+  /** Lo que cuenta cada partida, si hay que decirlo. */
+  weight?: number;
+  /** Las partidas que faltan son de las que cuentan enteras. */
+  weighted?: boolean;
   max: number;
   format: (value: number) => string;
 }) {
@@ -203,10 +226,17 @@ function RateRow({
       className={classes.row}
       title={`${t("Coach.Trends.Errors", { count: errors })} · ${t("Coach.Trends.Moves", { count: moves })}`}
     >
-      <span>{label}</span>
+      <span>
+        {label}
+        {weight !== undefined && (
+          <small> · {t("Coach.Trends.Weight", { percent: Math.round(weight * 100) })}</small>
+        )}
+      </span>
       <small>
-        {rate === null
-          ? t("Coach.Trends.Missing", { count: MIN_GAMES - games })
+        {missing > 0
+          ? weighted
+            ? t("Coach.Trends.MissingSlow", { count: missing })
+            : t("Coach.Trends.Missing", { count: missing })
           : t("Coach.Trends.Games", { count: games })}
       </small>
       <b>{rate === null ? "–" : format(rate)}</b>
