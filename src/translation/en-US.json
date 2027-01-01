@@ -244,6 +244,8 @@
     "Coach.Games.ReviewAs": "I am {{player}}",
     "Coach.Games.ReviewFailed": "The analysis failed.",
     "Coach.Games.Reviewing": "Analyzing the game. It takes about a minute.",
+    "Coach.Games.ReviewsUnavailable": "The saved reviews cannot be read",
+    "Coach.Games.ReviewsUnavailable.Text": "None has been deleted. If you went back to an older version of L2Chess, install the latest one. Otherwise, close the app and open it again.",
     "Coach.Games.SeeOnBoard": "See on the board",
     "Coach.Games.Sync": "Get new games",
     "Coach.Games.Waiting_one": "{{count}} game to analyze",

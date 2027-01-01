@@ -246,6 +246,8 @@
     "Coach.Games.ReviewAs": "Soy {{player}}",
     "Coach.Games.ReviewFailed": "El análisis ha fallado.",
     "Coach.Games.Reviewing": "Analizando la partida. Tarda alrededor de un minuto.",
+    "Coach.Games.ReviewsUnavailable": "No se pueden leer los análisis guardados",
+    "Coach.Games.ReviewsUnavailable.Text": "No se ha borrado ninguno. Si has vuelto a una versión anterior de L2Chess, instala la más reciente. Si no, cierra la app y vuelve a abrirla.",
     "Coach.Games.SeeOnBoard": "Ver en el tablero",
     "Coach.Games.Sync": "Traer las nuevas",
     "Coach.Games.Waiting_one": "{{count}} partida por analizar",

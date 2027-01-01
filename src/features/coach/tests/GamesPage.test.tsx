@@ -6,9 +6,11 @@ import { GamesPage } from "../GamesPage";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-const { status } = vi.hoisted(() => ({ status: { importing: false } }));
+const { status } = vi.hoisted(() => ({
+  status: { importing: false, reviewsError: undefined as Error | undefined },
+}));
 vi.mock("../games", () => ({
-  useImportedGames: () => ({ games: [], isLoading: false }),
+  useImportedGames: () => ({ games: [], isLoading: false, reviewsError: status.reviewsError }),
   useImportStatus: () => ({ ...status, paused: false, engineMissing: false, waiting: 0 }),
 }));
 vi.mock("../GameDetail", () => ({ GameDetail: () => null }));
@@ -28,7 +30,7 @@ vi.mock("@/state/atoms", async () => {
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock("@tanstack/react-router", () => ({ Link: () => null, useNavigate: () => vi.fn() }));
 
-test("a long first import says what is happening instead of asking for an account", async () => {
+async function mountPage() {
   vi.stubGlobal("matchMedia", () => ({
     matches: false,
     addEventListener() {},
@@ -46,10 +48,22 @@ test("a long first import says what is happening instead of asking for an accoun
       ),
     );
 
-  status.importing = true;
   await render();
+  return container;
+}
+
+test("a long first import says what is happening instead of asking for an account", async () => {
+  status.importing = true;
+  onTestFinished(() => void (status.importing = false));
+  const container = await mountPage();
   expect(container.textContent).toContain("Coach.Games.Importing");
   expect(container.textContent).not.toContain("Coach.Games.Empty.Title");
+});
 
-  act(() => root.unmount());
+test("says why the saved reviews cannot be read", async () => {
+  status.reviewsError = new Error("coach.db was created by a newer version (3)");
+  onTestFinished(() => void (status.reviewsError = undefined));
+  const container = await mountPage();
+  expect(container.textContent).toContain("Coach.Games.ReviewsUnavailable");
+  expect(container.textContent).toContain("newer version (3)");
 });

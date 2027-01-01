@@ -76,6 +76,7 @@ SQLite en la carpeta de datos de la app. Todo el SQL está en `src-tauri/src/coa
 - `explanation` guarda cada explicación. `reason_found = 0` señala las posiciones sin motivo y `doubtful = 1` los textos que Daniel ha marcado: son la materia prima para mejorar las reglas. Un motivo encontrado puede no ser el principal.
 - Al cambiar reglas o frases, sube `RULES_VERSION` para que no se reutilicen los textos anteriores.
 - El nivel del usuario es un ajuste más de la interfaz; no está en la base.
+- Si no se puede abrir, la app arranca igual y cada comando responde con el motivo. El archivo no se toca: no se borra ni se crea otro.
 
 ## Importar y analizar partidas
 

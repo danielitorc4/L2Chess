@@ -21,6 +21,10 @@ pub enum CoachError {
 
     #[error("coach.db was created by a newer version ({0})")]
     NewerDatabase(u32),
+
+    /// La base no se pudo abrir al arrancar. Lleva el motivo.
+    #[error("coach.db is not available: {0}")]
+    Unavailable(String),
 }
 
 /// En la interfaz, los errores son su mensaje, como en En Croissant.
