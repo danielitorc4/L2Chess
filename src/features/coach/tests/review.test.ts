@@ -23,6 +23,7 @@ const move = (
     best: uci,
     verdict: { grade, winChanceBest, winChancePlayed },
     score: { type: "cp", value },
+    highlight: null,
 });
 
 const makeReview = (moves: ReviewedMove[], missed: number[] = []): GameReview => ({
@@ -52,6 +53,9 @@ test("names each class of move", () => {
         "blunder",
     ]);
     expect(classify(review, 1, 2)).toBe("book");
+    review.moves[2].highlight = "brilliant";
+    expect(classify(review, 2)).toBe("brilliant");
+    review.moves[2].highlight = null;
     expect(classify(review, 2, 2)).toBe("good");
     expect(classify(review, 3, 0, 1)).toBe("forced");
 });

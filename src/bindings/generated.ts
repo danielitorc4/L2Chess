@@ -821,6 +821,18 @@ middlegamePly: number | null; endgamePly: number | null; opening: string | null;
 assisted: boolean }
 export type GoMode = { t: "PlayersTime"; c: PlayersTime } | { t: "Depth"; c: number } | { t: "Time"; c: number } | { t: "Nodes"; c: number } | { t: "Infinite" }
 export type Grade = "best" | "good" | "inaccuracy" | "mistake" | "blunder"
+/**
+ * Una jugada buena que además era difícil.
+ */
+export type Highlight = 
+/**
+ * La única buena, sin ser evidente.
+ */
+"great" | 
+/**
+ * Entrega material a propósito y es de las mejores.
+ */
+"brilliant"
 export type Language = "es" | "en"
 export type Level = 
 /**
@@ -884,7 +896,11 @@ export type ReviewSummary = { key: string;
 /**
  * Fecha y hora UTC en ISO 8601.
  */
-reviewedAt: string; mistakes: number; moments: number; assisted: boolean }
+reviewedAt: string; mistakes: number; moments: number; assisted: boolean; 
+/**
+ * Hecha por una versión anterior del análisis: conviene repetirla.
+ */
+outdated: boolean }
 export type ReviewedMove = { ply: number; 
 /**
  * En UCI, como `best`.
@@ -893,7 +909,7 @@ move: string; best: string; verdict: Verdict;
 /**
  * Evaluación tras la jugada, desde el punto de vista de quien la hace.
  */
-score: CoachScore }
+score: CoachScore; highlight: Highlight | null }
 export type Role = "pawn" | "knight" | "bishop" | "rook" | "queen" | "king"
 export type Score = { value: ScoreValue; 
 /**

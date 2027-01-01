@@ -14,10 +14,10 @@ import { positionFromFen } from "@/utils/chessops";
 import { INITIAL_SCORE } from "@/utils/score";
 import { getNodeAtPath, type TreeNode } from "@/utils/treeReducer";
 import { unwrap } from "@/utils/unwrap";
-import type { GameReview, Grade } from "./contract";
+import type { GameReview, Grade, Highlight } from "./contract";
 
 /** Las clases de la revisión: las del análisis y las que se deducen de él. */
-export type MoveClass = Grade | "excellent" | "book" | "forced" | "miss";
+export type MoveClass = Grade | Highlight | "excellent" | "book" | "forced" | "miss";
 
 /** Hasta aquí, en puntos de probabilidad de ganar, una jugada es casi la mejor. */
 const EXCELLENT_DROP = 2;
@@ -61,8 +61,10 @@ export function classifyMove(
 ): MoveClass {
     if (ply < bookPlies) return "book";
     if (legalMoves === 1) return "forced";
+    const { verdict, highlight } = review.moves[ply];
+    if (highlight) return highlight;
     const grade = gradeOf(review, ply);
-    const { winChanceBest, winChancePlayed } = review.moves[ply].verdict;
+    const { winChanceBest, winChancePlayed } = verdict;
     const isExcellent = grade === "good" && winChanceBest - winChancePlayed <= EXCELLENT_DROP;
     return isExcellent ? "excellent" : grade;
 }

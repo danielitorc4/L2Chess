@@ -36,13 +36,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     for mv in &review.moves {
         let verdict = &mv.verdict;
         println!(
-            "{:3} {} (best {}) {:?} {:.0} -> {:.0}",
+            "{:3} {} (best {}) {:?} {:.0} -> {:.0} {}",
             mv.ply,
             mv.uci,
             mv.best,
             verdict.grade,
             verdict.win_chance_best,
-            verdict.win_chance_played
+            verdict.win_chance_played,
+            mv.highlight.map_or(String::new(), |h| format!("{h:?}"))
         );
     }
     for mistake in &review.mistakes {

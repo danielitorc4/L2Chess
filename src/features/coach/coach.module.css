@@ -70,6 +70,14 @@
   line-height: 1;
   letter-spacing: -0.04em;
 }
+.brilliant {
+  background: var(--l2-mark-brilliant);
+  color: var(--l2-mark-brilliant-fg);
+}
+.great {
+  background: var(--l2-mark-great);
+  color: var(--l2-mark-great-fg);
+}
 .best {
   background: var(--l2-mark-best);
   color: var(--l2-mark-best-fg);

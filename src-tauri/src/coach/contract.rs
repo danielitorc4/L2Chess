@@ -560,6 +560,17 @@ pub struct ReviewedMove {
     pub verdict: Verdict,
     /// Evaluación tras la jugada, desde el punto de vista de quien la hace.
     pub score: Score,
+    pub highlight: Option<Highlight>,
+}
+
+/// Una jugada buena que además era difícil.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub enum Highlight {
+    /// La única buena, sin ser evidente.
+    Great,
+    /// Entrega material a propósito y es de las mejores.
+    Brilliant,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
@@ -602,6 +613,8 @@ pub struct ReviewSummary {
     pub mistakes: u16,
     pub moments: u16,
     pub assisted: bool,
+    /// Hecha por una versión anterior del análisis: conviene repetirla.
+    pub outdated: bool,
 }
 
 #[cfg(test)]

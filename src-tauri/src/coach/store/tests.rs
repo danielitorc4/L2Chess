@@ -84,6 +84,7 @@ fn review(key: &str) -> GameReview {
             best: "e2e4".into(),
             verdict: verdict(),
             score: Score::Cp(-120),
+            highlight: None,
         }],
         mistakes: vec![
             mistake(0, START, "g2g4", true),
@@ -175,6 +176,32 @@ fn lists_reviewed_games_even_without_mistakes() {
         .collect();
     counts.sort();
     assert_eq!(counts, [("a".into(), 2, 1), ("b".into(), 0, 0)]);
+}
+
+#[test]
+fn reviews_from_the_first_version_are_kept_but_outdated() {
+    let path = std::env::temp_dir().join(format!("coach-v1-{}.db", std::process::id()));
+    let _ = std::fs::remove_file(&path);
+    let old = Connection::open(&path).unwrap();
+    old.execute_batch(MIGRATIONS[0]).unwrap();
+    old.pragma_update(None, "user_version", 1).unwrap();
+    old.execute_batch(
+        r#"INSERT INTO game_review VALUES ('a', 'white', NULL, 0, 'Stockfish 19',
+             '[{"ply":0,"move":"g2g4","best":"e2e4","score":{"type":"cp","value":-120},
+                "verdict":{"grade":"mistake","winChanceBest":53,"winChancePlayed":40}}]',
+             1, '2027-01-01T00:00:00Z')"#,
+    )
+    .unwrap();
+    drop(old);
+
+    let store = Store::open(&path).unwrap();
+    assert!(store.reviewed_games().unwrap()[0].outdated);
+    let kept = store.find_review("a").unwrap().unwrap();
+    assert_eq!(kept.moves[0].highlight, None);
+    store.save_review(&review("a")).unwrap();
+    assert!(!store.reviewed_games().unwrap()[0].outdated);
+    drop(store);
+    std::fs::remove_file(&path).unwrap();
 }
 
 #[test]

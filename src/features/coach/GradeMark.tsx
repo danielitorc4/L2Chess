@@ -14,6 +14,8 @@ import type { MoveClass } from "./review";
 const ICON = { size: "64%" };
 
 const SYMBOLS: Record<MoveClass, ReactNode> = {
+  brilliant: "!!",
+  great: "!",
   best: <IconStarFilled {...ICON} />,
   excellent: <IconThumbUpFilled {...ICON} />,
   good: <IconCheck {...ICON} stroke={4} />,

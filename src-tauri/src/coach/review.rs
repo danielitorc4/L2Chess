@@ -10,6 +10,7 @@ use shakmaty::{
 use crate::{
     engine::{Engine, SearchLimit},
     explain::judge,
+    highlight::{highlight, is_candidate},
     Coach, CoachError, GamePhase, GameReview, GameToReview, Grade, Mistake, ReviewedMove, Score,
     Side, Verdict,
 };
@@ -17,6 +18,9 @@ use crate::{
 const FAST: SearchLimit = SearchLimit::Time(Duration::from_millis(300));
 /// Son dos búsquedas si la jugada no está entre las mejores: 5 s como mucho.
 const DEEP: SearchLimit = SearchLimit::Time(Duration::from_millis(2500));
+
+/// Para comparar las dos mejores jugadas de las que pueden destacar.
+const PAIR: SearchLimit = SearchLimit::Time(Duration::from_millis(600));
 
 /// Caída de la pasada rápida que merece una segunda mirada. Es menor que la de
 /// una imprecisión porque esa pasada se equivoca en algunos puntos.
@@ -30,7 +34,7 @@ const MAX_MOMENTS: usize = 5;
 impl Coach {
     /// Analiza una partida terminada. Tarda alrededor de un minuto.
     pub async fn review(&self, game: &GameToReview) -> Result<GameReview, CoachError> {
-        self.review_with(game, FAST, DEEP).await
+        self.review_with(game, FAST, DEEP, PAIR).await
     }
 
     /// Como [`Coach::review`], con otros límites. Sirve para que las pruebas
@@ -40,6 +44,7 @@ impl Coach {
         game: &GameToReview,
         fast: SearchLimit,
         deep: SearchLimit,
+        pair: SearchLimit,
     ) -> Result<GameReview, CoachError> {
         let played = Played::replay(game)?;
         let mut engine = Engine::start(&self.engine).await?;
@@ -95,6 +100,17 @@ impl Coach {
             });
         }
         mark_moments(&mut mistakes);
+
+        for ply in 0..moves.len() {
+            let (position, mv) = (&played.positions[ply], played.moves[ply]);
+            let previous = ply.checked_sub(1).map(|ply| &played.moves[ply]);
+            if is_candidate(position, previous, mv, &moves[ply].verdict) {
+                let lines = engine
+                    .search(&played.uci_position(ply), 2, None, pair)
+                    .await?;
+                moves[ply].highlight = highlight(position, mv, &played.uci[ply], &lines);
+            }
+        }
 
         Ok(GameReview {
             key: game.key.clone(),
@@ -201,6 +217,7 @@ fn compare(moves: &[String], evaluations: &[Evaluation]) -> Vec<ReviewedMove> {
                 best,
                 verdict: Verdict::new(best_score, score, played_is_best),
                 score,
+                highlight: None,
             }
         })
         .collect()

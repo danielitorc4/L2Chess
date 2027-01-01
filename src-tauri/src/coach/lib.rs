@@ -12,6 +12,7 @@ pub mod contract;
 mod engine;
 mod error;
 mod explain;
+mod highlight;
 mod line;
 mod model;
 mod process;

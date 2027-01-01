@@ -25,6 +25,10 @@
   --l2-lose-soft: #7a2e2e;
 }
 :root {
+  --l2-mark-brilliant: #168f85;
+  --l2-mark-brilliant-fg: #ffffff;
+  --l2-mark-great: #4a7ba6;
+  --l2-mark-great-fg: #ffffff;
   --l2-mark-best: #5a9216;
   --l2-mark-best-fg: #ffffff;
   --l2-mark-excellent: #5a9216;
