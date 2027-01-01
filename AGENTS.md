@@ -121,6 +121,7 @@ El catálogo es `src/features/coach/books/catalog.ts`: viene con la app y solo t
 
 - Ningún libro entra de memoria. Cada edición lleva en `source` la página de la editorial o librería donde se comprobó, y cada título de GM o MI, la ficha de la FIDE. La FIDE retira las fichas de los fallecidos: en ese caso vale una federación.
 - El primer autor tiene que ser GM, MI o de la élite anterior a esos títulos.
+- `source` es también el enlace que abre la app: tiene que ser una tienda de Europa, mejor si es española y sin agotar. La lista admitida está en `catalog.test.ts`.
 - Los temas (`Topic`) sirven para sugerir lecturas según los fallos; `opening`, para enlazar con las fichas de aperturas de la fase 3.
 - El aviso de antigüedad cuenta desde la edición más antigua: una traducción reciente no pone al día la teoría.
 
