@@ -31,6 +31,8 @@ async function mountPage() {
       disconnect() {}
     },
   );
+  // jsdom no lo tiene y Mantine lo llama al señalar una opción.
+  Element.prototype.scrollIntoView = () => {};
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
@@ -87,6 +89,34 @@ test("filters by topic", async () => {
   await act(async () => option.click());
   expect(row("Mi sistema")).toBeUndefined();
   expect(row("Los 100 finales que hay que saber")).toBeDefined();
+});
+
+test("typing in a filter finds its options without accents", async () => {
+  commands.readings.mockResolvedValue({ status: "ok", data: [] });
+  const { container, row } = await mountPage();
+  const author = [...container.querySelectorAll("label")].find(
+    (label) => label.textContent === "Coach.Library.Filter.author",
+  )!.control as HTMLInputElement;
+  const type = (text: string) =>
+    act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(author, text);
+      author.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText" }));
+    });
+  const options = () => [
+    ...document
+      .getElementById(author.getAttribute("aria-controls")!)!
+      .querySelectorAll<HTMLElement>('[role="option"]'),
+  ];
+  await act(async () => author.focus());
+  await act(async () => author.click());
+  await type("muller");
+  expect(options().map((option) => option.textContent)).toEqual(["Karsten Müller"]);
+  await act(async () => options()[0].click());
+  expect(row("Understanding Rook Endgames")).toBeDefined();
+  expect(row("Mi sistema")).toBeUndefined();
+  await type("zzz");
+  expect(options()).toEqual([]);
+  expect(document.body.textContent).toContain("Coach.Library.NoOption");
 });
 
 test("without coach.db the catalog works and notes are not editable", async () => {

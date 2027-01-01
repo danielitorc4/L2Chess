@@ -37,12 +37,15 @@ export function MistakesPage() {
   );
   const engine = findStockfish(useAtomValue(enginesAtom) ?? [])?.path;
   // Copia de la cola al empezar: no cambia a mitad de la práctica.
-  const [practising, setPractising] = useState<Exercise[] | null>(null);
+  const [practising, setPractising] = useState<{
+    exercises: Exercise[];
+    scheduled: boolean;
+  } | null>(null);
 
   if (practising && engine) {
     return (
       <Practice
-        exercises={practising}
+        {...practising}
         engine={engine}
         games={games}
         onExit={() => {
@@ -65,13 +68,17 @@ export function MistakesPage() {
           <Today
             queue={data}
             hasEngine={engine !== undefined}
-            onStart={() => setPractising(data.exercises)}
+            onStart={() => setPractising({ exercises: data.exercises, scheduled: true })}
           />
         ) : (
           <Loader size="sm" />
         )}
       </section>
-      <TrendsPanel />
+      <TrendsPanel
+        onPractise={
+          engine ? (exercises) => setPractising({ exercises, scheduled: false }) : undefined
+        }
+      />
     </div>
   );
 }

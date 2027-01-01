@@ -12,7 +12,7 @@ import { jumpToNextPuzzleAtom } from "@/state/atoms";
 import { createTreeStore } from "@/state/store/tree";
 import { positionFromFen } from "@/utils/chessops";
 import type { Tab } from "@/utils/tabs";
-import type { Attempt, Exercise } from "../contract";
+import type { Attempt, Exercise, Verdict } from "../contract";
 import { ExplainPanel } from "../ExplainPanel";
 import { coachLanguage } from "../explain";
 import type { ImportedGame } from "../games";
@@ -21,6 +21,7 @@ import { replayLine } from "../lines";
 import { useMoveText } from "../MoveChip";
 import { useOpenGame } from "../openGame";
 import { PuzzleBoardArea } from "../PuzzleBoardArea";
+import { type MoveClass, verdictClass } from "../review";
 import { MistakeBoard, type Trying } from "./MistakeBoard";
 import classes from "./MistakesPage.module.css";
 import { formatDay } from "./schedule";
@@ -36,8 +37,8 @@ const TAB: Tab = {
 /** Para ver que era correcta antes de pasar a la siguiente. */
 const AUTO_NEXT_DELAY = 1000;
 
-/** El primer resultado, que es el que cuenta, y el día en que vuelve. */
-export type Result = { correct: boolean; due: string };
+/** El primer resultado, que es el que cuenta, y el día en que vuelve, si vuelve. */
+export type Result = { correct: boolean; due: string | null };
 
 type Status =
   | { type: "waiting" }
@@ -45,7 +46,7 @@ type Status =
   | { type: "rejected"; move: string; attempt: Attempt }
   | { type: "failed"; error: string }
   /** `move` es nulo si se ha pedido la solución. */
-  | { type: "solved"; move: string | null };
+  | { type: "solved"; move: string | null; verdict?: Verdict };
 
 export function ExerciseView({
   exercise,
@@ -121,7 +122,7 @@ export function ExerciseView({
     if (!result) onResult(attempt.accepted);
     if (attempt.accepted) {
       show(uci);
-      setStatus({ type: "solved", move: uci });
+      setStatus({ type: "solved", move: uci, verdict: attempt.verdict });
     } else {
       setStatus({ type: "rejected", move: uci, attempt });
     }
@@ -143,10 +144,19 @@ export function ExerciseView({
   }, [solvedByUser, autoNext]);
 
   const answer = status.type === "solved" ? status.move : null;
-  const comparison = [
-    { label: t("Coach.Practice.InGame"), move: mistake },
-    ...(answer && answer !== best ? [{ label: t("Coach.Practice.YourAnswer"), move: answer }] : []),
-    { label: t("Coach.Line.Best"), move: best },
+  const answered = status.type === "solved" ? status.verdict : undefined;
+  const comparison: { label: string; move: string; moveClass: MoveClass }[] = [
+    { label: t("Coach.Practice.InGame"), move: mistake, moveClass: verdictClass(verdict) },
+    ...(answer && answered && answer !== best
+      ? [
+          {
+            label: t("Coach.Practice.YourAnswer"),
+            move: answer,
+            moveClass: verdictClass(answered),
+          },
+        ]
+      : []),
+    { label: t("Coach.Line.Best"), move: best, moveClass: "best" },
   ];
   const shown = current ? makeUci(current) : null;
   const details = game && [
@@ -210,7 +220,7 @@ export function ExerciseView({
                   : t("Coach.Practice.Right", { move: moveName(answer) })}
               </p>
             )}
-            {solved && result && (
+            {solved && result?.due && (
               <p>{t("Coach.Practice.ComesBack", { day: formatDay(result.due, i18n.language) })}</p>
             )}
           </div>
@@ -224,13 +234,10 @@ export function ExerciseView({
             <>
               <h3>{t("Coach.Practice.Compare")}</h3>
               <ul className={classes.comparison}>
-                {comparison.map(({ label, move }) => (
+                {comparison.map(({ label, move, moveClass }) => (
                   <li key={label}>
                     <button type="button" aria-pressed={shown === move} onClick={() => show(move)}>
-                      <GradeMark
-                        grade={move === mistake ? verdict.grade : move === best ? "best" : "good"}
-                        size="22px"
-                      />
+                      <GradeMark grade={moveClass} size="22px" />
                       <b>{moveName(move)}</b>
                       <span>{label}</span>
                     </button>

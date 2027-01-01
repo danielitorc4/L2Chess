@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import useSWRImmutable from "swr/immutable";
 import { commands } from "@/bindings";
 import { positionFromFen } from "@/utils/chessops";
-import type { FactKind, GamePhase, GameReview, Mistake } from "../contract";
+import type { FactKind, GamePhase, GameReview, Grade, Mistake } from "../contract";
 import { coachLanguage, coachLevelAtom } from "../explain";
 import type { StoredGame } from "./library";
 import { paceOf } from "./pace";
@@ -18,7 +18,7 @@ import { engineAtom } from "./queue";
 const LOST = 40;
 const BETTER = 60;
 /** Ventaja que se da por ganada, y su contraria. */
-const WINNING = 70;
+export const WINNING = 70;
 /** Parte del tiempo inicial que se considera apuro. */
 export const LOW_CLOCK = 0.1;
 /** El mismo peso mínimo que exige la plantilla de Explicar para contar un hecho. */
@@ -32,7 +32,7 @@ export type Theme =
     | "positional"
     | "unclear";
 
-const TACTICS: FactKind["type"][] = [
+const TACTICS = [
     "hangingPiece",
     "fork",
     "pin",
@@ -40,7 +40,10 @@ const TACTICS: FactKind["type"][] = [
     "discoveredAttack",
     "materialChange",
     "promotion",
-];
+] as const satisfies FactKind["type"][];
+
+/** Lo que se repite de un error a otro y se puede practicar por separado. */
+export type Motif = (typeof TACTICS)[number] | "mate";
 
 /** Dónde se decidió: tras este fallo, el usuario ya no volvió a estar como antes. */
 export type TurningPoint = { type: "lost" | "winMissed"; mistake: Mistake };
@@ -120,24 +123,38 @@ export function gameNotes(
 }
 
 /** Qué clase de fallo fue, según el hecho de más peso que lo explica. */
-export function themeOf({ facts }: Mistake, { player }: GameReview): Theme {
+export function themeOf(mistake: Mistake, review: GameReview): Theme {
+    return causeOf(mistake, review).theme;
+}
+
+export function causeOf(
+    { facts }: Mistake,
+    { player }: GameReview,
+): { theme: Theme; motif: Motif | null } {
     // Lo que consigue el rival con la jugada hecha o lo que daba la mejor.
     const causes = facts.filter(
         ({ evidence, favors, weight }) =>
             weight >= MIN_WEIGHT &&
             (evidence.line === 0 ? favors !== player : evidence.line === 1 && favors === player),
     );
-    if (causes.length === 0) return "unclear";
+    if (causes.length === 0) return { theme: "unclear", motif: null };
     const { kind, evidence } = causes.reduce((a, b) => (b.weight > a.weight ? b : a));
     const allowed = evidence.line === 0;
-    if (kind.type === "forcedMate") return allowed ? "allowedMate" : "missedMate";
-    if (TACTICS.includes(kind.type)) return allowed ? "allowedTactic" : "missedTactic";
-    return "positional";
+    if (kind.type === "forcedMate") {
+        return { theme: allowed ? "allowedMate" : "missedMate", motif: "mate" };
+    }
+    const motif = TACTICS.find((tactic) => tactic === kind.type);
+    if (motif) return { theme: allowed ? "allowedTactic" : "missedTactic", motif };
+    return { theme: "positional", motif: null };
 }
 
 /** Las imprecisiones no cuentan como error. */
 export function isError({ verdict }: Mistake): boolean {
-    return verdict.grade === "mistake" || verdict.grade === "blunder";
+    return isErrorGrade(verdict.grade);
+}
+
+export function isErrorGrade(grade: Grade): boolean {
+    return grade === "mistake" || grade === "blunder";
 }
 
 /** Segundos iniciales. Nulo en las partidas sin reloj o por días. */

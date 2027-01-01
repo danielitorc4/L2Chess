@@ -1,7 +1,17 @@
 use super::*;
-use crate::{Evidence, FactKind, GamePhase, ReviewedMove, Score, Sentence, Side, Writer};
+use crate::{
+    EngineLine, Evidence, Fact, FactKind, GamePhase, Highlight, ReviewedMove, Score, Sentence,
+    Side, Writer,
+};
 
 const START: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+
+impl Store {
+    /// Guarda el análisis de una partida que no trae más datos.
+    pub fn save(&self, review: &GameReview) -> Result<GameReview, CoachError> {
+        self.save_review(&guess_game(review), review)
+    }
+}
 
 fn store() -> Store {
     Store::new(Connection::open_in_memory().unwrap()).unwrap()
@@ -21,11 +31,19 @@ fn verdict() -> Verdict {
 }
 
 fn lines() -> Vec<EngineLine> {
-    vec![EngineLine {
-        moves: vec!["g2g4".into(), "d7d5".into()],
-        score: Score::Cp(-120),
+    vec![
+        line("g2g4 d7d5", -120),
+        line("e2e4 e7e5", 30),
+        line("d2d4 d7d5", 28),
+    ]
+}
+
+fn line(moves: &str, score: i32) -> EngineLine {
+    EngineLine {
+        moves: moves.split(' ').map(str::to_owned).collect(),
+        score: Score::Cp(score),
         depth: 20,
-    }]
+    }
 }
 
 fn facts() -> Vec<Fact> {
@@ -148,13 +166,13 @@ fn doubtful_flag_can_be_toggled_and_survives_saving_again() {
 fn reviews_are_read_back_and_replaced() {
     let store = store();
     let mut review = review("ana|luis|2027-01-01");
-    store.save_review(&review).unwrap();
+    store.save(&review).unwrap();
     assert_eq!(
         store.find_review(&review.key).unwrap(),
         Some(review.clone())
     );
     review.mistakes.pop();
-    store.save_review(&review).unwrap();
+    store.save(&review).unwrap();
     assert_eq!(store.find_review(&review.key).unwrap(), Some(review));
     assert_eq!(store.find_review("otra").unwrap(), None);
 }
@@ -162,12 +180,13 @@ fn reviews_are_read_back_and_replaced() {
 #[test]
 fn lists_reviewed_games_even_without_mistakes() {
     let store = store();
-    store.save_review(&review("a")).unwrap();
-    let clean = GameReview {
+    store.save(&review("a")).unwrap();
+    let mut clean = GameReview {
         mistakes: vec![],
         ..review("b")
     };
-    store.save_review(&clean).unwrap();
+    clean.moves[0].uci = "b1c3".into();
+    store.save(&clean).unwrap();
     let mut counts: Vec<_> = store
         .reviewed_games()
         .unwrap()
@@ -205,38 +224,157 @@ fn reviews_from_the_first_version_are_kept_but_outdated() {
     assert!(store.reviewed_games().unwrap()[0].outdated);
     let kept = store.find_review("a").unwrap().unwrap();
     assert_eq!(kept.moves[0].highlight, None);
-    store.save_review(&review("a")).unwrap();
+    store.save(&review("a")).unwrap();
     assert!(!store.reviewed_games().unwrap()[0].outdated);
     drop(store);
     std::fs::remove_file(&path).unwrap();
 }
 
 #[test]
-fn only_deep_analysis_is_offered_to_explain() {
+fn a_position_is_judged_once_for_every_move_and_language() {
     let store = store();
-    store.save_review(&review("a")).unwrap();
-    let analysis = store
-        .find_analysis(&request(Language::En))
-        .unwrap()
-        .unwrap();
-    assert_eq!(analysis.facts, facts());
-    let shallow = &review("a").mistakes[1];
-    let request = ExplainRequest {
-        fen: shallow.fen.clone(),
-        uci: shallow.uci.clone(),
-        ..request(Language::En)
+    store.save(&review("a")).unwrap();
+    let find = |uci: &str| {
+        let request = ExplainRequest {
+            uci: uci.into(),
+            ..request(Language::En)
+        };
+        store.find_analysis(&request).unwrap()
     };
-    assert_eq!(store.find_analysis(&request).unwrap(), None);
+    assert_eq!(
+        find("g2g4"),
+        Some(Analysis {
+            lines: lines(),
+            played_is_best: false
+        })
+    );
+    // Sin la partida, la mejor jugada sigue siéndolo al preguntar por ella.
+    let best = find("e2e4").unwrap();
+    assert!(best.played_is_best);
+    let first: Vec<&str> = best.lines.iter().map(|l| l.moves[0].as_str()).collect();
+    assert_eq!(first, ["e2e4", "d2d4", "g2g4"]);
+    let second = find("d2d4").unwrap();
+    assert!(!second.played_is_best);
+    assert_eq!(second.lines[1].moves[0], "e2e4");
+    assert_eq!(find("a2a3"), None);
+}
+
+/// 1.g4 d5 2.h3, sin fallos según la pasada rápida.
+fn quiet_game(key: &str) -> (GameToReview, GameReview) {
+    let good = Verdict::new(Score::Cp(0), Score::Cp(-10), false);
+    let moves = ["g2g4", "d7d5", "h2h3"]
+        .iter()
+        .enumerate()
+        .map(|(ply, uci)| ReviewedMove {
+            ply: ply as u16,
+            uci: (*uci).into(),
+            best: "a2a3".into(),
+            verdict: good.clone(),
+            score: Score::Cp(-10),
+            highlight: None,
+        })
+        .collect();
+    let review = GameReview {
+        moves,
+        mistakes: vec![],
+        ..review(key)
+    };
+    let game = GameToReview {
+        clocks: vec![Some(59.0), None, None],
+        ..guess_game(&review)
+    };
+    (game, review)
+}
+
+fn explained(uci: &str, lines: Vec<EngineLine>) -> Explanation {
+    let played_is_best = lines.len() == 1;
+    Explanation {
+        request: ExplainRequest {
+            uci: uci.into(),
+            ..request(Language::Es)
+        },
+        verdict: Verdict::new(
+            lines.get(1).unwrap_or(&lines[0]).score,
+            lines[0].score,
+            played_is_best,
+        ),
+        lines,
+        facts: vec![],
+        sentences: vec![],
+        writer: Writer::Template,
+    }
+}
+
+#[test]
+fn a_move_explained_as_the_best_is_the_best_in_its_game() {
+    let store = store();
+    let (game, mut quick) = quiet_game("a");
+    quick.moves[0].highlight = Some(Highlight::Brilliant);
+    store.save_review(&game, &quick).unwrap();
+    let explanation = explained("g2g4", vec![line("g2g4 d7d5", 46)]);
+    store.apply_to_reviews(&explanation).unwrap();
+    let review = store.find_review("a").unwrap().unwrap();
+    assert_eq!(review.moves[0].verdict, explanation.verdict);
+    assert_eq!(review.moves[0].best, "g2g4");
+    assert_eq!(review.moves[0].score, Score::Cp(46));
+    assert_eq!(review.moves[0].highlight, Some(Highlight::Brilliant));
+    assert_eq!(review.moves[1..], quick.moves[1..]);
+}
+
+#[test]
+fn a_move_explained_as_a_mistake_joins_the_mistakes_of_its_games() {
+    let store = store();
+    let (game, mut quick) = quiet_game("a");
+    quick.moves[0].highlight = Some(Highlight::Great);
+    store.save_review(&game, &quick).unwrap();
+    let (mut rival, mut seen_by_rival) = quiet_game("b");
+    rival.player = Side::Black;
+    seen_by_rival.player = Side::Black;
+    store.save_review(&rival, &seen_by_rival).unwrap();
+
+    let explanation = explained("g2g4", lines());
+    store.save_explanation(&explanation).unwrap();
+    store.apply_to_reviews(&explanation).unwrap();
+    let review = store.find_review("a").unwrap().unwrap();
+    assert_eq!(review.moves[0].verdict, explanation.verdict);
+    assert_eq!(review.moves[0].highlight, None);
+    let [mistake] = &review.mistakes[..] else {
+        panic!("{:?}", review.mistakes)
+    };
+    assert_eq!(mistake.verdict, explanation.verdict);
+    assert_eq!((mistake.ply, mistake.clock), (0, Some(59.0)));
+    assert!(mistake.moment);
+    // Los fallos del rival no se apuntan, pero su jugada tiene la misma clase.
+    let other = store.find_review("b").unwrap().unwrap();
+    assert_eq!(other.moves[0].verdict, explanation.verdict);
+    assert!(other.mistakes.is_empty());
+
+    // Repetir el análisis rápido no la devuelve a su clase anterior.
+    let again = store.save_review(&game, &quick).unwrap();
+    assert_eq!(again.mistakes.len(), 1);
+    assert_eq!(store.find_review("a").unwrap(), Some(again));
+}
+
+#[test]
+fn games_reviewed_before_they_were_stored_also_follow_the_explanation() {
+    let store = store();
+    let (game, quick) = quiet_game("a");
+    store.save_review(&game, &quick).unwrap();
+    store
+        .connection()
+        .execute("UPDATE game_review SET game = NULL", [])
+        .unwrap();
+    let explanation = explained("g2g4", vec![line("g2g4 d7d5", 46)]);
+    store.apply_to_reviews(&explanation).unwrap();
+    let review = store.find_review("a").unwrap().unwrap();
+    assert_eq!(review.moves[0].verdict, explanation.verdict);
 }
 
 #[test]
 fn reopening_keeps_data_and_newer_databases_are_rejected() {
     let path = std::env::temp_dir().join(format!("coach-test-{}.db", std::process::id()));
     let _ = std::fs::remove_file(&path);
-    Store::open(&path)
-        .unwrap()
-        .save_review(&review("a"))
-        .unwrap();
+    Store::open(&path).unwrap().save(&review("a")).unwrap();
     let store = Store::open(&path).unwrap();
     assert_eq!(store.reviewed_games().unwrap().len(), 1);
     store
@@ -256,7 +394,7 @@ fn a_database_that_cannot_be_opened_is_left_untouched() {
     let path = std::env::temp_dir().join(format!("coach-untouched-{}.db", std::process::id()));
     let _ = std::fs::remove_file(&path);
     let store = Store::open(&path).unwrap();
-    store.save_review(&review("a")).unwrap();
+    store.save(&review("a")).unwrap();
     store
         .connection()
         .pragma_update(None, "user_version", 99)

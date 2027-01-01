@@ -25,7 +25,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 | `src-tauri/src/coach_commands/`                    | **Propio.** Comandos de Tauri que llaman a `coach`                               |
 | `src/features/coach/`                              | **Propio.** Panel Explicar y página Partidas; `contract.ts` se genera desde Rust |
 | `src/features/coach/games/`                        | **Propio.** Importar partidas y analizarlas en segundo plano                     |
-| `src/features/coach/trends/`                       | **Propio.** Panel de tendencias de la sección Errores                            |
+| `src/features/coach/trends/`                       | **Propio.** Tendencias, notas de estilo y práctica por patrón, en Errores        |
 | `src/features/coach/mistakes/`                     | **Propio.** Sección Errores: la práctica de hoy y la fecha de cada repaso        |
 | `src/features/coach/books/`                        | **Propio.** Biblioteca: catálogo de libros, filtros y seguimiento                |
 | `src/features/coach/updates/`                      | **Propio.** Botón «Actualizar» de la barra lateral                               |
@@ -83,13 +83,14 @@ SQLite en la carpeta de datos de la app. Todo el SQL está en `src-tauri/src/coa
 
 - Las partidas siguen en las bases de En Croissant. Se enlazan con una clave propia (`GameToReview.key`), porque sus id empiezan de nuevo en cada base.
 - `explanation` guarda cada explicación. `reason_found = 0` señala las posiciones sin motivo y `doubtful = 1` los textos que Daniel ha marcado: son la materia prima para mejorar las reglas. Un motivo encontrado puede no ser el principal.
+- Cada jugada tiene una sola clase, y sale de un solo análisis: `Store::find_analysis`, que también aprovecha las líneas guardadas de otra jugada de la misma posición. Si no hay ninguno se llama al motor, y `apply_to_reviews` lleva el resultado a las partidas analizadas donde aparece, a sus fallos incluidos. En la interfaz, la clase se pide a `classifyMove`, o a `verdictClass` fuera de una partida; nunca a `grade` directamente.
 - Al cambiar reglas o frases, sube `RULES_VERSION` para que no se reutilicen los textos anteriores.
 - El nivel del usuario es un ajuste más de la interfaz; no está en la base.
 - Si no se puede abrir, la app arranca igual y cada comando responde con el motivo. El archivo no se toca: no se borra ni se crea otro.
 
 ## Importar y analizar partidas
 
-Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan las partidas nuevas, y se analizan las que el usuario ha marcado (`ReviewPicker.tsx`) y las que juegue después. Mientras no elija, 50: antes las de más tiempo y las más recientes (`reviewInterest`, en `pace.ts`).
+Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan las partidas nuevas, y se analizan las que el usuario ha marcado (`ReviewPicker.tsx`) y las que juegue después. Mientras no elija, 50: antes las de 10 minutos o más y las más recientes (`reviewInterest`, en `pace.ts`).
 
 - Cada partida tiene una pasada rápida por todas las posiciones y otra profunda donde el usuario pudo fallar. Los umbrales están en `src-tauri/src/coach/review.rs`.
 - Las jugadas brillantes y geniales las decide `src-tauri/src/coach/highlight.rs`, con las dos mejores jugadas de la posición. Chess.com no publica su criterio.
@@ -104,11 +105,18 @@ Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan l
 
 - Se miden errores cada 100 jugadas en las que aún se podía fallar, no errores sueltos: así una fase más larga no parece peor.
 - Ningún grupo da su dato con menos de 20 partidas. «Fallas más» exige además una diferencia clara, medida entre partidas.
-- Al juntar ritmos, cada partida pesa según su tiempo por jugador, con una curva continua y sin categorías: `gameWeight`, en `games/pace.ts`. Una de 10 minutos vale 1. La usan también los ejercicios y la cola de análisis; no se escriben pesos en otro sitio. El mínimo de 20 se mide en partidas de 10 minutos, y ahí ninguna cuenta como más de una. Los nombres de los ritmos solo sirven para ver uno por separado, sin pesos.
+- Al juntar ritmos, cada partida pesa según su tiempo por jugador, con una curva continua y sin categorías: `gameWeight`, en `games/pace.ts`. Crece hasta 1 en 10 minutos, se queda ahí y baja a 0,5 en las de correspondencia, para que manden las de 10 minutos. La usan también los ejercicios y la cola de análisis; no se escriben pesos en otro sitio. El mínimo de 20 se mide en partidas de 10 minutos. Los nombres de los ritmos solo sirven para ver uno por separado, sin pesos.
+
+### Notas de estilo
+
+- `style.ts` resume cada partida para los dos bandos y `StyleNotes.tsx` escribe las notas. Son plantillas, sin IA, y cada frase lleva sus números.
+- La referencia son los rivales de esas mismas partidas. «Mejor», «peor», «antes» o «más deprisa» exigen una diferencia clara; sin ella se dan los datos sin juzgar o no se dice nada.
+- Las jugadas dudosas del rival no pasan por el análisis profundo y le salen más errores de la cuenta: para decir que el usuario falla menos hay que superar además `RIVAL_EXCESS`. Si `review.rs` cambia qué analiza a fondo, hay que volver a medirlo.
+- Cada patrón se practica con errores propios, sin apuntar el resultado ni mover los repasos, y con los puzzles de En Croissant del mismo tema de Lichess, si lo hay.
 
 ## Ejercicios y cola de repaso
 
-- La cola está en `store/study.rs`. Pasan a ejercicio los errores graves y los errores repetidos en la misma posición, sin contar los contadores de jugadas del FEN. Cada partida pesa según su tiempo (`games/pace.ts`): van primero los de partidas más largas, y un error grave suelto en una de un minuto no entra.
+- La cola está en `store/study.rs`. Pasan a ejercicio los errores graves y los errores repetidos en la misma posición, sin contar los contadores de jugadas del FEN. Cada partida pesa según su tiempo (`games/pace.ts`): van primero los de partidas de 10 minutos o más, y un error grave suelto en una de un minuto no entra.
 - `study_item` solo guarda lo ya practicado, con una clase (`kind`) para que aperturas y finales usen la misma cola. Los errores sin practicar se deducen de `mistake`, y `study_log` es el historial.
 - Entran 10 nuevos al día como máximo, y ninguno el día en que hay repasos atrasados, aunque se pongan al día.
 - La fecha la calcula la interfaz con `ts-fsrs` (`mistakes/schedule.ts`), por días enteros. Solo cuenta la primera respuesta.
@@ -119,8 +127,9 @@ Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan l
 El catálogo es `src/features/coach/books/catalog.ts`: viene con la app y solo tiene referencias, nunca contenido. En `coach.db`, la tabla `reading` guarda lo que anota el usuario, enlazado por el `id` del libro, que no se cambia nunca.
 
 - Ningún libro entra de memoria. Cada edición lleva en `source` la página de la editorial o librería donde se comprobó, y cada título de GM o MI, la ficha de la FIDE. La FIDE retira las fichas de los fallecidos: en ese caso vale una federación.
-- El primer autor tiene que ser GM, MI o de la élite anterior a esos títulos.
-- `source` es también el enlace que abre la app: tiene que ser una tienda de Europa, mejor si es española y sin agotar. La lista admitida está en `catalog.test.ts`.
+- El catálogo es amplio a propósito: Daniel quiere saber qué libros existen. Caben los agotados, los autores sin título (`title: null`) y los divulgadores actuales, como Levy Rozman. Lo que no cabe es un dato sin comprobar.
+- Cada mes, una tarea programada busca libros y autores nuevos y los propone en un PR.
+- `source` es también el enlace que abre la app: tiene que ser una tienda o editorial de Europa, mejor si es española. La lista admitida está en `catalog.test.ts`.
 - Los temas (`Topic`) sirven para sugerir lecturas según los fallos; `opening`, para enlazar con las fichas de aperturas de la fase 3.
 - El aviso de antigüedad cuenta desde la edición más antigua: una traducción reciente no pone al día la teoría.
 

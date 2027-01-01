@@ -15,10 +15,15 @@ export type Pace = (typeof PACES)[number];
 
 /** Tiempo por jugador, en segundos, de la partida que vale 1. */
 const UNIT = 600;
-/** Cuanto mayor, menos cuentan las cortas y más tarda el peso en frenarse. */
+/** Cuanto mayor, menos cuentan las cortas. */
 const SLOWDOWN = 1800;
+/** Hasta aquí, tres horas, se juega de una sentada y el peso no baja. */
+const SITTING = 3 * 60 * 60;
 /** Jugadas de una partida media, para contar el incremento y los días por jugada. */
 const MOVES = 40;
+/** A un día por jugada, el peso ya ha bajado a `DAILY_WEIGHT`. */
+const DAILY = MOVES * 24 * 60 * 60;
+const DAILY_WEIGHT = 0.5;
 /** Sin ritmo conocido no se puede calcular: algo menos que una de cinco minutos. */
 const UNKNOWN_WEIGHT = 0.5;
 /** En este tiempo, el interés de analizar una partida baja a la mitad. */
@@ -26,14 +31,17 @@ const HALF_LIFE = 180 * 24 * 60 * 60 * 1000;
 
 /**
  * Cuánto cuenta una partida al juzgar cómo juega el usuario: con poco tiempo, un
- * error dice más de la prisa que de lo que sabe. Crece con el tiempo por jugador,
- * deprisa al principio y cada vez menos: una de 10 minutos vale 1 y ninguna llega a 4.
+ * error dice más de la prisa que de lo que sabe. Crece con el tiempo por jugador
+ * hasta 1, en 10 minutos, y ahí se queda. Por correspondencia se juega de otra
+ * manera: entre tres horas y un día por jugada baja poco a poco a la mitad.
  */
 export function gameWeight(control: string | null | undefined): number {
     const time = estimatedTime(control);
     if (time === null) return UNKNOWN_WEIGHT;
     const curve = (seconds: number) => seconds / (seconds + SLOWDOWN);
-    return curve(time) / curve(UNIT);
+    if (time <= SITTING) return Math.min(1, curve(time) / curve(UNIT));
+    const daily = Math.min(1, Math.log(time / SITTING) / Math.log(DAILY / SITTING));
+    return 1 - (1 - DAILY_WEIGHT) * daily;
 }
 
 /** `300+3`, `1/172800` (segundos por jugada), `40/7200:3600` o `-`, sin límite. */

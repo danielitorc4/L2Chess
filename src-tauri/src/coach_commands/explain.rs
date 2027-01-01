@@ -14,16 +14,26 @@ pub async fn explain_move(
     store: State<'_, CoachStore>,
 ) -> Result<StoredExplanation, CoachError> {
     let store = store.get()?;
-    if let Some(stored) = store.find_explanation(&request)? {
-        return Ok(stored);
-    }
-    let coach = Coach::new(EngineConfig::new(engine), None);
-    // Los momentos de una partida analizada ya tienen el trabajo del motor hecho.
-    let explanation = match store.find_analysis(&request)? {
-        Some(analysis) => coach.explain_analysis(&request, analysis).await?,
-        None => coach.explain(&request).await?,
+    let known = store.find_analysis(&request)?;
+    let stored = store.find_explanation(&request)?.filter(|stored| {
+        // Un análisis posterior de la partida puede haberla dejado anticuada.
+        known
+            .as_ref()
+            .is_some_and(|known| known.lines == stored.explanation.lines)
+    });
+    let stored = match stored {
+        Some(stored) => stored,
+        None => {
+            let coach = Coach::new(EngineConfig::new(engine), None);
+            let explanation = match known {
+                Some(analysis) => coach.explain_analysis(&request, analysis).await?,
+                None => coach.explain(&request).await?,
+            };
+            store.save_explanation(&explanation)?
+        }
     };
-    store.save_explanation(&explanation)
+    store.apply_to_reviews(&stored.explanation)?;
+    Ok(stored)
 }
 
 /// Pone o quita la marca de texto dudoso.
