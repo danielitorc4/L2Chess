@@ -324,6 +324,7 @@
     "Coach.Puzzles.Install": "You need a puzzle database to start; game databases don't work here. It is downloaded once and then works offline.",
     "Coach.Puzzles.InstallAction": "Download puzzles",
     "Coach.Puzzles.InstallFailed": "The download failed. Check your connection and try again.",
+    "Coach.Puzzles.Next": "Next puzzle",
     "Coach.Puzzles.Select": "Choose the puzzle database you want to use above.",
     "Coach.Puzzles.Solve": "You will see a position and have to find the best move by moving the piece on the board.",
     "Coach.Review.failed": "Failed",

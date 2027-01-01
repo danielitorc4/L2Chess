@@ -21,6 +21,7 @@ import {
 import { useSessionStorage } from "@mantine/hooks";
 import {
   IconAlertTriangle,
+  IconArrowRight,
   IconFlame,
   IconPlus,
   IconSettings,
@@ -616,6 +617,17 @@ function Puzzles({ id }: { id: string }) {
               </Tooltip>
             </Group>
           </Group>
+          {puzzles[currentPuzzle] && !isPuzzleIncomplete && (
+            <Button
+              mt="sm"
+              fullWidth
+              rightSection={<IconArrowRight size="1rem" />}
+              disabled={!selectedDb}
+              onClick={() => generatePuzzle(selectedDb!)}
+            >
+              {t("Coach.Puzzles.Next")}
+            </Button>
+          )}
           <Group grow>
             <Button
               mt="sm"

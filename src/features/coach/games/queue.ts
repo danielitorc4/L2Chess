@@ -208,6 +208,7 @@ async function review(engine: string, { stored, player }: Job) {
     const start = performance.now();
     const result = await commands.reviewGame(engine, game);
     if (result.status === "error") throw new Error(result.error);
+    if (game.moves.length === 0) return;
     const speed = (performance.now() - start) / 1000 / game.moves.length;
     // Pesa más lo reciente, por si cambia el motor o lo ocupado que está el equipo.
     store.set(reviewSpeedAtom, (known) => (known === null ? speed : known * 0.8 + speed * 0.2));
