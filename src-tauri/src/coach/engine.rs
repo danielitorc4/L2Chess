@@ -1,0 +1,257 @@
+//! Consulta a Stockfish por UCI.
+//!
+//! No reutiliza `src/engine` de En Croissant porque está ligado a Tauri y a
+//! los eventos de su interfaz. Aquí basta con preguntar y esperar.
+
+use std::{path::PathBuf, process::Stdio, time::Duration};
+
+use shakmaty::{fen::Fen, uci::UciMove, CastlingMode, Chess, EnPassantMode, Move};
+use tokio::{
+    io::{AsyncBufReadExt, AsyncWriteExt, BufReader, Lines},
+    process::{Child, ChildStdin, ChildStdout},
+    time::timeout,
+};
+
+use crate::{process::background, CoachError, EngineLine, Score};
+
+/// Margen sobre el tiempo pedido antes de dar el motor por colgado.
+const GRACE: Duration = Duration::from_secs(10);
+/// Tope de una búsqueda limitada por profundidad.
+const MAX_DEPTH_SEARCH: Duration = Duration::from_secs(120);
+
+/// Variantes que se piden en la posición consultada.
+const MULTI_PV: usize = 3;
+
+#[derive(Debug, Clone)]
+pub struct EngineConfig {
+    pub path: PathBuf,
+    pub threads: u32,
+    pub hash_mb: u32,
+    pub limit: SearchLimit,
+}
+
+impl EngineConfig {
+    pub fn new(path: PathBuf) -> Self {
+        Self {
+            path,
+            threads: 4,
+            hash_mb: 256,
+            limit: SearchLimit::Time(Duration::from_millis(1200)),
+        }
+    }
+}
+
+/// La app limita por tiempo. Las pruebas, por profundidad y con un hilo, para
+/// que el resultado se repita.
+#[derive(Debug, Clone, Copy)]
+pub enum SearchLimit {
+    Time(Duration),
+    Depth(u32),
+}
+
+/// Líneas en el orden del contrato: consultada, mejor (si es otra) y resto.
+#[derive(Debug, Clone)]
+pub struct Analysis {
+    pub lines: Vec<EngineLine>,
+    pub played_is_best: bool,
+}
+
+/// Arranca el motor, analiza la jugada y lo cierra.
+pub async fn analyze(
+    config: &EngineConfig,
+    position: &Chess,
+    played: Move,
+) -> Result<Analysis, CoachError> {
+    let mut engine = Engine::start(config).await?;
+    let fen = Fen::from_position(position, EnPassantMode::Legal).to_string();
+    let played = played.to_uci(CastlingMode::Standard);
+    let mut lines = engine.search(&fen, MULTI_PV, None, config.limit).await?;
+
+    let is_played = |line: &EngineLine| line.moves[0].parse::<UciMove>().ok() == Some(played);
+    let index = match lines.iter().position(is_played) {
+        Some(index) => index,
+        None => {
+            let own = engine
+                .search(&fen, 1, Some(&played.to_string()), config.limit)
+                .await?;
+            lines.extend(own);
+            lines.len() - 1
+        }
+    };
+    let line = lines.remove(index);
+    lines.insert(0, line);
+    Ok(Analysis {
+        lines,
+        played_is_best: index == 0,
+    })
+}
+
+struct Engine {
+    stdin: ChildStdin,
+    stdout: Lines<BufReader<ChildStdout>>,
+    /// Se conserva porque al soltarlo se cierra el proceso.
+    _child: Child,
+}
+
+impl Engine {
+    async fn start(config: &EngineConfig) -> Result<Self, CoachError> {
+        let mut child = background(&config.path)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .map_err(|e| CoachError::Engine(format!("{}: {e}", config.path.display())))?;
+        let (Some(stdin), Some(stdout)) = (child.stdin.take(), child.stdout.take()) else {
+            return Err(CoachError::Engine("no stdio".into()));
+        };
+        let mut engine = Self {
+            stdin,
+            stdout: BufReader::new(stdout).lines(),
+            _child: child,
+        };
+        engine.send("uci").await?;
+        engine.read_until("uciok", GRACE, |_| ()).await?;
+        engine
+            .send(&format!("setoption name Threads value {}", config.threads))
+            .await?;
+        engine
+            .send(&format!("setoption name Hash value {}", config.hash_mb))
+            .await?;
+        engine.send("isready").await?;
+        engine.read_until("readyok", GRACE, |_| ()).await?;
+        Ok(engine)
+    }
+
+    /// Analiza `fen`, o solo la jugada `only`. Las variantes salen de mejor a
+    /// peor y siempre hay al menos una.
+    async fn search(
+        &mut self,
+        fen: &str,
+        multi_pv: usize,
+        only: Option<&str>,
+        limit: SearchLimit,
+    ) -> Result<Vec<EngineLine>, CoachError> {
+        let (mut go, wait) = match limit {
+            SearchLimit::Time(t) => (format!("go movetime {}", t.as_millis()), t + GRACE),
+            SearchLimit::Depth(d) => (format!("go depth {d}"), MAX_DEPTH_SEARCH),
+        };
+        if let Some(uci) = only {
+            // `searchmoves` consume el resto de la orden: va siempre al final.
+            go.push_str(&format!(" searchmoves {uci}"));
+        }
+        self.send(&format!("setoption name MultiPV value {multi_pv}"))
+            .await?;
+        self.send(&format!("position fen {fen}")).await?;
+        self.send(&go).await?;
+
+        let mut found: Vec<Option<EngineLine>> = vec![None; multi_pv];
+        self.read_until("bestmove", wait, |line| {
+            if let Some((index, line)) = parse_info(line) {
+                if let Some(slot) = found.get_mut(index) {
+                    *slot = Some(line);
+                }
+            }
+        })
+        .await?;
+        let lines: Vec<EngineLine> = found.into_iter().flatten().collect();
+        if lines.is_empty() {
+            return Err(CoachError::Engine("no variations".into()));
+        }
+        Ok(lines)
+    }
+
+    async fn send(&mut self, command: &str) -> Result<(), CoachError> {
+        self.stdin
+            .write_all(format!("{command}\n").as_bytes())
+            .await
+            .map_err(|e| CoachError::Engine(e.to_string()))
+    }
+
+    async fn read_until(
+        &mut self,
+        end: &str,
+        wait: Duration,
+        mut each: impl FnMut(&str),
+    ) -> Result<(), CoachError> {
+        let read = async {
+            loop {
+                match self.stdout.next_line().await {
+                    Ok(Some(line)) if line.starts_with(end) => return Ok(()),
+                    Ok(Some(line)) => each(&line),
+                    Ok(None) => return Err(CoachError::Engine("closed unexpectedly".into())),
+                    Err(e) => return Err(CoachError::Engine(e.to_string())),
+                }
+            }
+        };
+        timeout(wait, read)
+            .await
+            .unwrap_or_else(|_| Err(CoachError::Engine("timed out".into())))
+    }
+}
+
+/// Lee una línea `info` con variante. Descarta las cotas provisionales
+/// (`lowerbound`, `upperbound`), que no son una evaluación.
+fn parse_info(line: &str) -> Option<(usize, EngineLine)> {
+    let mut tokens = line.strip_prefix("info ")?.split_ascii_whitespace();
+    let (mut depth, mut index, mut score) = (0, 0, None);
+    while let Some(token) = tokens.next() {
+        match token {
+            "string" | "lowerbound" | "upperbound" => return None,
+            "depth" => depth = tokens.next()?.parse().ok()?,
+            "multipv" => index = tokens.next()?.parse::<usize>().ok()?.checked_sub(1)?,
+            "score" => {
+                let kind = tokens.next()?;
+                let value = tokens.next()?.parse().ok()?;
+                score = match kind {
+                    "cp" => Some(Score::Cp(value)),
+                    "mate" => Some(Score::Mate(value)),
+                    _ => return None,
+                };
+            }
+            "pv" => {
+                let moves: Vec<String> = tokens.map(str::to_owned).collect();
+                if moves.is_empty() {
+                    return None;
+                }
+                let score = score?;
+                return Some((
+                    index,
+                    EngineLine {
+                        moves,
+                        score,
+                        depth,
+                    },
+                ));
+            }
+            _ => {}
+        }
+    }
+    None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reads_a_variation() {
+        let info = "info depth 20 seldepth 28 multipv 2 score cp -35 nodes 9 time 5 pv e2e4 e7e5";
+        let (index, line) = parse_info(info).unwrap();
+        assert_eq!(index, 1);
+        assert_eq!(line.score, Score::Cp(-35));
+        assert_eq!(line.moves, ["e2e4", "e7e5"]);
+        let (_, line) = parse_info("info depth 5 score mate -2 pv h7h8").unwrap();
+        assert_eq!(line.score, Score::Mate(-2));
+    }
+
+    #[test]
+    fn skips_bounds_and_other_messages() {
+        for info in [
+            "info depth 9 score cp 12 lowerbound pv e2e4",
+            "info string NNUE evaluation using nn.nnue",
+            "info depth 9 currmove e2e4 currmovenumber 1",
+            "bestmove e2e4",
+        ] {
+            assert!(parse_info(info).is_none(), "{info}");
+        }
+    }
+}

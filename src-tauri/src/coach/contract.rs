@@ -299,6 +299,67 @@ pub enum FactKind {
     PieceOnOpenFile {
         piece: PieceAt,
     },
+    /// `defender` defiende a `target`, de su bando y atacada.
+    Defense {
+        defender: PieceAt,
+        target: PieceAt,
+    },
+    /// `attacker` ataca a `targets`, aunque capturarlas no gane material.
+    Pressure {
+        attacker: PieceAt,
+        targets: Vec<PieceAt>,
+    },
+    /// Rey que se acerca al centro en un final.
+    ActiveKing {
+        king: PieceAt,
+    },
+
+    // Espacio y equilibrio de piezas
+    /// Casilla del campo rival delante de un peón suyo y que ningún otro peón
+    /// rival puede ya defender. `controllers` la atacan.
+    WeakSquare {
+        square: Square,
+        controllers: Vec<PieceAt>,
+    },
+    /// Peón en campo rival que no se puede capturar con ganancia. `squares` son
+    /// las casillas que ataca.
+    SpaceGain {
+        pawn: PieceAt,
+        squares: Vec<Square>,
+    },
+    /// `given`, un alfil malo, se ha cambiado por `taken`. Las casillas son las
+    /// de la posición consultada; el cambio ya está hecho en `evidence`.
+    BadBishopTraded {
+        given: PieceAt,
+        taken: PieceAt,
+    },
+    /// `blocker` está justo delante de `pawn`, un peón rival aislado, retrasado o
+    /// pasado, y ningún peón puede echarlo.
+    Blockade {
+        blocker: PieceAt,
+        pawn: PieceAt,
+    },
+    /// La jugada inicia un recorrido de `piece`, en su casilla de la posición
+    /// consultada, que en `evidence` llega a `to` y ataca a `targets`.
+    Maneuver {
+        piece: PieceAt,
+        to: Square,
+        targets: Vec<PieceAt>,
+    },
+    /// `piece` podía ir a `square` sin perder nada y ya no puede.
+    Restriction {
+        piece: PieceAt,
+        square: Square,
+    },
+    /// Avance en un flanco con menos peones, `own`, que los del rival, `rivals`.
+    MinorityAttack {
+        own: Vec<PieceAt>,
+        rivals: Vec<PieceAt>,
+    },
+    /// `side` conserva los dos alfiles y el otro bando no.
+    BishopPair {
+        side: Side,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
@@ -371,6 +432,15 @@ impl From<shakmaty::Color> for Side {
     }
 }
 
+impl From<Side> for shakmaty::Color {
+    fn from(side: Side) -> Self {
+        match side {
+            Side::White => Self::White,
+            Side::Black => Self::Black,
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub enum Role {
@@ -391,6 +461,19 @@ impl From<shakmaty::Role> for Role {
             shakmaty::Role::Rook => Self::Rook,
             shakmaty::Role::Queen => Self::Queen,
             shakmaty::Role::King => Self::King,
+        }
+    }
+}
+
+impl From<Role> for shakmaty::Role {
+    fn from(role: Role) -> Self {
+        match role {
+            Role::Pawn => Self::Pawn,
+            Role::Knight => Self::Knight,
+            Role::Bishop => Self::Bishop,
+            Role::Rook => Self::Rook,
+            Role::Queen => Self::Queen,
+            Role::King => Self::King,
         }
     }
 }
