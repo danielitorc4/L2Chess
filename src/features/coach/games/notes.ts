@@ -8,11 +8,10 @@ import useSWRImmutable from "swr/immutable";
 import { commands } from "@/bindings";
 import { positionFromFen } from "@/utils/chessops";
 import type { FactKind, GamePhase, GameReview, Grade, Mistake } from "../contract";
-import { coachLanguage, coachLevelAtom } from "../explain";
+import { coachLanguage, coachLevelAtom, engineAtom } from "../explain";
 import type { StoredGame } from "./library";
 import { paceOf } from "./pace";
 import { toReview } from "./pgn";
-import { engineAtom } from "./queue";
 
 /** Por debajo, en probabilidad de ganar, la posición ya no está igualada. */
 const LOST = 40;
@@ -292,7 +291,7 @@ export function useGameNotes(
         async () => {
             const { fen, move } = mistake!;
             const request = { fen, move, level, language };
-            const result = await commands.explainMove(engine!.path, request);
+            const result = await commands.explainMove(engine!, request);
             if (result.status === "error") throw new Error(result.error);
             return result.data.explanation.sentences.map(({ text }) => text).join(" ");
         },

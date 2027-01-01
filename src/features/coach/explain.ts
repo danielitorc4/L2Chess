@@ -8,7 +8,8 @@ import { enginesAtom } from "@/state/atoms";
 import type { TreeStoreState } from "@/state/store/tree";
 import type { Engine, LocalEngine } from "@/utils/engines";
 import { unwrap } from "@/utils/unwrap";
-import type { Language, Level } from "./contract";
+import type { EngineSettings, Language, Level } from "./contract";
+import { memoryAtom, threadsAtom } from "./resources";
 import { refreshReviews } from "./review";
 
 /** Etiqueta PGN de las partidas contra el motor en las que se ha pedido ayuda. */
@@ -22,6 +23,12 @@ export function findStockfish(engines: Engine[]): LocalEngine | undefined {
         .filter((e): e is LocalEngine => e.type === "local" && /stockfish/i.test(e.name))
         .sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }))[0];
 }
+
+/** El motor con los recursos que le da el usuario. Nulo si no está instalado. */
+export const engineAtom = atom((get): EngineSettings | undefined => {
+    const engine = findStockfish(get(enginesAtom) ?? []);
+    return engine && { path: engine.path, threads: get(threadsAtom), memoryMb: get(memoryAtom) };
+});
 
 /** Fuera del castellano se explica en inglés: son los dos idiomas de `coach`. */
 export function coachLanguage(appLanguage: string): Language {
@@ -50,9 +57,9 @@ export function useExplain(place: string, fen: string, move: string | null) {
     const { i18n } = useTranslation();
     const level = useAtomValue(coachLevelAtom);
     const language = coachLanguage(i18n.language);
-    const engine = findStockfish(useAtomValue(enginesAtom) ?? [])?.path;
+    const engine = useAtomValue(engineAtom);
 
-    const key = [fen, move, level, language, engine].join("|");
+    const key = [fen, move, level, language, engine?.path].join("|");
     const question = `${place}|${key}`;
     const [asked, setAsked] = useAtom(askedAtom);
     const ready = move !== null && engine !== undefined;

@@ -33,6 +33,15 @@ export type EngineLine = {
 moves: string[]; score: CoachScore; depth: number }
 
 /**
+ * El motor y los recursos que le da el usuario.
+ */
+export type EngineSettings = { path: string; 
+/**
+ * Cambian lo que tarda el análisis, no lo que se analiza.
+ */
+threads: number; memoryMb: number }
+
+/**
  * Dónde comprobar un hecho: en la posición que resulta de jugar las primeras
  * `ply` jugadas de `lines[line]`. Con `ply` 0 es la posición consultada.
  */

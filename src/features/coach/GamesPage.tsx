@@ -1,4 +1,4 @@
-import { Alert, Button, Loader } from "@mantine/core";
+import { ActionIcon, Alert, Button, Loader, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
   IconChess,
@@ -6,6 +6,7 @@ import {
   IconPlayerPause,
   IconPlayerPlay,
   IconRefresh,
+  IconSettings,
   IconUserPlus,
 } from "@tabler/icons-react";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -119,6 +120,16 @@ export function GamesPage() {
         <Button size="xs" leftSection={<IconChess size="1rem" />} onClick={play}>
           {t("Coach.Games.Play")}
         </Button>
+        <Tooltip label={t("Coach.Resources")}>
+          <ActionIcon
+            onClick={() => navigate({ to: "/settings", search: { tab: "resources" } })}
+            size={30}
+            variant="default"
+            aria-label={t("Coach.Resources")}
+          >
+            <IconSettings size="1rem" />
+          </ActionIcon>
+        </Tooltip>
       </header>
 
       {engineMissing && (

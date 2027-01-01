@@ -1,7 +1,7 @@
 //! Comandos de Tauri del crate `coach`. Aquí solo se conecta: las decisiones
 //! están en `coach`, que se prueba sin compilar la app.
 //!
-//! El motor llega como ruta desde la interfaz, igual que en `get_best_moves`.
+//! El motor y sus recursos llegan desde la interfaz, igual que en `get_best_moves`.
 
 pub mod explain;
 pub mod reading;

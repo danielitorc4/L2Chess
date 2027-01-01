@@ -17,6 +17,7 @@ import {
   IconBook,
   IconBrush,
   IconChess,
+  IconCpu,
   IconFlag,
   IconFolder,
   IconKeyboard,
@@ -26,7 +27,7 @@ import {
   IconShield,
   IconVolume,
 } from "@tabler/icons-react";
-import { useLoaderData } from "@tanstack/react-router";
+import { useLoaderData, useSearch } from "@tanstack/react-router";
 import { open } from "@tauri-apps/plugin-dialog";
 import { useAtom } from "jotai";
 import { RESET } from "jotai/utils";
@@ -63,6 +64,7 @@ import {
   storedPuzzlesDirAtom,
   telemetryEnabledAtom,
 } from "@/state/atoms";
+import { MemoryControl, ResourceNotes, ThreadsControl } from "@/features/coach/ResourceSettings";
 import { keyMapAtom } from "@/state/keybinds";
 import FileInput from "../common/FileInput";
 import BoardSelect from "./BoardSelect";
@@ -87,6 +89,7 @@ type SettingCategory =
   | "keybinds"
   | "directories"
   | "repertoire"
+  | "resources"
   | "privacy";
 
 interface SettingItem {
@@ -155,6 +158,7 @@ function TelemetrySwitch() {
 
 export default function Page() {
   const { t, i18n } = useTranslation();
+  const { tab = "board" } = useSearch({ from: "/settings" });
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -674,6 +678,23 @@ export default function Page() {
           />
         ),
       },
+      // Resource settings
+      {
+        id: "coach-threads",
+        category: "resources",
+        title: t("Coach.Resources.Threads"),
+        description: t("Coach.Resources.Threads.Desc", { total: navigator.hardwareConcurrency }),
+        keywords: ["cpu", "cores", "threads", "engine", "stockfish", "speed"],
+        render: () => <ThreadsControl />,
+      },
+      {
+        id: "coach-memory",
+        category: "resources",
+        title: t("Coach.Resources.Memory"),
+        description: t("Coach.Resources.Memory.Desc"),
+        keywords: ["memory", "ram", "hash", "engine", "stockfish"],
+        render: () => <MemoryControl />,
+      },
       // Privacy settings
       {
         id: "telemetry",
@@ -760,6 +781,11 @@ export default function Page() {
         title: t("Settings.Repertoire"),
         description: t("Settings.Repertoire.Desc"),
         icon: <IconBook size="1rem" />,
+      },
+      resources: {
+        title: t("Coach.Resources"),
+        description: t("Coach.Resources.Desc"),
+        icon: <IconCpu size="1rem" />,
       },
       privacy: {
         title: t("Settings.Privacy"),
@@ -868,7 +894,7 @@ export default function Page() {
         </ScrollArea>
       ) : (
         <Tabs
-          defaultValue="board"
+          defaultValue={tab}
           orientation="vertical"
           flex={1}
           style={{ overflow: "hidden" }}
@@ -902,6 +928,9 @@ export default function Page() {
             </Tabs.Tab>
             <Tabs.Tab value="repertoire" leftSection={<IconBook size="1rem" />}>
               {t("Settings.Repertoire")}
+            </Tabs.Tab>
+            <Tabs.Tab value="resources" leftSection={<IconCpu size="1rem" />}>
+              {t("Coach.Resources")}
             </Tabs.Tab>
             <Tabs.Tab value="privacy" leftSection={<IconShield size="1rem" />}>
               {t("Settings.Privacy")}
@@ -1018,6 +1047,17 @@ export default function Page() {
                     {t("Settings.Repertoire.Desc")}
                   </Text>
                   {renderCategorySettings("repertoire")}
+                </Tabs.Panel>
+
+                <Tabs.Panel value="resources">
+                  <Text size="lg" fw={500} className={classes.title}>
+                    {t("Coach.Resources")}
+                  </Text>
+                  <Text size="xs" c="dimmed" mt={3} mb="lg">
+                    {t("Coach.Resources.Desc")}
+                  </Text>
+                  {renderCategorySettings("resources")}
+                  <ResourceNotes />
                 </Tabs.Panel>
 
                 <Tabs.Panel value="privacy">

@@ -1,6 +1,4 @@
-use std::path::PathBuf;
-
-use coach::{Coach, CoachError, EngineConfig, ExplainRequest, StoredExplanation};
+use coach::{Coach, CoachError, EngineSettings, ExplainRequest, StoredExplanation};
 use tauri::State;
 
 use super::CoachStore;
@@ -9,7 +7,7 @@ use super::CoachStore;
 #[tauri::command]
 #[specta::specta]
 pub async fn explain_move(
-    engine: PathBuf,
+    engine: EngineSettings,
     request: ExplainRequest,
     store: State<'_, CoachStore>,
 ) -> Result<StoredExplanation, CoachError> {
@@ -24,7 +22,7 @@ pub async fn explain_move(
     let stored = match stored {
         Some(stored) => stored,
         None => {
-            let coach = Coach::new(EngineConfig::new(engine), None);
+            let coach = Coach::new(engine.into(), None);
             let explanation = match known {
                 Some(analysis) => coach.explain_analysis(&request, analysis).await?,
                 None => coach.explain(&request).await?,

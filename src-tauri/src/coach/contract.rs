@@ -3,13 +3,23 @@
 //! Los tipos de TypeScript de `src/features/coach/contract.ts` se generan desde
 //! aquí. Tras cambiar algo: `UPDATE_CONTRACT=1 cargo test -p coach`.
 
-use std::collections::HashMap;
+use std::{collections::HashMap, path::PathBuf};
 
 use serde::{Deserialize, Serialize};
 use shakmaty::{fen::Fen, uci::UciMove, CastlingMode, Chess, Move, Position};
 use specta::Type;
 
 use crate::CoachError;
+
+/// El motor y los recursos que le da el usuario.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct EngineSettings {
+    pub path: PathBuf,
+    /// Cambian lo que tarda el análisis, no lo que se analiza.
+    pub threads: u32,
+    pub memory_mb: u32,
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
@@ -799,6 +809,7 @@ mod tests {
     #[test]
     fn typescript_contract_is_up_to_date() {
         let mut types = specta::TypeCollection::default();
+        types.register::<EngineSettings>();
         types.register::<StoredExplanation>();
         types.register::<GameToReview>();
         types.register::<GameReview>();

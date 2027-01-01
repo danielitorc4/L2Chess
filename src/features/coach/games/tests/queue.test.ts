@@ -1,5 +1,6 @@
 import { getDefaultStore } from "jotai";
-import { beforeEach, expect, test, vi } from "vitest";
+import { beforeEach, expect, onTestFinished, test, vi } from "vitest";
+import { memoryAtom, threadsAtom } from "../../resources";
 import type { StoredGame } from "../library";
 import {
     cancelReview,
@@ -7,6 +8,7 @@ import {
     queueAtom,
     requestReview,
     reviewLimitAtom,
+    reviewSpeedAtom,
     setReviewLimit,
     setReviewsPaused,
     syncGames,
@@ -83,7 +85,7 @@ test("after importing, reviews what is missing, one game at a time", async () =>
     await vi.waitFor(() => expect(mocks.reviewGame).toHaveBeenCalledTimes(2));
     await idle();
     expect(order()).toEqual(["a", "b"]);
-    expect(mocks.reviewGame.mock.calls[0][0]).toBe("sf");
+    expect(mocks.reviewGame.mock.calls[0][0]).toMatchObject({ path: "sf" });
 });
 
 test("only the latest games are reviewed without asking", async () => {
@@ -160,4 +162,21 @@ test("the more time a game has, the sooner it is reviewed", async () => {
     await vi.waitFor(() => expect(mocks.reviewGame).toHaveBeenCalledTimes(5));
     await idle();
     expect(order()).toEqual(["lenta1", "lenta2", "blitz2", "blitz1", "bullet"]);
+});
+
+test("the engine gets the chosen resources, and the speed does not depend on them", async () => {
+    onTestFinished(() => {
+        vi.restoreAllMocks();
+        store.set(threadsAtom, 4);
+        store.set(memoryAtom, 256);
+    });
+    store.set(threadsAtom, 8);
+    store.set(memoryAtom, 512);
+    store.set(reviewSpeedAtom, null);
+    vi.spyOn(performance, "now").mockReturnValueOnce(0).mockReturnValueOnce(500);
+    requestReview(game("a"));
+    await idle();
+    expect(mocks.reviewGame.mock.calls[0][0]).toEqual({ path: "sf", threads: 8, memoryMb: 512 });
+    // Medio segundo con 8 hilos es uno con 4.
+    expect(store.get(reviewSpeedAtom)).toBe(1);
 });

@@ -3,10 +3,11 @@ import { useEffect, useMemo } from "react";
 import useSWR from "swr";
 import { sessionsAtom } from "@/state/atoms";
 import type { ReviewSummary } from "../contract";
+import { engineAtom } from "../explain";
+import { threadsAtom, timeFactor } from "../resources";
 import { type StoredGame, storedGames } from "./library";
 import { gamePgn as makeGamePgn } from "./pgn";
 import {
-    engineAtom,
     GAMES_KEY,
     importAtom,
     gamesToReview,
@@ -104,6 +105,13 @@ export const useReviewLimit = () => useAtomValue(reviewLimitAtom);
 /** Medido en la nube, con cuatro núcleos. Solo se usa hasta la primera partida. */
 const TYPICAL_SPEED = 1;
 
+/** Segundos por media jugada con los núcleos elegidos. Falta medirla si `measured` es falso. */
+export function useReviewSpeed() {
+    const speed = useAtomValue(reviewSpeedAtom);
+    const threads = useAtomValue(threadsAtom);
+    return { speed: (speed ?? TYPICAL_SPEED) * timeFactor(threads), measured: speed !== null };
+}
+
 /** Lo que falta para tener analizadas las `count` que van antes, y cuánto tardaría. */
 export function useReviewEstimate(count: number): {
     games: number;
@@ -112,14 +120,14 @@ export function useReviewEstimate(count: number): {
     measured: boolean;
 } {
     const { games } = useImportedGames();
-    const speed = useAtomValue(reviewSpeedAtom);
+    const { speed, measured } = useReviewSpeed();
     const missing = gamesToReview(games, count).filter(({ review }) =>
         review.type === "reviewed" ? review.summary.outdated : review.type !== "failed",
     );
     const moves = missing.reduce((total, { game }) => total + (game.ply_count ?? 0), 0);
     return {
         games: missing.length,
-        seconds: moves * (speed ?? TYPICAL_SPEED),
-        measured: speed !== null,
+        seconds: moves * speed,
+        measured,
     };
 }

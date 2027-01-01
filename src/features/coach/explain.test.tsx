@@ -75,7 +75,7 @@ test("asks only on demand and drops the answer when the move changes", async () 
   expect(explainMove).not.toHaveBeenCalled();
 
   await act(async () => seen.current.explain());
-  expect(explainMove).toHaveBeenCalledWith("/Stockfish-19", {
+  expect(explainMove).toHaveBeenCalledWith(expect.objectContaining({ path: "/Stockfish-19" }), {
     fen: START,
     move: "e2e4",
     level: "intermediate",

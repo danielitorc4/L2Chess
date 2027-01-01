@@ -492,7 +492,7 @@ async getSoundServerPort() : Promise<Result<number, string>> {
 /**
  * Explica una jugada. Si ya se explicó, devuelve lo guardado.
  */
-async explainMove(engine: string, request: ExplainRequest) : Promise<Result<StoredExplanation, string>> {
+async explainMove(engine: EngineSettings, request: ExplainRequest) : Promise<Result<StoredExplanation, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("explain_move", { engine, request }) };
 } catch (e) {
@@ -515,7 +515,7 @@ async flagExplanation(id: number, doubtful: boolean) : Promise<Result<null, stri
  * Analiza una partida y guarda el resultado. Tarda alrededor de un minuto: la
  * cola la lleva la interfaz, que pide las partidas de una en una.
  */
-async reviewGame(engine: string, game: GameToReview) : Promise<Result<GameReview, string>> {
+async reviewGame(engine: EngineSettings, game: GameToReview) : Promise<Result<GameReview, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("review_game", { engine, game }) };
 } catch (e) {
@@ -567,7 +567,7 @@ async answerExercise(answer: StudyAnswer) : Promise<Result<null, string>> {
 /**
  * Dice si una jugada resuelve un ejercicio. `lines` son las del ejercicio.
  */
-async checkExerciseMove(engine: string, fen: string, uci: string, lines: EngineLine[]) : Promise<Result<Attempt, string>> {
+async checkExerciseMove(engine: EngineSettings, fen: string, uci: string, lines: EngineLine[]) : Promise<Result<Attempt, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("check_exercise_move", { engine, fen, uci, lines }) };
 } catch (e) {
@@ -662,6 +662,14 @@ moves: string[]; score: CoachScore; depth: number }
 export type EngineLog = { type: "gui"; value: string } | { type: "engine"; value: string }
 export type EngineOption = { name: string; value: string }
 export type EngineOptions = { fen: string; moves: string[]; extraOptions: EngineOption[] }
+/**
+ * El motor y los recursos que le da el usuario.
+ */
+export type EngineSettings = { path: string; 
+/**
+ * Cambian lo que tarda el análisis, no lo que se analiza.
+ */
+threads: number; memoryMb: number }
 export type Event = { name: string | null; games_count: number }
 /**
  * Dónde comprobar un hecho: en la posición que resulta de jugar las primeras

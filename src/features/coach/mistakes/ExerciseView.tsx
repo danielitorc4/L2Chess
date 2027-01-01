@@ -12,7 +12,7 @@ import { jumpToNextPuzzleAtom } from "@/state/atoms";
 import { createTreeStore } from "@/state/store/tree";
 import { positionFromFen } from "@/utils/chessops";
 import type { Tab } from "@/utils/tabs";
-import type { Attempt, Exercise, Verdict } from "../contract";
+import type { Attempt, EngineSettings, Exercise, Verdict } from "../contract";
 import { ExplainPanel } from "../ExplainPanel";
 import { coachLanguage } from "../explain";
 import type { ImportedGame } from "../games";
@@ -61,7 +61,7 @@ export function ExerciseView({
 }: {
   exercise: Exercise;
   /** Ruta del motor. */
-  engine: string;
+  engine: EngineSettings;
   game: ImportedGame | undefined;
   progress: { number: number; total: number };
   result: Result | undefined;
