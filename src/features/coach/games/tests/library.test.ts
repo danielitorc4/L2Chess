@@ -1,7 +1,7 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import type { NormalizedGame } from "@/bindings";
 import type { Session } from "@/utils/session";
-import { importPgnText, syncAccounts } from "../library";
+import { importPgnText, storedGames, syncAccounts } from "../library";
 
 const mocks = vi.hoisted(() => ({
     fetch: vi.fn(),
@@ -131,6 +131,16 @@ test("a failing account does not stop the others", async () => {
 test("pasting the same game twice adds it once", async () => {
     const text = `${pgn("Eva", "11:00:00")}\n${pgn("Eva", "11:00:00")}`;
     expect(await importPgnText(text)).toBe(1);
+});
+
+test("a game in an account and in an imported PGN is listed once", async () => {
+    // Las dos bases, la de la cuenta y la de PGN, devuelven la misma partida.
+    mocks.stored = [inDatabase, { ...inDatabase, time: "11:00:00" }];
+    const games = await storedGames([lichess]);
+    expect(games.map(({ source, game }) => [source, game.time])).toEqual([
+        ["lichess", "11:00:00"],
+        ["lichess", "10:00:00"],
+    ]);
 });
 
 test("waits when the server asks to slow down, but not forever", async () => {
