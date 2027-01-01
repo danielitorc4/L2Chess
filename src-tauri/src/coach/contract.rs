@@ -630,6 +630,63 @@ pub struct ReviewSummary {
     pub outdated: bool,
 }
 
+/// Un fallo propio convertido en ejercicio: hay que encontrar algo mejor.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct Exercise {
+    /// Lo identifica en la cola: la posición, sin los contadores de jugadas.
+    pub key: String,
+    /// La partida más reciente con este fallo.
+    pub game_key: String,
+    pub ply: u16,
+    /// Posición antes del fallo.
+    pub fen: String,
+    /// El fallo, en UCI.
+    #[serde(rename = "move")]
+    pub uci: String,
+    pub verdict: Verdict,
+    pub phase: GamePhase,
+    /// Como en `Explanation`: la 0 es el fallo y la 1, la solución.
+    pub lines: Vec<EngineLine>,
+    /// Veces que se ha fallado en esta posición.
+    pub times: u16,
+    /// Estado del repaso espaciado, que calcula la interfaz. Nulo si es nuevo.
+    pub card: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct StudyQueue {
+    /// Lo que toca hoy, en orden.
+    pub exercises: Vec<Exercise>,
+    /// Ejercicios nuevos que no entran hoy.
+    pub waiting: u16,
+    /// Día del próximo repaso después de hoy.
+    pub next_due: Option<String>,
+}
+
+/// Resultado de un ejercicio. Los días son locales, en formato `AAAA-MM-DD`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct StudyAnswer {
+    pub key: String,
+    pub today: String,
+    /// Resuelto a la primera y sin ver la solución.
+    pub correct: bool,
+    pub card: String,
+    /// Día en que vuelve.
+    pub due: String,
+}
+
+/// Una respuesta a un ejercicio.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct Attempt {
+    /// Vale cualquier jugada casi tan buena como la mejor.
+    pub accepted: bool,
+    pub verdict: Verdict,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -714,6 +771,9 @@ mod tests {
         types.register::<GameToReview>();
         types.register::<GameReview>();
         types.register::<ReviewSummary>();
+        types.register::<StudyQueue>();
+        types.register::<StudyAnswer>();
+        types.register::<Attempt>();
         let generated = specta_typescript::Typescript::default()
             .header("// Generado desde src-tauri/src/coach/contract.rs. No editar.\n")
             .export(&types)

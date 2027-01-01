@@ -18,3 +18,142 @@
   font-size: 1.375rem;
   font-weight: 600;
 }
+.today {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 24px;
+  background: var(--l2-surface);
+  border: 1px solid var(--l2-line);
+  border-radius: 8px;
+}
+.today h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.today p {
+  max-width: 70ch;
+  line-height: 1.5;
+  color: var(--l2-text-2);
+}
+.today a {
+  color: var(--l2-accent);
+}
+/* Las proporciones del tablero y de Explicar son las de Analizar. */
+.practice {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 47fr 30fr 23fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+.practice > * {
+  min-width: 0;
+}
+@media (max-width: 1000px) {
+  .practice {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .practice > :first-child {
+    grid-row: span 2;
+  }
+  .exercise {
+    order: -1;
+  }
+  .practice > :first-child {
+    order: -2;
+  }
+}
+.exercise {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 12px 20px 20px;
+  background: var(--l2-surface);
+  border: 1px solid var(--l2-line);
+  border-radius: 8px;
+  color: var(--l2-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.exercise h2,
+.exercise h3,
+.exercise p,
+.exercise ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.exercise header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--l2-text-2);
+}
+.exercise h2 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.exercise h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.exercise .origin {
+  color: var(--l2-text-2);
+}
+.feedback {
+  display: grid;
+  gap: 8px;
+}
+.feedback p {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.feedback svg {
+  flex: none;
+}
+.feedback .right,
+.feedback .wrong {
+  padding: 10px 12px;
+  border-left: 3px solid var(--l2-mark-best);
+  background: var(--l2-sunken);
+}
+.feedback .wrong {
+  border-left-color: var(--l2-mark-blunder);
+}
+.comparison button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.comparison button:hover {
+  background: var(--l2-sunken);
+}
+.comparison button[aria-pressed="true"] {
+  background: var(--l2-accent-soft);
+}
+.comparison button:focus-visible {
+  outline: 2px solid var(--l2-accent);
+  outline-offset: 1px;
+}
+.comparison span:last-child {
+  margin-left: auto;
+  color: var(--l2-text-2);
+}
