@@ -7,10 +7,11 @@ import {
     equivalentGames,
     paces,
     shortShare,
-    type TrendGame,
+    type OwnMove,
     trendGame,
     trends,
 } from "../trends";
+import { game, moves, repeat } from "./games";
 
 vi.mock("@tauri-apps/plugin-log", () => ({ error: vi.fn(async () => {}) }));
 vi.mock("@/state/atoms", async () => {
@@ -24,26 +25,7 @@ vi.mock("@/state/atoms", async () => {
 vi.mock("../../games/library", () => ({}));
 vi.mock("@/bindings", () => ({ commands: {} }));
 
-type Move = TrendGame["moves"][number];
-
-const moves = (count: number, move: Partial<Move> = {}): Move[] =>
-    Array.from({ length: count }, () => ({
-        phase: "opening",
-        clock: null,
-        error: null,
-        ...move,
-    }));
-const game = (own: Move[], rest: Partial<TrendGame> = {}): TrendGame => ({
-    pace: "blitz",
-    weight: 1,
-    opening: null,
-    side: "white",
-    moves: own,
-    ...rest,
-});
-const repeat = (count: number, make: (index: number) => TrendGame) =>
-    Array.from({ length: count }, (_, index) => make(index));
-const error = (move: Partial<Move> = {}) => moves(1, { error: "allowedTactic", ...move });
+const error = (move: Partial<OwnMove> = {}) => moves(1, { error: "allowedTactic", ...move });
 
 test("summarizes an analyzed game without losing what each move was", () => {
     const stored = {
@@ -68,6 +50,7 @@ test("summarizes an analyzed game without losing what each move was", () => {
         evidence: { line: 0, ply: 1 },
     } as unknown as Fact;
     const review = {
+        key: "k",
         player: "black",
         opening: "Italian Game: Giuoco Piano",
         moves: [
@@ -86,14 +69,16 @@ test("summarizes an analyzed game without losing what each move was", () => {
     } as GameReview;
 
     expect(trendGame(stored, review)).toEqual({
+        key: "k",
         pace: "bullet",
         weight: expect.closeTo(0.129),
         opening: "Italian Game",
         side: "black",
         moves: [
-            { phase: "opening", clock: "plenty", error: null },
-            { phase: "opening", clock: "plenty", error: "allowedTactic" },
+            { ply: 1, phase: "opening", clock: "plenty", error: null, motif: null },
+            { ply: 3, phase: "opening", clock: "plenty", error: "allowedTactic", motif: "fork" },
         ],
+        style: expect.objectContaining({ firstMove: { against: "e4", san: "e5" } }),
     });
     const white = { ...review, player: "white", mistakes: [] } as GameReview;
     expect(trendGame(stored, white).moves.map(({ clock }) => clock)).toEqual([
@@ -222,4 +207,15 @@ test("the minimum is measured in ten-minute games", () => {
     // Las de correspondencia no son cortas.
     const daily = repeat(10, () => game(moves(10), { weight: 0.5, pace: "correspondence" }));
     expect(shortShare([...daily, ...own(10, 0.5)])).toBeCloseTo(0.5);
+});
+
+test("a tactic counts as repeated only from five mistakes on", () => {
+    const fork = error({ motif: "fork" });
+    const missed = error({ motif: "fork", error: "missedTactic" });
+    const pin = error({ motif: "pin" });
+    const material = error({ motif: "materialChange" });
+    const games = repeat(30, (i) =>
+        game([...moves(5), ...material, ...(i < 4 ? [...fork, ...pin] : i < 7 ? missed : [])]),
+    );
+    expect(trends(games).motifs).toEqual([{ motif: "fork", errors: 7, allowed: 4 }]);
 });

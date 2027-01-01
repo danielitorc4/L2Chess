@@ -36,7 +36,11 @@ vi.mock("react-i18next", () => ({
   }),
 }));
 vi.mock("@tanstack/react-router", () => ({ Link: () => null, useNavigate: () => vi.fn() }));
-vi.mock("../../trends/TrendsPanel", () => ({ TrendsPanel: () => null }));
+vi.mock("../../trends/TrendsPanel", () => ({
+  TrendsPanel: ({ onPractise }: { onPractise: (exercises: Exercise[]) => void }) => (
+    <button onClick={() => onPractise([exercise("pattern")])}>pattern</button>
+  ),
+}));
 vi.mock("../../games", () => ({
   gameWeight: (control?: string) => (control ? 0.1 : 0.5),
   useImportedGames: () => ({
@@ -189,4 +193,13 @@ test("says when the next review is", async () => {
   const { container } = await open({ nextDue: "2027-01-02", waiting: 3 });
   expect(container.textContent).toContain("sábado, 2 de enero");
   expect(container.textContent).toContain("Coach.Practice.Waiting");
+});
+
+test("practising a pattern does not move the scheduled reviews", async () => {
+  const { container, click, play } = await open({});
+  await click("pattern");
+  await play("e2", "e4");
+  expect(container.textContent).toContain("Coach.Practice.RightBest");
+  expect(container.textContent).not.toContain("Coach.Practice.ComesBack");
+  expect(answerExercise).not.toHaveBeenCalled();
 });

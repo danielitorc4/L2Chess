@@ -25,7 +25,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 | `src-tauri/src/coach_commands/`                    | **Propio.** Comandos de Tauri que llaman a `coach`                               |
 | `src/features/coach/`                              | **Propio.** Panel Explicar y página Partidas; `contract.ts` se genera desde Rust |
 | `src/features/coach/games/`                        | **Propio.** Importar partidas y analizarlas en segundo plano                     |
-| `src/features/coach/trends/`                       | **Propio.** Panel de tendencias de la sección Errores                            |
+| `src/features/coach/trends/`                       | **Propio.** Tendencias, notas de estilo y práctica por patrón, en Errores        |
 | `src/features/coach/mistakes/`                     | **Propio.** Sección Errores: la práctica de hoy y la fecha de cada repaso        |
 | `src/features/coach/books/`                        | **Propio.** Biblioteca: catálogo de libros, filtros y seguimiento                |
 | `src/features/coach/updates/`                      | **Propio.** Botón «Actualizar» de la barra lateral                               |
@@ -105,6 +105,13 @@ Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan l
 - Se miden errores cada 100 jugadas en las que aún se podía fallar, no errores sueltos: así una fase más larga no parece peor.
 - Ningún grupo da su dato con menos de 20 partidas. «Fallas más» exige además una diferencia clara, medida entre partidas.
 - Al juntar ritmos, cada partida pesa según su tiempo por jugador, con una curva continua y sin categorías: `gameWeight`, en `games/pace.ts`. Crece hasta 1 en 10 minutos, se queda ahí y baja a 0,5 en las de correspondencia, para que manden las de 10 minutos. La usan también los ejercicios y la cola de análisis; no se escriben pesos en otro sitio. El mínimo de 20 se mide en partidas de 10 minutos. Los nombres de los ritmos solo sirven para ver uno por separado, sin pesos.
+
+### Notas de estilo
+
+- `style.ts` resume cada partida para los dos bandos y `StyleNotes.tsx` escribe las notas. Son plantillas, sin IA, y cada frase lleva sus números.
+- La referencia son los rivales de esas mismas partidas. «Mejor», «peor», «antes» o «más deprisa» exigen una diferencia clara; sin ella se dan los datos sin juzgar o no se dice nada.
+- Las jugadas dudosas del rival no pasan por el análisis profundo y le salen más errores de la cuenta: para decir que el usuario falla menos hay que superar además `RIVAL_EXCESS`. Si `review.rs` cambia qué analiza a fondo, hay que volver a medirlo.
+- Cada patrón se practica con errores propios, sin apuntar el resultado ni mover los repasos, y con los puzzles de En Croissant del mismo tema de Lichess, si lo hay.
 
 ## Ejercicios y cola de repaso
 

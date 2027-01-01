@@ -36,8 +36,8 @@ const TAB: Tab = {
 /** Para ver que era correcta antes de pasar a la siguiente. */
 const AUTO_NEXT_DELAY = 1000;
 
-/** El primer resultado, que es el que cuenta, y el día en que vuelve. */
-export type Result = { correct: boolean; due: string };
+/** El primer resultado, que es el que cuenta, y el día en que vuelve, si vuelve. */
+export type Result = { correct: boolean; due: string | null };
 
 type Status =
   | { type: "waiting" }
@@ -210,7 +210,7 @@ export function ExerciseView({
                   : t("Coach.Practice.Right", { move: moveName(answer) })}
               </p>
             )}
-            {solved && result && (
+            {solved && result?.due && (
               <p>{t("Coach.Practice.ComesBack", { day: formatDay(result.due, i18n.language) })}</p>
             )}
           </div>

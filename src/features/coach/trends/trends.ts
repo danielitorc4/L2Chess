@@ -1,20 +1,25 @@
 import type { GamePhase, GameReview, Side } from "../contract";
 import type { StoredGame } from "../games/library";
-import { initialClock, isError, LOW_CLOCK, type Theme, themeOf } from "../games/notes";
+import { causeOf, initialClock, isError, LOW_CLOCK, type Motif, type Theme } from "../games/notes";
 import { gameWeight, type Pace, PACES, paceOf } from "../games/pace";
 import { toReview } from "../games/pgn";
+import { type GameStyle, gameStyle } from "./style";
 
 /** Con menos partidas, una tendencia sería ruido. */
 export const MIN_GAMES = 20;
 /** Por debajo, en probabilidad de ganar, ya no queda caída para llegar a un error. */
-const AT_STAKE = 10;
+export const AT_STAKE = 10;
 /** Errores típicos de diferencia para darla por clara. Alto porque se comparan muchos grupos. */
-const CLEAR = 2.5;
+export const CLEAR = 2.5;
 
-const PHASES: GamePhase[] = ["opening", "middlegame", "endgame"];
+export const PHASES: GamePhase[] = ["opening", "middlegame", "endgame"];
 /** Parte del tiempo inicial que quedaba: más de la mitad, hasta el 10 % o menos. */
 const CLOCKS = ["plenty", "some", "low"] as const;
 export type ClockLeft = (typeof CLOCKS)[number];
+
+/** Con menos errores de una clase, no se puede hablar de que se repita. */
+export const MIN_ERRORS = 5;
+const MAX_MOTIFS = 3;
 
 const THEMES: Theme[] = [
     "allowedMate",
@@ -25,10 +30,19 @@ const THEMES: Theme[] = [
     "unclear",
 ];
 
-type OwnMove = { phase: GamePhase; clock: ClockLeft | null; error: Theme | null };
+export type OwnMove = {
+    ply: number;
+    phase: GamePhase;
+    clock: ClockLeft | null;
+    error: Theme | null;
+    /** La táctica del error, si la hubo. */
+    motif: Motif | null;
+};
 
 /** Lo que hace falta de una partida analizada, sin las líneas ni los hechos. */
 export type TrendGame = {
+    /** La de la partida, para volver a sus errores. */
+    key: string;
     pace: Pace;
     /** Lo que cuenta, según su tiempo: una de 10 minutos vale 1. */
     weight: number;
@@ -37,39 +51,46 @@ export type TrendGame = {
     side: Side;
     /** Jugadas del usuario en las que aún se podía fallar. */
     moves: OwnMove[];
+    style: GameStyle;
 };
 
 export function trendGame(stored: StoredGame, review: GameReview): TrendGame {
     const { game } = stored;
-    const { initialFen, clocks, middlegamePly, endgamePly } = toReview(game, review.player).review;
+    const replayed = toReview(game, review.player);
+    const { initialFen, clocks, middlegamePly, endgamePly } = replayed.review;
     const starts = initialFen?.split(" ")[1] === "b" ? "black" : "white";
     const firstOwnPly = starts === review.player ? 0 : 1;
     const initial = initialClock(game.time_control);
     const errors = new Map(
-        review.mistakes.filter(isError).map((mistake) => [mistake.ply, themeOf(mistake, review)]),
+        review.mistakes.filter(isError).map((mistake) => [mistake.ply, causeOf(mistake, review)]),
     );
+
+    const phaseOf = (ply: number): GamePhase => {
+        const reached = (start: number | null) => start !== null && ply >= start;
+        if (reached(endgamePly)) return "endgame";
+        return reached(middlegamePly) ? "middlegame" : "opening";
+    };
 
     const moves = review.moves
         .filter(({ ply, verdict }) => ply % 2 === firstOwnPly && verdict.winChanceBest >= AT_STAKE)
         .map(({ ply }): OwnMove => {
-            const reached = (start: number | null) => start !== null && ply >= start;
             const left = clocks[ply] ?? null;
             return {
-                phase: reached(endgamePly)
-                    ? "endgame"
-                    : reached(middlegamePly)
-                      ? "middlegame"
-                      : "opening",
+                ply,
+                phase: phaseOf(ply),
                 clock: left === null || initial === null ? null : clockLeft(left / initial),
-                error: errors.get(ply) ?? null,
+                error: errors.get(ply)?.theme ?? null,
+                motif: errors.get(ply)?.motif ?? null,
             };
         });
     return {
+        key: review.key,
         pace: paceOf(stored),
         weight: gameWeight(game.time_control),
         opening: review.opening?.split(/[:,]/)[0] ?? null,
         side: review.player,
         moves,
+        style: gameStyle(game, review, replayed, phaseOf),
     };
 }
 
@@ -106,15 +127,17 @@ export type Trends = {
     otherOpenings: number;
     /** De más a menos frecuente. Vacío si faltan partidas. */
     themes: { theme: Theme; errors: number; share: number }[];
+    /** Las tácticas que más se repiten en sus errores. Vacío si faltan partidas. */
+    motifs: { motif: Motif; errors: number; allowed: number }[];
 };
 
 /** Lo que cuenta cada partida. */
-type Weigh = (game: TrendGame) => number;
+export type Weigh = (game: TrendGame) => number;
 
 /** Para juntar ritmos sin que manden los más cortos. */
 export const byTime: Weigh = ({ weight }) => weight;
 
-const equally: Weigh = () => 1;
+export const equally: Weigh = () => 1;
 
 /** `weigh` también decide cuántas partidas hacen falta y qué destaca. */
 export function trends(games: TrendGame[], weigh: Weigh = equally): Trends {
@@ -144,6 +167,7 @@ export function trends(games: TrendGame[], weigh: Weigh = equally): Trends {
         openings,
         otherOpenings: games.length - openings.reduce((total, { games }) => total + games, 0),
         themes: missing === 0 ? themes(games, weigh) : [],
+        motifs: missing === 0 ? motifs(games, weigh) : [],
     };
 }
 
@@ -155,7 +179,7 @@ export function paces(games: TrendGame[]): Group<Pace>[] {
     }));
 }
 
-const add = (values: number[]) => values.reduce((total, value) => total + value, 0);
+export const add = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
 /** Parte del peso que sale de partidas de menos de 10 minutos, de 0 a 1. */
 export function shortShare(games: TrendGame[]): number {
@@ -174,7 +198,7 @@ export function equivalentGames(weights: number[]): number {
     return Math.floor(add(weights) + 1e-6);
 }
 
-function missingGames(weights: number[]): number {
+export function missingGames(weights: number[]): number {
     return Math.max(0, MIN_GAMES - equivalentGames(weights));
 }
 
@@ -199,7 +223,32 @@ function themes(games: TrendGame[], weigh: Weigh): Trends["themes"] {
         .sort((a, b) => b.share - a.share);
 }
 
-type Belongs = (move: OwnMove, game: TrendGame) => boolean;
+/** `materialChange` no dice con qué táctica se perdió: no hay nada concreto que practicar. */
+function motifs(games: TrendGame[], weigh: Weigh): Trends["motifs"] {
+    const errors = games.flatMap((game) =>
+        game.moves.flatMap(({ error, motif }) =>
+            motif && motif !== "materialChange" ? [{ error, motif, weight: weigh(game) }] : [],
+        ),
+    );
+    return [...new Set(errors.map(({ motif }) => motif))]
+        .map((motif) => {
+            const own = errors.filter((error) => error.motif === motif);
+            return {
+                motif,
+                errors: own.length,
+                allowed: own.filter(
+                    ({ error }) => error === "allowedTactic" || error === "allowedMate",
+                ).length,
+                weight: add(own.map(({ weight }) => weight)),
+            };
+        })
+        .filter(({ errors }) => errors >= MIN_ERRORS)
+        .sort((a, b) => b.weight - a.weight)
+        .slice(0, MAX_MOTIFS)
+        .map(({ motif, errors, allowed }) => ({ motif, errors, allowed }));
+}
+
+export type Belongs = (move: OwnMove, game: TrendGame) => boolean;
 
 function group<K>(key: K, games: TrendGame[], belongs: Belongs, weigh: Weigh): Group<K> {
     const inside = sample(games, belongs, weigh);
