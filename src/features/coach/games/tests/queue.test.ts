@@ -6,6 +6,8 @@ import {
     importAtom,
     queueAtom,
     requestReview,
+    reviewLimitAtom,
+    setReviewLimit,
     setReviewsPaused,
     syncGames,
 } from "../queue";
@@ -35,7 +37,10 @@ vi.mock("../library", () => ({
     syncAccounts: mocks.syncAccounts,
 }));
 vi.mock("../pgn", () => ({
-    toReview: (game: unknown, player: string) => ({ review: { game, player }, fens: [] }),
+    toReview: (game: unknown, player: string) => ({
+        review: { game, player, moves: ["e2e4"] },
+        fens: [],
+    }),
 }));
 vi.mock("@/bindings", () => ({
     commands: {
@@ -54,8 +59,9 @@ const idle = () =>
     vi.waitFor(() => expect(store.get(queueAtom)).toMatchObject({ waiting: [], reviewing: null }));
 
 beforeEach(() => {
-    setReviewsPaused(false);
+    store.set(reviewLimitAtom, 50);
     store.set(queueAtom, { waiting: [], reviewing: null, failed: {} });
+    setReviewsPaused(false);
     mocks.games = [];
     mocks.reviewed = [];
     mocks.reviewGame.mockReset().mockResolvedValue(ok);
@@ -82,9 +88,21 @@ test("after importing, reviews what is missing, one game at a time", async () =>
 test("only the latest games are reviewed without asking", async () => {
     mocks.games = Array.from({ length: 150 }, (_, i) => game(`g${i}`));
     await syncGames();
-    await vi.waitFor(() => expect(mocks.reviewGame).toHaveBeenCalledTimes(100));
+    await vi.waitFor(() => expect(mocks.reviewGame).toHaveBeenCalledTimes(50));
     await idle();
-    expect(order().at(-1)).toBe("g99");
+    expect(order().at(-1)).toBe("g49");
+});
+
+test("changing the limit rebuilds the queue and keeps what was requested", async () => {
+    setReviewsPaused(true);
+    mocks.games = [game("a"), game("ajena", null), game("b"), game("c"), game("vieja")];
+    mocks.reviewed = [{ key: "a" }];
+    const waiting = () => store.get(queueAtom).waiting.map(({ stored }) => stored.key);
+    requestReview(game("vieja"));
+    setReviewLimit(3);
+    await vi.waitFor(() => expect(waiting()).toEqual(["vieja", "b", "c"]));
+    setReviewLimit(2);
+    await vi.waitFor(() => expect(waiting()).toEqual(["vieja", "b"]));
 });
 
 test("requested games go first, and can be cancelled or paused", async () => {
