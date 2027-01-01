@@ -6,6 +6,7 @@
 pub mod explain;
 pub mod reading;
 pub mod review;
+pub mod study;
 
 use coach::{CoachError, Store};
 use tauri::Manager;

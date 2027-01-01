@@ -1,7 +1,7 @@
 import type { NormalMove } from "chessops";
 import { parseUci } from "chessops";
 import { INITIAL_FEN } from "chessops/fen";
-import { atom, useAtomValue } from "jotai";
+import { useAtomValue } from "jotai";
 import { atomWithStorage, createJSONStorage } from "jotai/utils";
 import { useContext } from "react";
 import useSWR from "swr";
@@ -35,11 +35,6 @@ export const tabReviewsAtom = atomWithStorage<Record<string, string>>(
     createJSONStorage(() => sessionStorage),
     { getOnInit: true },
 );
-
-const currentReviewKeyAtom = atom((get) => {
-    const tab = get(currentTabAtom);
-    return tab ? get(tabReviewsAtom)[tab.value] : undefined;
-});
 
 /**
  * Una ocasión perdida deja al jugador como estaba antes del fallo del rival. Si
@@ -124,12 +119,13 @@ export function reviewedPosition(
     };
 }
 
-/** El análisis de la partida abierta, en la posición que se ve. */
-export function useReviewedPosition(): ReviewedPosition | null {
+/** El análisis de la partida abierta en `tab`, o en la pestaña activa, en la posición que se ve. */
+export function useReviewedPosition(tab?: string): ReviewedPosition | null {
     const store = useContext(TreeStateContext)!;
     const root = useStore(store, (s) => s.root);
     const position = useStore(store, (s) => s.position);
-    const key = useAtomValue(currentReviewKeyAtom);
+    const active = useAtomValue(currentTabAtom)?.value;
+    const key = useAtomValue(tabReviewsAtom)[tab ?? active ?? ""];
     const { data: review } = useSWR(key ? ["coach-review", key] : null, async () =>
         unwrap(await commands.getGameReview(key!)),
     );

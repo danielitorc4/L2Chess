@@ -543,6 +543,39 @@ async reviewedGames() : Promise<Result<ReviewSummary[], string>> {
 }
 },
 /**
+ * Los ejercicios que tocan hoy. `today` es el día local, `AAAA-MM-DD`.
+ */
+async studyQueue(today: string, weights: GameWeights) : Promise<Result<StudyQueue, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("study_queue", { today, weights }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Apunta el resultado de un ejercicio y cuándo vuelve.
+ */
+async answerExercise(answer: StudyAnswer) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("answer_exercise", { answer }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Dice si una jugada resuelve un ejercicio. `lines` son las del ejercicio.
+ */
+async checkExerciseMove(engine: string, fen: string, uci: string, lines: EngineLine[]) : Promise<Result<Attempt, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("check_exercise_move", { engine, fen, uci, lines }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * Estado de lectura y notas de los libros que tienen algo anotado.
  */
 async readings() : Promise<Result<Reading[], string>> {
@@ -592,6 +625,14 @@ progressEvent: "progress-event"
 /** user-defined types **/
 
 export type AnalysisOptions = { fen: string; moves: string[]; annotateNovelties: boolean; referenceDb: string | null; reversed: boolean }
+/**
+ * Una respuesta a un ejercicio.
+ */
+export type Attempt = { 
+/**
+ * Vale cualquier jugada casi tan buena como la mejor.
+ */
+accepted: boolean; verdict: Verdict }
 export type BestMoves = { nodes: number; depth: number; score: Score; uciMoves: string[]; sanMoves: string[]; multipv: number; nps: number }
 export type BestMovesPayload = { bestLines: BestMoves[]; engine: string; tab: string; fen: string; moves: string[]; progress: number }
 export type ClockUpdateEvent = { gameId: string; whiteTime: bigint | null; blackTime: bigint | null }
@@ -627,6 +668,38 @@ export type Event = { name: string | null; games_count: number }
  * `ply` jugadas de `lines[line]`. Con `ply` 0 es la posición consultada.
  */
 export type Evidence = { line: number; ply: number }
+/**
+ * Un fallo propio convertido en ejercicio: hay que encontrar algo mejor.
+ */
+export type Exercise = { 
+/**
+ * Lo identifica en la cola: la posición, sin los contadores de jugadas.
+ */
+key: string; 
+/**
+ * La partida más reciente con este fallo.
+ */
+gameKey: string; ply: number; 
+/**
+ * Posición antes del fallo.
+ */
+fen: string; 
+/**
+ * El fallo, en UCI.
+ */
+move: string; verdict: Verdict; phase: GamePhase; 
+/**
+ * Como en `Explanation`: la 0 es el fallo y la 1, la solución.
+ */
+lines: EngineLine[]; 
+/**
+ * Veces que se ha fallado en esta posición.
+ */
+times: number; 
+/**
+ * Estado del repaso espaciado, que calcula la interfaz. Nulo si es nuevo.
+ */
+card: string | null }
 export type ExplainRequest = { 
 /**
  * Posición antes de la jugada.
@@ -850,6 +923,19 @@ middlegamePly: number | null; endgamePly: number | null; opening: string | null;
  * Jugada contra el bot con ayuda de Explicar.
  */
 assisted: boolean }
+/**
+ * Cuánto cuenta cada partida al elegir ejercicios, según su ritmo. Lo decide la
+ * interfaz, que es la que lo conoce.
+ */
+export type GameWeights = { 
+/**
+ * Por clave de partida, de 0 a 1.
+ */
+games: Partial<{ [key in string]: number }>; 
+/**
+ * Para las que no están en `games`.
+ */
+other: number }
 export type GoMode = { t: "PlayersTime"; c: PlayersTime } | { t: "Depth"; c: number } | { t: "Time"; c: number } | { t: "Nodes"; c: number } | { t: "Infinite" }
 export type Grade = "best" | "good" | "inaccuracy" | "mistake" | "blunder"
 /**
@@ -992,6 +1078,31 @@ reasonFound: boolean;
  * Daniel ha marcado el texto como dudoso.
  */
 doubtful: boolean }
+/**
+ * Resultado de un ejercicio. Los días son locales, en formato `AAAA-MM-DD`.
+ */
+export type StudyAnswer = { key: string; today: string; 
+/**
+ * Resuelto a la primera y sin ver la solución.
+ */
+correct: boolean; card: string; 
+/**
+ * Día en que vuelve.
+ */
+due: string }
+export type StudyQueue = { 
+/**
+ * Lo que toca hoy, en orden.
+ */
+exercises: Exercise[]; 
+/**
+ * Ejercicios nuevos que no entran hoy.
+ */
+waiting: number; 
+/**
+ * Día del próximo repaso después de hoy.
+ */
+nextDue: string | null }
 export type TimeControl = { initialTime: bigint; increment: bigint }
 export type Token = { type: "ParenOpen" } | { type: "ParenClose" } | { type: "Comment"; value: string } | { type: "San"; value: string } | { type: "Header"; value: { tag: string; value: string } } | { type: "Nag"; value: string } | { type: "Outcome"; value: string }
 export type TournamentQuery = { options: QueryOptions<TournamentSort>; name: string | null }

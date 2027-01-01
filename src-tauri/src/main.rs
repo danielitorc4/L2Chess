@@ -193,6 +193,9 @@ fn main() {
             coach_commands::review::review_game,
             coach_commands::review::get_game_review,
             coach_commands::review::reviewed_games,
+            coach_commands::study::study_queue,
+            coach_commands::study::answer_exercise,
+            coach_commands::study::check_exercise_move,
             coach_commands::reading::readings,
             coach_commands::reading::save_reading
         ))

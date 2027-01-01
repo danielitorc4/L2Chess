@@ -9,6 +9,7 @@ import {
   IconFiles,
   IconListDetails,
   IconSettings,
+  IconTarget,
   IconUser,
 } from "@tabler/icons-react";
 import { Link, useMatchRoute } from "@tanstack/react-router";
@@ -41,6 +42,7 @@ function NavbarLink({ url, icon: Icon, label }: NavbarLinkProps) {
 const linksdata = [
   { icon: IconChess, label: "Board", url: "/" },
   { icon: IconListDetails, label: "Games", url: "/games" },
+  { icon: IconTarget, label: "Mistakes", url: "/mistakes" },
   { icon: IconUser, label: "User", url: "/accounts" },
   { icon: IconFiles, label: "Files", url: "/files" },
   {

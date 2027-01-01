@@ -15,6 +15,7 @@ import { Route as EnginesRouteImport } from './routes/engines'
 import { Route as FilesRouteImport } from './routes/files'
 import { Route as GamesRouteImport } from './routes/games'
 import { Route as LibraryRouteImport } from './routes/library'
+import { Route as MistakesRouteImport } from './routes/mistakes'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as DatabasesIndexRouteImport } from './routes/databases/index'
 import { Route as DatabasesDatabaseIdRouteImport } from './routes/databases/$databaseId'
@@ -49,6 +50,11 @@ const LibraryRoute = LibraryRouteImport.update({
   path: '/library',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MistakesRoute = MistakesRouteImport.update({
+  id: '/mistakes',
+  path: '/mistakes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/files': typeof FilesRoute
   '/games': typeof GamesRoute
   '/library': typeof LibraryRoute
+  '/mistakes': typeof MistakesRoute
   '/settings': typeof SettingsRoute
   '/databases/$databaseId': typeof DatabasesDatabaseIdRoute
   '/databases/': typeof DatabasesIndexRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/files': typeof FilesRoute
   '/games': typeof GamesRoute
   '/library': typeof LibraryRoute
+  '/mistakes': typeof MistakesRoute
   '/settings': typeof SettingsRoute
   '/databases/$databaseId': typeof DatabasesDatabaseIdRoute
   '/databases': typeof DatabasesIndexRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/files': typeof FilesRoute
   '/games': typeof GamesRoute
   '/library': typeof LibraryRoute
+  '/mistakes': typeof MistakesRoute
   '/settings': typeof SettingsRoute
   '/databases/$databaseId': typeof DatabasesDatabaseIdRoute
   '/databases/': typeof DatabasesIndexRoute
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/files'
     | '/games'
     | '/library'
+    | '/mistakes'
     | '/settings'
     | '/databases/$databaseId'
     | '/databases/'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/files'
     | '/games'
     | '/library'
+    | '/mistakes'
     | '/settings'
     | '/databases/$databaseId'
     | '/databases'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/files'
     | '/games'
     | '/library'
+    | '/mistakes'
     | '/settings'
     | '/databases/$databaseId'
     | '/databases/'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   FilesRoute: typeof FilesRoute
   GamesRoute: typeof GamesRoute
   LibraryRoute: typeof LibraryRoute
+  MistakesRoute: typeof MistakesRoute
   SettingsRoute: typeof SettingsRoute
   DatabasesDatabaseIdRoute: typeof DatabasesDatabaseIdRoute
   DatabasesIndexRoute: typeof DatabasesIndexRoute
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mistakes': {
+      id: '/mistakes'
+      path: '/mistakes'
+      fullPath: '/mistakes'
+      preLoaderRoute: typeof MistakesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   FilesRoute: FilesRoute,
   GamesRoute: GamesRoute,
   LibraryRoute: LibraryRoute,
+  MistakesRoute: MistakesRoute,
   SettingsRoute: SettingsRoute,
   DatabasesDatabaseIdRoute: DatabasesDatabaseIdRoute,
   DatabasesIndexRoute: DatabasesIndexRoute,

@@ -71,7 +71,7 @@ fn mistake(ply: u16, fen: &str, uci: &str, moment: bool) -> Mistake {
     }
 }
 
-fn review(key: &str) -> GameReview {
+pub fn review(key: &str) -> GameReview {
     GameReview {
         key: key.into(),
         player: Side::White,
