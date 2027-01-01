@@ -7,7 +7,10 @@
   },
   "plugins": {
     "updater": {
-      "endpoints": []
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDhCRjQyODQ0RjFEMjUxNTkKUldSWlVkTHhSQ2owaS9sdWVaN1NwN3NyWlJjUVkrL05wS2pJaVNrSy9Ob2h5QkdPSU1ncWp0aVkK",
+      "endpoints": [
+        "https://github.com/danielitorc4/L2Chess/releases/latest/download/latest.json"
+      ]
     }
   },
   "app": {

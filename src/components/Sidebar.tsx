@@ -15,6 +15,7 @@ import {
 import { Link, useMatchRoute } from "@tanstack/react-router";
 import cx from "clsx";
 import { useTranslation } from "react-i18next";
+import { UpdateButton } from "@/features/coach/updates/UpdateButton";
 import classes from "./Sidebar.module.css";
 
 interface NavbarLinkProps {
@@ -70,6 +71,7 @@ export function SideBar() {
       </AppShellSection>
       <AppShellSection>
         <Stack justify="center" gap={0}>
+          <UpdateButton className={classes.link} />
           <NavbarLink icon={IconSettings} label={t("SideBar.Settings")} url="/settings" />
         </Stack>
       </AppShellSection>
