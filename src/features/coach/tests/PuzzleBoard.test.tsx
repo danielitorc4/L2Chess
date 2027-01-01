@@ -1,7 +1,7 @@
 import { MantineProvider } from "@mantine/core";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 import { TreeStateContext } from "@/components/common/TreeStateContext";
 import PuzzleBoard from "@/components/puzzles/PuzzleBoard";
 import { createTreeStore } from "@/state/store/tree";
@@ -48,8 +48,10 @@ test("solving a puzzle stays on it until the next one is asked for", async () =>
   const changeCompletion = vi.fn(async () => undefined);
   const generatePuzzle = vi.fn(async () => undefined);
 
+  const root = createRoot(document.createElement("div"));
+  onTestFinished(() => act(async () => root.unmount()));
   await act(async () =>
-    createRoot(document.createElement("div")).render(
+    root.render(
       <MantineProvider>
         <TreeStateContext.Provider value={store}>
           <PuzzleBoard

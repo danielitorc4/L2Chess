@@ -1,7 +1,7 @@
 import { MantineProvider } from "@mantine/core";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 import { PuzzleBoardArea } from "../PuzzleBoardArea";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -27,8 +27,10 @@ test("the buttons below the board move between puzzles", async () => {
   );
   const onNext = vi.fn();
   const host = document.createElement("div");
+  const root = createRoot(host);
+  onTestFinished(() => act(async () => root.unmount()));
   await act(async () =>
-    createRoot(host).render(
+    root.render(
       <MantineProvider>
         <PuzzleBoardArea onNext={onNext}>tablero</PuzzleBoardArea>
       </MantineProvider>,
