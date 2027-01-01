@@ -50,10 +50,38 @@ pub enum SearchLimit {
 }
 
 /// Líneas en el orden del contrato: consultada, mejor (si es otra) y resto.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Analysis {
     pub lines: Vec<EngineLine>,
     pub played_is_best: bool,
+}
+
+impl Analysis {
+    /// El mismo análisis visto desde otra de sus jugadas. Así, cada jugada de
+    /// una posición se juzga con las mismas líneas. Nulo si no está en ellas.
+    pub fn of_move(self, uci: &str) -> Option<Self> {
+        let Self {
+            mut lines,
+            played_is_best,
+        } = self;
+        let index = lines.iter().position(|line| line.moves[0] == uci)?;
+        if index == 0 {
+            return Some(Self {
+                lines,
+                played_is_best,
+            });
+        }
+        // La 1 es la mejor si la 0 no lo era.
+        let asked_is_best = index == 1 && !played_is_best;
+        let asked = lines.remove(index);
+        let chance = |line: &EngineLine| line.score.win_chance();
+        lines.sort_by(|a, b| chance(b).total_cmp(&chance(a)));
+        lines.insert(0, asked);
+        Some(Self {
+            lines,
+            played_is_best: asked_is_best,
+        })
+    }
 }
 
 /// Arranca el motor, analiza la jugada y lo cierra.

@@ -7,7 +7,7 @@ use shakmaty::{Board, Chess, Move, Position, Role};
 
 use crate::{
     board::{exchange_from, value},
-    EngineLine, Highlight, Verdict,
+    EngineLine, Grade, Highlight, Verdict,
 };
 
 /// Lo que se puede apartar de la mejor una jugada brillante.
@@ -55,6 +55,15 @@ pub fn highlight(
         return (chance(best) - chance(own) <= NEARLY_BEST).then_some(Highlight::Brilliant);
     }
     (is_played(&best) && chance(own) - chance(other) >= ONLY_GOOD).then_some(Highlight::Great)
+}
+
+/// Si `highlight` sigue valiendo cuando una búsqueda más profunda cambia el
+/// veredicto de la jugada.
+pub fn still_deserved(highlight: Highlight, verdict: &Verdict) -> bool {
+    match highlight {
+        Highlight::Great => verdict.grade == Grade::Best,
+        Highlight::Brilliant => verdict.win_chance_best - verdict.win_chance_played <= NEARLY_BEST,
+    }
 }
 
 /// Recapturar o tomar una pieza que se regala lo ve cualquiera.

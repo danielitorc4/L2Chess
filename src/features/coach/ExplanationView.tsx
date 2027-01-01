@@ -6,6 +6,7 @@ import { GradeMark } from "./GradeMark";
 import type { CoachMode } from "./layout";
 import { factSquares, type LineMove, type LineRef, splitMoves } from "./lines";
 import { MoveChip, useMoveText } from "./MoveChip";
+import type { MoveClass } from "./review";
 
 const SIMPLE_PLIES = 6;
 const EXPERT_PLIES = 10;
@@ -83,6 +84,7 @@ function Line({
 
 export function ExplanationView({
   result,
+  moveClass,
   lines,
   mode,
   active,
@@ -90,6 +92,8 @@ export function ExplanationView({
   onDoubtful,
 }: {
   result: StoredExplanation;
+  /** La misma que enseña el tablero. */
+  moveClass: MoveClass;
   /** `explanation.lines`, ya reproducidas. */
   lines: LineMove[][];
   mode: CoachMode;
@@ -138,9 +142,9 @@ export function ExplanationView({
   return (
     <>
       <header className={classes.verdict}>
-        <GradeMark grade={verdict.grade} size="34px" />
+        <GradeMark grade={moveClass} size="34px" />
         <div>
-          <h2>{t(`Coach.Grade.${verdict.grade}`)}</h2>
+          <h2>{t(`Coach.Grade.${moveClass}`)}</h2>
           {played && (
             <p>
               {played.number}

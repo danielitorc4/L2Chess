@@ -6,11 +6,12 @@ use std::{cmp::Ordering, time::Duration};
 use shakmaty::{
     fen::Fen, uci::UciMove, CastlingMode, Chess, EnPassantMode, Move, Outcome, Position,
 };
+use shakmaty_syzygy::Tablebase;
 
 use crate::{
-    engine::{Engine, SearchLimit},
+    engine::{Analysis, Engine, SearchLimit},
     explain::judge,
-    highlight::{highlight, is_candidate},
+    highlight::{highlight, is_candidate, still_deserved},
     Coach, CoachError, GamePhase, GameReview, GameToReview, Grade, Mistake, ReviewedMove, Score,
     Side, Verdict,
 };
@@ -65,63 +66,102 @@ impl Coach {
                 }
             });
         }
-        let mut moves = compare(&played.uci, &evaluations);
+        let mut review = GameReview {
+            key: game.key.clone(),
+            player: game.player,
+            opening: game.opening.clone(),
+            assisted: game.assisted,
+            engine: engine.name.clone(),
+            moves: compare(&played.uci, &evaluations),
+            mistakes: vec![],
+        };
 
-        let mut mistakes = Vec::new();
-        for ply in 0..moves.len() {
+        for ply in 0..review.moves.len() {
             let position = &played.positions[ply];
-            if Side::from(position.turn()) != game.player || !is_suspicious(&moves[ply].verdict) {
+            if Side::from(position.turn()) != game.player
+                || !is_suspicious(&review.moves[ply].verdict)
+            {
                 continue;
             }
             let analysis = engine
                 .analyze(&played.uci_position(ply), played.moves[ply], deep)
                 .await?;
-            let (verdict, _, facts) = judge(&analysis, position, self.tables.as_ref())?;
-            let best = usize::from(!analysis.played_is_best);
-            let reviewed = &mut moves[ply];
-            reviewed.best = analysis.lines[best].moves[0].clone();
-            reviewed.score = analysis.lines[0].score;
-            reviewed.verdict = verdict.clone();
-            if matches!(verdict.grade, Grade::Best | Grade::Good) {
-                continue;
-            }
-            mistakes.push(Mistake {
-                ply: ply as u16,
-                fen: Fen::from_position(position, EnPassantMode::Legal).to_string(),
-                uci: played.uci[ply].clone(),
-                phase: phase(game, ply),
-                clock: game.clocks.get(ply).copied().flatten(),
-                missed_opportunity: ply > 0
-                    && is_missed_opportunity(&moves[ply - 1].verdict, &verdict),
-                verdict,
-                moment: false,
-                lines: analysis.lines,
-                facts,
-            });
+            adopt(
+                &mut review,
+                game,
+                ply,
+                position,
+                analysis,
+                self.tables.as_ref(),
+            )?;
         }
-        mark_moments(&mut mistakes);
 
-        for ply in 0..moves.len() {
+        for ply in 0..review.moves.len() {
             let (position, mv) = (&played.positions[ply], played.moves[ply]);
             let previous = ply.checked_sub(1).map(|ply| &played.moves[ply]);
-            if is_candidate(position, previous, mv, &moves[ply].verdict) {
+            if is_candidate(position, previous, mv, &review.moves[ply].verdict) {
                 let lines = engine
                     .search(&played.uci_position(ply), 2, None, pair)
                     .await?;
-                moves[ply].highlight = highlight(position, mv, &played.uci[ply], &lines);
+                review.moves[ply].highlight = highlight(position, mv, &played.uci[ply], &lines);
             }
         }
 
-        Ok(GameReview {
-            key: game.key.clone(),
-            player: game.player,
-            opening: game.opening.clone(),
-            assisted: game.assisted,
-            engine: engine.name,
-            moves,
-            mistakes,
-        })
+        Ok(review)
     }
+}
+
+/// Cambia lo que el análisis dice de la jugada `ply` por lo que dice `analysis`,
+/// que es una búsqueda más profunda: su clase, su evaluación y, si es del
+/// usuario, su sitio entre los fallos.
+pub(crate) fn adopt(
+    review: &mut GameReview,
+    game: &GameToReview,
+    ply: usize,
+    position: &Chess,
+    analysis: Analysis,
+    tables: Option<&Tablebase<Chess>>,
+) -> Result<(), CoachError> {
+    let (verdict, _, facts) = judge(&analysis, position, tables)?;
+    let best = usize::from(!analysis.played_is_best);
+    let reviewed = &mut review.moves[ply];
+    if let Some(line) = analysis.lines.get(best) {
+        reviewed.best = line.moves[0].clone();
+    }
+    reviewed.score = analysis.lines[0].score;
+    reviewed.highlight = reviewed.highlight.filter(|h| still_deserved(*h, &verdict));
+    reviewed.verdict = verdict.clone();
+    if Side::from(position.turn()) != review.player {
+        return Ok(());
+    }
+
+    let uci = reviewed.uci.clone();
+    review.mistakes.retain(|m| usize::from(m.ply) != ply);
+    if !matches!(verdict.grade, Grade::Best | Grade::Good) {
+        review.mistakes.push(Mistake {
+            ply: ply as u16,
+            fen: Fen::from_position(position, EnPassantMode::Legal).to_string(),
+            uci,
+            phase: phase(game, ply),
+            clock: game.clocks.get(ply).copied().flatten(),
+            missed_opportunity: ply > 0
+                && is_missed_opportunity(&review.moves[ply - 1].verdict, &verdict),
+            verdict,
+            moment: false,
+            lines: analysis.lines,
+            facts,
+        });
+        review.mistakes.sort_by_key(|m| m.ply);
+    }
+    mark_moments(&mut review.mistakes);
+    Ok(())
+}
+
+/// Las posiciones de la partida antes de cada jugada.
+pub(crate) fn positions(game: &GameToReview) -> Result<Vec<Chess>, CoachError> {
+    let mut positions = Played::replay(game)?.positions;
+    positions.pop();
+    Ok(positions)
 }
 
 /// La partida reproducida. `positions[n]` es la posición tras `n` jugadas.
@@ -257,6 +297,9 @@ fn phase(game: &GameToReview, ply: usize) -> GamePhase {
 fn mark_moments(mistakes: &mut [Mistake]) {
     let drop = |m: &Mistake| m.verdict.win_chance_best - m.verdict.win_chance_played;
     let mut order: Vec<&mut Mistake> = mistakes.iter_mut().collect();
+    for mistake in &mut order {
+        mistake.moment = false;
+    }
     order.sort_by(|a, b| drop(b).partial_cmp(&drop(a)).unwrap_or(Ordering::Equal));
     for mistake in order.into_iter().take(MAX_MOMENTS) {
         mistake.moment = true;

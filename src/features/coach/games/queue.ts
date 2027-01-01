@@ -203,6 +203,8 @@ export async function reviewPending() {
             }));
         }
         void mutate(REVIEWS_KEY);
+        // Lo que esté a la vista de esa partida, tablero y explicación, cambia a la vez.
+        void mutate((key) => Array.isArray(key) && ["coach-review", "explain"].includes(key[0]));
     }
 }
 

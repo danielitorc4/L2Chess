@@ -4,8 +4,8 @@ use crate::{
     line::Line,
     rules::find_facts,
     text::{phrases::Phrases, template, verify::check},
-    Coach, EngineConfig, EngineLine, ExplainRequest, Fact, FactKind, Grade, Language, Level,
-    PieceAt, Score, Side, StoredAnalysis, Verdict,
+    Analysis, Coach, EngineConfig, EngineLine, ExplainRequest, Fact, FactKind, Grade, Language,
+    Level, PieceAt, Score, Side, Verdict,
 };
 use shakmaty::Position;
 
@@ -99,7 +99,6 @@ fn explains_the_example_of_the_plan() {
 /// El motor no existe: si se llamara, fallaría.
 #[tokio::test]
 async fn explains_a_stored_analysis_without_the_engine() {
-    let case = Case::new(COLLE, &COLLE_LINES);
     let request = ExplainRequest {
         fen: COLLE.into(),
         uci: "h2h3".into(),
@@ -114,10 +113,9 @@ async fn explains_a_stored_analysis_without_the_engine() {
             depth: 1,
         })
         .collect();
-    let analysis = StoredAnalysis {
-        verdict: case.verdict,
+    let analysis = Analysis {
         lines: lines.clone(),
-        facts: case.facts.clone(),
+        played_is_best: false,
     };
     let coach = Coach::new(EngineConfig::new("missing-engine".into()), None);
     assert!(coach.explain(&request).await.is_err());

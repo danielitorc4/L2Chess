@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { createTreeStore } from "@/state/store/tree";
 import type { GameReview, Grade, Mistake, ReviewedMove } from "../contract";
-import { classifyMove, gradeOf, reviewedPosition } from "../review";
+import { classifyMove, gradeOf, reviewedPosition, verdictClass } from "../review";
 
 vi.mock("@/bindings", () => ({ commands: {}, events: {} }));
 vi.mock("@/utils/sound", () => ({ playSound: () => undefined }));
@@ -60,6 +60,17 @@ test("names each class of move", () => {
     review.moves[2].highlight = null;
     expect(classify(review, 2, 2)).toBe("good");
     expect(classify(review, 3, 0, 1)).toBe("forced");
+});
+
+test("uses the same names for a move outside a reviewed game", () => {
+    const named = (grade: Grade, winChancePlayed: number) =>
+        verdictClass({ grade, winChanceBest: 54, winChancePlayed });
+    expect([named("best", 54), named("good", 53), named("good", 50), named("blunder", 9)]).toEqual([
+        "best",
+        "excellent",
+        "good",
+        "blunder",
+    ]);
 });
 
 test("a miss only wastes the rival's mistake; ending up worse keeps its grade", () => {

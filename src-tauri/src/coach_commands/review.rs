@@ -19,8 +19,7 @@ pub async fn review_game(
     let review = Coach::new(EngineConfig::new(engine), None)
         .review(&game)
         .await?;
-    store.save_review(&review)?;
-    Ok(review)
+    store.save_review(&game, &review)
 }
 
 #[tauri::command]
