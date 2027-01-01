@@ -4,8 +4,8 @@ use crate::{
     line::Line,
     rules::find_facts,
     text::{phrases::Phrases, template, verify::check},
-    EngineLine, ExplainRequest, Fact, FactKind, Grade, Language, Level, PieceAt, Score, Side,
-    Verdict,
+    Coach, EngineConfig, EngineLine, ExplainRequest, Fact, FactKind, Grade, Language, Level,
+    PieceAt, Score, Side, StoredAnalysis, Verdict,
 };
 use shakmaty::Position;
 
@@ -94,6 +94,40 @@ fn explains_the_example_of_the_plan() {
         .find(|k| matches!(k, FactKind::MaterialChange { .. }))
         .unwrap();
     assert_eq!(lost.favors, Side::Black);
+}
+
+/// El motor no existe: si se llamara, fallaría.
+#[tokio::test]
+async fn explains_a_stored_analysis_without_the_engine() {
+    let case = Case::new(COLLE, &COLLE_LINES);
+    let request = ExplainRequest {
+        fen: COLLE.into(),
+        uci: "h2h3".into(),
+        level: Level::Intermediate,
+        language: Language::Es,
+    };
+    let lines: Vec<EngineLine> = COLLE_LINES
+        .iter()
+        .map(|(moves, score)| EngineLine {
+            moves: moves.split(' ').map(str::to_owned).collect(),
+            score: *score,
+            depth: 1,
+        })
+        .collect();
+    let analysis = StoredAnalysis {
+        verdict: case.verdict,
+        lines: lines.clone(),
+        facts: case.facts.clone(),
+    };
+    let coach = Coach::new(EngineConfig::new("missing-engine".into()), None);
+    assert!(coach.explain(&request).await.is_err());
+
+    let explanation = coach.explain_analysis(&request, analysis).await.unwrap();
+    assert_eq!(explanation.verdict.grade, Grade::Blunder);
+    assert_eq!(explanation.lines, lines);
+    assert!(explanation.sentences[0]
+        .text
+        .starts_with("9.h3 es un error grave"));
 }
 
 #[test]

@@ -24,6 +24,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 | `src-tauri/src/coach/`                             | **Propio.** Crate `coach`: contrato, reglas, motor, redactor y verificador |
 | `src-tauri/src/coach_commands/`                    | **Propio.** Comandos de Tauri que llaman a `coach`                         |
 | `src/features/coach/`                              | **Propio.** Interfaz de Explicar; `contract.ts` se genera desde Rust       |
+| `src/features/coach/games/`                        | **Propio.** Importar partidas y analizarlas en segundo plano               |
 | `src-tauri/src/main.rs`                            | Registro de comandos y eventos de Tauri, estado global                     |
 | `src-tauri/src/engine/`, `chess.rs`                | Procesos UCI, análisis en directo y de partidas                            |
 | `src-tauri/src/db/`                                | Bases de partidas (DuckDB) y búsqueda por posición                         |
@@ -76,6 +77,14 @@ SQLite en la carpeta de datos de la app. Todo el SQL está en `src-tauri/src/coa
 - Al cambiar reglas o frases, sube `RULES_VERSION` para que no se reutilicen los textos anteriores.
 - El nivel del usuario es un ajuste más de la interfaz; no está en la base.
 
+## Importar y analizar partidas
+
+Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan las partidas nuevas, y las más recientes entran en la cola de análisis: 50 por defecto, ajustable.
+
+- Cada partida tiene una pasada rápida por todas las posiciones y otra profunda donde el usuario pudo fallar. Los umbrales están en `src-tauri/src/coach/review.rs`.
+- Las repetidas se reconocen por `gameKey`. Si cambia su formato, los análisis guardados dejan de encontrarse.
+- En las partidas por días, Chess.com anota en `%clk` el tiempo gastado, no el restante: se descarta.
+
 ## Comandos
 
 | Dónde       | Comando                   | Para qué                                                                                                                                                    |
@@ -92,15 +101,15 @@ El flujo `Windows` de GitHub Actions compila el instalador y pasa las pruebas de
 
 Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta lista crece, algo va mal.
 
-| Archivo                              | Cambio                                                         |
-| ------------------------------------ | -------------------------------------------------------------- |
-| `README.md`                          | Presentación propia, con la autoría original                   |
-| `.oxfmtrc.json`                      | No formatear `contract.ts`, que es generado                    |
-| `src-tauri/Cargo.toml`, `Cargo.lock` | Workspace con el crate `coach`, y la app depende de él         |
-| `src-tauri/src/main.rs`              | Registro de los comandos de `coach` y apertura de `coach.db`   |
-| `src/bindings/generated.ts`          | Generado: incluye los comandos de `coach`                      |
-| `src/App.tsx`                        | Con la telemetría apagada no se carga PostHog                  |
-| `src/state/atoms.ts`                 | Telemetría apagada por defecto: sus datos irían a En Croissant |
+| Archivo                              | Cambio                                                                |
+| ------------------------------------ | --------------------------------------------------------------------- |
+| `README.md`                          | Presentación propia, con la autoría original                          |
+| `.oxfmtrc.json`                      | No formatear `contract.ts`, que es generado                           |
+| `src-tauri/Cargo.toml`, `Cargo.lock` | Workspace con el crate `coach`, y la app depende de él                |
+| `src-tauri/src/main.rs`              | Registro de los comandos de `coach` y apertura de `coach.db`          |
+| `src/bindings/generated.ts`          | Generado: incluye los comandos de `coach`                             |
+| `src/App.tsx`                        | PostHog solo con telemetría; arranque de la importación y el análisis |
+| `src/state/atoms.ts`                 | Telemetría apagada por defecto: sus datos irían a En Croissant        |
 
 Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml` y `src-tauri/tauri.windows.conf.json`. Este último da a L2Chess nombre y carpeta de datos propios y apaga el actualizador, que instalaría En Croissant encima.
 

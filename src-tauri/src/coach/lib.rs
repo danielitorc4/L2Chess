@@ -3,7 +3,7 @@
 //! El motor y las reglas deciden; la IA solo redacta. Este crate no depende de
 //! Tauri ni de los módulos de En Croissant, para probarlo sin compilar la app.
 //!
-//! Se usa a través de [`Coach::explain`]. Recorrido de una consulta: `engine`
+//! Se usa a través de [`Coach::explain`] y [`Coach::review`]. Recorrido de una consulta: `engine`
 //! analiza, `rules` extrae los hechos, `model` o `text::template` los redacta y
 //! `text::verify` comprueba lo que ha escrito la IA.
 
@@ -16,6 +16,7 @@ mod line;
 mod model;
 mod process;
 mod prompt;
+mod review;
 mod rules;
 mod store;
 mod text;
@@ -28,4 +29,4 @@ pub use engine::{EngineConfig, SearchLimit};
 pub use error::CoachError;
 pub use explain::{Coach, Trace};
 pub use model::{free_gpu_mib, Loaded, ModelConfig};
-pub use store::Store;
+pub use store::{Store, StoredAnalysis};

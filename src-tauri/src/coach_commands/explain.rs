@@ -15,7 +15,11 @@ pub async fn explain_move(
         return Ok(stored);
     }
     let coach = Coach::new(EngineConfig::new(engine), None);
-    let explanation = coach.explain(&request).await?;
+    // Los momentos de una partida analizada ya tienen el trabajo del motor hecho.
+    let explanation = match store.find_analysis(&request)? {
+        Some(analysis) => coach.explain_analysis(&request, analysis).await?,
+        None => coach.explain(&request).await?,
+    };
     store.save_explanation(&explanation)
 }
 
