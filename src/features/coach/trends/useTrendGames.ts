@@ -26,8 +26,9 @@ export function useTrendGames(): {
             }
             return games;
         },
+        // La clave lleva la versión de cada análisis: lo ya leído no caduca.
         // Con la cola en marcha cambia cada minuto: mientras tanto sigue a la vista lo anterior.
-        { keepPreviousData: true, revalidateOnFocus: false },
+        { keepPreviousData: true, revalidateOnFocus: false, revalidateIfStale: false },
     );
     return { games: data, error: reviewsError ?? error };
 }

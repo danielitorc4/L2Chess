@@ -4,36 +4,20 @@ import { Link } from "@tanstack/react-router";
 import { useAtomValue } from "jotai";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import useSWR from "swr";
-import { commands } from "@/bindings";
 import "../coach.tokens.css";
 import type { Exercise, StudyQueue } from "../contract";
 import { engineAtom } from "../explain";
-import { gameWeight, useImportedGames, useImportStatus } from "../games";
+import { useImportedGames } from "../games";
 import { TrendsPanel } from "../trends/TrendsPanel";
 import classes from "./MistakesPage.module.css";
 import { Practice } from "./Practice";
-import { formatDay, localDay } from "./schedule";
+import { formatDay } from "./schedule";
+import { useStudyQueue } from "./useStudyQueue";
 
 export function MistakesPage() {
   const { t } = useTranslation();
   const { games, isLoading } = useImportedGames();
-  // Cada partida que termina de analizarse puede traer ejercicios.
-  const { waiting } = useImportStatus();
-  const { data, error, mutate } = useSWR(
-    isLoading ? null : ["coach-study", waiting, games.length],
-    async () => {
-      const queue = await commands.studyQueue(localDay(new Date()), {
-        games: Object.fromEntries(
-          games.map((game) => [game.key, gameWeight(game.game.time_control)]),
-        ),
-        other: gameWeight(null),
-      });
-      if (queue.status === "error") throw new Error(queue.error);
-      return queue.data;
-    },
-    { keepPreviousData: true },
-  );
+  const { data, error, mutate } = useStudyQueue(games, isLoading);
   const engine = useAtomValue(engineAtom);
   // Copia de la cola al empezar: no cambia a mitad de la práctica.
   const [practising, setPractising] = useState<{
