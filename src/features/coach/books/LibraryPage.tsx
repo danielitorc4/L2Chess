@@ -1,4 +1,4 @@
-import { Alert, Select } from "@mantine/core";
+import { Alert, type ComboboxItem, type OptionsFilter, Select } from "@mantine/core";
 import cx from "clsx";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -34,6 +34,12 @@ const AUTHORS = [
   ...new Set(BOOKS.flatMap((book) => book.authors.map((author) => author.name))),
 ].toSorted((a, b) => a.localeCompare(b));
 
+/** Sin tildes ni mayúsculas: «muller» encuentra «Müller». */
+const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+
+const searchOptions: OptionsFilter = ({ options, search }) =>
+  (options as ComboboxItem[]).filter(({ label }) => plain(label).includes(plain(search)));
+
 export function LibraryPage() {
   const { t } = useTranslation();
   const { readings, error } = useReadings();
@@ -60,6 +66,12 @@ export function LibraryPage() {
       size="xs"
       w={170}
       clearable
+      searchable
+      selectFirstOptionOnChange
+      filter={searchOptions}
+      nothingFoundMessage={t("Coach.Library.NoOption")}
+      // Con algo ya elegido, lo que se escriba lo sustituye en vez de añadirse detrás.
+      onClick={(event) => event.currentTarget.select()}
       label={t(`Coach.Library.Filter.${key}`)}
       placeholder={t("Coach.Library.All")}
       data={values.map((value) => ({ value, label: label(value) }))}
