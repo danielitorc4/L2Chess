@@ -1,0 +1,38 @@
+.games {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--l2-text);
+  font-size: 0.875rem;
+}
+.games li + li {
+  border-top: 1px solid var(--l2-line);
+}
+/* Con todo en una columna, que los repasos no queden al final de la lista. */
+@container home (max-width: 72rem) {
+  .games li:nth-child(n + 7) {
+    display: none;
+  }
+}
+.practice,
+.note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--l2-text-2);
+  font-size: 0.875rem;
+}
+.practice {
+  gap: 1rem;
+  padding-block: 0.5rem;
+}
+.practice p,
+.note p {
+  margin: 0;
+}
+.note strong {
+  color: var(--l2-text);
+  font-size: 1rem;
+  font-weight: 600;
+}

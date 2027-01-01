@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import { commands } from "@/bindings";
 import { FileIcon } from "@/components/files/FileIcon";
 import { getStats } from "@/components/files/opening";
+import { LatestGames, PracticeSummary } from "@/features/coach/HomePanels";
 import { useOpenFileDialog } from "@/hooks/useOpenFileDialog";
 import {
   activeTabAtom,
@@ -250,39 +251,62 @@ export default function NewTabHome({ id }: { id: string }) {
               </UnstyledButton>
             ))}
           </section>
-          <section>
-            <header className={classes.heading}>
-              <h2>{t("Home.RecentFiles.Title")}</h2>
-              <UnstyledButton
-                className={classes.filesButton}
-                onClick={() => navigate({ to: "/files" })}
-              >
-                <IconFolder size="1.125rem" stroke={1.75} aria-hidden />
-                {t("Home.RecentFiles.BrowseFiles")}
-              </UnstyledButton>
-            </header>
-            {recentFiles.length === 0 ? (
-              <div className={classes.empty}>
-                <IconFolderOpen size="2rem" stroke={1.75} aria-hidden />
-                <strong>{t("Home.RecentFiles.NoRecentFiles")}</strong>
-                <span>{t("Home.RecentFiles.EmptyDescription")}</span>
-                <UnstyledButton className={classes.filesButton} onClick={openFileDialog}>
-                  {t("Home.OpenPgnFile")}
+          <div className={classes.main}>
+            <section>
+              <header className={classes.heading}>
+                <h2>{t("Coach.Home.LatestGames")}</h2>
+                <UnstyledButton
+                  className={classes.filesButton}
+                  onClick={() => navigate({ to: "/games" })}
+                >
+                  {t("Coach.Home.AllGames")}
                 </UnstyledButton>
-              </div>
-            ) : (
-              recentFiles.map((file) => (
-                <RecentFileRow
-                  key={file.path}
-                  file={file}
-                  onOpen={openRecentFile}
-                  duplicateName={recentFiles.some(
-                    (other) => other.path !== file.path && recentName(other) === recentName(file),
-                  )}
-                />
-              ))
-            )}
-          </section>
+              </header>
+              <LatestGames />
+            </section>
+            <div className={classes.side}>
+              <section>
+                <header className={classes.heading}>
+                  <h2>{t("Coach.Home.Practice")}</h2>
+                </header>
+                <PracticeSummary />
+              </section>
+              <section>
+                <header className={classes.heading}>
+                  <h2>{t("Home.RecentFiles.Title")}</h2>
+                  <UnstyledButton
+                    className={classes.filesButton}
+                    onClick={() => navigate({ to: "/files" })}
+                  >
+                    <IconFolder size="1.125rem" stroke={1.75} aria-hidden />
+                    {t("Home.RecentFiles.BrowseFiles")}
+                  </UnstyledButton>
+                </header>
+                {recentFiles.length === 0 ? (
+                  <div className={classes.empty}>
+                    <IconFolderOpen size="2rem" stroke={1.75} aria-hidden />
+                    <strong>{t("Home.RecentFiles.NoRecentFiles")}</strong>
+                    <span>{t("Home.RecentFiles.EmptyDescription")}</span>
+                    <UnstyledButton className={classes.filesButton} onClick={openFileDialog}>
+                      {t("Home.OpenPgnFile")}
+                    </UnstyledButton>
+                  </div>
+                ) : (
+                  recentFiles.map((file) => (
+                    <RecentFileRow
+                      key={file.path}
+                      file={file}
+                      onOpen={openRecentFile}
+                      duplicateName={recentFiles.some(
+                        (other) =>
+                          other.path !== file.path && recentName(other) === recentName(file),
+                      )}
+                    />
+                  ))
+                )}
+              </section>
+            </div>
+          </div>
         </div>
       </div>
     </>

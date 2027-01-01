@@ -12,7 +12,6 @@ import {
 import { Link, useNavigate } from "@tanstack/react-router";
 import { open } from "@tauri-apps/plugin-dialog";
 import { readTextFile } from "@tauri-apps/plugin-fs";
-import cx from "clsx";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -27,18 +26,10 @@ import {
 import { createTab } from "@/utils/tabs";
 import "./coach.tokens.css";
 import { findStockfish } from "./explain";
-import { outcomeFor } from "./format";
-import { GameNames } from "./GameNames";
 import { GameDetail } from "./GameDetail";
+import { GameRow } from "./GameRow";
 import classes from "./GamesPage.module.css";
-import {
-  type ImportedGame,
-  importPgn,
-  setReviewsPaused,
-  syncGames,
-  useImportedGames,
-  useImportStatus,
-} from "./games";
+import { importPgn, setReviewsPaused, syncGames, useImportedGames, useImportStatus } from "./games";
 import { ReviewPicker } from "./ReviewPicker";
 
 export function GamesPage() {
@@ -193,47 +184,5 @@ export function GamesPage() {
         </div>
       )}
     </div>
-  );
-}
-
-function GameRow({
-  imported,
-  selected,
-  onSelect,
-}: {
-  imported: ImportedGame;
-  selected: boolean;
-  onSelect: () => void;
-}) {
-  const { t } = useTranslation();
-  const { game, player, review } = imported;
-  const outcome = player && outcomeFor(game.result, player);
-  return (
-    <button
-      type="button"
-      className={cx(classes.row, selected && classes.selected)}
-      aria-pressed={selected}
-      onClick={onSelect}
-    >
-      <span className={cx(classes.result, outcome && classes[outcome])}>
-        {outcome ? t(`Coach.Outcome.${outcome}`) : game.result.replace("1/2-1/2", "½–½")}
-      </span>
-      <GameNames imported={imported} />
-      <ReviewLabel review={review} />
-    </button>
-  );
-}
-
-function ReviewLabel({ review }: { review: ImportedGame["review"] }) {
-  const { t } = useTranslation();
-  if (review.type === "reviewing")
-    return <Loader size="1rem" aria-label={t("Coach.Review.reviewing")} />;
-  if (review.type === "pending") return null;
-  return (
-    <span className={classes.state}>
-      {review.type === "reviewed"
-        ? t("Coach.Games.Moments", { count: review.summary.moments })
-        : t(`Coach.Review.${review.type}`)}
-    </span>
   );
 }
