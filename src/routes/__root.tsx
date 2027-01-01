@@ -19,7 +19,7 @@ import type { Dirs } from "@/App";
 import AboutModal from "@/components/About";
 import { SideBar } from "@/components/Sidebar";
 import TopBar from "@/components/TopBar";
-import { useLookForUpdate } from "@/features/coach/updates/updates";
+import { useAvailableUpdate, useLookForUpdate } from "@/features/coach/updates/updates";
 import { useOpenFileDialog } from "@/hooks/useOpenFileDialog";
 import {
   activeTabAtom,
@@ -34,12 +34,14 @@ import { createTab } from "@/utils/tabs";
 
 type MenuGroup = {
   label: string;
+  dot?: boolean;
   options: MenuAction[];
 };
 
 type MenuAction = {
   id?: string;
   label: string;
+  dot?: boolean;
   shortcut?: string;
   action?: () => void;
   item?: "Hide" | "Copy" | "Cut" | "Paste" | "SelectAll" | "Undo" | "Redo" | "Quit";
@@ -113,6 +115,7 @@ function RootLayout() {
   }, [navigate, setActiveTab, setTabs, t]);
 
   const checkForUpdates = useLookForUpdate();
+  const hasUpdate = Boolean(useAvailableUpdate());
 
   const openSettings = useCallback(async () => {
     navigate({ to: "/settings" });
@@ -154,6 +157,7 @@ function RootLayout() {
     label: t("Menu.Help.CheckUpdate"),
     id: "check_for_updates",
     action: checkForUpdates,
+    dot: hasUpdate,
   };
 
   const appMenu: MenuGroup = {
@@ -287,6 +291,7 @@ function RootLayout() {
       },
       {
         label: t("Menu.Help"),
+        dot: hasUpdate,
         options: [
           {
             label: t("Menu.Help.Documentation"),
@@ -329,6 +334,7 @@ function RootLayout() {
       t,
       checkForUpdates,
       createNewTab,
+      hasUpdate,
       keyMap,
       openNewFile,
       toggleFullscreen,
