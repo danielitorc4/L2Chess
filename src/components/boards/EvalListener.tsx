@@ -7,6 +7,7 @@ import { match } from "ts-pattern";
 import { useStore } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 import { type EngineOptions, events, type GoMode } from "@/bindings";
+import { PositionScore } from "@/features/coach/PositionScore";
 import {
   activeTabAtom,
   currentThreatAtom,
@@ -136,6 +137,7 @@ function EngineListener({
       tab: activeTab!,
     }),
   );
+  const setsScore = firstEngineWithLines === engine.id || firstEngineWithLines === null;
   useEffect(() => {
     if (!settings.enabled) return;
     const unlisten = events.bestMovesPayload.listen(({ payload }) => {
@@ -163,9 +165,8 @@ function EngineListener({
             }
             return newMap;
           });
-          const shouldSetScore =
-            firstEngineWithLines === engine.id || firstEngineWithLines === null;
-          if (shouldSetScore) {
+          // La amenaza se valora con el turno cambiado: no es la valoración de la posición.
+          if (setsScore && !threat) {
             setScore(ev[0].score);
           }
         });
@@ -184,7 +185,7 @@ function EngineListener({
     JSON.stringify(searchingMoves),
     engine.id,
     setEngineVariation,
-    firstEngineWithLines,
+    setsScore,
     threat,
     fen,
     JSON.stringify(moves),
@@ -254,7 +255,18 @@ function EngineListener({
       engine,
     ],
   );
-  return null;
+  if (!threat || !setsScore || !settings.enabled || isGameOver || engine.type !== "local") {
+    return null;
+  }
+  return (
+    <PositionScore
+      engine={engine}
+      settings={settings.settings}
+      tab={activeTab!}
+      fen={fen}
+      moves={moves}
+    />
+  );
 }
 
 export default EvalListener;

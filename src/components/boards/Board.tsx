@@ -32,6 +32,7 @@ import {
   currentEvalOpenAtom,
   currentShowCommentsAtom,
   currentTabAtom,
+  currentThreatAtom,
   deckAtomFamily,
   enableBoardScrollAtom,
   eraseDrawablesOnClickAtom,
@@ -124,6 +125,8 @@ function Board({
       gameMoves: moves,
     }),
   );
+
+  const threat = useAtomValue(currentThreatAtom);
 
   const goToNext = useStore(store, (s) => s.goToNext);
   const goToPrevious = useStore(store, (s) => s.goToPrevious);
@@ -248,6 +251,7 @@ function Board({
 
   let shapes: DrawShape[] = [];
   if (showArrows && evalOpen && arrows.size > 0 && pos) {
+    const isThreat = threat && !pos.isCheck();
     const entries = Array.from(arrows.entries()).sort((a, b) => a[0] - b[0]);
     for (const [i, moves] of entries) {
       if (i < 4) {
@@ -284,7 +288,11 @@ function Board({
                 shapes.push({
                   orig: from,
                   dest: to,
-                  brush: j === 0 ? arrowColors[i].strong : arrowColors[i].pale,
+                  brush: isThreat
+                    ? "threat"
+                    : j === 0
+                      ? arrowColors[i].strong
+                      : arrowColors[i].pale,
                   modifiers: {
                     lineWidth: brushSize,
                   },
@@ -607,6 +615,12 @@ function Board({
                   defaultSnapToValidMove: snapArrows,
                   autoShapes: shapes,
                   brushes: {
+                    threat: {
+                      key: "t",
+                      color: "#fa5252",
+                      opacity: 0.8,
+                      lineWidth: 10,
+                    },
                     variation: {
                       key: "v",
                       color: "#9b59b6",

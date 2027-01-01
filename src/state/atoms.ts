@@ -630,19 +630,18 @@ export const bestMovesFamily = atomFamily(
                     }
                     finalFen = makeFen(pos.toSetup());
                 }
-                const moves =
-                    engineMoves.get(`${swapMove(finalFen)}:`) ||
-                    engineMoves.get(`${fen}:${gameMoves.join(",")}`);
+                // Solo las líneas de lo que se está viendo: la amenaza o la posición.
+                const showsThreat = (get(currentThreatAtom) as boolean) && !pos?.isCheck();
+                const moves = engineMoves.get(
+                    showsThreat ? `${swapMove(finalFen)}:` : `${fen}:${gameMoves.join(",")}`,
+                );
+                const color = (pos?.turn === "black") === showsThreat ? "white" : "black";
                 if (moves && moves.length > 0) {
-                    const bestWinChange = getWinChance(
-                        normalizeScore(moves[0].score.value, pos?.turn || "white"),
-                    );
+                    const bestWinChange = getWinChance(normalizeScore(moves[0].score.value, color));
                     bestMoves.set(
                         n,
                         moves.reduce<{ pv: string[]; winChance: number }[]>((acc, m) => {
-                            const winChance = getWinChance(
-                                normalizeScore(m.score.value, pos?.turn || "white"),
-                            );
+                            const winChance = getWinChance(normalizeScore(m.score.value, color));
                             if (bestWinChange - winChance < 10) {
                                 acc.push({ pv: m.uciMoves, winChance });
                             }
