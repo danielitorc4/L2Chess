@@ -19,7 +19,7 @@ const BETTER = 60;
 /** Ventaja que se da por ganada, y su contraria. */
 const WINNING = 70;
 /** Parte del tiempo inicial que se considera apuro. */
-const LOW_CLOCK = 0.1;
+export const LOW_CLOCK = 0.1;
 /** El mismo peso mínimo que exige la plantilla de Explicar para contar un hecho. */
 const MIN_WEIGHT = 0.2;
 
@@ -91,14 +91,11 @@ export function gameNotes(game: NormalizedGame, review: GameReview): GameNotes {
     const lowest = Math.min(...chances);
 
     const lowClockLimit = lowClock(game.time_control);
-    const errors = review.mistakes
-        .filter(({ verdict }) => verdict.grade === "mistake" || verdict.grade === "blunder")
-        .map((mistake) => ({
-            mistake,
-            theme: themeOf(mistake, review),
-            lowClock:
-                lowClockLimit !== null && mistake.clock !== null && mistake.clock < lowClockLimit,
-        }));
+    const errors = review.mistakes.filter(isError).map((mistake) => ({
+        mistake,
+        theme: themeOf(mistake, review),
+        lowClock: lowClockLimit !== null && mistake.clock !== null && mistake.clock < lowClockLimit,
+    }));
 
     return {
         opening: review.opening,
@@ -129,10 +126,20 @@ export function themeOf({ facts }: Mistake, { player }: GameReview): Theme {
     return "positional";
 }
 
-/** Nulo en las partidas sin reloj o por días. */
-function lowClock(control: string | null | undefined): number | null {
+/** Las imprecisiones no cuentan como error. */
+export function isError({ verdict }: Mistake): boolean {
+    return verdict.grade === "mistake" || verdict.grade === "blunder";
+}
+
+/** Segundos iniciales. Nulo en las partidas sin reloj o por días. */
+export function initialClock(control: string | null | undefined): number | null {
     const match = /^(\d+)(?:\+\d+)?$/.exec(control ?? "");
-    return match && Number(match[1]) > 0 ? Number(match[1]) * LOW_CLOCK : null;
+    return match && Number(match[1]) > 0 ? Number(match[1]) : null;
+}
+
+function lowClock(control: string | null | undefined): number | null {
+    const initial = initialClock(control);
+    return initial === null ? null : initial * LOW_CLOCK;
 }
 
 function worstPhase(phases: GamePhase[]): GamePhase | null {

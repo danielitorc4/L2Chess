@@ -25,6 +25,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 | `src-tauri/src/coach_commands/`                    | **Propio.** Comandos de Tauri que llaman a `coach`                               |
 | `src/features/coach/`                              | **Propio.** Panel Explicar y página Partidas; `contract.ts` se genera desde Rust |
 | `src/features/coach/games/`                        | **Propio.** Importar partidas y analizarlas en segundo plano                     |
+| `src/features/coach/trends/`                       | **Propio.** Panel de tendencias de la sección Errores                            |
 | `src/features/coach/mistakes/`                     | **Propio.** Sección Errores: la práctica de hoy y la fecha de cada repaso        |
 | `src-tauri/src/main.rs`                            | Registro de comandos y eventos de Tauri, estado global                           |
 | `src-tauri/src/engine/`, `chess.rs`                | Procesos UCI, análisis en directo y de partidas                                  |
@@ -92,6 +93,14 @@ Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan l
 - Las notas de cada partida (apertura, momento decisivo, tipo de error, fase y reloj) se deducen del análisis guardado en `notes.ts`; no se guardan aparte. `gameNotes` da los datos y `noteTexts`, las frases.
 - Las repetidas se reconocen por `gameKey`. Si cambia su formato, los análisis guardados dejan de encontrarse.
 - En las partidas por días, Chess.com anota en `%clk` el tiempo gastado, no el restante: se descarta.
+
+## Tendencias
+
+`src/features/coach/trends/` agrupa los errores por ritmo, fase, tipo, apertura y tiempo restante. Se deducen de los análisis guardados, sin tablas ni comandos propios; los cálculos están en `trends.ts`.
+
+- Se miden errores cada 100 jugadas en las que aún se podía fallar, no errores sueltos: así una fase más larga no parece peor.
+- Ningún grupo da su dato con menos de 20 partidas. «Fallas más» exige además una diferencia clara, medida entre partidas.
+- Al juntar ritmos, cada partida pesa según el suyo: las lentas mandan y las de bullet apenas cuentan. Los pesos están solo en `games/pace.ts`, también para elegir ejercicios. El mínimo de 20 se mide con esos pesos. Cada ritmo se puede ver por separado, sin pesos.
 
 ## Ejercicios y cola de repaso
 
