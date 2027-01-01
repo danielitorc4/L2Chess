@@ -205,7 +205,7 @@ test("long games lead: short ones barely move the result or what stands out", ()
     expect(theme).toMatchObject({ theme: "positional", errors: 5 });
 });
 
-test("the minimum is measured in ten-minute games, and none counts as more than one", () => {
+test("the minimum is measured in ten-minute games", () => {
     const own = (count: number, weight: number) => repeat(count, () => game(moves(10), { weight }));
     const games = [...own(3, 1), ...own(4, 0.5), ...own(50, 0.1)];
     const { missing, themes, phases } = trends(games, byTime);
@@ -217,6 +217,9 @@ test("the minimum is measured in ten-minute games, and none counts as more than 
     expect(shortShare(games)).toBeCloseTo(0.7);
     expect(trends(own(50, 0.1)).missing).toBe(0);
     expect(trends(own(200, 0.1), byTime).missing).toBe(0);
-    expect(trends(own(19, 4), byTime).missing).toBe(1);
-    expect(equivalentGames([4, 4, 0.5, 0.5])).toBe(3);
+    expect(trends(own(19, 1), byTime).missing).toBe(1);
+    expect(equivalentGames([1, 1, 0.5, 0.5])).toBe(3);
+    // Las de correspondencia no son cortas.
+    const daily = repeat(10, () => game(moves(10), { weight: 0.5, pace: "correspondence" }));
+    expect(shortShare([...daily, ...own(10, 0.5)])).toBeCloseTo(0.5);
 });

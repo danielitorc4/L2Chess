@@ -159,21 +159,19 @@ const add = (values: number[]) => values.reduce((total, value) => total + value,
 
 /** Parte del peso que sale de partidas de menos de 10 minutos, de 0 a 1. */
 export function shortShare(games: TrendGame[]): number {
-    const weights = games.map(byTime);
-    return add(weights.filter((weight) => weight < 1)) / add(weights);
+    // Las de correspondencia también pesan menos de 1, pero no por cortas.
+    const short = games.filter(({ weight, pace }) => weight < 1 && pace !== "correspondence");
+    return add(short.map(byTime)) / add(games.map(byTime));
 }
 
 export function averageWeight(games: TrendGame[]): number {
     return add(games.map(byTime)) / games.length;
 }
 
-/**
- * Partidas de 10 minutos a las que equivalen. Ninguna cuenta aquí como más de
- * una: cinco muy largas siguen siendo solo cinco partidas.
- */
+/** Partidas de 10 minutos a las que equivalen. */
 export function equivalentGames(weights: number[]): number {
     // El margen evita que la suma de decimales pida una partida de más.
-    return Math.floor(add(weights.map((weight) => Math.min(weight, 1))) + 1e-6);
+    return Math.floor(add(weights) + 1e-6);
 }
 
 function missingGames(weights: number[]): number {

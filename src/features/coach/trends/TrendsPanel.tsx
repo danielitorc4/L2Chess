@@ -135,7 +135,6 @@ function TrendsView({ games }: { games: TrendGame[] }) {
               one: weightOf("60"),
               three: weightOf("180"),
               five: weightOf("300"),
-              thirty: weightOf("1800"),
               days: weightOf("1/172800"),
             })}
           </p>

@@ -76,8 +76,8 @@ test("long games lead, and a single time control can be seen apart", async () =>
   const container = await mountPanel([...played(25, "bullet", "60"), ...played(5, "rapid", "600")]);
   const finding =
     "Final: fallas más. 10,0 errores importantes cada 100 jugadas, frente a 0,0 en el resto.";
-  expect(container.textContent).toContain("una de 1 minuto vale 0,13; de 3, 0,36; de 5, 0,57");
-  expect(container.textContent).toContain("de 30, 2, y una de 2 días por jugada, 4.");
+  expect(container.textContent).toContain("una de 1 minuto vale 0,13; de 3, 0,36, y de 5, 0,57");
+  expect(container.textContent).toContain("Las de correspondencia valen 0,5.");
   expect(container.textContent).toContain("20 partidas de 10 minutos y tienes 8");
   expect(container.textContent).toContain("peso medio 0,13");
   expect(container.textContent).toContain("Falta el equivalente a 12 partidas de 10 minutos");

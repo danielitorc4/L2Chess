@@ -16,7 +16,7 @@ test("each site classifies its own games, and games without a clock have their p
     expect(pace("pgn", null)).toBe("unknown");
 });
 
-test("the weight grows with the time of the game, ever more slowly", () => {
+test("the weight grows up to ten minutes, and correspondence counts half", () => {
     const controls = [
         "30",
         "60",
@@ -29,14 +29,18 @@ test("the weight grows with the time of the game, ever more slowly", () => {
         "1800",
         "5400+30",
     ];
-    const weights = [...controls, "1/86400", "1/172800", "-"].map(gameWeight);
+    const weights = controls.map(gameWeight);
     expect(weights).toEqual(weights.toSorted((a, b) => a - b));
-    expect(new Set(weights).size).toBe(weights.length);
+    const short = weights.filter((weight) => weight < 1);
+    expect(new Set(short).size).toBe(short.length);
     expect(gameWeight("600")).toBe(1);
     expect(gameWeight("60")).toBeCloseTo(0.13);
     expect(gameWeight("180")).toBeCloseTo(0.36);
-    expect(gameWeight("1800")).toBe(2);
-    expect(Math.max(...weights)).toBeLessThan(4);
+    for (const control of ["900+10", "1800", "5400+30"]) expect(gameWeight(control)).toBe(1);
+    for (const control of ["1/86400", "1/172800", "-"]) expect(gameWeight(control)).toBe(0.5);
+    // Baja sin saltos.
+    expect(gameWeight("11000")).toBeGreaterThan(0.99);
+    expect(gameWeight("1/80000")).toBeLessThan(0.51);
     // El incremento cuenta: 3+2 dura como 4 minutos y 20 segundos.
     expect(gameWeight("180+2")).toBe(gameWeight("260"));
     expect(gameWeight("40/7200:3600")).toBe(gameWeight("7200"));
@@ -52,8 +56,9 @@ test("a long game goes first for review, unless it is much older", () => {
     const interest = (time_control: string, date: string | null) =>
         reviewInterest({ time_control, date, time: "10:00:00" } as NormalizedGame);
     const recent = interest("600", "2026.12.31");
-    expect(interest("1800", "2026.12.01")).toBeGreaterThan(recent);
-    expect(interest("1800", "2025.12.31")).toBeLessThan(recent);
+    expect(interest("1800", "2026.12.31")).toBe(recent);
+    expect(interest("180", "2026.12.31")).toBeLessThan(interest("600", "2026.12.01"));
+    expect(interest("180", "2026.12.31")).toBeGreaterThan(interest("600", "2025.12.31"));
     expect(interest("60", "2026.12.31")).toBeLessThan(interest("600", "2026.06.01"));
     expect(interest("600", "2026.12.30")).toBeLessThan(recent);
     expect(interest("1800", null)).toBeLessThan(interest("60", "2020.01.01"));
