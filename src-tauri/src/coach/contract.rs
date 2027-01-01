@@ -311,6 +311,18 @@ pub enum FactKind {
         attacker: PieceAt,
         targets: Vec<PieceAt>,
     },
+    /// `attacker` ataca a `target`, la pieza que sostiene a `defends`: sin ella
+    /// se perdería.
+    AttackedDefender {
+        attacker: PieceAt,
+        target: PieceAt,
+        defends: PieceAt,
+    },
+    /// El bando de `king` podría enrocar con `rook` si le tocara mover.
+    CastlingReady {
+        king: PieceAt,
+        rook: PieceAt,
+    },
     /// Rey que se acerca al centro en un final.
     ActiveKing {
         king: PieceAt,

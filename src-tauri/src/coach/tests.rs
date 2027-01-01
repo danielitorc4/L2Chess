@@ -495,3 +495,37 @@ fn spanish_contractions() {
     assert_eq!(of("el rey de g1"), "del rey de g1");
     assert_eq!(of("tu rey de g1"), "de tu rey de g1");
 }
+
+const RUY_LOPEZ: &str = "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3";
+
+#[test]
+fn opening_moves_say_what_they_do() {
+    let text = |fen, line, language| {
+        let case = Case::new(fen, &[(line, Score::Cp(25))]);
+        let chosen = template::choose(&case.facts, Level::Intermediate);
+        let sentences =
+            template::write(&chosen, &case.facts, &case.verdict, &case.phrases(language));
+        let texts: Vec<String> = sentences.into_iter().map(|s| s.text).collect();
+        texts.join(" ")
+    };
+    let ruy = "f1b5 g8f6 e1g1 f6e4 f1e1 e4d6 f3e5 f8e7 b5f1";
+    assert_eq!(
+        text(RUY_LOPEZ, ruy, Language::Es),
+        "3.Ab5 es la mejor jugada porque así tu alfil de b5 ataca al caballo de c6, que defiende al peón de e5. \
+         Además, ya puedes hacer el enroque corto."
+    );
+    assert_eq!(
+        text(RUY_LOPEZ, ruy, Language::En),
+        "3.Bb5 is the best move because your bishop on b5 attacks the knight on c6, which defends the pawn on e5. \
+         Also, you can now castle kingside."
+    );
+    assert_eq!(
+        text(
+            "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+            "g1f3 b8c6 f1b5 g8f6 e1g1 f6e4",
+            Language::Es
+        ),
+        "2.Cf3 es la mejor jugada porque así tu caballo de f3 amenaza capturar al peón de e5. \
+         Además, desarrollas tu caballo de g1."
+    );
+}

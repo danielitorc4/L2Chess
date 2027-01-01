@@ -182,3 +182,13 @@ test("does not give away an unsolved puzzle", async () => {
   expect(button(ASK).disabled).toBe(true);
   expect(container.textContent).toContain("Coach.Unsolved");
 });
+
+test("does not call the second option the best move", async () => {
+  const best = { ...explanation, verdict: { ...explanation.verdict, grade: "best" as const } };
+  const { container, click } = await render("analysis", { explanation: best });
+  await click(ASK);
+  const text = container.textContent!;
+  expect(text).not.toContain("Coach.Line.Best");
+  expect(text.indexOf("Coach.Line.Played")).toBeGreaterThan(-1);
+  expect(text.indexOf("Coach.Line.Second")).toBeGreaterThan(text.indexOf("Coach.Line.Played"));
+});

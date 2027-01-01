@@ -16,7 +16,7 @@ use crate::{
 
 /// Hay que subirla cuando cambien las reglas o las frases: las explicaciones
 /// guardadas con otra versión se dejan de usar, pero no se borran.
-const RULES_VERSION: u32 = 1;
+const RULES_VERSION: u32 = 2;
 
 /// Hay que subirla cuando el análisis de partidas añada algo que merezca
 /// repetir los guardados.

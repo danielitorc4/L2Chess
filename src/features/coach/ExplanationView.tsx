@@ -110,6 +110,31 @@ export function ExplanationView({
     onShow,
   };
 
+  // `lines[1]` es la mejor jugada solo si la consultada no lo era.
+  const isBest = verdict.grade === "best";
+  const secondLine = lines[1]?.length > 0 && (
+    <Line
+      key="second"
+      line={1}
+      moves={lines[1]}
+      label={t(
+        `Coach.Line.${isBest ? "Second" : verdict.grade === "good" ? "Alternative" : "Best"}`,
+      )}
+      score={explanation.lines[1].score}
+      {...common}
+    />
+  );
+  const playedLine = (expert || isBest || !reasonFound || !lines[1]) && lines[0]?.length > 0 && (
+    <Line
+      key="played"
+      line={0}
+      moves={lines[0]}
+      label={t("Coach.Line.Played")}
+      score={explanation.lines[0].score}
+      {...common}
+    />
+  );
+
   return (
     <>
       <header className={classes.verdict}>
@@ -156,24 +181,7 @@ export function ExplanationView({
         </div>
       )}
 
-      {lines[1]?.length > 0 && (
-        <Line
-          line={1}
-          moves={lines[1]}
-          label={verdict.grade === "good" ? t("Coach.Line.Alternative") : t("Coach.Line.Best")}
-          score={explanation.lines[1].score}
-          {...common}
-        />
-      )}
-      {(expert || !reasonFound || !lines[1]) && lines[0]?.length > 0 && (
-        <Line
-          line={0}
-          moves={lines[0]}
-          label={t("Coach.Line.Played")}
-          score={explanation.lines[0].score}
-          {...common}
-        />
-      )}
+      {isBest ? [playedLine, secondLine] : [secondLine, playedLine]}
 
       {expert && lines.length > 2 && (
         <section className={classes.block}>

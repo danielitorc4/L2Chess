@@ -717,6 +717,15 @@ export type FactKind =
  */
 { type: "pressure"; attacker: PieceAt; targets: PieceAt[] } | 
 /**
+ * `attacker` ataca a `target`, la pieza que sostiene a `defends`: sin ella
+ * se perdería.
+ */
+{ type: "attackedDefender"; attacker: PieceAt; target: PieceAt; defends: PieceAt } | 
+/**
+ * El bando de `king` podría enrocar con `rook` si le tocara mover.
+ */
+{ type: "castlingReady"; king: PieceAt; rook: PieceAt } | 
+/**
  * Rey que se acerca al centro en un final.
  */
 { type: "activeKing"; king: PieceAt } | 

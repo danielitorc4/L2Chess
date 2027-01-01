@@ -305,6 +305,24 @@ def holds(kind, start, moves):
             targets = {piece(t) for t in kind["targets"]}
             legal = {m.to_square for m in with_turn(board, board.color_at(attacker)).legal_moves if m.from_square == attacker}
             return bool(targets) and all(board.color_at(t) != board.color_at(attacker) for t in targets) and targets <= legal
+        case "attackedDefender":
+            attacker, target, defends = (piece(kind[k]) for k in ("attacker", "target", "defends"))
+            color = board.color_at(attacker)
+            without = board.copy(stack=False)
+            without.remove_piece_at(target)
+            return (
+                board.color_at(target) != color
+                and board.color_at(defends) != color
+                and target in board.attacks(attacker)
+                and defends in board.attacks(target)
+                and exchange_gain(board, defends, color) == 0
+                and exchange_gain(without, defends, color) > 0
+            )
+        case "castlingReady":
+            king, rook = piece(kind["king"]), piece(kind["rook"])
+            mine = with_turn(board, board.color_at(king))
+            side = chess.Board.is_kingside_castling if rook > king else chess.Board.is_queenside_castling
+            return any(m.from_square == king and side(mine, m) for m in mine.legal_moves)
         case "activeKing":
             king = piece(kind["king"])
             old = start.king(board.color_at(king))
