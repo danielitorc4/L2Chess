@@ -4,6 +4,7 @@
 )]
 
 mod chess;
+mod coach_commands;
 mod db;
 mod engine;
 mod error;
@@ -186,7 +187,12 @@ fn main() {
             get_game_engine_logs,
             get_progress,
             clear_progress,
-            get_sound_server_port
+            get_sound_server_port,
+            coach_commands::explain::explain_move,
+            coach_commands::explain::flag_explanation,
+            coach_commands::review::review_game,
+            coach_commands::review::get_game_review,
+            coach_commands::review::reviewed_games
         ))
         .events(tauri_specta::collect_events!(
             BestMovesPayload,
@@ -288,6 +294,7 @@ fn main() {
             // set_shadow(&app.get_webview_window("main").unwrap(), true).unwrap();
 
             specta_builder.mount_events(app);
+            coach_commands::open_store(app)?;
 
             #[cfg(target_os = "linux")]
             {

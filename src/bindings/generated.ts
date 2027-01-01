@@ -488,6 +488,59 @@ async getSoundServerPort() : Promise<Result<number, string>> {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
 }
+},
+/**
+ * Explica una jugada. Si ya se explicó, devuelve lo guardado.
+ */
+async explainMove(engine: string, request: ExplainRequest) : Promise<Result<StoredExplanation, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("explain_move", { engine, request }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Pone o quita la marca de texto dudoso.
+ */
+async flagExplanation(id: number, doubtful: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("flag_explanation", { id, doubtful }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Analiza una partida y guarda el resultado. Tarda alrededor de un minuto: la
+ * cola la lleva la interfaz, que pide las partidas de una en una.
+ */
+async reviewGame(engine: string, game: GameToReview) : Promise<Result<GameReview, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("review_game", { engine, game }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getGameReview(key: string) : Promise<Result<GameReview | null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_game_review", { key }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Partidas ya analizadas, de la más reciente a la más antigua.
+ */
+async reviewedGames() : Promise<Result<ReviewSummary[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("reviewed_games") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
 }
 }
 
@@ -520,14 +573,190 @@ export type AnalysisOptions = { fen: string; moves: string[]; annotateNovelties:
 export type BestMoves = { nodes: number; depth: number; score: Score; uciMoves: string[]; sanMoves: string[]; multipv: number; nps: number }
 export type BestMovesPayload = { bestLines: BestMoves[]; engine: string; tab: string; fen: string; moves: string[]; progress: number }
 export type ClockUpdateEvent = { gameId: string; whiteTime: bigint | null; blackTime: bigint | null }
+/**
+ * Evaluación desde el punto de vista de quien hace la jugada consultada, en
+ * todas las líneas y con independencia de a quién le toque al final.
+ */
+export type CoachScore = 
+/**
+ * Centésimas de peón.
+ */
+{ type: "cp"; value: number } | 
+/**
+ * Jugadas hasta el mate: positivo si lo da quien mueve, negativo si lo
+ * recibe. Un mate ya dado en el tablero es 1, nunca 0.
+ */
+{ type: "mate"; value: number }
 export type DatabaseInfo = { needs_conversion: boolean; title: string; description: string; player_count: number; event_count: number; game_count: number; storage_size: bigint; filename: string }
 export type DatabaseProgress = { id: string; progress: number }
 export type DrawReason = "stalemate" | "insufficientMaterial" | "threefoldRepetition" | "fiftyMoveRule" | "agreement"
 export type EngineConfig = { name: string; options: UciOptionConfig[] }
+export type EngineLine = { 
+/**
+ * Jugadas en UCI desde la posición consultada, incluida la primera.
+ */
+moves: string[]; score: CoachScore; depth: number }
 export type EngineLog = { type: "gui"; value: string } | { type: "engine"; value: string }
 export type EngineOption = { name: string; value: string }
 export type EngineOptions = { fen: string; moves: string[]; extraOptions: EngineOption[] }
 export type Event = { name: string | null; games_count: number }
+/**
+ * Dónde comprobar un hecho: en la posición que resulta de jugar las primeras
+ * `ply` jugadas de `lines[line]`. Con `ply` 0 es la posición consultada.
+ */
+export type Evidence = { line: number; ply: number }
+export type ExplainRequest = { 
+/**
+ * Posición antes de la jugada.
+ */
+fen: string; 
+/**
+ * Jugada en UCI, por ejemplo `h2h3` o `e7e8q`.
+ */
+move: string; level: Level; language: Language }
+export type Explanation = { request: ExplainRequest; verdict: Verdict; 
+/**
+ * La 0 es la jugada consultada. La 1 es la mejor, si es otra. Después, las
+ * alternativas. Todas parten de la posición consultada.
+ */
+lines: EngineLine[]; 
+/**
+ * Ordenados de mayor a menor peso.
+ */
+facts: Fact[]; sentences: Sentence[]; writer: Writer }
+/**
+ * Algo comprobado sobre el tablero. La IA solo puede redactar esto.
+ */
+export type Fact = { 
+/**
+ * `f1`, `f2`... según el orden final. Identifica al hecho dentro de su
+ * explicación; para comparar entre ejecuciones se usan `kind` y `evidence`.
+ */
+id: string; kind: FactKind; 
+/**
+ * Bando al que beneficia.
+ */
+favors: Side; 
+/**
+ * Importancia de 0 a 1, para elegir qué se cuenta.
+ */
+weight: number; evidence: Evidence }
+/**
+ * Lista cerrada de hechos. Las casillas son las de la posición de `evidence`.
+ */
+export type FactKind = 
+/**
+ * Pieza que se puede capturar ganando material.
+ */
+{ type: "hangingPiece"; piece: PieceAt; attackers: PieceAt[] } | { type: "fork"; attacker: PieceAt; targets: PieceAt[] } | { type: "pin"; attacker: PieceAt; pinned: PieceAt; behind: PieceAt } | 
+/**
+ * `attacker` ataca a `target`, que al apartarse deja expuesta a `behind`.
+ * Al revés que en `Pin`, la pieza valiosa va delante.
+ */
+{ type: "skewer"; attacker: PieceAt; target: PieceAt; behind: PieceAt } | 
+/**
+ * `moved` se ha apartado y `attacker` ataca ahora a `target`.
+ */
+{ type: "discoveredAttack"; moved: PieceAt; attacker: PieceAt; target: PieceAt } | 
+/**
+ * Mate forzado. `moves` cuenta jugadas de `winner` desde `evidence`; 0 si
+ * ya es mate.
+ */
+{ type: "forcedMate"; winner: Side; moves: number } | 
+/**
+ * Capturas acumuladas desde la posición consultada hasta `evidence`.
+ */
+{ type: "materialChange"; capturedByWhite: Role[]; capturedByBlack: Role[] } | 
+/**
+ * Coronación en la última jugada de `evidence`. `piece` es la pieza nueva.
+ * `MaterialChange` no la incluye, porque solo cuenta capturas.
+ */
+{ type: "promotion"; piece: PieceAt } | 
+/**
+ * Resultado exacto según las tablas. `winner` es nulo si son tablas.
+ */
+{ type: "tablebaseResult"; winner: Side | null } | { type: "isolatedPawn"; pawn: PieceAt } | { type: "doubledPawns"; pawns: PieceAt[] } | { type: "backwardPawn"; pawn: PieceAt } | { type: "passedPawn"; pawn: PieceAt } | 
+/**
+ * Avance disponible que ataca la cadena de peones rival.
+ */
+{ type: "pawnBreak"; pawn: PieceAt; to: Square; targets: PieceAt[] } | 
+/**
+ * Enroque en la última jugada de `evidence`. `king` ya está en su casilla final.
+ */
+{ type: "castling"; king: PieceAt } | 
+/**
+ * Columna sin peones propios junto al rey o en la suya. `file` va de `a` a `h`.
+ */
+{ type: "openFileNearKing"; king: PieceAt; file: string } | 
+/**
+ * Casillas del escudo donde falta un peón.
+ */
+{ type: "missingKingShield"; king: PieceAt; squares: Square[] } | { type: "kingUnderAttack"; king: PieceAt; attackers: PieceAt[] } | 
+/**
+ * Piezas menores que siguen en su casilla inicial.
+ */
+{ type: "undeveloped"; pieces: PieceAt[] } | 
+/**
+ * Casillas a las que puede ir la pieza sin perder material.
+ */
+{ type: "mobility"; piece: PieceAt; squares: number } | { type: "outpost"; piece: PieceAt } | 
+/**
+ * Alfil encerrado por peones propios de su color de casilla.
+ */
+{ type: "badBishop"; bishop: PieceAt; pawns: PieceAt[] } | 
+/**
+ * Torre o dama en una columna sin peones.
+ */
+{ type: "pieceOnOpenFile"; piece: PieceAt } | 
+/**
+ * `defender` defiende a `target`, de su bando y atacada.
+ */
+{ type: "defense"; defender: PieceAt; target: PieceAt } | 
+/**
+ * `attacker` ataca a `targets`, aunque capturarlas no gane material.
+ */
+{ type: "pressure"; attacker: PieceAt; targets: PieceAt[] } | 
+/**
+ * Rey que se acerca al centro en un final.
+ */
+{ type: "activeKing"; king: PieceAt } | 
+/**
+ * Casilla del campo rival delante de un peón suyo y que ningún otro peón
+ * rival puede ya defender. `controllers` la atacan.
+ */
+{ type: "weakSquare"; square: Square; controllers: PieceAt[] } | 
+/**
+ * Peón en campo rival que no se puede capturar con ganancia. `squares` son
+ * las casillas que ataca.
+ */
+{ type: "spaceGain"; pawn: PieceAt; squares: Square[] } | 
+/**
+ * `given`, un alfil malo, se ha cambiado por `taken`. Las casillas son las
+ * de la posición consultada; el cambio ya está hecho en `evidence`.
+ */
+{ type: "badBishopTraded"; given: PieceAt; taken: PieceAt } | 
+/**
+ * `blocker` está justo delante de `pawn`, un peón rival aislado, retrasado o
+ * pasado, y ningún peón puede echarlo.
+ */
+{ type: "blockade"; blocker: PieceAt; pawn: PieceAt } | 
+/**
+ * La jugada inicia un recorrido de `piece`, en su casilla de la posición
+ * consultada, que en `evidence` llega a `to` y ataca a `targets`.
+ */
+{ type: "maneuver"; piece: PieceAt; to: Square; targets: PieceAt[] } | 
+/**
+ * `piece` podía ir a `square` sin perder nada y ya no puede.
+ */
+{ type: "restriction"; piece: PieceAt; square: Square } | 
+/**
+ * Avance en un flanco con menos peones, `own`, que los del rival, `rivals`.
+ */
+{ type: "minorityAttack"; own: PieceAt[]; rivals: PieceAt[] } | 
+/**
+ * `side` conserva los dos alfiles y el otro bando no.
+ */
+{ type: "bishopPair"; side: Side }
 export type FileMetadata = { last_modified: number }
 export type GameConfig = { white: PlayerConfig; black: PlayerConfig; whiteTimeControl: TimeControl | null; blackTimeControl: TimeControl | null; initialFen: string | null; initialMoves?: string[]; openingBook: OpeningBookConfig | null }
 export type GameEndReason = "checkmate" | "timeout" | "resignation" | "abandonment"
@@ -535,17 +764,105 @@ export type GameMove = { uci: string; san: string; fenAfter: string; clock: bigi
 export type GameMoveEvent = { gameId: string; moves: GameMove[]; fen: string; whiteTime: bigint | null; blackTime: bigint | null }
 export type GameOutcome = "Won" | "Drawn" | "Lost"
 export type GameOverEvent = { gameId: string; result: GameResult; moves: GameMove[] }
+export type GamePhase = "opening" | "middlegame" | "endgame"
 export type GameQuery = { options?: QueryOptions<GameSort> | null; player1?: string | null; player2?: string | null; tournament?: string | null; start_date?: string | null; end_date?: string | null; range1?: [number, number] | null; range2?: [number, number] | null; sides?: Sides | null; outcome?: string | null; position?: PositionQueryJs | null; wanted_result?: string | null }
 export type GameResult = { type: "whiteWins"; reason: GameEndReason } | { type: "blackWins"; reason: GameEndReason } | { type: "draw"; reason: DrawReason }
+/**
+ * Análisis completo de una partida. `ply` empieza en 0 en todos los campos.
+ */
+export type GameReview = { key: string; player: Side; opening: string | null; assisted: boolean; 
+/**
+ * Nombre y versión del motor.
+ */
+engine: string; 
+/**
+ * Todas las jugadas, de los dos bandos.
+ */
+moves: ReviewedMove[]; 
+/**
+ * Fallos del usuario, en el orden de la partida.
+ */
+mistakes: Mistake[] }
 export type GameSort = "id" | "date" | "whiteElo" | "blackElo" | "averageElo" | "ply_count"
 export type GameState = { gameId: string; status: GameStatus; initialFen: string; moves: GameMove[]; currentFen: string; ply: number; turn: string; whiteTime: bigint | null; blackTime: bigint | null; whitePlayer: string; blackPlayer: string }
 export type GameStatus = "playing" | { finished: { result: GameResult } }
+/**
+ * Partida terminada que se quiere analizar.
+ */
+export type GameToReview = { 
+/**
+ * Identifica la partida aunque se vuelva a descargar. Los id de las bases
+ * de En Croissant no sirven: empiezan de nuevo en cada base.
+ */
+key: string; 
+/**
+ * Nulo si empieza en la posición inicial.
+ */
+initialFen: string | null; 
+/**
+ * Jugadas en UCI.
+ */
+moves: string[]; 
+/**
+ * Segundos que quedaban tras cada jugada. Vacío si la partida no los trae.
+ */
+clocks: (number | null)[]; 
+/**
+ * Bando del usuario. Solo se buscan sus fallos.
+ */
+player: Side; 
+/**
+ * Primera media jugada del medio juego y del final, si los hubo.
+ */
+middlegamePly: number | null; endgamePly: number | null; opening: string | null; 
+/**
+ * Jugada contra el bot con ayuda de Explicar.
+ */
+assisted: boolean }
 export type GoMode = { t: "PlayersTime"; c: PlayersTime } | { t: "Depth"; c: number } | { t: "Time"; c: number } | { t: "Nodes"; c: number } | { t: "Infinite" }
+export type Grade = "best" | "good" | "inaccuracy" | "mistake" | "blunder"
+export type Language = "es" | "en"
+export type Level = 
+/**
+ * Hasta 1200: una idea, sin tecnicismos.
+ */
+"beginner" | 
+/**
+ * De 1200 a 1800: dos ideas con términos habituales.
+ */
+"intermediate" | 
+/**
+ * Más de 1800: varias ideas y matices.
+ */
+"advanced"
+export type Mistake = { ply: number; 
+/**
+ * Posición antes de la jugada.
+ */
+fen: string; move: string; verdict: Verdict; phase: GamePhase; 
+/**
+ * Segundos que quedaban tras la jugada.
+ */
+clock: number | null; 
+/**
+ * El rival acababa de fallar y no se aprovechó.
+ */
+missedOpportunity: boolean; 
+/**
+ * Uno de los momentos, cinco como mucho, que merece la pena estudiar.
+ */
+moment: boolean; 
+/**
+ * Como en `Explanation`. `facts` va vacío si la jugada no ha pasado por
+ * el análisis profundo.
+ */
+lines: EngineLine[]; facts: Fact[] }
 export type MoveAnalysis = { best: BestMoves[]; novelty: boolean; is_sacrifice: boolean }
 export type NormalizedGame = { id: number; fen: string; event: string; site: string; date?: string | null; time?: string | null; round?: string | null; white: string; white_elo?: number | null; black: string; black_elo?: number | null; result: Outcome; ply_count?: number | null; moves: string; time_control?: string | null; other?: Partial<{ [key in string]: string }> | null }
 export type OpeningBookConfig = { path: string; maxPly?: bigint }
 export type OutOpening = { name: string; fen: string }
 export type Outcome = "1-0" | "0-1" | "1/2-1/2" | "*"
+export type PieceAt = { side: Side; role: Role; square: Square }
 export type Player = { name: string | null; elo: number | null }
 export type PlayerConfig = { type: "human"; name: string } | { type: "engine"; name: string; path: string; options?: EngineOption[]; go: GoMode | null }
 export type PlayerGameInfo = { site_stats_data: SiteStatsData[] }
@@ -560,6 +877,24 @@ export type Puzzle = { id: number; fen: string; moves: string; rating: number; r
 export type PuzzleDatabaseInfo = { title: string; description: string; puzzleCount: number; storageSize: bigint; path: string }
 export type QueryOptions<SortT> = { skipCount: boolean; page?: number | null; pageSize?: number | null; sort: SortT; direction: SortDirection }
 export type QueryResponse<T> = { data: T; count: number | null }
+/**
+ * Lo que hace falta para la lista de partidas.
+ */
+export type ReviewSummary = { key: string; 
+/**
+ * Fecha y hora UTC en ISO 8601.
+ */
+reviewedAt: string; mistakes: number; moments: number; assisted: boolean }
+export type ReviewedMove = { ply: number; 
+/**
+ * En UCI, como `best`.
+ */
+move: string; best: string; verdict: Verdict; 
+/**
+ * Evaluación tras la jugada, desde el punto de vista de quien la hace.
+ */
+score: CoachScore }
+export type Role = "pawn" | "knight" | "bishop" | "rook" | "queen" | "king"
 export type Score = { value: ScoreValue; 
 /**
  * The probability of each result (win, draw, loss).
@@ -574,10 +909,32 @@ export type ScoreValue =
  * Mate coming up in this many moves. Negative value means the engine is getting mated.
  */
 { type: "mate"; value: number }
+/**
+ * Frase del texto final. Cita al menos un hecho.
+ */
+export type Sentence = { text: string; factIds: string[] }
+export type Side = "white" | "black"
 export type Sides = "BlackWhite" | "WhiteBlack" | "Any"
 export type SiteStatsData = { site: string; player: string; data: StatsData[] }
 export type SortDirection = "asc" | "desc"
+/**
+ * Casilla en notación algebraica, como `e4`.
+ */
+export type Square = string
 export type StatsData = { date: string; is_player_white: boolean; player_elo: number; result: GameOutcome; time_control: string }
+/**
+ * Explicación guardada en `coach.db`.
+ */
+export type StoredExplanation = { id: number; explanation: Explanation; 
+/**
+ * Falso si las reglas no encontraron nada que contar. Verdadero no
+ * garantiza que el texto dé el motivo principal.
+ */
+reasonFound: boolean; 
+/**
+ * Daniel ha marcado el texto como dudoso.
+ */
+doubtful: boolean }
 export type TimeControl = { initialTime: bigint; increment: bigint }
 export type Token = { type: "ParenOpen" } | { type: "ParenClose" } | { type: "Comment"; value: string } | { type: "San"; value: string } | { type: "Header"; value: { tag: string; value: string } } | { type: "Nag"; value: string } | { type: "Outcome"; value: string }
 export type TournamentQuery = { options: QueryOptions<TournamentSort>; name: string | null }
@@ -654,6 +1011,24 @@ name: string;
  * The default value of this string option.
  */
 default: string | null } }
+export type Verdict = { grade: Grade; 
+/**
+ * Probabilidad de ganar (0 a 100) de quien mueve, con la mejor jugada.
+ */
+winChanceBest: number; 
+/**
+ * Lo mismo, tras la jugada consultada.
+ */
+winChancePlayed: number }
+export type Writer = 
+/**
+ * Texto por plantilla, sin IA.
+ */
+{ type: "template" } | 
+/**
+ * Texto de la IA local, ya verificado.
+ */
+{ type: "model"; name: string }
 
 /** tauri-specta globals **/
 
