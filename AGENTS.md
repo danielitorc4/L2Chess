@@ -68,7 +68,7 @@ Están en `src-tauri/src/coach_commands/`. `engine` es la ruta del motor: la eli
 | `review_game(engine, game)`                    | Analiza una partida y la guarda. La cola la lleva la interfaz, de una en una |
 | `get_game_review(key)`                         | Análisis guardado de una partida, o nulo                                     |
 | `reviewed_games()`                             | Resumen de todas las analizadas                                              |
-| `study_queue(today)`                           | Ejercicios que tocan hoy, cuántos esperan y el próximo repaso                |
+| `study_queue(today, weights)`                  | Ejercicios que tocan hoy, cuántos esperan y el próximo repaso                |
 | `check_exercise_move(engine, fen, uci, lines)` | Dice si una jugada resuelve un ejercicio                                     |
 | `answer_exercise(answer)`                      | Apunta el resultado y cuándo vuelve                                          |
 
@@ -95,7 +95,7 @@ Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan l
 
 ## Ejercicios y cola de repaso
 
-- La cola está en `store/study.rs`. Pasan a ejercicio los errores graves y los errores repetidos en la misma posición, sin contar los contadores de jugadas del FEN.
+- La cola está en `store/study.rs`. Pasan a ejercicio los errores graves y los errores repetidos en la misma posición, sin contar los contadores de jugadas del FEN. Cada partida pesa según su ritmo (`games/pace.ts`): van primero los de partidas lentas, y un error grave suelto en bullet no entra.
 - `study_item` solo guarda lo ya practicado, con una clase (`kind`) para que aperturas y finales usen la misma cola. Los errores sin practicar se deducen de `mistake`, y `study_log` es el historial.
 - Entran 10 nuevos al día como máximo, y ninguno el día en que hay repasos atrasados, aunque se pongan al día.
 - La fecha la calcula la interfaz con `ts-fsrs` (`mistakes/schedule.ts`), por días enteros. Solo cuenta la primera respuesta.

@@ -30,6 +30,7 @@ export {
     syncGames,
 } from "./queue";
 export { type GameNotes, useGameNotes } from "./notes";
+export { PACE_WEIGHT, paceOf } from "./pace";
 
 export type ReviewState =
     | { type: "pending" }

@@ -289,6 +289,20 @@ middlegamePly: number | null; endgamePly: number | null; opening: string | null;
  */
 assisted: boolean }
 
+/**
+ * Cuánto cuenta cada partida al elegir ejercicios, según su ritmo. Lo decide la
+ * interfaz, que es la que lo conoce.
+ */
+export type GameWeights = { 
+/**
+ * Por clave de partida, de 0 a 1.
+ */
+games: Partial<{ [key in string]: number }>; 
+/**
+ * Para las que no están en `games`.
+ */
+other: number }
+
 export type Grade = "best" | "good" | "inaccuracy" | "mistake" | "blunder"
 
 /**

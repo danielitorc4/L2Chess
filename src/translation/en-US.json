@@ -322,7 +322,7 @@
     "Coach.Phase.endgame": "Endgame",
     "Coach.Phase.middlegame": "Middlegame",
     "Coach.Phase.opening": "Opening",
-    "Coach.Practice.About": "They come from the blunders in your games and the mistakes you repeat in the same position. Any move almost as good as the best one counts.",
+    "Coach.Practice.About": "They come from the blunders in your games and the mistakes you repeat in the same position. Slow games go first, and bullet mistakes only count when they keep happening. Any move almost as good as the best one counts.",
     "Coach.Practice.CheckFailed": "The move could not be checked. Try again.",
     "Coach.Practice.Checking": "Checking {{move}}…",
     "Coach.Practice.ComesBack": "It will come back on {{day}}.",

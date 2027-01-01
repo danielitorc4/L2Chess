@@ -324,7 +324,7 @@
     "Coach.Phase.endgame": "Final",
     "Coach.Phase.middlegame": "Medio juego",
     "Coach.Phase.opening": "Apertura",
-    "Coach.Practice.About": "Salen de los errores graves de tus partidas y de los que repites en la misma posición. Vale cualquier jugada casi tan buena como la mejor.",
+    "Coach.Practice.About": "Salen de los errores graves de tus partidas y de los que repites en la misma posición. Van primero los de partidas lentas, y los de bullet solo entran si se repiten mucho. Vale cualquier jugada casi tan buena como la mejor.",
     "Coach.Practice.CheckFailed": "No se ha podido comprobar la jugada. Inténtalo de nuevo.",
     "Coach.Practice.Checking": "Comprobando {{move}}…",
     "Coach.Practice.ComesBack": "Volverá el {{day}}.",

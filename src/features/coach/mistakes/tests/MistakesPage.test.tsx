@@ -37,7 +37,9 @@ vi.mock("react-i18next", () => ({
 }));
 vi.mock("@tanstack/react-router", () => ({ Link: () => null, useNavigate: () => vi.fn() }));
 vi.mock("../../games", () => ({
-  useImportedGames: () => ({ games: [] }),
+  PACE_WEIGHT: { bullet: 0.1, unknown: 0.5 },
+  paceOf: () => "bullet",
+  useImportedGames: () => ({ games: [{ key: "game", game: {} }], isLoading: false }),
   useImportStatus: () => ({ waiting: 0 }),
 }));
 vi.mock("../../explain", async (original) => ({
@@ -173,6 +175,11 @@ test("an engine failure is not counted", async () => {
   await play("a2", "a3");
   expect(container.textContent).toContain("Engine error");
   expect(answerExercise).not.toHaveBeenCalled();
+});
+
+test("the queue knows how much each game weighs", async () => {
+  await open({});
+  expect(studyQueue.mock.calls[0][1]).toEqual({ games: { game: 0.1 }, other: 0.5 });
 });
 
 test("says when the next review is", async () => {

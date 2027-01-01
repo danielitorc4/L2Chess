@@ -3,6 +3,8 @@
 //! Los tipos de TypeScript de `src/features/coach/contract.ts` se generan desde
 //! aquí. Tras cambiar algo: `UPDATE_CONTRACT=1 cargo test -p coach`.
 
+use std::collections::HashMap;
+
 use serde::{Deserialize, Serialize};
 use shakmaty::{fen::Fen, uci::UciMove, CastlingMode, Chess, Move, Position};
 use specta::Type;
@@ -630,6 +632,17 @@ pub struct ReviewSummary {
     pub outdated: bool,
 }
 
+/// Cuánto cuenta cada partida al elegir ejercicios, según su ritmo. Lo decide la
+/// interfaz, que es la que lo conoce.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct GameWeights {
+    /// Por clave de partida, de 0 a 1.
+    pub games: HashMap<String, f64>,
+    /// Para las que no están en `games`.
+    pub other: f64,
+}
+
 /// Un fallo propio convertido en ejercicio: hay que encontrar algo mejor.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
@@ -771,6 +784,7 @@ mod tests {
         types.register::<GameToReview>();
         types.register::<GameReview>();
         types.register::<ReviewSummary>();
+        types.register::<GameWeights>();
         types.register::<StudyQueue>();
         types.register::<StudyAnswer>();
         types.register::<Attempt>();

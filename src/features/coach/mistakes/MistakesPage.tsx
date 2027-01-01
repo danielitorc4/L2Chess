@@ -10,20 +10,23 @@ import { enginesAtom } from "@/state/atoms";
 import "../coach.tokens.css";
 import type { Exercise, StudyQueue } from "../contract";
 import { findStockfish } from "../explain";
-import { useImportedGames, useImportStatus } from "../games";
+import { PACE_WEIGHT, paceOf, useImportedGames, useImportStatus } from "../games";
 import classes from "./MistakesPage.module.css";
 import { Practice } from "./Practice";
 import { formatDay, localDay } from "./schedule";
 
 export function MistakesPage() {
   const { t } = useTranslation();
-  const { games } = useImportedGames();
+  const { games, isLoading } = useImportedGames();
   // Cada partida que termina de analizarse puede traer ejercicios.
   const { waiting } = useImportStatus();
   const { data, error, mutate } = useSWR(
-    ["coach-study", waiting],
+    isLoading ? null : ["coach-study", waiting, games.length],
     async () => {
-      const queue = await commands.studyQueue(localDay(new Date()));
+      const queue = await commands.studyQueue(localDay(new Date()), {
+        games: Object.fromEntries(games.map((game) => [game.key, PACE_WEIGHT[paceOf(game)]])),
+        other: PACE_WEIGHT.unknown,
+      });
       if (queue.status === "error") throw new Error(queue.error);
       return queue.data;
     },

@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use coach::{Attempt, Coach, CoachError, EngineConfig, EngineLine, StudyAnswer, StudyQueue};
+use coach::{Attempt, Coach, CoachError, EngineConfig, EngineLine, GameWeights, StudyAnswer, StudyQueue};
 use tauri::State;
 
 use super::CoachStore;
@@ -10,9 +10,10 @@ use super::CoachStore;
 #[specta::specta]
 pub async fn study_queue(
     today: String,
+    weights: GameWeights,
     store: State<'_, CoachStore>,
 ) -> Result<StudyQueue, CoachError> {
-    store.get()?.study_queue(&today)
+    store.get()?.study_queue(&today, &weights)
 }
 
 /// Apunta el resultado de un ejercicio y cuándo vuelve.
