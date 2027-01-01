@@ -17,7 +17,7 @@ test("the coach speaks Spanish and English", () => {
 });
 
 test("every kind of fact has a name", () => {
-    const union = /export type FactKind = ([\s\S]*?)\n\nexport type/.exec(contract)![1];
+    const union = /export type FactKind = ([\s\S]*?)export type/.exec(contract)![1];
     const kinds = [...union.matchAll(/type: "(\w+)"/g)].map((match) => match[1]);
     expect(kinds.length).toBeGreaterThan(30);
     for (const kind of kinds) expect(spanish[`Coach.Fact.${kind}`], kind).toBeTruthy();
