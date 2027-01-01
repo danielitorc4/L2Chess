@@ -4,8 +4,8 @@ import { atomWithStorage } from "jotai/utils";
 import { mutate } from "swr";
 import { commands } from "@/bindings";
 import { databaseConversionStateAtom, enginesAtom, sessionsAtom } from "@/state/atoms";
-import type { LocalEngine } from "@/utils/engines";
 import type { ReviewSummary, Side } from "../contract";
+import { findStockfish } from "../explain";
 import { importPgnText, type StoredGame, storedGames, syncAccounts } from "./library";
 import { toReview } from "./pgn";
 
@@ -34,14 +34,9 @@ export const importAtom = atom<{ importing: boolean; error: string | null }>({
 export const pausedAtom = atomWithStorage("coach-reviews-paused", false, undefined, {
     getOnInit: true,
 });
-export const engineAtom = atom((get) => findEngine(get));
+export const engineAtom = atom((get) => findStockfish(get(enginesAtom) ?? []));
 
 const store = getDefaultStore();
-
-function findEngine(get: typeof store.get): LocalEngine | undefined {
-    const local = (get(enginesAtom) ?? []).filter((engine) => engine.type === "local");
-    return local.find((engine) => /stockfish/i.test(engine.name)) ?? local[0];
-}
 
 /** Las importaciones van de una en una: todas escriben en las mismas bases. */
 let imports: Promise<unknown> = Promise.resolve();
