@@ -59,11 +59,12 @@ export function classifyMove(
     ply: number,
     { bookPlies, legalMoves }: { bookPlies: number; legalMoves: number },
 ): MoveClass {
-    if (ply < bookPlies) return "book";
+    const grade = gradeOf(review, ply);
+    // El catálogo también recoge aperturas malas: que tengan nombre no tapa el error.
+    if (ply < bookPlies && (grade === "best" || grade === "good")) return "book";
     if (legalMoves === 1) return "forced";
     const { verdict, highlight } = review.moves[ply];
     if (highlight) return highlight;
-    const grade = gradeOf(review, ply);
     const { winChanceBest, winChancePlayed } = verdict;
     const isExcellent = grade === "good" && winChanceBest - winChancePlayed <= EXCELLENT_DROP;
     return isExcellent ? "excellent" : grade;

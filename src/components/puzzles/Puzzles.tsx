@@ -48,6 +48,8 @@ import {
   tabsAtom,
   trackPuzzleTimeAtom,
 } from "@/state/atoms";
+import { PuzzleBoardArea } from "@/features/coach/PuzzleBoardArea";
+import { PuzzleStart } from "@/features/coach/PuzzleStart";
 import { positionFromFen } from "@/utils/chessops";
 import { formatThemeLabel, formatTime } from "@/utils/format";
 import { type Completion, getPuzzleDatabases, type Puzzle } from "@/utils/puzzles";
@@ -78,6 +80,7 @@ function Puzzles({ id }: { id: string }) {
   const [currentPuzzle, setCurrentPuzzle] = useAtom(currentPuzzleAtom);
 
   const [puzzleDbs, setPuzzleDbs] = useState<PuzzleDatabaseInfo[]>([]);
+  const [dbsLoaded, setDbsLoaded] = useState(false);
   const [selectedDb, setSelectedDb] = useAtom(selectedPuzzleDbAtom);
 
   const [settingsOpened, setSettingsOpened] = useState(false);
@@ -85,6 +88,7 @@ function Puzzles({ id }: { id: string }) {
   useEffect(() => {
     getPuzzleDatabases().then((databases) => {
       setPuzzleDbs(databases);
+      setDbsLoaded(true);
       setSelectedDb((current) => (databases.some((db) => db.path === current) ? current : null));
     });
   }, [setSelectedDb]);
@@ -143,6 +147,19 @@ function Puzzles({ id }: { id: string }) {
   function setPuzzle(puzzle: { fen: string; moves: string[] }) {
     setFen(puzzle.fen);
     makeMove({ payload: parseUci(puzzle.moves[0])! });
+  }
+
+  function selectPuzzle(i: number) {
+    if (i === currentPuzzle) return;
+    solutionAbortRef.current?.abort();
+    setIsPlayingSolution(false);
+    setCurrentPuzzle(i);
+    setPuzzle(puzzles[i]);
+    if (puzzles[i].completion === "incomplete") {
+      setTimerStart(Date.now() - (puzzles[i].timeSpent || 0));
+    } else {
+      setTimerStart(null);
+    }
   }
 
   const solutionAbortRef = useRef<AbortController | null>(null);
@@ -295,14 +312,27 @@ function Puzzles({ id }: { id: string }) {
   return (
     <>
       <Portal target="#left" style={{ height: "100%" }}>
-        <PuzzleBoard
-          key={currentPuzzle}
-          puzzles={puzzles}
-          currentPuzzle={currentPuzzle}
-          changeCompletion={changeCompletion}
-          generatePuzzle={generatePuzzle}
-          db={selectedDb}
-        />
+        <PuzzleBoardArea
+          onPrevious={
+            puzzles[currentPuzzle - 1] ? () => selectPuzzle(currentPuzzle - 1) : undefined
+          }
+          onNext={
+            puzzles[currentPuzzle + 1]
+              ? () => selectPuzzle(currentPuzzle + 1)
+              : selectedDb
+                ? () => generatePuzzle(selectedDb, true)
+                : undefined
+          }
+        >
+          <PuzzleBoard
+            key={currentPuzzle}
+            puzzles={puzzles}
+            currentPuzzle={currentPuzzle}
+            changeCompletion={changeCompletion}
+            generatePuzzle={generatePuzzle}
+            db={selectedDb}
+          />
+        </PuzzleBoardArea>
       </Portal>
       <Portal target="#topRight" style={{ height: "100%" }}>
         <Paper
@@ -310,7 +340,7 @@ function Puzzles({ id }: { id: string }) {
           withBorder
           p="md"
           style={{
-            overflow: "hidden",
+            overflow: "auto",
           }}
         >
           <AddPuzzle
@@ -318,6 +348,10 @@ function Puzzles({ id }: { id: string }) {
             opened={addOpened}
             setOpened={setAddOpened}
             setPuzzleDbs={setPuzzleDbs}
+            onInstalled={(path) => {
+              setSelectedDb(path);
+              setAddOpened(false);
+            }}
           />
           <ConfirmModal
             title="Delete Puzzle Database"
@@ -520,6 +554,14 @@ function Puzzles({ id }: { id: string }) {
             )}
           </Group>
           <Divider my="sm" />
+          {dbsLoaded && !puzzles[currentPuzzle] && (
+            <PuzzleStart
+              installed={puzzleDbs.length > 0}
+              selected={selectedDb !== null}
+              onInstall={() => setAddOpened(true)}
+              onStart={() => generatePuzzle(selectedDb!, true)}
+            />
+          )}
           {!isPuzzleIncomplete && (puzzles[currentPuzzle]?.themes?.length ?? 0) > 0 && (
             <Group gap="xs" mb="sm">
               {puzzles[currentPuzzle]?.themes?.map((theme) => (
@@ -563,7 +605,7 @@ function Puzzles({ id }: { id: string }) {
               </Tooltip>
               <Tooltip label={t("Puzzle.AnalyzePosition")}>
                 <ActionIcon
-                  disabled={!selectedDb}
+                  disabled={!puzzles[currentPuzzle]}
                   onClick={() =>
                     createTab({
                       tab: {
@@ -694,18 +736,7 @@ function Puzzles({ id }: { id: string }) {
                   label: p.rating?.toString() ?? "-",
                 }))}
                 current={currentPuzzle}
-                select={(i) => {
-                  if (i === currentPuzzle) return;
-                  solutionAbortRef.current?.abort();
-                  setIsPlayingSolution(false);
-                  setCurrentPuzzle(i);
-                  setPuzzle(puzzles[i]);
-                  if (puzzles[i].completion === "incomplete") {
-                    setTimerStart(Date.now() - (puzzles[i].timeSpent || 0));
-                  } else {
-                    setTimerStart(null);
-                  }
-                }}
+                select={selectPuzzle}
               />
             </ScrollArea>
           </Paper>

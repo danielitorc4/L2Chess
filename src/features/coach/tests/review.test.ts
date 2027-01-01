@@ -53,6 +53,8 @@ test("names each class of move", () => {
         "blunder",
     ]);
     expect(classify(review, 1, 2)).toBe("book");
+    // Una apertura con nombre también puede ser un error.
+    expect(classify(review, 3, 4)).toBe("blunder");
     review.moves[2].highlight = "brilliant";
     expect(classify(review, 2)).toBe("brilliant");
     review.moves[2].highlight = null;

@@ -1,7 +1,7 @@
 import { MantineProvider } from "@mantine/core";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 import { GameDetail } from "../GameDetail";
 import type { ImportedGame } from "../games";
 
@@ -48,6 +48,7 @@ test("an analyzed game shows its notes before the moments", async () => {
     review: { type: "reviewed", summary: { reviewedAt: "2027-01-01" } },
   } as unknown as ImportedGame;
   const root = createRoot(container);
+  onTestFinished(() => act(async () => root.unmount()));
   await act(async () =>
     root.render(
       <MantineProvider>

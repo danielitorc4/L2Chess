@@ -1,7 +1,7 @@
 import { MantineProvider } from "@mantine/core";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 import { GamesPage } from "../GamesPage";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -36,6 +36,7 @@ test("a long first import says what is happening instead of asking for an accoun
   }));
   const container = document.createElement("div");
   const root = createRoot(container);
+  onTestFinished(() => act(async () => root.unmount()));
   const render = () =>
     act(async () =>
       root.render(

@@ -3,7 +3,7 @@ import { createStore, Provider } from "jotai";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { SWRConfig } from "swr";
-import { beforeEach, expect, test, vi } from "vitest";
+import { beforeEach, expect, onTestFinished, test, vi } from "vitest";
 import { TreeStateContext } from "@/components/common/TreeStateContext";
 import { createTreeStore } from "@/state/store/tree";
 import type { Tab } from "@/utils/tabs";
@@ -75,6 +75,7 @@ async function render(type: Tab["type"], result: Partial<StoredExplanation> = {}
   const tab: Tab = { name: "", value: "tab", type, gameOrigin: { kind: "none" } };
   const swr = new Map();
   const root = createRoot(container);
+  onTestFinished(() => act(async () => root.unmount()));
   /** Como al pasar de sencillo a experto: otra distribución monta otro panel. */
   const mount = (layout: string) =>
     act(async () =>
