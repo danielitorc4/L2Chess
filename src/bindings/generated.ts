@@ -541,8 +541,7 @@ async reviewedGames() : Promise<Result<ReviewSummary[], string>> {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
 }
-}
-,
+},
 /**
  * Estado de lectura y notas de los libros que tienen algo anotado.
  */
