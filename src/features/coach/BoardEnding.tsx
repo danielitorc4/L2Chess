@@ -18,7 +18,7 @@ const LOSER_BADGES: Record<string, ReactNode> = {
   timeout: <IconClock {...ICON} stroke={2.5} />,
 };
 
-/** El final de la partida sobre el tablero: qué rey cae, las marcas y un rótulo que se retira. */
+/** El final de la partida sobre el tablero: el rey que tiembla, las marcas y un rótulo que se retira. */
 export function BoardEnding({ orientation }: { orientation: Color }) {
   const end = useEnding();
   // Con otra posición u otro final, la animación empieza de nuevo.
@@ -40,7 +40,7 @@ function EndingMarks({
   const animated = useAtomValue(pieceAnimationAtom) !== "none";
   const [position] = positionFromFen(fen);
   const winner = ending.type === "draw" ? null : ending.winner;
-  const falls = ending.type === "checkmate" || ending.type === "resignation";
+  const shakes = ending.type === "checkmate" || ending.type === "resignation";
 
   // Las piezas son de chessground: se mueven desde los estilos, con datos puestos en el tablero.
   useLayoutEffect(() => {
@@ -59,15 +59,15 @@ function EndingMarks({
       names.push(name);
     }
     board.dataset.ending = ending.type;
-    if (falls) board.dataset.fallen = winner === "white" ? "black" : "white";
+    if (shakes) board.dataset.shaken = winner === "white" ? "black" : "white";
     if (animated) board.dataset.animated = "";
     return () => {
       for (const name of names) board.style.removeProperty(name);
       delete board.dataset.ending;
-      delete board.dataset.fallen;
+      delete board.dataset.shaken;
       delete board.dataset.animated;
     };
-  }, [fen, orientation, ending.type, falls, winner, animated]);
+  }, [fen, orientation, ending.type, shakes, winner, animated]);
 
   if (!position) return null;
 

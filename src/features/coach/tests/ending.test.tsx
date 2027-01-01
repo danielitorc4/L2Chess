@@ -88,7 +88,7 @@ async function show(store: ReturnType<typeof createTreeStore>) {
   return { board, label: () => board.querySelector("[role=status]")?.textContent ?? null };
 }
 
-test("a resignation against the engine drops the king, only on the last move", async () => {
+test("a resignation against the engine shakes the king, only on the last move", async () => {
   const store = game(["e2e4", "e7e5"]);
   store.getState().goToEnd();
   const { board, label } = await show(store);
@@ -99,7 +99,7 @@ test("a resignation against the engine drops the king, only on the last move", a
     store.getState().setResult("0-1");
   });
   expect(label()).toBe("Coach.Ending.resignationCoach.Ending.black");
-  expect(board.dataset).toMatchObject({ ending: "resignation", fallen: "white", animated: "" });
+  expect(board.dataset).toMatchObject({ ending: "resignation", shaken: "white", animated: "" });
   expect(board.style.getPropertyValue("--white-king")).toBe("450% 750%");
 
   await act(async () => store.getState().goToPrevious());
@@ -160,5 +160,5 @@ test("without connection it only says who won", async () => {
   const { board, label } = await show(store);
   expect(http.fetch.mock.calls[0][0]).toBe("https://lichess.org/game/export/L07dBpjM?moves=false");
   await vi.waitFor(() => expect(label()).toBe("Coach.Ending.white"));
-  expect(board.dataset.fallen).toBeUndefined();
+  expect(board.dataset.shaken).toBeUndefined();
 });
