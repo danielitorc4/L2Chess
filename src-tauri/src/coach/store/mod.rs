@@ -16,11 +16,18 @@ use crate::{
 
 /// Hay que subirla cuando cambien las reglas o las frases: las explicaciones
 /// guardadas con otra versión se dejan de usar, pero no se borran.
-const RULES_VERSION: u32 = 1;
+const RULES_VERSION: u32 = 2;
+
+/// Hay que subirla cuando el análisis de partidas añada algo que merezca
+/// repetir los guardados.
+const REVIEW_VERSION: u32 = 2;
 
 /// Cada paso lleva la base de una versión a la siguiente. Los publicados no se
 /// editan: los cambios de esquema se añaden al final.
-const MIGRATIONS: [&str; 1] = [include_str!("schema.sql")];
+const MIGRATIONS: [&str; 2] = [
+    include_str!("schema.sql"),
+    "ALTER TABLE game_review ADD COLUMN review_version INTEGER NOT NULL DEFAULT 1;",
+];
 
 pub struct Store {
     connection: Mutex<Connection>,
@@ -150,8 +157,9 @@ impl Store {
         transaction.execute("DELETE FROM game_review WHERE key = ?1", [&review.key])?;
         transaction.execute(
             "INSERT INTO game_review
-               (key, player, opening, assisted, engine, moves, rules_version, reviewed_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, strftime('%Y-%m-%dT%H:%M:%SZ'))",
+               (key, player, opening, assisted, engine, moves, rules_version,
+                review_version, reviewed_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, strftime('%Y-%m-%dT%H:%M:%SZ'))",
             params![
                 review.key,
                 name(&review.player)?,
@@ -159,7 +167,8 @@ impl Store {
                 review.assisted,
                 review.engine,
                 serde_json::to_string(&review.moves)?,
-                RULES_VERSION
+                RULES_VERSION,
+                REVIEW_VERSION
             ],
         )?;
         for mistake in &review.mistakes {
@@ -251,17 +260,20 @@ impl Store {
     pub fn reviewed_games(&self) -> Result<Vec<ReviewSummary>, CoachError> {
         let connection = self.connection();
         let mut statement = connection.prepare(
-            "SELECT key, reviewed_at, assisted, count(ply), coalesce(sum(moment), 0)
+            "SELECT key, reviewed_at, assisted, count(ply), coalesce(sum(moment), 0),
+                    review_version < ?1, opening
              FROM game_review LEFT JOIN mistake ON game_key = key
              GROUP BY key ORDER BY reviewed_at DESC, key",
         )?;
-        let rows = statement.query_map([], |r| {
+        let rows = statement.query_map([REVIEW_VERSION], |r| {
             Ok(ReviewSummary {
                 key: r.get(0)?,
                 reviewed_at: r.get(1)?,
                 assisted: r.get(2)?,
                 mistakes: r.get(3)?,
                 moments: r.get(4)?,
+                outdated: r.get(5)?,
+                opening: r.get(6)?,
             })
         })?;
         Ok(rows.collect::<Result<_, _>>()?)

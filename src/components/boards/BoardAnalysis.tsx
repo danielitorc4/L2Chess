@@ -15,6 +15,7 @@ import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useStore } from "zustand";
+import { coachModeAtom, showsTools } from "@/features/coach/layout";
 import {
   allEnabledAtom,
   autoSaveAtom,
@@ -185,6 +186,7 @@ function BoardAnalysis() {
   ]);
 
   const isCompact = useAtomValue(isCompactLayoutAtom);
+  const tools = showsTools(currentTab!, useAtomValue(coachModeAtom), isCompact);
 
   const notationPanel = editingMode ? (
     <EditingCard
@@ -223,7 +225,8 @@ function BoardAnalysis() {
           selectedPiece={selectedPiece}
         />
       </Portal>
-      <Portal target="#topRight" style={{ height: "100%" }}>
+      {/* Sin sitio para las herramientas, el panel queda vacío y fuera de la página. */}
+      <Portal key={String(tools)} target="#topRight" style={{ height: "100%" }}>
         <Paper
           withBorder
           style={{
@@ -234,7 +237,7 @@ function BoardAnalysis() {
           <Tabs
             w="100%"
             h="100%"
-            value={currentTabSelected}
+            value={tools ? currentTabSelected : null}
             onChange={(v) => setCurrentTabSelected(v || (isCompact ? "moves" : "info"))}
             keepMounted={false}
             activateTabWithKeyboard={false}

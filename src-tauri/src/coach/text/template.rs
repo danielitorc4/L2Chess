@@ -4,7 +4,9 @@
 use std::mem::discriminant;
 
 use super::{notation::sequence, phrases::Phrases};
-use crate::{board::loose_pieces, Fact, FactKind, Grade, Language, Level, Sentence, Verdict};
+use crate::{
+    board::loose_pieces, Evidence, Fact, FactKind, Grade, Language, Level, Sentence, Verdict,
+};
 
 /// Por debajo de este peso, un hecho distrae más de lo que explica.
 const MIN_WEIGHT: f32 = 0.2;
@@ -27,11 +29,13 @@ pub fn choose(facts: &[Fact], level: Level) -> Vec<&Fact> {
         .filter_map(|line| useful().find(|f| f.evidence.line == line))
         .collect();
     for fact in useful().filter(|f| f.weight >= heaviest * MIN_SHARE) {
+        // Con dos motivos mejores, que además desarrolle se da por sabido.
+        let limit = if develops(fact) { 2 } else { limit };
         if chosen.len() < limit && !chosen.iter().any(|c| c.id == fact.id) {
             chosen.push(fact);
         }
     }
-    chosen.sort_by_key(|f| (f.evidence.line, f.evidence.ply));
+    chosen.sort_by_key(|f| (f.evidence.line, develops(f), f.evidence.ply));
     chosen
 }
 
@@ -63,7 +67,8 @@ pub fn write(facts: &[&Fact], all: &[Fact], verdict: &Verdict, phrases: &Phrases
         let is_cost = fact.evidence.ply > 0 && fact.favors != phrases.mover;
         let but = line == 1 && is_cost;
         let known = told.map_or(0, |(_, ply)| ply);
-        let more = previous == Some(fact.evidence);
+        let more = previous == Some(fact.evidence)
+            || develops(fact) && previous.is_some_and(|p: Evidence| p.line == line);
         previous = Some(fact.evidence);
         let phrase = phrases.fact(fact, known, more);
         // Detrás de la jugada va en la misma frase; detrás de una razón, aparte.
@@ -102,6 +107,12 @@ pub fn write(facts: &[&Fact], all: &[Fact], verdict: &Verdict, phrases: &Phrases
         });
     }
     sentences
+}
+
+/// Desarrollar una pieza acompaña a cualquier otro motivo, pero no lo sustituye:
+/// se cuenta al final.
+fn develops(fact: &Fact) -> bool {
+    fact.evidence.ply == 0 && matches!(fact.kind, FactKind::Undeveloped { .. })
 }
 
 /// La frase puesta detrás de «porque».

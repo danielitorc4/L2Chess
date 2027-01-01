@@ -164,16 +164,10 @@ impl Engine {
         self.send(&format!("position fen {fen}")).await?;
         self.send(&go).await?;
 
-        let mut found: Vec<Option<EngineLine>> = vec![None; multi_pv];
-        self.read_until("bestmove", wait, |line| {
-            if let Some((index, line)) = parse_info(line) {
-                if let Some(slot) = found.get_mut(index) {
-                    *slot = Some(line);
-                }
-            }
-        })
-        .await?;
-        let lines: Vec<EngineLine> = found.into_iter().flatten().collect();
+        let mut rounds = Rounds::default();
+        self.read_until("bestmove", wait, |line| rounds.read(line))
+            .await?;
+        let lines = rounds.complete;
         if lines.is_empty() {
             return Err(CoachError::Engine("no variations".into()));
         }
@@ -206,6 +200,36 @@ impl Engine {
         timeout(wait, read)
             .await
             .unwrap_or_else(|_| Err(CoachError::Engine("timed out".into())))
+    }
+}
+
+/// El motor manda las variantes por tandas, de la mejor a la peor. Mezclar dos
+/// tandas puede repetir una jugada o cambiar cuál es la mejor, así que solo vale
+/// la última que llegó entera.
+#[derive(Default)]
+struct Rounds {
+    current: Vec<EngineLine>,
+    complete: Vec<EngineLine>,
+}
+
+impl Rounds {
+    fn read(&mut self, info: &str) {
+        let Some((index, line)) = parse_info(info) else {
+            // Una cota deja la tanda a medias; los demás mensajes no cuentan.
+            if info.contains("bound ") {
+                self.current.clear();
+            }
+            return;
+        };
+        if index == 0 {
+            self.current.clear();
+        }
+        if index == self.current.len() {
+            self.current.push(line);
+            if self.current.len() >= self.complete.len() {
+                self.complete.clone_from(&self.current);
+            }
+        }
     }
 }
 
@@ -252,6 +276,30 @@ fn parse_info(line: &str) -> Option<(usize, EngineLine)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn keeps_the_last_complete_round() {
+        let mut rounds = Rounds::default();
+        for info in [
+            "info depth 9 multipv 1 score cp 30 pv e2e4",
+            "info depth 9 multipv 2 score cp 20 pv d2d4",
+            "info depth 10 multipv 1 score cp 25 pv d2d4",
+            "info depth 10 currmove g1f3 currmovenumber 3",
+            "info depth 10 multipv 2 score cp 24 upperbound nodes 9 pv d2d4",
+            "info depth 10 multipv 2 score cp 24 lowerbound nodes 9 pv e2e4",
+        ] {
+            rounds.read(info);
+        }
+        let moves: Vec<&str> = rounds
+            .complete
+            .iter()
+            .map(|l| l.moves[0].as_str())
+            .collect();
+        assert_eq!(moves, ["e2e4", "d2d4"]);
+        rounds.read("info depth 11 multipv 1 score cp 26 pv d2d4");
+        rounds.read("info depth 11 multipv 2 score cp 22 pv e2e4");
+        assert_eq!(rounds.complete[0].moves, ["d2d4"]);
+    }
 
     #[test]
     fn reads_a_variation() {

@@ -29,6 +29,7 @@ export {
     setReviewsPaused,
     syncGames,
 } from "./queue";
+export { type GameNotes, useGameNotes } from "./notes";
 
 export type ReviewState =
     | { type: "pending" }
@@ -66,11 +67,13 @@ export function useImportedGames(): { games: ImportedGame[]; isLoading: boolean 
         const summaries = new Map(reviews?.map((summary) => [summary.key, summary]));
         const queued = new Set(waiting.map((job) => job.stored.key));
         const state = (key: string): ReviewState => {
+            // Mientras se repite un análisis, el anterior sigue a la vista.
+            const summary = summaries.get(key);
+            if (summary) return { type: "reviewed", summary };
             if (key === reviewing) return { type: "reviewing" };
             if (queued.has(key)) return { type: "queued" };
             if (key in failed) return { type: "failed", error: failed[key] };
-            const summary = summaries.get(key);
-            return summary ? { type: "reviewed", summary } : { type: "pending" };
+            return { type: "pending" };
         };
         return (stored ?? []).map((game) => ({ ...game, review: state(game.key) }));
     }, [stored, reviews, waiting, reviewing, failed]);
@@ -79,8 +82,11 @@ export function useImportedGames(): { games: ImportedGame[]; isLoading: boolean 
 }
 
 export function useImportStatus() {
+    const { waiting, reviewing } = useAtomValue(queueAtom);
     return {
         ...useAtomValue(importAtom),
+        /** Partidas en cola, con la que se está analizando. */
+        waiting: waiting.length + (reviewing === null ? 0 : 1),
         paused: useAtomValue(pausedAtom),
         engineMissing: useAtomValue(engineAtom) === undefined,
     };
@@ -101,8 +107,8 @@ export function useReviewEstimate(count: number): {
 } {
     const { games } = useImportedGames();
     const speed = useAtomValue(reviewSpeedAtom);
-    const missing = latestOwn(games, count).filter(
-        ({ review }) => review.type !== "reviewed" && review.type !== "failed",
+    const missing = latestOwn(games, count).filter(({ review }) =>
+        review.type === "reviewed" ? review.summary.outdated : review.type !== "failed",
     );
     const moves = missing.reduce((total, { game }) => total + (game.ply_count ?? 0), 0);
     return {

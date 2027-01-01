@@ -1,0 +1,50 @@
+/* Colores de la propuesta visual de L2Chess. Parten de la paleta de Mantine 9. */
+:root,
+[data-mantine-color-scheme="light"] {
+  --l2-surface: #ffffff;
+  --l2-sunken: #f1f3f5;
+  --l2-line: #dee2e6;
+  --l2-text: #212529;
+  --l2-text-2: #495057;
+  --l2-accent: #1864ab;
+  --l2-accent-fill: #1971c2;
+  --l2-accent-soft: #e7f5ff;
+  --l2-lose: #c92a2a;
+  --l2-lose-soft: #ffc9c9;
+}
+[data-mantine-color-scheme="dark"] {
+  --l2-surface: #25262b;
+  --l2-sunken: #2c2e33;
+  --l2-line: #373a40;
+  --l2-text: #e9ecef;
+  --l2-text-2: #a6a7ab;
+  --l2-accent: #74c0fc;
+  --l2-accent-fill: #1971c2;
+  --l2-accent-soft: #1b3550;
+  --l2-lose: #ffa8a8;
+  --l2-lose-soft: #7a2e2e;
+}
+:root {
+  --l2-mark-brilliant: #168f85;
+  --l2-mark-brilliant-fg: #ffffff;
+  --l2-mark-great: #4a7ba6;
+  --l2-mark-great-fg: #ffffff;
+  --l2-mark-best: #5a9216;
+  --l2-mark-best-fg: #ffffff;
+  --l2-mark-excellent: #5a9216;
+  --l2-mark-excellent-fg: #ffffff;
+  --l2-mark-good: #76905a;
+  --l2-mark-good-fg: #ffffff;
+  --l2-mark-book: #a47148;
+  --l2-mark-book-fg: #ffffff;
+  --l2-mark-forced: #5c6b73;
+  --l2-mark-forced-fg: #ffffff;
+  --l2-mark-inaccuracy: #f7c631;
+  --l2-mark-inaccuracy-fg: #212529;
+  --l2-mark-mistake: #ff9f43;
+  --l2-mark-mistake-fg: #212529;
+  --l2-mark-miss: #e8594a;
+  --l2-mark-miss-fg: #ffffff;
+  --l2-mark-blunder: #c9211e;
+  --l2-mark-blunder-fg: #ffffff;
+}

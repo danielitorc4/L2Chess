@@ -1,0 +1,283 @@
+{
+  "request": {
+    "fen": "r1bq1rk1/pp3ppp/2nb1n2/2ppp3/3P4/2PBPN2/PP1N1PPP/R1BQR1K1 w - - 0 9",
+    "move": "h2h3",
+    "level": "advanced",
+    "language": "es"
+  },
+  "verdict": {
+    "grade": "blunder",
+    "winChanceBest": 49.35567,
+    "winChancePlayed": 18.988777
+  },
+  "lines": [
+    {
+      "moves": [
+        "h2h3",
+        "e5e4",
+        "d3c2",
+        "e4f3",
+        "d2f3",
+        "f8e8",
+        "d4c5",
+        "d6c5",
+        "b2b3",
+        "a7a5",
+        "a2a3",
+        "c5b6",
+        "c1b2",
+        "h7h6",
+        "d1d3",
+        "a5a4",
+        "b3b4"
+      ],
+      "score": {
+        "type": "cp",
+        "value": -394
+      },
+      "depth": 21
+    },
+    {
+      "moves": [
+        "d4e5",
+        "c6e5",
+        "f3e5",
+        "d6e5",
+        "e3e4",
+        "d8c7",
+        "h2h3",
+        "c8e6",
+        "e4d5",
+        "e5h2",
+        "g1h1",
+        "e6d5",
+        "d2e4",
+        "f6e4",
+        "d3e4",
+        "d5e4",
+        "e1e4",
+        "c7c6",
+        "e4e1",
+        "h2c7",
+        "d1g4",
+        "c5c4"
+      ],
+      "score": {
+        "type": "cp",
+        "value": -7
+      },
+      "depth": 19
+    },
+    {
+      "moves": [
+        "f3e5",
+        "d6e5",
+        "d4e5",
+        "c6e5",
+        "d3c2",
+        "c8g4",
+        "f2f3",
+        "g4h5",
+        "e3e4",
+        "h5g6",
+        "e4d5",
+        "g6c2",
+        "d1c2",
+        "d8d5",
+        "d2e4",
+        "f6e4",
+        "e1e4",
+        "f7f5",
+        "e4e2",
+        "e5d3",
+        "c3c4"
+      ],
+      "score": {
+        "type": "cp",
+        "value": -21
+      },
+      "depth": 19
+    },
+    {
+      "moves": [
+        "e3e4",
+        "c5d4",
+        "e4d5",
+        "f6d5",
+        "c3d4",
+        "e5d4",
+        "d2b3",
+        "c8g4",
+        "d3e4",
+        "d6b4",
+        "c1d2",
+        "f7f5",
+        "e4d5",
+        "d8d5",
+        "d2b4",
+        "g4f3",
+        "d1f3",
+        "d5f3",
+        "g2f3",
+        "c6b4"
+      ],
+      "score": {
+        "type": "cp",
+        "value": -32
+      },
+      "depth": 19
+    }
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "kind": {
+        "type": "fork",
+        "attacker": {
+          "side": "black",
+          "role": "pawn",
+          "square": "e4"
+        },
+        "targets": [
+          {
+            "side": "white",
+            "role": "bishop",
+            "square": "d3"
+          },
+          {
+            "side": "white",
+            "role": "knight",
+            "square": "f3"
+          }
+        ]
+      },
+      "favors": "black",
+      "weight": 0.77840996,
+      "evidence": {
+        "line": 0,
+        "ply": 2
+      }
+    },
+    {
+      "id": "f2",
+      "kind": {
+        "type": "materialChange",
+        "capturedByWhite": ["pawn"],
+        "capturedByBlack": ["knight"]
+      },
+      "favors": "black",
+      "weight": 0.5611111,
+      "evidence": {
+        "line": 0,
+        "ply": 5
+      }
+    },
+    {
+      "id": "f3",
+      "kind": {
+        "type": "hangingPiece",
+        "piece": {
+          "side": "black",
+          "role": "bishop",
+          "square": "d6"
+        },
+        "attackers": [
+          {
+            "side": "white",
+            "role": "pawn",
+            "square": "e5"
+          }
+        ]
+      },
+      "favors": "white",
+      "weight": 0.3348,
+      "evidence": {
+        "line": 1,
+        "ply": 1
+      }
+    },
+    {
+      "id": "f4",
+      "kind": {
+        "type": "hangingPiece",
+        "piece": {
+          "side": "black",
+          "role": "knight",
+          "square": "f6"
+        },
+        "attackers": [
+          {
+            "side": "white",
+            "role": "pawn",
+            "square": "e5"
+          }
+        ]
+      },
+      "favors": "white",
+      "weight": 0.3348,
+      "evidence": {
+        "line": 1,
+        "ply": 1
+      }
+    },
+    {
+      "id": "f5",
+      "kind": {
+        "type": "spaceGain",
+        "pawn": {
+          "side": "black",
+          "role": "pawn",
+          "square": "e4"
+        },
+        "squares": ["d3", "f3"]
+      },
+      "favors": "black",
+      "weight": 0.3,
+      "evidence": {
+        "line": 0,
+        "ply": 2
+      }
+    },
+    {
+      "id": "f6",
+      "kind": {
+        "type": "hangingPiece",
+        "piece": {
+          "side": "white",
+          "role": "bishop",
+          "square": "d3"
+        },
+        "attackers": [
+          {
+            "side": "black",
+            "role": "knight",
+            "square": "e5"
+          }
+        ]
+      },
+      "favors": "black",
+      "weight": 0.155682,
+      "evidence": {
+        "line": 1,
+        "ply": 2
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "9.h3 es un error grave porque, tras 9...e4, el peón de e4 ataca a la vez a tu alfil de d3 y a tu caballo de f3.",
+      "factIds": ["f1"]
+    },
+    {
+      "text": "Tras 10.Ac2 exf3 11.Cxf3, pierdes un caballo a cambio de un peón.",
+      "factIds": ["f2"]
+    },
+    {
+      "text": "Era mejor 9.dxe5. Así, tu peón de e5 amenaza capturar al alfil de d6.",
+      "factIds": ["f3"]
+    }
+  ],
+  "writer": {
+    "type": "template"
+  }
+}

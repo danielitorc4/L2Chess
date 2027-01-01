@@ -144,6 +144,15 @@ export type FactKind =
  */
 { type: "pressure"; attacker: PieceAt; targets: PieceAt[] } | 
 /**
+ * `attacker` ataca a `target`, la pieza que sostiene a `defends`: sin ella
+ * se perdería.
+ */
+{ type: "attackedDefender"; attacker: PieceAt; target: PieceAt; defends: PieceAt } | 
+/**
+ * El bando de `king` podría enrocar con `rook` si le tocara mover.
+ */
+{ type: "castlingReady"; king: PieceAt; rook: PieceAt } | 
+/**
  * Rey que se acerca al centro en un final.
  */
 { type: "activeKing"; king: PieceAt } | 
@@ -240,6 +249,19 @@ assisted: boolean }
 
 export type Grade = "best" | "good" | "inaccuracy" | "mistake" | "blunder"
 
+/**
+ * Una jugada buena que además era difícil.
+ */
+export type Highlight = 
+/**
+ * La única buena, sin ser evidente.
+ */
+"great" | 
+/**
+ * Entrega material a propósito y es de las mejores.
+ */
+"brilliant"
+
 export type Language = "es" | "en"
 
 export type Level = 
@@ -288,7 +310,11 @@ export type ReviewSummary = { key: string;
 /**
  * Fecha y hora UTC en ISO 8601.
  */
-reviewedAt: string; mistakes: number; moments: number; assisted: boolean }
+reviewedAt: string; opening: string | null; mistakes: number; moments: number; assisted: boolean; 
+/**
+ * Hecha por una versión anterior del análisis: conviene repetirla.
+ */
+outdated: boolean }
 
 export type ReviewedMove = { ply: number; 
 /**
@@ -298,7 +324,7 @@ move: string; best: string; verdict: Verdict;
 /**
  * Evaluación tras la jugada, desde el punto de vista de quien la hace.
  */
-score: CoachScore }
+score: CoachScore; highlight: Highlight | null }
 
 export type Role = "pawn" | "knight" | "bishop" | "rook" | "queen" | "king"
 

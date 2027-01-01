@@ -1,14 +1,14 @@
 //! Rey y piezas. Son más orientativas que la táctica, así que pesan menos y
 //! solo miran lo que cambia con la primera jugada de cada línea.
 
-use shakmaty::{attacks, Bitboard, Board, Color, File, Position, Rank, Role, Square};
+use shakmaty::{attacks, Bitboard, Board, Chess, Color, File, Move, Position, Rank, Role, Square};
 
 use super::{
     pawns::{blockaded, weak_pawns},
     Found,
 };
 use crate::{
-    board::exchange,
+    board::{attackers, exchange, exchange_from, value},
     line::{landing, Line},
     FactKind, Grade, PieceAt,
 };
@@ -48,6 +48,8 @@ pub fn find(index: usize, line: &Line, grade: Grade, found: &mut Vec<Found>) {
             found.push(Found::new(kind, side.into(), 0.38, index, ply));
         }
         blockade(index, line, moved, found);
+        opening_threats(index, line, moved, found);
+        castling_ready(index, line, found);
         weak_targets(index, line, moved, found);
         new_influence(index, line, moved, found);
         king_attack(index, line, found);
@@ -64,7 +66,7 @@ pub fn find(index: usize, line: &Line, grade: Grade, found: &mut Vec<Found>) {
         let pieces = undeveloped(before, side);
         if pieces.len() > undeveloped(after, side).len() {
             let kind = FactKind::Undeveloped { pieces };
-            found.push(Found::new(kind, (!side).into(), 0.28, index, 0));
+            found.push(Found::new(kind, (!side).into(), 0.22, index, 0));
         }
     }
     // Solo se reprocha no desarrollar si la jugada ha costado algo.
@@ -113,6 +115,88 @@ fn blockade(index: usize, line: &Line, moved: Square, found: &mut Vec<Found>) {
     }
 }
 
+/// El caballo o el alfil pasa a atacar un peón sin defensa, o la pieza que
+/// defiende algo que ya se atacaba.
+fn opening_threats(index: usize, line: &Line, moved: Square, found: &mut Vec<Found>) {
+    let (before, after) = (line.board(0), line.board(1));
+    let side = line.positions[0].turn();
+    let minor = matches!(line.moves[0].role(), Role::Knight | Role::Bishop);
+    let safe = exchange(after, moved, !side).is_none_or(|gain| gain <= 0);
+    let (true, true, Some(from), Some(attacker)) =
+        (minor, safe, line.moves[0].from(), piece_at(after, moved))
+    else {
+        return;
+    };
+    let wins = |board: &Board, square| exchange(board, square, side).is_some_and(|gain| gain > 0);
+    let enemy = after.by_color(!side) & !after.kings();
+    for square in after.attacks_from(moved) & !before.attacks_from(from) & enemy {
+        let Some(target) = piece_at(after, square) else {
+            continue;
+        };
+        if after.pawns().contains(square) {
+            let falls = exchange_from(after, moved, square).is_some_and(|gain| gain > 0);
+            if falls && !wins(before, square) {
+                let kind = FactKind::HangingPiece {
+                    piece: target,
+                    attackers: attackers(after, square, side)
+                        .into_iter()
+                        .filter_map(|sq| piece_at(after, sq))
+                        .collect(),
+                };
+                found.push(Found::new(kind, side.into(), 0.3, index, 1));
+            }
+            continue;
+        }
+        let mut without = after.clone();
+        without.discard_piece_at(square);
+        // Lo que se pierde sin la pieza atacada, y no con ella. Si hay varias
+        // cosas, basta con la de más valor.
+        let defended = (after.attacks_from(square) & enemy)
+            .into_iter()
+            .filter(|sq| !wins(after, *sq) && wins(&without, *sq))
+            .filter(|sq| exchange(after, *sq, side).is_some())
+            .max_by_key(|sq| after.role_at(*sq).map(value));
+        if let Some(defends) = defended.and_then(|sq| piece_at(after, sq)) {
+            let kind = FactKind::AttackedDefender {
+                attacker: attacker.clone(),
+                target,
+                defends,
+            };
+            found.push(Found::new(kind, side.into(), 0.34, index, 1));
+        }
+    }
+}
+
+/// La jugada quita el último obstáculo para enrocar.
+fn castling_ready(index: usize, line: &Line, found: &mut Vec<Found>) {
+    let side = line.positions[0].turn();
+    let options = |position: &Chess| -> Vec<(Square, Square)> {
+        position
+            .legal_moves()
+            .iter()
+            .filter_map(|mv| match mv {
+                Move::Castle { king, rook } => Some((*king, *rook)),
+                _ => None,
+            })
+            .collect()
+    };
+    // Con el rival en jaque no se puede pasar el turno para mirarlo.
+    let Ok(mine) = line.positions[1].clone().swap_turn() else {
+        return;
+    };
+    let before = options(&line.positions[0]);
+    for (king, rook) in options(&mine) {
+        if before.contains(&(king, rook)) {
+            continue;
+        }
+        let board = line.board(1);
+        if let (Some(king), Some(rook)) = (piece_at(board, king), piece_at(board, rook)) {
+            let kind = FactKind::CastlingReady { king, rook };
+            found.push(Found::new(kind, side.into(), 0.24, index, 1));
+        }
+    }
+}
+
 /// La pieza pasa a atacar un peón rival con un defecto de estructura.
 fn weak_targets(index: usize, line: &Line, moved: Square, found: &mut Vec<Found>) {
     let (before, after) = (line.board(0), line.board(1));
@@ -143,10 +227,11 @@ fn new_influence(index: usize, line: &Line, moved: Square, found: &mut Vec<Found
         // Solo cuenta defender lo que sin esa pieza se perdería, o reforzar un
         // peón central atacado.
         let falls = |board: &Board| exchange(board, square, !side).is_some_and(|gain| gain > 0);
-        let central = matches!(square.file(), File::D | File::E)
-            && after.role_at(square) == Some(Role::Pawn)
-            && exchange(after, square, !side).is_some();
-        let helps = !falls(after) && (falls(&without) || central);
+        let central =
+            matches!(square.file(), File::D | File::E) && after.role_at(square) == Some(Role::Pawn);
+        // Tapar la línea de ataque no es defender: la pieza ya no está atacada.
+        let attacked = exchange(after, square, !side).is_some();
+        let helps = attacked && !falls(after) && (falls(&without) || central);
         if let (true, Some(target)) = (helps, piece_at(after, square)) {
             let defender = piece.clone();
             let kind = FactKind::Defense { defender, target };
@@ -159,7 +244,7 @@ fn new_influence(index: usize, line: &Line, moved: Square, found: &mut Vec<Found
     }
     // La dama y las torres atacan peones defendidos sin que signifique nada.
     if matches!(line.moves[0].role(), Role::Knight | Role::Bishop) {
-        let wins = |square| exchange(after, square, side).is_some_and(|gain| gain > 0);
+        let wins = |square| exchange_from(after, moved, square).is_some_and(|gain| gain > 0);
         let targets: Vec<PieceAt> = (gained & after.by_color(!side) & after.pawns())
             .into_iter()
             .filter(|square| !wins(*square))

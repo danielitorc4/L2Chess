@@ -40,6 +40,8 @@ export default defineConfig({
             "Annotate.*",
             "GoMode.*",
             "Errors.*",
+            // Solo en castellano e inglés: así no se rellenan los otros 16 idiomas.
+            "Coach.*",
         ],
         sort: true,
     },

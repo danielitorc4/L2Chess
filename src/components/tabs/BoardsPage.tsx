@@ -2,12 +2,14 @@ import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
 import { ActionIcon, Box, ScrollArea, Tabs } from "@mantine/core";
 import { useElementSize, useHotkeys } from "@mantine/hooks";
 import { IconPlus } from "@tabler/icons-react";
-import { useAtom, useAtomValue, useStore } from "jotai";
+import { useAtom, useAtomValue, useSetAtom, useStore } from "jotai";
 import { type ReactNode, startTransition, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Mosaic, type MosaicNode } from "react-mosaic-component";
+import { Mosaic } from "react-mosaic-component";
 import { match } from "ts-pattern";
 import { commands } from "@/bindings";
+import { ExplainPanel } from "@/features/coach/ExplainPanel";
+import { useBoardLayout, type ViewId } from "@/features/coach/layout";
 import { activeTabAtom, isCompactLayoutAtom, showTabBarAtom, tabsAtom } from "@/state/atoms";
 import { keyMapAtom } from "@/state/keybinds";
 import { createDebouncedSessionStorage } from "@/state/store/debouncedStorage";
@@ -28,7 +30,6 @@ import "react-mosaic-component/react-mosaic-component.css";
 
 import "@/styles/react-mosaic.css";
 import { platform } from "@tauri-apps/plugin-os";
-import { atomWithStorage } from "jotai/utils";
 import classes from "./BoardsPage.module.css";
 
 const treeStorage = createDebouncedSessionStorage<TreeState>();
@@ -317,69 +318,24 @@ function BoardTabPanel({ tab, closing }: { tab: Tab; closing: boolean }) {
   );
 }
 
-type ViewId = "left" | "topRight" | "bottomRight";
-
-const fullLayout: { [viewId: string]: ReactNode } = {
+const staticTiles: { [viewId: string]: ReactNode } = {
   left: <div id="left" />,
   topRight: <div id="topRight" />,
   bottomRight: <div id="bottomRight" />,
 };
 
-interface WindowsState {
-  currentNode: MosaicNode<ViewId> | null;
-}
-
-const defaultWideNode: MosaicNode<ViewId> = {
-  direction: "row",
-  first: "left",
-  second: {
-    direction: "column",
-    first: "topRight",
-    second: "bottomRight",
-  },
-};
-
-const defaultCompactNode: MosaicNode<ViewId> = {
-  direction: "column",
-  first: "left",
-  second: "topRight",
-  splitPercentage: 50,
-};
-
-const windowsStateAtom = atomWithStorage<WindowsState>("windowsState", {
-  currentNode: defaultWideNode,
-});
-
-const compactWindowsStateAtom = atomWithStorage<WindowsState>("compactWindowsState", {
-  currentNode: defaultCompactNode,
-});
-
 function TabSwitch({ tab }: { tab: Tab }) {
   const { ref: containerRef, width } = useElementSize();
-  const [isCompact, setIsCompactLayout] = useAtom(isCompactLayoutAtom);
+  const setIsCompactLayout = useSetAtom(isCompactLayoutAtom);
 
   useEffect(() => {
     // Keep the previous tab's layout until the new panel has been measured.
     if (width > 0) setIsCompactLayout(width < 850);
   }, [width, setIsCompactLayout]);
 
-  const [windowsState, setWindowsState] = useAtom(windowsStateAtom);
-  const [compactWindowsState, setCompactWindowsState] = useAtom(compactWindowsStateAtom);
-
-  const currentLayoutNode = isCompact
-    ? (compactWindowsState.currentNode ?? defaultCompactNode)
-    : (windowsState.currentNode ?? defaultWideNode);
-
-  const handleLayoutChange = useCallback(
-    (currentNode: MosaicNode<ViewId> | null) => {
-      if (isCompact) {
-        setCompactWindowsState({ currentNode });
-      } else {
-        setWindowsState({ currentNode });
-      }
-    },
-    [isCompact, setCompactWindowsState, setWindowsState],
-  );
+  const layout = useBoardLayout(tab);
+  const renderTile = (id: ViewId) =>
+    id === "explain" ? <ExplainPanel tab={tab} /> : staticTiles[id];
 
   return (
     <Box ref={containerRef} w="100%" h="100%">
@@ -388,9 +344,9 @@ function TabSwitch({ tab }: { tab: Tab }) {
         .with("play", () => (
           <TreeStateProvider id={tab.value}>
             <Mosaic<ViewId>
-              renderTile={(id) => fullLayout[id]}
-              value={currentLayoutNode}
-              onChange={handleLayoutChange}
+              renderTile={renderTile}
+              value={layout.value}
+              onChange={layout.onChange}
               resize={{ minimumPaneSizePercentage: 0 }}
             />
             <BoardGame />
@@ -399,9 +355,9 @@ function TabSwitch({ tab }: { tab: Tab }) {
         .with("analysis", () => (
           <>
             <Mosaic<ViewId>
-              renderTile={(id) => fullLayout[id]}
-              value={currentLayoutNode}
-              onChange={handleLayoutChange}
+              renderTile={renderTile}
+              value={layout.value}
+              onChange={layout.onChange}
               resize={{ minimumPaneSizePercentage: 0 }}
             />
             <BoardAnalysis />
@@ -410,9 +366,9 @@ function TabSwitch({ tab }: { tab: Tab }) {
         .with("puzzles", () => (
           <TreeStateProvider id={tab.value}>
             <Mosaic<ViewId>
-              renderTile={(id) => fullLayout[id]}
-              value={currentLayoutNode}
-              onChange={handleLayoutChange}
+              renderTile={renderTile}
+              value={layout.value}
+              onChange={layout.onChange}
               resize={{ minimumPaneSizePercentage: 0 }}
             />
             <Puzzles id={tab.value} />

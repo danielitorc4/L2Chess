@@ -33,3 +33,25 @@ export async function getPuzzleDatabases(): Promise<PuzzleDatabaseInfo[]> {
         r.status === "fulfilled" && r.value ? [r.value] : [],
     );
 }
+
+export async function installPuzzleDatabase(
+    progressId: string,
+    url: string,
+    title: string,
+): Promise<string> {
+    const path = await resolve(await getPuzzlesDir(), `${title}.duckdb`);
+    try {
+        const download = await commands.downloadFile(progressId, url, path, null, null, null);
+        if (download.status === "error") throw new Error(download.error);
+        // download_file guarda lo que llegue, también una página de error del servidor.
+        const info = await commands.getPuzzleDbInfo(path);
+        if (info.status === "error" || !info.data) {
+            await commands.deletePuzzleDatabase(path);
+            throw new Error("The downloaded file is not a puzzle database");
+        }
+        return path;
+    } finally {
+        // Si no, una base borrada seguiría saliendo como instalada hasta reiniciar.
+        await commands.clearProgress(progressId);
+    }
+}

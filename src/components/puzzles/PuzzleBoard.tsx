@@ -8,6 +8,7 @@ import { useAtom, useAtomValue } from "jotai";
 import { useContext, useState } from "react";
 import { useStore } from "zustand";
 import { Chessground } from "@/chessground/Chessground";
+import { useBoardPreview } from "@/features/coach/preview";
 import {
   eraseDrawablesOnClickAtom,
   jumpToNextPuzzleAtom,
@@ -51,6 +52,8 @@ function PuzzleBoard({
   const [jumpToNextPuzzleImmediately] = useAtom(jumpToNextPuzzleAtom);
 
   const currentNode = getNodeAtPath(root, position);
+
+  const preview = useBoardPreview(currentNode.fen);
 
   let puzzle: Puzzle | null = null;
   if (puzzles.length > 0) {
@@ -159,7 +162,7 @@ function PuzzleBoard({
           drawable={{
             enabled: true,
             visible: true,
-            autoShapes: boardShapes,
+            autoShapes: preview ? preview.shapes : boardShapes,
             onChange: (shapes) => {
               setShapes(shapes);
             },
@@ -168,6 +171,7 @@ function PuzzleBoard({
             free: false,
             color:
               puzzle &&
+              !preview?.position &&
               equal(position, Array(currentMove).fill(0)) &&
               (puzzle.completion === "incomplete" || puzzle.completion === "incorrect")
                 ? turn
@@ -191,11 +195,15 @@ function PuzzleBoard({
             },
           }}
           lastMove={
-            moveHighlight && currentNode.move ? chessgroundMove(currentNode.move) : undefined
+            moveHighlight && preview?.position
+              ? preview.position.lastMove
+              : moveHighlight && currentNode.move
+                ? chessgroundMove(currentNode.move)
+                : undefined
           }
           turnColor={turn}
-          fen={currentNode.fen}
-          check={moveHighlight && pos?.isCheck()}
+          fen={preview?.position?.fen ?? currentNode.fen}
+          check={moveHighlight && !preview?.position && pos?.isCheck()}
         />
       </Box>
     </Box>

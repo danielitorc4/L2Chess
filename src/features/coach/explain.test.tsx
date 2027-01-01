@@ -1,7 +1,7 @@
 import { createStore, Provider } from "jotai";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { beforeEach, expect, test, vi } from "vitest";
+import { beforeEach, expect, onTestFinished, test, vi } from "vitest";
 import { createTreeStore } from "@/state/store/tree";
 import { getPGN } from "@/utils/chess";
 import type { Engine } from "@/utils/engines";
@@ -43,10 +43,11 @@ type Hook = ReturnType<typeof useExplain>;
 function render(move: string) {
   const seen = { current: null as unknown as Hook };
   function Probe({ move }: { move: string }) {
-    seen.current = useExplain(START, move);
+    seen.current = useExplain("tab", START, move);
     return null;
   }
   const root = createRoot(document.createElement("div"));
+  onTestFinished(() => act(async () => root.unmount()));
   const store = createStore();
   const show = (next: string) =>
     act(async () =>

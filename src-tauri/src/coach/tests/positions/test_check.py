@@ -35,6 +35,19 @@ class Definitions(unittest.TestCase):
         # Las blancas están en jaque, pero el peón sigue atacado.
         self.check(True, "4k3/8/2n5/4p3/8/5N2/3p4/4K3 w - - 0 1", "defense", defender="c6", target="e5")
 
+    def test_attacked_defender(self):
+        fen = "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+        ruy = dict(attacker="b5", target="c6", defends="e5")
+        self.check(True, fen, "attackedDefender", "Bb5", **ruy)
+        self.check(False, fen, "attackedDefender", "Bb5 Qe7", **ruy)  # el peón ya tiene otra defensa
+        self.check(False, fen.replace("5N2", "8").replace("RNBQKB1R", "RNBQKBNR"), "attackedDefender", "Bb5", **ruy)
+
+    def test_castling_ready(self):
+        fen = "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+        self.check(True, fen, "castlingReady", "Bb5", king="e1", rook="h1")
+        self.check(False, fen, "castlingReady", "Nc3", king="e1", rook="h1")
+        self.check(False, fen.replace("KQkq", "kq"), "castlingReady", "Bb5", king="e1", rook="h1")
+
     def test_pressure(self):
         fen = "4k3/3p4/4p3/8/8/8/4R3/4K3 w - - 0 1"
         self.check(True, fen, "pressure", attacker="e2", targets=["e6"])

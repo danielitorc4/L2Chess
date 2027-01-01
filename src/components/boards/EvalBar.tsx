@@ -5,6 +5,9 @@ import type { Score } from "@/bindings";
 import { currentEvalBarDisplayAtom, currentEvalOpenAtom } from "@/state/atoms";
 import { formatScore, getWinChance } from "@/utils/score";
 
+/** Por debajo, el porcentaje no cabe en su parte de la barra. */
+const MIN_LABELLED_SHARE = 5;
+
 function EvalBar({ score, orientation }: { score: Score | null; orientation: Color }) {
   const theme = useMantineTheme();
   const [evalDisplay, setEvalDisplay] = useAtom(currentEvalBarDisplayAtom);
@@ -76,6 +79,12 @@ function EvalBar({ score, orientation }: { score: Score | null; orientation: Col
       const progress =
         scoreValue.type === "cp" ? getWinChance(scoreValue.value) : scoreValue.value > 0 ? 100 : 0;
 
+      // Con mate a la vista, interesa más en cuántas jugadas que el 100 %.
+      const shareLabel = (share: number) => {
+        if (scoreValue.type !== "cp") return share > 0 && formatScore(scoreValue).slice(1);
+        return share >= MIN_LABELLED_SHARE && `${Math.round(share)}%`;
+      };
+
       ScoreBars = [
         <Box
           key="black"
@@ -88,13 +97,13 @@ function EvalBar({ score, orientation }: { score: Score | null; orientation: Col
           }}
         >
           <Text
-            fz="xs"
+            fz="0.6875rem"
             c={theme.colors.gray[2]}
             ta="center"
             py={3}
             mt={orientation === "black" ? "auto" : undefined}
           >
-            {scoreValue.value <= 0 && formatScore(scoreValue, 1).replace(/\+|-/, "")}
+            {shareLabel(100 - progress)}
           </Text>
         </Box>,
         <Box
@@ -108,13 +117,13 @@ function EvalBar({ score, orientation }: { score: Score | null; orientation: Col
           }}
         >
           <Text
-            fz="xs"
+            fz="0.6875rem"
             py={3}
             c={theme.colors.dark[8]}
             ta="center"
             mt={orientation === "white" ? "auto" : undefined}
           >
-            {scoreValue.value > 0 && formatScore(scoreValue, 1).slice(1)}
+            {shareLabel(progress)}
           </Text>
         </Box>,
       ];

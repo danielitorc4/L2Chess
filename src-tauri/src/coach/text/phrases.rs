@@ -41,7 +41,11 @@ impl Phrases<'_> {
         let line = &self.lines[usize::from(fact.evidence.line)];
         let ply = usize::from(fact.evidence.ply);
         if ply == 0 {
-            return String::new();
+            return match (self.language, more) {
+                (_, false) => String::new(),
+                (Language::Es, true) => "además".into(),
+                (Language::En, true) => "also".into(),
+            };
         }
         if known >= ply {
             return match (self.language, more) {
@@ -291,19 +295,27 @@ impl Phrases<'_> {
                 }
             }
             FactKind::Undeveloped { pieces } => {
-                // En la posición de partida son las que había antes de mover.
-                let before = fact.evidence.ply == 0;
-                let one_piece = pieces.len() == 1;
+                // En la posición de partida, la jugada saca una de ellas.
+                if fact.evidence.ply == 0 {
+                    let line = &self.lines[usize::from(fact.evidence.line)];
+                    let from = line.moves[0].from();
+                    let out = pieces
+                        .iter()
+                        .find(|p| Some(shakmaty::Square::from(&p.square)) == from)
+                        .map(one)
+                        .unwrap_or_default();
+                    return if es {
+                        format!("desarrollas {out}")
+                    } else {
+                        format!("you develop {out}")
+                    };
+                }
                 let list = many(pieces);
-                match (es, before, one_piece) {
-                    (true, true, true) => format!("faltaba desarrollar {list}"),
-                    (true, true, false) => format!("faltaban por desarrollar {list}"),
-                    (true, false, true) => format!("sigue sin desarrollar {list}"),
-                    (true, false, false) => format!("siguen sin desarrollar {list}"),
-                    (false, true, true) => format!("{list} was still undeveloped"),
-                    (false, true, false) => format!("{list} were still undeveloped"),
-                    (false, false, true) => format!("{list} is still undeveloped"),
-                    (false, false, false) => format!("{list} are still undeveloped"),
+                match (es, pieces.len() == 1) {
+                    (true, true) => format!("sigue sin desarrollar {list}"),
+                    (true, false) => format!("siguen sin desarrollar {list}"),
+                    (false, true) => format!("{list} is still undeveloped"),
+                    (false, false) => format!("{list} are still undeveloped"),
                 }
             }
             FactKind::Mobility { piece, squares } => {
@@ -339,6 +351,36 @@ impl Phrases<'_> {
                     format!("{} presiona {}", one(attacker), to_many(targets))
                 } else {
                     format!("{} puts pressure on {}", one(attacker), many(targets))
+                }
+            }
+            FactKind::AttackedDefender {
+                attacker,
+                target,
+                defends,
+            } => {
+                if es {
+                    format!(
+                        "{} ataca {}, que defiende {}",
+                        one(attacker),
+                        to(&one(target)),
+                        to(&one(defends))
+                    )
+                } else {
+                    format!(
+                        "{} attacks {}, which defends {}",
+                        one(attacker),
+                        one(target),
+                        one(defends)
+                    )
+                }
+            }
+            FactKind::CastlingReady { rook, .. } => {
+                let short = rook.square.as_str().starts_with('h');
+                match (es, short) {
+                    (true, true) => "ya puedes hacer el enroque corto".into(),
+                    (true, false) => "ya puedes hacer el enroque largo".into(),
+                    (false, true) => "you can now castle kingside".into(),
+                    (false, false) => "you can now castle queenside".into(),
                 }
             }
             FactKind::ActiveKing { king } => {

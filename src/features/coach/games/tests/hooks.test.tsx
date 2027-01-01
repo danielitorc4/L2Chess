@@ -2,11 +2,11 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { getDefaultStore } from "jotai";
 import { mutate } from "swr";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 import { useImportedGames, useReviewEstimate } from "..";
 import { REVIEWS_KEY, reviewSpeedAtom } from "../queue";
 
-const mocks = vi.hoisted(() => ({ reviewed: [] as { key: string }[] }));
+const mocks = vi.hoisted(() => ({ reviewed: [] as { key: string; outdated?: boolean }[] }));
 
 vi.mock("@tauri-apps/plugin-log", () => ({ error: vi.fn(async () => {}) }));
 vi.mock("@/state/atoms", async () => {
@@ -39,6 +39,7 @@ test("the list and the estimate follow each finished review", async () => {
     return null;
   }
   const root = createRoot(document.createElement("div"));
+  onTestFinished(() => act(async () => root.unmount()));
   await act(async () => root.render(<Probe />));
   await vi.waitFor(() => expect(states).toEqual(Array(4).fill("pending")));
   expect(estimate).toEqual({ games: 2, seconds: 100, measured: false });
@@ -54,5 +55,11 @@ test("the list and the estimate follow each finished review", async () => {
   mocks.reviewed = [{ key: "a" }, { key: "b" }];
   await act(async () => mutate(REVIEWS_KEY));
   expect(states[2]).toBe("reviewed");
+
+  // Repetir un análisis cuenta como trabajo, pero el anterior sigue a la vista.
+  mocks.reviewed = [{ key: "a", outdated: true }, { key: "b" }];
+  await act(async () => mutate(REVIEWS_KEY));
+  expect(states[0]).toBe("reviewed");
+  expect(estimate).toMatchObject({ games: 1 });
   await act(async () => root.unmount());
 });
