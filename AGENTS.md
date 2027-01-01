@@ -84,6 +84,7 @@ Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan l
 - Cada partida tiene una pasada rápida por todas las posiciones y otra profunda donde el usuario pudo fallar. Los umbrales están en `src-tauri/src/coach/review.rs`.
 - Las jugadas brillantes y geniales las decide `src-tauri/src/coach/highlight.rs`, con las dos mejores jugadas de la posición. Chess.com no publica su criterio.
 - Si el análisis añade algo que merezca repetir los guardados, sube `REVIEW_VERSION`: vuelven a la cola sin desaparecer mientras tanto.
+- Las notas de cada partida (apertura, momento decisivo, tipo de error, fase y reloj) se deducen del análisis guardado en `notes.ts`; no se guardan aparte. `gameNotes` da los datos y `noteTexts`, las frases.
 - Las repetidas se reconocen por `gameKey`. Si cambia su formato, los análisis guardados dejan de encontrarse.
 - En las partidas por días, Chess.com anota en `%clk` el tiempo gastado, no el restante: se descarta.
 

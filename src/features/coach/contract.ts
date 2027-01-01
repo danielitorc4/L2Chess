@@ -301,7 +301,7 @@ export type ReviewSummary = { key: string;
 /**
  * Fecha y hora UTC en ISO 8601.
  */
-reviewedAt: string; mistakes: number; moments: number; assisted: boolean; 
+reviewedAt: string; opening: string | null; mistakes: number; moments: number; assisted: boolean; 
 /**
  * Hecha por una versión anterior del análisis: conviene repetirla.
  */

@@ -261,7 +261,7 @@ impl Store {
         let connection = self.connection();
         let mut statement = connection.prepare(
             "SELECT key, reviewed_at, assisted, count(ply), coalesce(sum(moment), 0),
-                    review_version < ?1
+                    review_version < ?1, opening
              FROM game_review LEFT JOIN mistake ON game_key = key
              GROUP BY key ORDER BY reviewed_at DESC, key",
         )?;
@@ -273,6 +273,7 @@ impl Store {
                 mistakes: r.get(3)?,
                 moments: r.get(4)?,
                 outdated: r.get(5)?,
+                opening: r.get(6)?,
             })
         })?;
         Ok(rows.collect::<Result<_, _>>()?)
