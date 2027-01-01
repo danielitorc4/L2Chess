@@ -22,6 +22,7 @@ import { match } from "ts-pattern";
 import { useStore } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 import { Chessground, type ChessgroundRef } from "@/chessground/Chessground";
+import { useBoardPreview } from "@/features/coach/preview";
 import {
   autoPromoteAtom,
   bestMovesFamily,
@@ -130,6 +131,7 @@ function Board({
   const setFen = useStore(store, (s) => s.setFen);
 
   const [pos, error] = positionFromFen(currentNode.fen);
+  const preview = useBoardPreview(currentNode.fen);
   const [whiteFideOpen, setWhiteFideOpen] = useState(false);
   const [blackFideOpen, setBlackFideOpen] = useState(false);
 
@@ -319,6 +321,7 @@ function Board({
   if (!awaitingMove && currentNode.shapes.length > 0) {
     shapes = shapes.concat(currentNode.shapes);
   }
+  if (preview) shapes = preview.position ? preview.shapes : shapes.concat(preview.shapes);
 
   const hasClock =
     whiteTime !== undefined ||
@@ -330,7 +333,7 @@ function Board({
   const practiceLock = !!practicing && !deck.positions.find((c) => c.fen === currentNode.fen);
 
   const movableColor: "white" | "black" | "both" | undefined = useMemo(() => {
-    return practiceLock
+    return practiceLock || preview?.position
       ? undefined
       : editingMode
         ? "both"
@@ -341,7 +344,7 @@ function Board({
             .with("both", () => "both" as const)
             .with("none", () => undefined)
             .exhaustive();
-  }, [practiceLock, editingMode, movable, turn]);
+  }, [practiceLock, preview, editingMode, movable, turn]);
 
   const theme = useMantineTheme();
   const color = ANNOTATION_INFO[currentNode.annotations[0]]?.color || "gray";
@@ -431,6 +434,7 @@ function Board({
             gap="sm"
           >
             {showComments &&
+              !preview?.position &&
               currentNode.annotations.length > 0 &&
               currentNode.move &&
               square !== undefined && (
@@ -510,7 +514,7 @@ function Board({
                 ref={cgRef}
                 setBoardFen={setBoardFen}
                 orientation={orientation}
-                fen={currentNode.fen}
+                fen={preview?.position?.fen ?? currentNode.fen}
                 animation={{ enabled: !editingMode }}
                 coordinates={showCoordinates !== "no"}
                 coordinatesOnSquares={showCoordinates === "all"}
@@ -572,8 +576,14 @@ function Board({
                   },
                 }}
                 turnColor={turn}
-                check={moveHighlight && pos?.isCheck()}
-                lastMove={moveHighlight && !editingMode ? lastMove : undefined}
+                check={moveHighlight && !preview?.position && pos?.isCheck()}
+                lastMove={
+                  moveHighlight && !editingMode
+                    ? preview?.position
+                      ? preview.position.lastMove
+                      : lastMove
+                    : undefined
+                }
                 premovable={{
                   enabled: enablePremoves && !editingMode && !viewOnly,
                 }}

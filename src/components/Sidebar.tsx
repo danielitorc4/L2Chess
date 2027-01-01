@@ -1,11 +1,12 @@
 "use no memo";
-import { AppShellSection, Stack, Tooltip } from "@mantine/core";
+import { AppShellSection, Stack } from "@mantine/core";
 import {
   type Icon,
   IconChess,
   IconCpu,
   IconDatabase,
   IconFiles,
+  IconListDetails,
   IconSettings,
   IconUser,
 } from "@tabler/icons-react";
@@ -24,21 +25,21 @@ interface NavbarLinkProps {
 function NavbarLink({ url, icon: Icon, label }: NavbarLinkProps) {
   const match = useMatchRoute();
   return (
-    <Tooltip label={label} position="right">
-      <Link
-        to={url}
-        className={cx(classes.link, {
-          [classes.active]: match({ to: url, fuzzy: true }) !== false,
-        })}
-      >
-        <Icon size="1.5rem" stroke={1.5} />
-      </Link>
-    </Tooltip>
+    <Link
+      to={url}
+      className={cx(classes.link, {
+        [classes.active]: match({ to: url, fuzzy: true }) !== false,
+      })}
+    >
+      <Icon size="1.5rem" stroke={1.5} />
+      <span>{label}</span>
+    </Link>
   );
 }
 
 const linksdata = [
   { icon: IconChess, label: "Board", url: "/" },
+  { icon: IconListDetails, label: "Games", url: "/games" },
   { icon: IconUser, label: "User", url: "/accounts" },
   { icon: IconFiles, label: "Files", url: "/files" },
   {

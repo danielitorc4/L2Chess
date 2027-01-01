@@ -263,6 +263,7 @@ export default function App() {
   const theme = createTheme({
     defaultRadius: "sm",
     primaryColor,
+    primaryShade: 8,
     colors: {
       dark: [
         "#C1C2C5",

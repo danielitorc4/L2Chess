@@ -1,0 +1,38 @@
+/* Colores de la propuesta visual de L2Chess. Parten de la paleta de Mantine 9. */
+:root,
+[data-mantine-color-scheme="light"] {
+  --l2-surface: #ffffff;
+  --l2-sunken: #f1f3f5;
+  --l2-line: #dee2e6;
+  --l2-text: #212529;
+  --l2-text-2: #495057;
+  --l2-accent: #1864ab;
+  --l2-accent-fill: #1971c2;
+  --l2-accent-soft: #e7f5ff;
+  --l2-lose: #c92a2a;
+  --l2-lose-soft: #ffc9c9;
+}
+[data-mantine-color-scheme="dark"] {
+  --l2-surface: #25262b;
+  --l2-sunken: #2c2e33;
+  --l2-line: #373a40;
+  --l2-text: #e9ecef;
+  --l2-text-2: #a6a7ab;
+  --l2-accent: #74c0fc;
+  --l2-accent-fill: #1971c2;
+  --l2-accent-soft: #1b3550;
+  --l2-lose: #ffa8a8;
+  --l2-lose-soft: #7a2e2e;
+}
+:root {
+  --l2-mark-inaccuracy: #ffd43b;
+  --l2-mark-inaccuracy-fg: #212529;
+  --l2-mark-mistake: #fd7e14;
+  --l2-mark-mistake-fg: #212529;
+  --l2-mark-blunder: #c92a2a;
+  --l2-mark-blunder-fg: #ffffff;
+  --l2-mark-miss: #6741d9;
+  --l2-mark-miss-fg: #ffffff;
+  --l2-mark-best: #087f5b;
+  --l2-mark-best-fg: #ffffff;
+}

@@ -225,7 +225,7 @@ export const defaultPanelTabAtom = atomWithStorage<"analysis" | "database" | "an
 export const forcedEnPassantAtom = atomWithStorage<boolean>("forced-ep", false);
 export const showCoordinatesAtom = atomWithStorage<"no" | "edge" | "all">(
     "show-coordinates-v2",
-    "no",
+    "edge",
     undefined,
     { getOnInit: true },
 );
@@ -242,8 +242,8 @@ export const soundVolumeAtom = atomWithStorage<number>("sound-volume", 0.8, unde
     getOnInit: true,
 });
 
-export const pieceSetAtom = atomWithStorage<string>("piece-set", "staunty");
-export const boardImageAtom = atomWithStorage<string>("board-image", "gray.svg");
+export const pieceSetAtom = atomWithStorage<string>("piece-set", "cburnett");
+export const boardImageAtom = atomWithStorage<string>("board-image", "slate.svg");
 export const is3dAtom = atomWithStorage<boolean>("is-3d", false);
 export const primaryColorAtom = atomWithStorage<MantineColor>("mantine-primary-color", "blue");
 export const sessionsAtom = atomWithStorage<Session[]>("sessions", []);
