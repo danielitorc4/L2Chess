@@ -10,13 +10,13 @@ use shakmaty_syzygy::Tablebase;
 use tokio::time::timeout_at;
 
 use crate::{
-    engine::{analyze, EngineConfig},
+    engine::{analyze, Analysis, EngineConfig},
     line::Line,
     model::{Loaded, Model, ModelConfig, ModelError},
     prompt,
     rules::find_facts,
     text::{phrases::Phrases, template, verify::check},
-    CoachError, ExplainRequest, Explanation, Sentence, Verdict, Writer,
+    CoachError, ExplainRequest, Explanation, Fact, Sentence, Verdict, Writer,
 };
 
 /// Espera máxima desde que se pulsa el botón. Al agotarse se entrega la
@@ -24,9 +24,9 @@ use crate::{
 const TIME_LIMIT: Duration = Duration::from_secs(28);
 
 pub struct Coach {
-    engine: EngineConfig,
+    pub(crate) engine: EngineConfig,
     model: Option<Model>,
-    tables: Option<Tablebase<Chess>>,
+    pub(crate) tables: Option<Tablebase<Chess>>,
     time_limit: Duration,
 }
 
@@ -95,22 +95,7 @@ impl Coach {
         });
 
         let analysis = analyze(&self.engine, &position, played).await?;
-        let lines = analysis
-            .lines
-            .iter()
-            .map(|line| Line::replay(&position, line))
-            .collect::<Result<Vec<_>, _>>()?;
-        let best = analysis
-            .lines
-            .get(1)
-            .map_or(analysis.lines[0].score, |l| l.score);
-        let verdict = if analysis.played_is_best {
-            let score = analysis.lines[0].score;
-            Verdict::new(score, score, true)
-        } else {
-            Verdict::new(best, analysis.lines[0].score, false)
-        };
-        let facts = find_facts(&analysis.lines, &lines, &verdict, self.tables.as_ref());
+        let (verdict, lines, facts) = judge(&analysis, &position, self.tables.as_ref())?;
         let mut trace = Trace {
             verdict: start.elapsed(),
             ..Trace::default()
@@ -156,6 +141,28 @@ impl Coach {
         };
         Ok((explanation, trace))
     }
+}
+
+/// Veredicto y hechos de un análisis, con sus variantes ya reproducidas.
+pub fn judge(
+    analysis: &Analysis,
+    position: &Chess,
+    tables: Option<&Tablebase<Chess>>,
+) -> Result<(Verdict, Vec<Line>, Vec<Fact>), CoachError> {
+    let lines = analysis
+        .lines
+        .iter()
+        .map(|line| Line::replay(position, line))
+        .collect::<Result<Vec<_>, _>>()?;
+    let played = analysis.lines[0].score;
+    let verdict = if analysis.played_is_best {
+        Verdict::new(played, played, true)
+    } else {
+        let best = analysis.lines.get(1).map_or(played, |l| l.score);
+        Verdict::new(best, played, false)
+    };
+    let facts = find_facts(&analysis.lines, &lines, &verdict, tables);
+    Ok((verdict, lines, facts))
 }
 
 /// La IA reescribe las frases de la plantilla. Las que no superan el
