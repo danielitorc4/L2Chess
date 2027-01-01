@@ -154,7 +154,7 @@ El catálogo es `src/features/coach/books/catalog.ts`: viene con la app y solo t
 
 - Cada cambio en `main`, salvo los que solo tocan documentación, lanza el flujo `Windows`: compila, pasa las pruebas y publica en GitHub la versión `1.0.<número de ejecución>`. Tarda unos 10 minutos; sin caché, hora y media.
 - En otra rama se lanza a mano, con «Run workflow»: deja el instalador como artefacto y no publica nada.
-- La app consulta `latest.json` de la última versión al abrirse y cada hora. Si hay una nueva, aparece el botón «Actualizar».
+- La app consulta `latest.json` de la última versión al abrirse y cada hora. Si hay una nueva, aparecen el botón «Actualizar» y un punto azul en el menú Ayuda y en «Buscar actualizaciones».
 - Las versiones van firmadas con el secreto `TAURI_PRIVATE_KEY` del repositorio. La clave pública está en `tauri.windows.conf.json`. Si se cambian, las apps ya instaladas rechazan las versiones nuevas y hay que reinstalar a mano.
 - No uses `release.yml`: es el de En Croissant.
 
@@ -172,6 +172,7 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src/App.tsx`                                                                | Arranque de la importación y el análisis en segundo plano, y tono de los botones. Sin telemetría no se carga PostHog. La búsqueda de versiones pasa a `coach/updates` |
 | `src/state/atoms.ts`                                                         | Telemetría apagada por defecto: sus datos irían a En Croissant. Piezas Cburnett, tablero pizarra y coordenadas por defecto                                            |
 | `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`  | Barra lateral con rótulos, las secciones Partidas, Errores y Biblioteca, y el botón «Actualizar»                                                                      |
+| `src/components/TopBar.tsx`                                                  | Punto azul en los menús cuando hay una versión nueva                                                                                                                  |
 | `src/components/tabs/BoardsPage.tsx`, `boards/BoardAnalysis.tsx`             | Panel Explicar junto al tablero y herramientas solo en modo experto                                                                                                   |
 | `src/components/boards/Board.tsx`, `puzzles/PuzzleBoard.tsx`                 | Enseñar en el tablero las posiciones y flechas de Explicar, la clase de cada jugada y el final de la partida                                                          |
 | `src/components/boards/BoardGame.tsx`                                        | Anotar cómo acaba la partida contra el motor                                                                                                                          |
