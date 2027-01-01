@@ -77,6 +77,14 @@ SQLite en la carpeta de datos de la app. Todo el SQL está en `src-tauri/src/coa
 - Al cambiar reglas o frases, sube `RULES_VERSION` para que no se reutilicen los textos anteriores.
 - El nivel del usuario es un ajuste más de la interfaz; no está en la base.
 
+## Importar y analizar partidas
+
+Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan las partidas nuevas, y las 100 más recientes de cada origen entran en la cola de análisis.
+
+- Cada partida tiene una pasada rápida por todas las posiciones y otra profunda donde el usuario pudo fallar. Los umbrales están en `src-tauri/src/coach/review.rs`.
+- Las repetidas se reconocen por `gameKey`. Si cambia su formato, los análisis guardados dejan de encontrarse.
+- En las partidas por días, Chess.com anota en `%clk` el tiempo gastado, no el restante: se descarta.
+
 ## Comandos
 
 | Dónde       | Comando                   | Para qué                                                                                                                                                    |

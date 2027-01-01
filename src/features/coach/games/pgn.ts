@@ -9,7 +9,12 @@ import { getGamePhases } from "@/utils/phase";
 import type { GameToReview, Side } from "../contract";
 
 /** Una partida recién descargada, aún sin guardar. */
-export type DownloadedGame = { key: string; date: string; pgn: string };
+export type DownloadedGame = {
+    key: string;
+    date: string;
+    startedAt: number | null;
+    pgn: string;
+};
 
 export function readGames(pgn: string): DownloadedGame[] {
     return parsePgn(pgn)
@@ -17,16 +22,14 @@ export function readGames(pgn: string): DownloadedGame[] {
         .map((game) => {
             const header = (name: string) => game.headers.get(name);
             const date = completeDate(header("UTCDate") ?? header("Date"));
+            // Sin fecha, la base tampoco guarda la hora.
+            const time = date ? (header("UTCTime") ?? header("Time")) : null;
             return {
-                key: makeKey(
-                    header("White") ?? "",
-                    header("Black") ?? "",
-                    date,
-                    // Sin fecha, la base tampoco guarda la hora.
-                    date ? (header("UTCTime") ?? header("Time")) : null,
-                    () => mainline(game),
+                key: makeKey(header("White") ?? "", header("Black") ?? "", date, time, () =>
+                    mainline(game),
                 ),
                 date,
+                startedAt: startTime(date, time),
                 pgn: makePgn(game),
             };
         });
@@ -56,6 +59,12 @@ function makeKey(
 
 const MIDNIGHT = "00:00:00";
 
+/** En milisegundos. Nulo si no hay fecha. */
+export function startTime(date: string, time: string | null | undefined): number | null {
+    const value = Date.parse(`${date.replaceAll(".", "-")}T${time || MIDNIGHT}Z`);
+    return Number.isNaN(value) ? null : value;
+}
+
 /** Rellena las fechas incompletas igual que la base: `2026.??.??` es `2026.01.01`. */
 function completeDate(date: string | undefined): string {
     return date && /^\d{4}\./.test(date) ? date.replaceAll("??", "01") : "";
@@ -75,6 +84,8 @@ export function toReview(
 ): { review: GameToReview; fens: string[] } {
     const [start] = positionFromFen(game.fen || INITIAL_FEN);
     const parsed = parsePgn(game.moves).at(0);
+    // En las partidas por días, Chess.com anota el tiempo gastado, no el restante.
+    const hasClocks = !game.time_control?.startsWith("1/");
     if (!start || !parsed) throw new Error("Unreadable game");
 
     const position = start.clone();
@@ -96,7 +107,7 @@ export function toReview(
         key: gameKey(game),
         initialFen: game.fen && game.fen !== INITIAL_FEN ? game.fen : null,
         moves,
-        clocks: clocks.some((clock) => clock !== null) ? clocks : [],
+        clocks: hasClocks && clocks.some((clock) => clock !== null) ? clocks : [],
         player,
         middlegamePly,
         endgamePly,

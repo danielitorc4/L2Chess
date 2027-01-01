@@ -65,6 +65,8 @@ test("prepares the moves, clocks and positions of a stored game", () => {
     expect(review.clocks).toEqual([180, 179.5, null, null, null, null, 170]);
     expect(fens).toHaveLength(8);
     expect(toReview(stored({ moves: "1.e4 e5" }), "white").review.clocks).toEqual([]);
+    // En las partidas por días el dato es el tiempo gastado.
+    expect(toReview(stored({ time_control: "1/604800" }), "white").review.clocks).toEqual([]);
     expect(() => toReview(stored({ moves: "1.e4 e4" }), "white")).toThrow();
 });
 

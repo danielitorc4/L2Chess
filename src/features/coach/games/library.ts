@@ -6,7 +6,7 @@ import { query_games } from "@/utils/db";
 import type { Session } from "@/utils/session";
 import type { Side } from "../contract";
 import { downloadChessComGames, downloadLichessGames } from "./download";
-import { type DownloadedGame, gameKey, readGames, sideOf } from "./pgn";
+import { type DownloadedGame, gameKey, readGames, sideOf, startTime } from "./pgn";
 
 export type Source = "lichess" | "chesscom" | "pgn";
 
@@ -73,11 +73,11 @@ export async function syncAccounts(sessions: Session[]): Promise<string[]> {
         try {
             const target = await library(source, username);
             const last = await lastGameDate(target);
-            const games =
+            const batches =
                 source === "lichess"
-                    ? await downloadLichessGames(username, last, token)
-                    : await downloadChessComGames(username, last);
-            await save(target, games);
+                    ? downloadLichessGames(username, last, token)
+                    : downloadChessComGames(username, last);
+            for await (const games of batches) await save(target, games);
         } catch (error) {
             errors.push(`${username}: ${error instanceof Error ? error.message : String(error)}`);
         } finally {
@@ -133,7 +133,7 @@ async function latest(target: Library, count: number): Promise<NormalizedGame[]>
 async function lastGameDate(target: Library): Promise<number | null> {
     const [game] = await latest(target, 1);
     if (!game?.date) return null;
-    return Date.parse(`${game.date.replaceAll(".", "-")}T${game.time ?? "00:00:00"}Z`);
+    return startTime(game.date, game.time);
 }
 
 /** Las últimas partidas de cada origen, de la más reciente a la más antigua. */
