@@ -28,6 +28,8 @@ import { type CoachMode, coachModeAtom } from "./layout";
 import { factShapes, type LineMove, type LineRef, replayLine } from "./lines";
 import { useMoveText } from "./MoveChip";
 import { type BoardPreview, boardPreviewAtom } from "./preview";
+import { useReviewedPosition } from "./review";
+import { GradeMark } from "./GradeMark";
 
 const LEVELS: Level[] = ["beginner", "intermediate", "advanced"];
 
@@ -69,9 +71,11 @@ export function ExplainPanel({ tab }: { tab: Tab }) {
   const againstBot =
     tab.type === "play" && gameState === "playing" && players.white.type !== players.black.type;
   const unsolved = useUnsolvedPuzzle(tab);
+  const moveClass = useReviewedPosition()?.moveClass;
   const moveText = useMoveText(coachLanguage(i18n.language));
 
   const { explain, result, setDoubtful, error, isLoading, hasEngine } = useExplain(
+    tab.value,
     parent?.fen ?? node.fen,
     move,
   );
@@ -186,8 +190,12 @@ export function ExplainPanel({ tab }: { tab: Tab }) {
         ) : (
           <>
             <header className={classes.verdict}>
+              {name && moveClass && <GradeMark grade={moveClass} size="34px" />}
               <div>
-                <h2>{name ?? t("Coach.Start.Title")}</h2>
+                <h2>
+                  {name ?? t("Coach.Start.Title")}
+                  {name && moveClass && <> · {t(`Coach.Grade.${moveClass}`)}</>}
+                </h2>
                 <p>{name ? t("Coach.Ask.Text") : t("Coach.Start.Text")}</p>
               </div>
             </header>

@@ -113,7 +113,7 @@ export function ExplanationView({
   return (
     <>
       <header className={classes.verdict}>
-        <GradeMark grade={verdict.grade} size={34} />
+        <GradeMark grade={verdict.grade} size="34px" />
         <div>
           <h2>{t(`Coach.Grade.${verdict.grade}`)}</h2>
           {played && (

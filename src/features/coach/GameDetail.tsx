@@ -8,7 +8,7 @@ import { commands } from "@/bindings";
 import { activeTabAtom, tabsAtom } from "@/state/atoms";
 import { createTab } from "@/utils/tabs";
 import { unwrap } from "@/utils/unwrap";
-import type { Mistake, Side } from "./contract";
+import type { GameReview, Mistake, Side } from "./contract";
 import { coachLanguage } from "./explain";
 import { formatClock } from "./format";
 import { GradeMark } from "./GradeMark";
@@ -17,12 +17,14 @@ import { cancelReview, gamePgn, type ImportedGame, requestReview } from "./games
 import { coachModeAtom } from "./layout";
 import { replayLine } from "./lines";
 import { useMoveText } from "./MoveChip";
+import { gradeOf, tabReviewsAtom } from "./review";
 
 export function GameDetail({ imported }: { imported: ImportedGame }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const setTabs = useSetAtom(tabsAtom);
   const setActiveTab = useSetAtom(activeTabAtom);
+  const setTabReviews = useSetAtom(tabReviewsAtom);
   const expert = useAtomValue(coachModeAtom) === "expert";
   const { game, key, player, review } = imported;
   const { data, error } = useSWR(
@@ -33,7 +35,7 @@ export function GameDetail({ imported }: { imported: ImportedGame }) {
 
   /** Abre la partida en el tablero, en la posición que deja la media jugada `ply`. */
   const openGame = async (ply?: number) => {
-    await createTab({
+    const id = await createTab({
       tab: { name: `${game.white} - ${game.black}`, type: "analysis" },
       setTabs,
       setActiveTab,
@@ -41,6 +43,7 @@ export function GameDetail({ imported }: { imported: ImportedGame }) {
       headers: { ...game, orientation: data?.player ?? player ?? "white" },
       position: ply === undefined ? [] : Array(ply + 1).fill(0),
     });
+    setTabReviews((current) => ({ ...current, [id]: key }));
     navigate({ to: "/" });
   };
 
@@ -75,7 +78,11 @@ export function GameDetail({ imported }: { imported: ImportedGame }) {
               <ul className={classes.moments}>
                 {mistakes.map((mistake) => (
                   <li key={mistake.ply}>
-                    <MistakeRow mistake={mistake} onOpen={() => openGame(mistake.ply)} />
+                    <MistakeRow
+                      review={data}
+                      mistake={mistake}
+                      onOpen={() => openGame(mistake.ply)}
+                    />
                   </li>
                 ))}
               </ul>
@@ -136,10 +143,19 @@ function ReviewRequest({ imported }: { imported: ImportedGame }) {
   );
 }
 
-function MistakeRow({ mistake, onOpen }: { mistake: Mistake; onOpen: () => void }) {
+function MistakeRow({
+  review,
+  mistake,
+  onOpen,
+}: {
+  review: GameReview;
+  mistake: Mistake;
+  onOpen: () => void;
+}) {
   const { t, i18n } = useTranslation();
   const moveText = useMoveText(coachLanguage(i18n.language));
   const { verdict, fen, move, phase, clock, missedOpportunity } = mistake;
+  const grade = gradeOf(review, mistake.ply);
   const [played] = replayLine(fen, {
     moves: [move],
     score: { type: "cp", value: 0 },
@@ -152,12 +168,12 @@ function MistakeRow({ mistake, onOpen }: { mistake: Mistake; onOpen: () => void 
   ];
   return (
     <button type="button" className={classes.moment} onClick={onOpen}>
-      <GradeMark grade={verdict.grade} size={28} />
+      <GradeMark grade={grade} size="28px" />
       <span className={classes.names}>
         <b>
           {played ? `${played.number}${moveText(played.san)}` : move}{" "}
-          <span>{t(`Coach.Grade.${verdict.grade}`)}</span>
-          {missedOpportunity && <em>{t("Coach.Games.Missed")}</em>}
+          <span>{t(`Coach.Grade.${grade}`)}</span>
+          {missedOpportunity && grade !== "miss" && <em>{t("Coach.Games.Missed")}</em>}
         </b>
         <small>{details.filter(Boolean).join(" · ")}</small>
       </span>

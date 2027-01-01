@@ -74,6 +74,22 @@
   background: var(--l2-mark-best);
   color: var(--l2-mark-best-fg);
 }
+.excellent {
+  background: var(--l2-mark-excellent);
+  color: var(--l2-mark-excellent-fg);
+}
+.good {
+  background: var(--l2-mark-good);
+  color: var(--l2-mark-good-fg);
+}
+.book {
+  background: var(--l2-mark-book);
+  color: var(--l2-mark-book-fg);
+}
+.forced {
+  background: var(--l2-mark-forced);
+  color: var(--l2-mark-forced-fg);
+}
 .inaccuracy {
   background: var(--l2-mark-inaccuracy);
   color: var(--l2-mark-inaccuracy-fg);
@@ -82,9 +98,27 @@
   background: var(--l2-mark-mistake);
   color: var(--l2-mark-mistake-fg);
 }
+.miss {
+  background: var(--l2-mark-miss);
+  color: var(--l2-mark-miss-fg);
+}
 .blunder {
   background: var(--l2-mark-blunder);
   color: var(--l2-mark-blunder-fg);
+}
+.boardMark {
+  position: absolute;
+  z-index: 12;
+  width: 12.5%;
+  height: 12.5%;
+  container-type: size;
+  pointer-events: none;
+}
+.boardMark .mark {
+  position: absolute;
+  top: 1cqw;
+  right: 1cqw;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
 }
 .win {
   display: grid;

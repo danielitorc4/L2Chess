@@ -31,6 +31,7 @@ vi.mock("@/state/atoms", async () => {
     enginesAtom: atom([{ type: "local", name: "Stockfish", version: "17", path: "/sf" }]),
     moveNotationTypeAtom: atom("letters"),
     currentPuzzleAtom: atom(0),
+    currentTabAtom: atom(undefined),
     currentGameStateAtom: atom(() => state.game),
     currentPlayersAtom: atom(() => ({ white: { type: "human" }, black: { type: state.rival } })),
     isCompactLayoutAtom: atom(false),
@@ -72,23 +73,28 @@ async function render(type: Tab["type"], result: Partial<StoredExplanation> = {}
   const container = document.createElement("div");
   document.body.append(container);
   const tab: Tab = { name: "", value: "tab", type, gameOrigin: { kind: "none" } };
-  await act(async () =>
-    createRoot(container).render(
-      <MantineProvider>
-        <Provider store={atoms}>
-          <SWRConfig value={{ provider: () => new Map() }}>
-            <TreeStateContext.Provider value={tree}>
-              <ExplainPanel tab={tab} />
-            </TreeStateContext.Provider>
-          </SWRConfig>
-        </Provider>
-      </MantineProvider>,
-    ),
-  );
+  const swr = new Map();
+  const root = createRoot(container);
+  /** Como al pasar de sencillo a experto: otra distribución monta otro panel. */
+  const mount = (layout: string) =>
+    act(async () =>
+      root.render(
+        <MantineProvider>
+          <Provider store={atoms}>
+            <SWRConfig value={{ provider: () => swr }}>
+              <TreeStateContext.Provider value={tree}>
+                <ExplainPanel key={layout} tab={tab} />
+              </TreeStateContext.Provider>
+            </SWRConfig>
+          </Provider>
+        </MantineProvider>,
+      ),
+    );
+  await mount("simple");
   const button = (text: string) =>
     [...container.querySelectorAll("button")].find((b) => b.textContent === text)!;
   const click = (text: string) => act(async () => button(text).click());
-  return { tree, atoms, container, button, click };
+  return { tree, atoms, container, button, click, mount };
 }
 
 const ASK = "Coach.ExplainMove";
@@ -130,6 +136,15 @@ test("goes back to asking when the level changes with a line on the board", asyn
   await act(async () => atoms.set(coachLevelAtom, "beginner"));
   expect(atoms.get(boardPreviewAtom)).toBeNull();
   expect(button(ASK)).toBeDefined();
+});
+
+test("keeps the explanation when the layout changes with a line on the board", async () => {
+  const { container, click, mount } = await render("analysis");
+  await click(ASK);
+  await click("9...e4");
+  await mount("full");
+  expect(container.textContent).toContain("Coach.Grade.blunder");
+  expect(explainMove).toHaveBeenCalledTimes(1);
 });
 
 test("says when there is no reason and offers both lines", async () => {

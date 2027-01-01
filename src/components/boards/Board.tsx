@@ -22,7 +22,9 @@ import { match } from "ts-pattern";
 import { useStore } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 import { Chessground, type ChessgroundRef } from "@/chessground/Chessground";
+import { BoardMark } from "@/features/coach/BoardMark";
 import { useBoardPreview } from "@/features/coach/preview";
+import { useReviewedPosition } from "@/features/coach/review";
 import {
   autoPromoteAtom,
   bestMovesFamily,
@@ -132,6 +134,7 @@ function Board({
 
   const [pos, error] = positionFromFen(currentNode.fen);
   const preview = useBoardPreview(currentNode.fen);
+  const reviewed = useReviewedPosition();
   const [whiteFideOpen, setWhiteFideOpen] = useState(false);
   const [blackFideOpen, setBlackFideOpen] = useState(false);
 
@@ -434,6 +437,7 @@ function Board({
             gap="sm"
           >
             {showComments &&
+              !reviewed?.moveClass &&
               !preview?.position &&
               currentNode.annotations.length > 0 &&
               currentNode.move &&
@@ -468,7 +472,12 @@ function Board({
                   </ActionIcon>
                 </Center>
               )}
-              {evalOpen && <EvalBar score={currentNode.score || null} orientation={orientation} />}
+              {evalOpen && (
+                <EvalBar
+                  score={currentNode.score ?? reviewed?.score ?? null}
+                  orientation={orientation}
+                />
+              )}
             </Box>
             <Box
               style={
@@ -609,6 +618,13 @@ function Board({
                   },
                 }}
               />
+              {reviewed?.moveClass && !preview?.position && square !== undefined && (
+                <BoardMark
+                  orientation={orientation}
+                  square={square}
+                  moveClass={reviewed.moveClass}
+                />
+              )}
             </Box>
           </Group>
           <BoardBar

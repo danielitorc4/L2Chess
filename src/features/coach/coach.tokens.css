@@ -25,14 +25,22 @@
   --l2-lose-soft: #7a2e2e;
 }
 :root {
-  --l2-mark-inaccuracy: #ffd43b;
-  --l2-mark-inaccuracy-fg: #212529;
-  --l2-mark-mistake: #fd7e14;
-  --l2-mark-mistake-fg: #212529;
-  --l2-mark-blunder: #c92a2a;
-  --l2-mark-blunder-fg: #ffffff;
-  --l2-mark-miss: #6741d9;
-  --l2-mark-miss-fg: #ffffff;
-  --l2-mark-best: #087f5b;
+  --l2-mark-best: #5a9216;
   --l2-mark-best-fg: #ffffff;
+  --l2-mark-excellent: #5a9216;
+  --l2-mark-excellent-fg: #ffffff;
+  --l2-mark-good: #76905a;
+  --l2-mark-good-fg: #ffffff;
+  --l2-mark-book: #a47148;
+  --l2-mark-book-fg: #ffffff;
+  --l2-mark-forced: #5c6b73;
+  --l2-mark-forced-fg: #ffffff;
+  --l2-mark-inaccuracy: #f7c631;
+  --l2-mark-inaccuracy-fg: #212529;
+  --l2-mark-mistake: #ff9f43;
+  --l2-mark-mistake-fg: #212529;
+  --l2-mark-miss: #e8594a;
+  --l2-mark-miss-fg: #ffffff;
+  --l2-mark-blunder: #c9211e;
+  --l2-mark-blunder-fg: #ffffff;
 }

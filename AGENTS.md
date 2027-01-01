@@ -112,7 +112,8 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src/state/atoms.ts`                                                         | Telemetría apagada por defecto: sus datos irían a En Croissant. Piezas Cburnett, tablero pizarra y coordenadas por defecto |
 | `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`  | Barra lateral con rótulos y la sección Partidas                                                                            |
 | `src/components/tabs/BoardsPage.tsx`, `boards/BoardAnalysis.tsx`             | Panel Explicar junto al tablero y herramientas solo en modo experto                                                        |
-| `src/components/boards/Board.tsx`, `puzzles/PuzzleBoard.tsx`                 | Enseñar en el tablero las posiciones y flechas de Explicar                                                                 |
+| `src/components/boards/Board.tsx`, `puzzles/PuzzleBoard.tsx`                 | Enseñar en el tablero las posiciones y flechas de Explicar, y la clase de cada jugada                                      |
+| `src/components/boards/EvalBar.tsx`                                          | Porcentaje de cada bando en lugar de peones                                                                                |
 | `src/components/settings/BoardSelect.tsx`, `src/chessground/Chessground.tsx` | Tablero pizarra                                                                                                            |
 | `src/translation/es-ES.json`, `en-US.json`, `i18next.config.ts`              | Textos propios, solo en los dos idiomas                                                                                    |
 | `src/routeTree.gen.ts`                                                       | Generado: incluye la ruta `/games`                                                                                         |

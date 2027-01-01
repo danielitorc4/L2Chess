@@ -1,6 +1,6 @@
-import { useAtomValue } from "jotai";
+import { atom, useAtom, useAtomValue } from "jotai";
 import { atomWithStorage } from "jotai/utils";
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import useSWRImmutable from "swr/immutable";
 import { commands } from "@/bindings";
@@ -37,21 +37,26 @@ export function isAssisted(headers: TreeStoreState["headers"]): boolean {
     return headers.other?.[ASSISTED_TAG] === "1";
 }
 
+/** Fuera del panel, que se vuelve a montar al pasar de sencillo a experto. */
+const askedAtom = atom<string | null>(null);
+
 /**
  * Explicación de `move` (UCI) jugada en `fen`. No pide nada hasta llamar a
- * `explain`, y al cambiar de jugada deja de mostrar la anterior.
+ * `explain`, y al cambiar de jugada deja de mostrar la anterior. `place` es la
+ * pestaña: lo pedido en una no se enseña en otra.
  */
-export function useExplain(fen: string, move: string | null) {
+export function useExplain(place: string, fen: string, move: string | null) {
     const { i18n } = useTranslation();
     const level = useAtomValue(coachLevelAtom);
     const language = coachLanguage(i18n.language);
     const engine = findStockfish(useAtomValue(enginesAtom) ?? [])?.path;
 
     const key = [fen, move, level, language, engine].join("|");
-    const [asked, setAsked] = useState<string | null>(null);
+    const question = `${place}|${key}`;
+    const [asked, setAsked] = useAtom(askedAtom);
     const ready = move !== null && engine !== undefined;
     const { data, error, isValidating, mutate } = useSWRImmutable(
-        ready && asked === key ? ["explain", key] : null,
+        ready && asked === question ? ["explain", key] : null,
         async () => {
             const result = await commands.explainMove(engine!, {
                 fen,
@@ -73,10 +78,10 @@ export function useExplain(fen: string, move: string | null) {
 
     return {
         explain: useCallback(() => {
-            setAsked(key);
+            setAsked(question);
             // Volver a pulsar tras un fallo lo intenta otra vez.
             if (error) void mutate();
-        }, [key, error, mutate]),
+        }, [question, setAsked, error, mutate]),
         /** `StoredExplanation`: trae también `reasonFound` y `doubtful`. */
         result: data,
         setDoubtful,
