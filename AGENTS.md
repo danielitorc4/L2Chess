@@ -85,12 +85,12 @@ SQLite en la carpeta de datos de la app. Todo el SQL está en `src-tauri/src/coa
 
 ## Importar y analizar partidas
 
-Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan las partidas nuevas, y las más recientes entran en la cola de análisis: 50 por defecto, ajustable.
+Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan las partidas nuevas, y entran en la cola de análisis 50 por defecto, ajustable: primero las lentas, luego blitz y al final bullet, y a igual ritmo las más recientes. El peso de cada ritmo está en `pace.ts`.
 
 - Cada partida tiene una pasada rápida por todas las posiciones y otra profunda donde el usuario pudo fallar. Los umbrales están en `src-tauri/src/coach/review.rs`.
 - Las jugadas brillantes y geniales las decide `src-tauri/src/coach/highlight.rs`, con las dos mejores jugadas de la posición. Chess.com no publica su criterio.
 - Si el análisis añade algo que merezca repetir los guardados, sube `REVIEW_VERSION`: vuelven a la cola sin desaparecer mientras tanto.
-- Las notas de cada partida (apertura, momento decisivo, tipo de error, fase y reloj) se deducen del análisis guardado en `notes.ts`; no se guardan aparte. `gameNotes` da los datos y `noteTexts`, las frases.
+- Las notas de cada partida (apertura, momento decisivo, tipo de error, fase y reloj) se deducen del análisis guardado en `notes.ts`; no se guardan aparte. `gameNotes` da los datos y `noteTexts`, las frases. Los fallos con menos del 10 % del reloj se cuentan aparte.
 - Las repetidas se reconocen por `gameKey`. Si cambia su formato, los análisis guardados dejan de encontrarse.
 - En las partidas por días, Chess.com anota en `%clk` el tiempo gastado, no el restante: se descarta.
 

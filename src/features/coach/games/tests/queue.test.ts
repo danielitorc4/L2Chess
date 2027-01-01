@@ -52,9 +52,9 @@ vi.mock("@/bindings", () => ({
 
 const store = getDefaultStore();
 const ok = { status: "ok", data: {} };
-const game = (key: string, player: "white" | null = "white") =>
-    ({ key, source: "lichess", game: key, player }) as unknown as StoredGame;
-const order = () => mocks.reviewGame.mock.calls.map(([, { game }]) => game);
+const game = (key: string, player: "white" | null = "white", time_control = "600+0") =>
+    ({ key, source: "lichess", game: { key, time_control }, player }) as unknown as StoredGame;
+const order = () => mocks.reviewGame.mock.calls.map(([, { game }]) => game.key);
 const idle = () =>
     vi.waitFor(() => expect(store.get(queueAtom)).toMatchObject({ waiting: [], reviewing: null }));
 
@@ -144,4 +144,19 @@ test("outdated reviews are repeated after the games without any", async () => {
     mocks.reviewed = [{ key: "a", outdated: true }, { key: "b" }];
     await syncGames();
     await vi.waitFor(() => expect(order()).toEqual(["c", "a"]));
+});
+
+test("slow games are reviewed before blitz, and bullet goes last", async () => {
+    const games = {
+        bullet: "60+0",
+        blitz1: "180+2",
+        lenta1: "900+10",
+        blitz2: "300+0",
+        lenta2: "600",
+    };
+    mocks.games = Object.entries(games).map(([key, control]) => game(key, "white", control));
+    await syncGames();
+    await vi.waitFor(() => expect(mocks.reviewGame).toHaveBeenCalledTimes(5));
+    await idle();
+    expect(order()).toEqual(["lenta1", "lenta2", "blitz1", "blitz2", "bullet"]);
 });

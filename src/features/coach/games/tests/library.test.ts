@@ -143,6 +143,18 @@ test("a game in an account and in an imported PGN is listed once", async () => {
     ]);
 });
 
+test("slow games are found behind many bullet games", async () => {
+    const at = (i: number) => new Date(Date.UTC(2026, 11, 31, 20) - i * 60_000);
+    mocks.stored = Array.from({ length: 400 }, (_, i) => ({
+        ...inDatabase,
+        time: at(i).toISOString().slice(11, 19),
+        time_control: i === 300 ? "600+0" : "60+0",
+    }));
+    const games = await storedGames([lichess]);
+    expect(games).toHaveLength(201);
+    expect(games.at(-1)?.game.time_control).toBe("600+0");
+});
+
 test("waits when the server asks to slow down, but not forever", async () => {
     vi.useFakeTimers();
     try {
