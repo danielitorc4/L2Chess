@@ -1,0 +1,122 @@
+import { getDefaultStore } from "jotai";
+import { beforeEach, expect, test, vi } from "vitest";
+import type { StoredGame } from "../library";
+import {
+    cancelReview,
+    importAtom,
+    queueAtom,
+    requestReview,
+    setReviewsPaused,
+    syncGames,
+} from "../queue";
+
+const mocks = vi.hoisted(() => ({
+    games: [] as StoredGame[],
+    reviewed: [] as { key: string }[],
+    reviewGame: vi.fn(),
+    syncAccounts: vi.fn(async (): Promise<string[]> => []),
+}));
+
+vi.mock("@tauri-apps/plugin-log", () => ({ error: vi.fn(async () => {}) }));
+vi.mock("@/state/atoms", async () => {
+    const { atom } = await import("jotai");
+    return {
+        databaseConversionStateAtom: atom({}),
+        enginesAtom: atom([
+            { type: "local", name: "Otro", path: "otro" },
+            { type: "local", name: "Stockfish 19", path: "sf" },
+        ]),
+        sessionsAtom: atom([]),
+    };
+});
+vi.mock("../library", () => ({
+    importPgnText: vi.fn(),
+    storedGames: async () => mocks.games,
+    syncAccounts: mocks.syncAccounts,
+}));
+vi.mock("../pgn", () => ({
+    toReview: (game: unknown, player: string) => ({ review: { game, player }, fens: [] }),
+}));
+vi.mock("@/bindings", () => ({
+    commands: {
+        reviewedGames: async () => ({ status: "ok", data: mocks.reviewed }),
+        getOpeningFromFens: async () => ({ status: "error", error: "No opening found" }),
+        reviewGame: mocks.reviewGame,
+    },
+}));
+
+const store = getDefaultStore();
+const ok = { status: "ok", data: {} };
+const game = (key: string, player: "white" | null = "white") =>
+    ({ key, source: "lichess", game: key, player }) as unknown as StoredGame;
+const order = () => mocks.reviewGame.mock.calls.map(([, { game }]) => game);
+const idle = () =>
+    vi.waitFor(() => expect(store.get(queueAtom)).toMatchObject({ waiting: [], reviewing: null }));
+
+beforeEach(() => {
+    setReviewsPaused(false);
+    store.set(queueAtom, { waiting: [], reviewing: null, failed: {} });
+    mocks.games = [];
+    mocks.reviewed = [];
+    mocks.reviewGame.mockReset().mockResolvedValue(ok);
+    mocks.syncAccounts.mockReset().mockResolvedValue([]);
+});
+
+test("after importing, reviews what is missing, one game at a time", async () => {
+    mocks.games = [game("a"), game("hecha"), game("ajena", null), game("b")];
+    mocks.reviewed = [{ key: "hecha" }];
+    let running = 0;
+    mocks.reviewGame.mockImplementation(async () => {
+        expect(++running).toBe(1);
+        await Promise.resolve();
+        running--;
+        return ok;
+    });
+    await syncGames();
+    await vi.waitFor(() => expect(mocks.reviewGame).toHaveBeenCalledTimes(2));
+    await idle();
+    expect(order()).toEqual(["a", "b"]);
+    expect(mocks.reviewGame.mock.calls[0][0]).toBe("sf");
+});
+
+test("only the latest games are reviewed without asking", async () => {
+    mocks.games = Array.from({ length: 150 }, (_, i) => game(`g${i}`));
+    await syncGames();
+    await vi.waitFor(() => expect(mocks.reviewGame).toHaveBeenCalledTimes(100));
+    await idle();
+    expect(order().at(-1)).toBe("g99");
+});
+
+test("requested games go first, and can be cancelled or paused", async () => {
+    setReviewsPaused(true);
+    requestReview(game("a"));
+    requestReview(game("b"));
+    requestReview(game("c"));
+    cancelReview("b");
+    expect(mocks.reviewGame).not.toHaveBeenCalled();
+    setReviewsPaused(false);
+    await idle();
+    expect(order()).toEqual(["c", "a"]);
+    expect(() => requestReview(game("d", null))).toThrow();
+});
+
+test("a failed game is kept apart, and a broken engine stops the queue", async () => {
+    mocks.reviewGame
+        .mockResolvedValueOnce({ status: "error", error: "Illegal move" })
+        .mockResolvedValueOnce(ok)
+        .mockResolvedValue({ status: "error", error: "Engine error" });
+    setReviewsPaused(true);
+    for (const key of ["f", "e", "d", "c", "b", "a"]) requestReview(game(key));
+    setReviewsPaused(false);
+    await idle();
+    expect(order()).toEqual(["a", "b", "c", "d", "e"]);
+    expect(Object.keys(store.get(queueAtom).failed)).toEqual(["a", "c", "d", "e"]);
+});
+
+test("sync errors are shown, and the pending games are still reviewed", async () => {
+    mocks.games = [game("a")];
+    mocks.syncAccounts.mockResolvedValue(["Ana: 429"]);
+    await syncGames();
+    expect(store.get(importAtom)).toEqual({ importing: false, error: "Ana: 429" });
+    await vi.waitFor(() => expect(order()).toEqual(["a"]));
+});

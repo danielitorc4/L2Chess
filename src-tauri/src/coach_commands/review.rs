@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use coach::{CoachError, GameReview, GameToReview, ReviewSummary, Store};
+use coach::{Coach, CoachError, EngineConfig, GameReview, GameToReview, ReviewSummary, Store};
 use tauri::State;
 
 /// Analiza una partida y guarda el resultado. Tarda alrededor de un minuto: la
@@ -12,11 +12,11 @@ pub async fn review_game(
     game: GameToReview,
     store: State<'_, Store>,
 ) -> Result<GameReview, CoachError> {
-    // Pendiente de `Coach::review`. Después: `store.save_review(&review)?`.
-    let _ = (engine, game, store);
-    Err(CoachError::Engine(
-        "game review is not available yet".into(),
-    ))
+    let review = Coach::new(EngineConfig::new(engine), None)
+        .review(&game)
+        .await?;
+    store.save_review(&review)?;
+    Ok(review)
 }
 
 #[tauri::command]
