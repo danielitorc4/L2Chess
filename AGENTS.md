@@ -99,6 +99,7 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src-tauri/Cargo.toml`, `Cargo.lock` | Workspace con el crate `coach`, y la app depende de él         |
 | `src-tauri/src/main.rs`              | Registro de los comandos de `coach` y apertura de `coach.db`   |
 | `src/bindings/generated.ts`          | Generado: incluye los comandos de `coach`                      |
+| `src/App.tsx`                        | Con la telemetría apagada no se carga PostHog                  |
 | `src/state/atoms.ts`                 | Telemetría apagada por defecto: sus datos irían a En Croissant |
 
 Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml` y `src-tauri/tauri.windows.conf.json`. Este último da a L2Chess nombre y carpeta de datos propios y apaga el actualizador, que instalaría En Croissant encima.
