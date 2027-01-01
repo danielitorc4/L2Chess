@@ -4,6 +4,7 @@
 //! El motor llega como ruta desde la interfaz, igual que en `get_best_moves`.
 
 pub mod explain;
+pub mod reading;
 pub mod review;
 
 use coach::{CoachError, Store};

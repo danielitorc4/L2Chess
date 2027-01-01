@@ -542,6 +542,29 @@ async reviewedGames() : Promise<Result<ReviewSummary[], string>> {
     else return { status: "error", error: e  as any };
 }
 }
+,
+/**
+ * Estado de lectura y notas de los libros que tienen algo anotado.
+ */
+async readings() : Promise<Result<Reading[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("readings") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Guarda el estado y las notas de un libro; vacíos, lo quita.
+ */
+async saveReading(reading: Reading) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("save_reading", { reading }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+}
 }
 
 /** user-defined events **/
@@ -898,6 +921,16 @@ export type Puzzle = { id: number; fen: string; moves: string; rating: number; r
 export type PuzzleDatabaseInfo = { title: string; description: string; puzzleCount: number; storageSize: bigint; path: string }
 export type QueryOptions<SortT> = { skipCount: boolean; page?: number | null; pageSize?: number | null; sort: SortT; direction: SortDirection }
 export type QueryResponse<T> = { data: T; count: number | null }
+/**
+ * Lo que el usuario anota de un libro de la Biblioteca. El catálogo no está en
+ * la base: viene con la interfaz.
+ */
+export type Reading = { 
+/**
+ * Identificador del libro en el catálogo.
+ */
+book: string; status: ReadingStatus | null; notes: string }
+export type ReadingStatus = "pending" | "reading" | "read"
 /**
  * Lo que hace falta para la lista de partidas.
  */

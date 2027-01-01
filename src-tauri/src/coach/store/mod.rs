@@ -24,10 +24,13 @@ const REVIEW_VERSION: u32 = 2;
 
 /// Cada paso lleva la base de una versión a la siguiente. Los publicados no se
 /// editan: los cambios de esquema se añaden al final.
-const MIGRATIONS: [&str; 2] = [
+const MIGRATIONS: [&str; 3] = [
     include_str!("schema.sql"),
     "ALTER TABLE game_review ADD COLUMN review_version INTEGER NOT NULL DEFAULT 1;",
+    "CREATE TABLE reading (book TEXT PRIMARY KEY, status TEXT, notes TEXT NOT NULL) STRICT;",
 ];
+
+mod reading;
 
 pub struct Store {
     connection: Mutex<Connection>,

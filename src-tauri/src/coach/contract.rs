@@ -630,6 +630,25 @@ pub struct ReviewSummary {
     pub outdated: bool,
 }
 
+/// Lo que el usuario anota de un libro de la Biblioteca. El catálogo no está en
+/// la base: viene con la interfaz.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct Reading {
+    /// Identificador del libro en el catálogo.
+    pub book: String,
+    pub status: Option<ReadingStatus>,
+    pub notes: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub enum ReadingStatus {
+    Pending,
+    Reading,
+    Read,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -714,6 +733,7 @@ mod tests {
         types.register::<GameToReview>();
         types.register::<GameReview>();
         types.register::<ReviewSummary>();
+        types.register::<Reading>();
         let generated = specta_typescript::Typescript::default()
             .header("// Generado desde src-tauri/src/coach/contract.rs. No editar.\n")
             .export(&types)

@@ -192,7 +192,9 @@ fn main() {
             coach_commands::explain::flag_explanation,
             coach_commands::review::review_game,
             coach_commands::review::get_game_review,
-            coach_commands::review::reviewed_games
+            coach_commands::review::reviewed_games,
+            coach_commands::reading::readings,
+            coach_commands::reading::save_reading
         ))
         .events(tauri_specta::collect_events!(
             BestMovesPayload,
