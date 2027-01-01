@@ -1,4 +1,4 @@
-import { Alert, Select } from "@mantine/core";
+import { Alert, type ComboboxItem, type OptionsFilter, Select } from "@mantine/core";
 import cx from "clsx";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -34,12 +34,20 @@ const AUTHORS = [
   ...new Set(BOOKS.flatMap((book) => book.authors.map((author) => author.name))),
 ].toSorted((a, b) => a.localeCompare(b));
 
+/** Sin tildes ni mayúsculas: «muller» encuentra «Müller». */
+const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+
+const searchOptions: OptionsFilter = ({ options, search }) =>
+  (options as ComboboxItem[]).filter(({ label }) => plain(label).includes(plain(search)));
+
 export function LibraryPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { readings, error } = useReadings();
   const [filters, setFilters] = useState(NO_FILTERS);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
+  const titleOf = (book: Book) =>
+    editionFor(book, filters.language ?? coachLanguage(i18n.language)).title;
   const books = BOOKS.filter(
     (book) =>
       (!filters.topic || book.topics.includes(filters.topic)) &&
@@ -47,7 +55,7 @@ export function LibraryPage() {
       (!filters.language || book.editions.some((e) => e.language === filters.language)) &&
       (!filters.author || book.authors.some((author) => author.name === filters.author)) &&
       (!filters.status || readings.get(book.id)?.status === filters.status),
-  );
+  ).toSorted((a, b) => titleOf(a).localeCompare(titleOf(b)));
   // Sigue abierto aunque deje de cumplir los filtros, por ejemplo al marcarlo como leído.
   const selected = BOOKS.find((book) => book.id === selectedId);
 
@@ -60,6 +68,12 @@ export function LibraryPage() {
       size="xs"
       w={170}
       clearable
+      searchable
+      selectFirstOptionOnChange
+      filter={searchOptions}
+      nothingFoundMessage={t("Coach.Library.NoOption")}
+      // Con algo ya elegido, lo que se escriba lo sustituye en vez de añadirse detrás.
+      onClick={(event) => event.currentTarget.select()}
       label={t(`Coach.Library.Filter.${key}`)}
       placeholder={t("Coach.Library.All")}
       data={values.map((value) => ({ value, label: label(value) }))}
