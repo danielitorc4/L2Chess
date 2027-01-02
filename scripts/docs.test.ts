@@ -19,7 +19,8 @@ test.each(["AGENTS.md", "README.md", ...guides])("%s cites files that exist", (f
 // Sin `paths`, o si ya no llevan a ningún archivo, la guía se carga siempre o nunca.
 test.each(guides)("%s is in the index and loads with its area", (file) => {
     expect(index).toContain(`\`${file.slice(RULES.length + 1)}\``);
-    const header = /^---\npaths:\n([\s\S]*?)---\n/.exec(readFileSync(file, "utf8"))![1];
+    // Git para Windows descarga los archivos con CRLF.
+    const header = /^---\r?\npaths:\r?\n([\s\S]*?)---\r?\n/.exec(readFileSync(file, "utf8"))![1];
     const patterns = [...header.matchAll(/"(.+)"/g)].map((match) => match[1]);
     expect(patterns.length).toBeGreaterThan(0);
     expect(patterns.filter((pattern) => globSync(pattern).length === 0)).toEqual([]);

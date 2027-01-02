@@ -19,6 +19,10 @@ $latest = Join-Path $bundle 'latest.json'
     }
 } | ConvertTo-Json -Depth 3 | Set-Content $latest
 
+# Las versiones importantes llevan su lista de cambios escrita; las demás, la de GitHub.
+$written = "$PSScriptRoot\..\docs\releases\$Version.md"
+$notes = @(if (Test-Path $written) { '--notes-file', $written } else { '--generate-notes' })
+
 # gh sube los archivos a un borrador y solo lo publica cuando están todos.
-gh release create "v$Version" $installer.FullName $latest --target $env:GITHUB_SHA --title "L2Chess $Version" --generate-notes
+gh release create "v$Version" $installer.FullName $latest --target $env:GITHUB_SHA --title "L2Chess $Version" @notes
 if ($LASTEXITCODE -ne 0) { throw "gh release create failed ($LASTEXITCODE)" }
