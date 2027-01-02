@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import "../coach.tokens.css";
 import type { Exercise } from "../contract";
 import { gameWeight, type Pace } from "../games/pace";
+import { useOpeningName } from "../openings/names/names";
 import { type Pattern, StyleNotes } from "./StyleNotes";
 import {
   averageWeight,
@@ -74,7 +75,9 @@ function TrendsView({
   const weight = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2 });
   const weightOf = (control: string) => weight.format(gameWeight(control));
   const paceName = (pace: Pace) => t(`Coach.Trends.Pace.${pace}`);
-  const openingName = ({ name, side }: OpeningKey) => t(`Coach.Trends.With.${side}`, { name });
+  const translate = useOpeningName();
+  const openingName = ({ name, side }: OpeningKey) =>
+    t(`Coach.Trends.With.${side}`, { name: translate(name) });
   // La misma escala en todas las barras, para poder compararlas.
   const max = Math.max(
     ...[...paces, ...shown.phases, ...shown.clocks, ...shown.openings].map(({ rate }) => rate ?? 0),

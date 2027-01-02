@@ -12,7 +12,12 @@ const { openGame, state } = vi.hoisted(() => ({
   openGame: vi.fn(),
   state: {
     games: [] as unknown[],
-    queue: { exercises: [] as unknown[], waiting: 0, nextDue: null as string | null },
+    queue: {
+      exercises: [] as unknown[],
+      openings: [] as unknown[],
+      waiting: 0,
+      nextDue: null as string | null,
+    },
     trends: [] as unknown[],
   },
 }));
@@ -72,7 +77,12 @@ test("without games, it offers to connect an account", async () => {
 });
 
 test("shows today's exercises and the most frequent mistake", async () => {
-  state.queue = { exercises: [{ card: {} }, { card: null }], waiting: 3, nextDue: null };
+  state.queue = {
+    exercises: [{ card: {} }],
+    openings: [{ card: null }],
+    waiting: 3,
+    nextDue: null,
+  };
   state.trends = [];
   expect((await mount(<PracticeSummary />)).textContent).toContain("Coach.Home.PatternPending");
 

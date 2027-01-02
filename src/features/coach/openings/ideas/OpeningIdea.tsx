@@ -5,8 +5,8 @@ import type { Idea } from "./card";
 import { CardText } from "./CardText";
 import classes from "./openings.module.css";
 
-/** El porqué de `move` (UCI), jugada en `fen`, de la ficha de su apertura. */
-export function OpeningIdea({ idea, fen, move }: { idea: Idea; fen: string; move: string }) {
+/** El porqué de la jugada que lleva a `fen`, de la ficha de su apertura. */
+export function OpeningIdea({ idea, fen }: { idea: Idea; fen: string }) {
   const { t, i18n } = useTranslation();
   const language = coachLanguage(i18n.language);
   return (
@@ -23,7 +23,7 @@ export function OpeningIdea({ idea, fen, move }: { idea: Idea; fen: string; move
           subject={{
             kind: "idea",
             fen,
-            move,
+            move: null,
             language,
             text: idea[language],
             level: null,

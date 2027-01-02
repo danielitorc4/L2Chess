@@ -5,13 +5,13 @@ import { useAtomValue } from "jotai";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import "../coach.tokens.css";
-import type { Exercise, StudyQueue } from "../contract";
+import type { StudyQueue } from "../contract";
 import { engineAtom } from "../explain";
 import { useImportedGames } from "../games";
 import { useProfileKey } from "../profiles";
 import { TrendsPanel } from "../trends/TrendsPanel";
 import classes from "./MistakesPage.module.css";
-import { Practice } from "./Practice";
+import { Practice, type PracticeItem } from "./Practice";
 import { formatDay } from "./schedule";
 import { useStudyQueue } from "./useStudyQueue";
 
@@ -26,7 +26,7 @@ function ProfileMistakes() {
   const engine = useAtomValue(engineAtom);
   // Copia de la cola al empezar: no cambia a mitad de la práctica.
   const [practising, setPractising] = useState<{
-    exercises: Exercise[];
+    exercises: PracticeItem[];
     scheduled: boolean;
   } | null>(null);
 
@@ -56,7 +56,12 @@ function ProfileMistakes() {
           <Today
             queue={data}
             hasEngine={engine !== undefined}
-            onStart={() => setPractising({ exercises: data.exercises, scheduled: true })}
+            onStart={() =>
+              setPractising({
+                exercises: [...data.exercises, ...data.openings],
+                scheduled: true,
+              })
+            }
           />
         ) : (
           <Loader size="sm" />
@@ -72,7 +77,7 @@ function ProfileMistakes() {
 }
 
 function Today({
-  queue: { exercises, waiting, nextDue },
+  queue: { exercises: mistakes, openings, waiting, nextDue },
   hasEngine,
   onStart,
 }: {
@@ -81,6 +86,7 @@ function Today({
   onStart: () => void;
 }) {
   const { t, i18n } = useTranslation();
+  const exercises = [...mistakes, ...openings];
   const reviews = exercises.filter((exercise) => exercise.card !== null).length;
 
   if (exercises.length === 0 && waiting === 0 && !nextDue) {

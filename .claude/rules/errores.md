@@ -24,8 +24,8 @@ paths:
 
 ## Ejercicios y cola de repaso
 
-- La cola está en `store/study.rs`. Pasan a ejercicio los errores graves y los errores repetidos en la misma posición, sin contar los contadores de jugadas del FEN. Cada partida pesa según su tiempo (`games/pace.ts`): van primero los de partidas de 10 minutos o más, y un error grave suelto en una de un minuto no entra.
-- `study_item` solo guarda lo ya practicado, con una clase (`kind`) para que aperturas y finales usen la misma cola. Los errores sin practicar se deducen de `mistake`, y `study_log` es el historial.
-- Entran 10 nuevos al día como máximo, y ninguno el día en que hay repasos atrasados, aunque se pongan al día.
+- La cola está en `store/study.rs`. De los fallos, pasan a ejercicio los errores graves y los errores repetidos en la misma posición, sin contar los contadores de jugadas del FEN. Cada partida pesa según su tiempo (`games/pace.ts`): van primero los de partidas de 10 minutos o más, y un error grave suelto en una de un minuto no entra.
+- `study_item` solo guarda lo ya practicado, con una clase (`kind`): los fallos y las respuestas del repertorio comparten cola, y los finales la usarán. Los errores sin practicar se deducen de `mistake`, y `study_log` es el historial.
+- Entran 10 nuevos al día como máximo, a medias entre errores y repertorio si hay de los dos, y ninguno el día en que hay repasos atrasados, aunque se pongan al día.
 - La fecha la calcula la interfaz con `ts-fsrs` (`mistakes/schedule.ts`), por días enteros. Solo cuenta la primera respuesta.
-- Vale cualquier jugada a menos de 3 puntos de la mejor. Si no está en las líneas guardadas, `exercise.rs` la analiza el mismo tiempo que ellas; si cambia el de `review.rs`, cambia también ese.
+- En los errores vale cualquier jugada a menos de 3 puntos de la mejor. Si no está en las líneas guardadas, `exercise.rs` la analiza el mismo tiempo que ellas; si cambia el de `review.rs`, cambia también ese.

@@ -14,7 +14,7 @@ vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => k
 const subject: ReportSubject = {
   kind: "idea",
   fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-  move: "e2e4",
+  move: null,
   language: "es",
   text: "Ocupa el centro.",
   level: null,

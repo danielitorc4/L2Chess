@@ -13,9 +13,9 @@ export const MAX_COMMENT = 1000;
 /** Qué se reporta. No lleva nada que identifique al usuario. */
 export type ReportSubject = {
     kind: "explanation" | "idea" | "card";
-    /** Posición antes de la jugada. */
+    /** En las explicaciones, antes de la jugada; en los textos de aperturas, la que se ve. */
     fen: string;
-    /** En UCI. Las fichas son de una apertura entera y no llevan jugada. */
+    /** En UCI, solo en las explicaciones. */
     move: string | null;
     language: Language;
     text: string;

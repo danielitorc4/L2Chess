@@ -4,10 +4,11 @@ use std::collections::HashSet;
 
 use rusqlite::{params, OptionalExtension};
 
-use super::{from_name, Store};
-use crate::{CoachError, Exercise, GameWeights, StudyAnswer, StudyQueue, Verdict};
-
-const MISTAKE: &str = "mistake";
+use super::{from_name, name, Store};
+use crate::{
+    CoachError, Exercise, GameWeights, OpeningExercise, RepertoireMove, StudyAnswer, StudyKind,
+    StudyQueue, Verdict,
+};
 
 /// Elementos nuevos al día, de cualquier clase.
 const NEW_PER_DAY: u32 = 10;
@@ -56,10 +57,11 @@ impl Store {
         today: &str,
         weights: &GameWeights,
     ) -> Result<StudyQueue, CoachError> {
+        let chosen = self.repertoire(&weights.players)?;
         let connection = self.connection();
         let mut statement = connection.prepare(EXERCISES)?;
         let mut rows = statement.query(params![
-            MISTAKE,
+            name(&StudyKind::Mistake)?,
             serde_json::to_string(&weights.games)?,
             weights.other,
             serde_json::to_string(&weights.players)?
@@ -85,7 +87,7 @@ impl Store {
                 times: row.get(10)?,
                 card: row.get(11)?,
             };
-            keys.insert(exercise.key.clone());
+            keys.insert((name(&StudyKind::Mistake)?, exercise.key.clone()));
             match row.get::<_, Option<String>>(12)? {
                 None => new.push(exercise),
                 Some(due) if due.as_str() <= today => {
@@ -97,11 +99,48 @@ impl Store {
             }
         }
 
+        let (mut openings, mut new_openings) = (Vec::new(), Vec::new());
+        let mut find_item =
+            connection.prepare("SELECT card, due FROM study_item WHERE kind = ?1 AND key = ?2")?;
+        for RepertoireMove {
+            position,
+            san,
+            line,
+        } in chosen
+        {
+            let key = format!("{position}|{san}");
+            let item: Option<(String, String)> = find_item
+                .query_row(params![name(&StudyKind::Opening)?, key], |r| {
+                    Ok((r.get(0)?, r.get(1)?))
+                })
+                .optional()?;
+            keys.insert((name(&StudyKind::Opening)?, key.clone()));
+            let (card, due) = item.unzip();
+            let exercise = OpeningExercise {
+                key,
+                san,
+                line,
+                card,
+            };
+            match due {
+                None => new_openings.push(exercise),
+                Some(due) if due.as_str() <= today => {
+                    late |= due.as_str() < today;
+                    openings.push((due, exercise));
+                }
+                Some(due) => {
+                    next_due = Some(next_due.map_or(due.clone(), |next: String| next.min(due)))
+                }
+            }
+        }
+        openings.sort_by(|(a, _), (b, _)| a.cmp(b));
+        let mut openings: Vec<_> = openings.into_iter().map(|(_, exercise)| exercise).collect();
+
         // Lo practicado hoy con otro perfil no gasta del límite de este.
         let practised = connection
-            .prepare("SELECT key, scheduled FROM study_log WHERE day = ?1")?
-            .query_map([today], |r| Ok((r.get(0)?, r.get(1)?)))?
-            .collect::<Result<Vec<(String, Option<String>)>, _>>()?
+            .prepare("SELECT kind, key, scheduled FROM study_log WHERE day = ?1")?
+            .query_map([today], |r| Ok(((r.get(0)?, r.get(1)?), r.get(2)?)))?
+            .collect::<Result<Vec<((String, String), Option<String>)>, _>>()?
             .into_iter()
             .filter_map(|(key, scheduled)| keys.contains(&key).then_some(scheduled))
             .collect::<Vec<_>>();
@@ -111,13 +150,19 @@ impl Store {
         let room = if late || caught_up {
             0
         } else {
-            NEW_PER_DAY.saturating_sub(introduced)
+            NEW_PER_DAY.saturating_sub(introduced) as usize
         };
-        let waiting = new.split_off(new.len().min(room as usize)).len() as u16;
+        // A medias, para que una tanda de aperturas no deje sin sitio a los errores.
+        let for_openings = room.div_ceil(2).max(room.saturating_sub(new.len()));
+        let late_openings = new_openings.split_off(new_openings.len().min(for_openings));
+        let for_mistakes = room - new_openings.len();
+        let late_mistakes = new.split_off(new.len().min(for_mistakes));
         exercises.append(&mut new);
+        openings.append(&mut new_openings);
         Ok(StudyQueue {
             exercises,
-            waiting,
+            openings,
+            waiting: (late_openings.len() + late_mistakes.len()) as u16,
             next_due,
         })
     }
@@ -125,30 +170,32 @@ impl Store {
     /// Apunta el resultado de un ejercicio y cuándo vuelve.
     pub fn save_answer(&self, answer: &StudyAnswer) -> Result<(), CoachError> {
         let StudyAnswer {
+            kind,
             key,
             today,
             correct,
             card,
             due,
         } = answer;
+        let kind = name(kind)?;
         let mut connection = self.connection();
         let transaction = connection.transaction()?;
         let scheduled: Option<String> = transaction
             .query_row(
                 "SELECT due FROM study_item WHERE kind = ?1 AND key = ?2",
-                params![MISTAKE, key],
+                params![kind, key],
                 |r| r.get(0),
             )
             .optional()?;
         transaction.execute(
             "INSERT INTO study_item (kind, key, card, due) VALUES (?1, ?2, ?3, ?4)
              ON CONFLICT (kind, key) DO UPDATE SET card = excluded.card, due = excluded.due",
-            params![MISTAKE, key, card, due],
+            params![kind, key, card, due],
         )?;
         transaction.execute(
             "INSERT INTO study_log (kind, key, day, scheduled, correct, due)
              VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
-            params![MISTAKE, key, today, scheduled, correct, due],
+            params![kind, key, today, scheduled, correct, due],
         )?;
         transaction.commit()?;
         Ok(())
@@ -200,6 +247,7 @@ mod tests {
 
     fn answer(key: &str, today: &str, due: &str) -> StudyAnswer {
         StudyAnswer {
+            kind: StudyKind::Mistake,
             key: key.into(),
             today: today.into(),
             correct: true,
@@ -378,5 +426,54 @@ mod tests {
         assert_eq!(count(&weights), 0);
         weights.games.insert(review.key.clone(), 1.0);
         assert_eq!(count(&weights), 1);
+    }
+
+    #[test]
+    fn chosen_openings_share_the_queue_with_mistakes() {
+        let store = store();
+        let players = slow().players;
+        let choose = |position: &str, san: &str| {
+            let chosen = RepertoireMove {
+                position: position.into(),
+                san: san.into(),
+                line: vec!["e4".into()],
+            };
+            store.save_repertoire_move(&players, &chosen).unwrap();
+        };
+        let counts = |day: &str| {
+            let queue = store.study_queue(day, &slow()).unwrap();
+            (queue.exercises.len(), queue.openings.len(), queue.waiting)
+        };
+        for n in 0..8 {
+            choose(&format!("p{n}"), "c5");
+        }
+        // Sin errores que practicar, entran todas.
+        assert_eq!(counts(TODAY), (0, 8, 0));
+        for n in 0..8 {
+            store.save(&other_position(n)).unwrap();
+        }
+        assert_eq!(counts(TODAY), (5, 5, 6));
+
+        let opening = StudyAnswer {
+            kind: StudyKind::Opening,
+            ..answer("p0|c5", TODAY, "2027-01-02")
+        };
+        store.save_answer(&opening).unwrap();
+        // Gasta uno de los nuevos del día.
+        assert_eq!(counts(TODAY), (4, 5, 6));
+        let tomorrow = store.study_queue("2027-01-02", &slow()).unwrap();
+        assert_eq!(tomorrow.openings[0].key, "p0|c5");
+        assert_eq!(tomorrow.openings[0].card.as_deref(), Some("{}"));
+        // Con un repaso atrasado no entra nada nuevo.
+        assert_eq!(counts("2027-01-03"), (0, 1, 15));
+
+        // Otra respuesta para la misma posición empieza de cero.
+        choose("p0", "e5");
+        assert!(store
+            .study_queue("2027-01-02", &slow())
+            .unwrap()
+            .openings
+            .iter()
+            .all(|exercise| exercise.card.is_none()));
     }
 }

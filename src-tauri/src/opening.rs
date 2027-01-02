@@ -22,6 +22,17 @@ pub struct OutOpening {
     fen: String,
 }
 
+impl From<&Opening> for OutOpening {
+    fn from(opening: &Opening) -> Self {
+        Self {
+            name: opening.name.clone(),
+            fen: Fen::try_from_setup(opening.setup.clone())
+                .unwrap()
+                .to_string(),
+        }
+    }
+}
+
 #[derive(Deserialize)]
 struct OpeningRecord {
     eco: String,
@@ -73,7 +84,17 @@ pub fn get_opening_from_fens(fens: Vec<String>) -> Result<String, Error> {
     Err(Error::NoOpeningFound)
 }
 
+/// Sin los contadores de jugadas, que cambian según el orden en que se llegue.
+fn without_counters(setup: Setup) -> Setup {
+    Setup {
+        halfmoves: 0,
+        fullmoves: std::num::NonZeroU32::MIN,
+        ..setup
+    }
+}
+
 pub fn get_opening_from_setup(setup: Setup) -> Result<String, Error> {
+    let setup = without_counters(setup);
     OPENINGS
         .iter()
         .find(|o| o.setup == setup)
@@ -104,14 +125,17 @@ pub async fn search_opening_name(query: String) -> Result<Vec<OutOpening>, Error
 
     let best_matches_names = best_matches
         .iter()
-        .map(|(o, _)| o.clone())
         .take(15)
-        .map(|o| OutOpening {
-            name: o.name,
-            fen: Fen::try_from_setup(o.setup.clone()).unwrap().to_string(),
-        })
+        .map(|(o, _)| OutOpening::from(o))
         .collect();
     Ok(best_matches_names)
+}
+
+/// Todas: con los nombres traducidos, la búsqueda se hace en la interfaz.
+#[tauri::command]
+#[specta::specta]
+pub async fn list_openings() -> Vec<OutOpening> {
+    OPENINGS.iter().map(OutOpening::from).collect()
 }
 
 lazy_static! {
@@ -146,7 +170,7 @@ lazy_static! {
                 positions.push(Opening {
                     _eco: record.eco,
                     name: record.name,
-                    setup: pos.to_setup(EnPassantMode::Legal),
+                    setup: without_counters(pos.to_setup(EnPassantMode::Legal)),
                     pgn: Some(record.pgn),
                 });
             }
@@ -160,7 +184,7 @@ lazy_static! {
             positions.push(Opening {
                 _eco: "FRC".to_string(),
                 name: record.name,
-                setup: fen.into_setup(),
+                setup: without_counters(fen.into_setup()),
                 pgn: None,
             });
         }
@@ -178,5 +202,43 @@ mod tests {
             get_opening_from_fen("rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPPKPPP/RNBQ1BNR b kq - 1 2")
                 .unwrap();
         assert_eq!(opening, "Bongcloud Attack");
+    }
+
+    /// El nombre tras cada jugada, como lo pide la interfaz.
+    fn name_after(line: &str) -> String {
+        let mut position = Chess::default();
+        let fens = line
+            .split_whitespace()
+            .map(|san| {
+                let san: San = san.parse().unwrap();
+                position.play_unchecked(san.to_move(&position).unwrap());
+                Fen::from_position(&position, EnPassantMode::Legal).to_string()
+            })
+            .collect();
+        get_opening_from_fens(fens).unwrap()
+    }
+
+    #[test]
+    fn move_order_does_not_change_the_name() {
+        assert_eq!(name_after("e4 e5 Nf3 d6"), "Philidor Defense");
+        assert_eq!(name_after("e4 d6 Nf3 e5"), "Philidor Defense");
+        // Acaba en una jugada de caballo y no de peón: el contador es otro.
+        assert_eq!(name_after("Nf3 Nc6 e4 e5"), name_after("e4 e5 Nf3 Nc6"));
+    }
+
+    #[test]
+    fn a_position_without_a_name_keeps_the_previous_one() {
+        assert_eq!(name_after("e4 e5 Nf3 d6 a3 a6"), "Philidor Defense");
+    }
+
+    #[test]
+    fn the_list_has_every_opening_with_its_position() {
+        let openings = tauri::async_runtime::block_on(list_openings());
+        assert_eq!(openings.len(), OPENINGS.len());
+        let philidor = openings
+            .iter()
+            .find(|o| o.name == "Philidor Defense")
+            .unwrap();
+        assert_eq!(get_opening_from_fen(&philidor.fen).unwrap(), philidor.name);
     }
 }

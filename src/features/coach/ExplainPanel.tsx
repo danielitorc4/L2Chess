@@ -98,9 +98,7 @@ export function ExplainPanel({
     [move, againstBot, unsolved, node.fen],
   );
   const moveText = useMoveText(coachLanguage(i18n.language));
-  const openingIdea = idea && parent && move && (
-    <OpeningIdea idea={idea} fen={parent.fen} move={move} />
-  );
+  const openingIdea = idea && <OpeningIdea idea={idea} fen={node.fen} />;
 
   const { explain, result, setDoubtful, error, isLoading, hasEngine } = useExplain(
     tab.value,

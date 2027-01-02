@@ -17,7 +17,9 @@ vi.mock("../games", () => ({
   useReviewEstimate: () => ({ seconds: 60, measured: true }),
   chooseReviews: mocks.choose,
 }));
-vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({ i18n: { language: "es-ES" }, t: (key: string) => key }),
+}));
 
 const game = (key: string, type = "pending") =>
   ({

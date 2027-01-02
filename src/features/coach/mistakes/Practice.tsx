@@ -2,10 +2,14 @@ import { notifications } from "@mantine/notifications";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { commands } from "@/bindings";
-import type { EngineSettings, Exercise } from "../contract";
+import type { EngineSettings, Exercise, OpeningExercise } from "../contract";
 import type { ImportedGame } from "../games";
 import { ExerciseView, type Result } from "./ExerciseView";
+import { OpeningExerciseView } from "./OpeningExerciseView";
 import { localDay, nextReview } from "./schedule";
+
+/** Un fallo de sus partidas o una respuesta de su repertorio. */
+export type PracticeItem = Exercise | OpeningExercise;
 
 /**
  * Una tanda de ejercicios. Los que se saltan siguen pendientes para hoy. Con
@@ -18,7 +22,7 @@ export function Practice({
   scheduled = true,
   onExit,
 }: {
-  exercises: Exercise[];
+  exercises: PracticeItem[];
   engine: EngineSettings;
   games: ImportedGame[];
   scheduled?: boolean;
@@ -39,6 +43,7 @@ export function Practice({
     const { card, due } = nextReview(exercise.card, correct, today);
     setResults((current) => ({ ...current, [key]: { correct, due } }));
     const saved = await commands.answerExercise({
+      kind: "san" in exercise ? "opening" : "mistake",
       key,
       today,
       correct,
@@ -53,18 +58,22 @@ export function Practice({
     });
   };
 
+  const shared = {
+    progress: { number: index + 1, total: exercises.length },
+    result: results[key],
+    onResult: save,
+    onPrevious: index > 0 ? () => setIndex(index - 1) : undefined,
+    onNext: index + 1 < exercises.length ? () => setIndex(index + 1) : undefined,
+    onExit,
+  };
+  if ("san" in exercise) return <OpeningExerciseView key={key} exercise={exercise} {...shared} />;
   return (
     <ExerciseView
       key={key}
       exercise={exercise}
       engine={engine}
       game={games.find((game) => game.key === exercise.gameKey)}
-      progress={{ number: index + 1, total: exercises.length }}
-      result={results[key]}
-      onResult={save}
-      onPrevious={index > 0 ? () => setIndex(index - 1) : undefined}
-      onNext={index + 1 < exercises.length ? () => setIndex(index + 1) : undefined}
-      onExit={onExit}
+      {...shared}
     />
   );
 }

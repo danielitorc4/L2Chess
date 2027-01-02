@@ -68,7 +68,8 @@ use crate::{
     },
     fs::{download_file, file_exists, get_file_metadata},
     opening::{
-        get_opening_from_fen, get_opening_from_fens, get_opening_from_name, search_opening_name,
+        get_opening_from_fen, get_opening_from_fens, get_opening_from_name, list_openings,
+        search_opening_name,
     },
 };
 
@@ -137,6 +138,7 @@ fn main() {
             memory_size,
             get_puzzle,
             search_opening_name,
+            list_openings,
             get_opening_from_fen,
             get_opening_from_fens,
             get_opening_from_name,
@@ -200,7 +202,10 @@ fn main() {
             coach_commands::reading::save_reading,
             coach_commands::opening::stored_opening,
             coach_commands::opening::save_opening,
-            coach_commands::opening::evaluate_moves
+            coach_commands::opening::evaluate_moves,
+            coach_commands::opening::repertoire,
+            coach_commands::opening::save_repertoire_move,
+            coach_commands::opening::remove_repertoire_move
         ))
         .events(tauri_specta::collect_events!(
             BestMovesPayload,
