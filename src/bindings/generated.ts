@@ -1069,6 +1069,18 @@ export type MoveAnalysis = { best: BestMoves[]; novelty: boolean; is_sacrifice: 
 export type NormalizedGame = { id: number; fen: string; event: string; site: string; date?: string | null; time?: string | null; round?: string | null; white: string; white_elo?: number | null; black: string; black_elo?: number | null; result: Outcome; ply_count?: number | null; moves: string; time_control?: string | null; other?: Partial<{ [key in string]: string }> | null }
 export type OpeningBookConfig = { path: string; maxPly?: bigint }
 /**
+ * Una respuesta del repertorio para repasar: hay que recordarla.
+ */
+export type OpeningExercise = { 
+/**
+ * La posición y la jugada: si se elige otra, empieza de cero.
+ */
+key: string; san: string; line: string[]; 
+/**
+ * Como en `Exercise`.
+ */
+card: string | null }
+/**
  * Qué se ha jugado en una posición, según el explorador de Lichess.
  */
 export type OpeningMove = { san: string; 
@@ -1103,6 +1115,22 @@ export type Reading = {
  */
 book: string; status: ReadingStatus | null; notes: string }
 export type ReadingStatus = "pending" | "reading" | "read"
+/**
+ * La respuesta que el usuario ha elegido para una posición de apertura.
+ */
+export type RepertoireMove = { 
+/**
+ * La posición, sin los contadores de jugadas.
+ */
+position: string; 
+/**
+ * En notación inglesa, como `line`.
+ */
+san: string; 
+/**
+ * Las jugadas que llevan a la posición desde la inicial.
+ */
+line: string[] }
 /**
  * Lo que hace falta para la lista de partidas.
  */
@@ -1189,34 +1217,6 @@ due: string }
  * De dónde sale un ejercicio.
  */
 export type StudyKind = "mistake" | "opening"
-/**
- * La respuesta que el usuario ha elegido para una posición de apertura.
- */
-export type RepertoireMove = { 
-/**
- * La posición, sin los contadores de jugadas.
- */
-position: string; 
-/**
- * En notación inglesa, como `line`.
- */
-san: string; 
-/**
- * Las jugadas que llevan a la posición desde la inicial.
- */
-line: string[] }
-/**
- * Una respuesta del repertorio para repasar: hay que recordarla.
- */
-export type OpeningExercise = { 
-/**
- * La posición y la jugada: si se elige otra, empieza de cero.
- */
-key: string; san: string; line: string[]; 
-/**
- * Como en `Exercise`.
- */
-card: string | null }
 export type StudyQueue = { 
 /**
  * Los fallos que tocan hoy, en orden.
