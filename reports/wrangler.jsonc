@@ -1,0 +1,11 @@
+{
+  "name": "l2chess-reports",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "d1_databases": [{ "binding": "REPORTS", "database_name": "l2chess-reports" }],
+  // Por dirección IP, que no se guarda.
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "1", "simple": { "limit": 20, "period": 60 } },
+  ],
+}

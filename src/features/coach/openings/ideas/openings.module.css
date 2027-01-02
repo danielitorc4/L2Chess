@@ -85,3 +85,13 @@
   align-items: center;
   gap: 4px;
 }
+:is(.idea, .card) footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.idea footer {
+  justify-content: flex-end;
+}

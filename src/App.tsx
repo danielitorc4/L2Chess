@@ -62,6 +62,7 @@ const colorSchemeManager = localStorageColorSchemeManager({
 import { getVersion } from "@tauri-apps/api/app";
 import ErrorComponent from "@/components/ErrorComponent";
 import { useBackgroundReviews } from "@/features/coach/games";
+import { usePendingReports } from "@/features/coach/reports/reports";
 import { getDatabasesDir, getDocumentDir, getEnginesDir, getPuzzlesDir } from "@/utils/directories";
 import { initUserAgent } from "@/utils/http";
 import { routeTree } from "./routeTree.gen";
@@ -211,6 +212,7 @@ export default function App() {
 
   useAppStartup();
   useBackgroundReviews();
+  usePendingReports();
 
   useEffect(() => {
     document.documentElement.style.fontSize = `${fontSize}%`;

@@ -1,4 +1,3 @@
-import { Switch } from "@mantine/core";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import classes from "./coach.module.css";
@@ -7,6 +6,7 @@ import { GradeMark } from "./GradeMark";
 import type { CoachMode } from "./layout";
 import { factSquares, type LineMove, type LineRef, splitMoves } from "./lines";
 import { MoveChip, useMoveText } from "./MoveChip";
+import { ReportButton } from "./reports/ReportButton";
 import type { MoveClass } from "./review";
 
 const SIMPLE_PLIES = 6;
@@ -241,11 +241,16 @@ export function ExplanationView({
             : t("Coach.Source.Rules")}
         </span>
         {reasonFound && (
-          <Switch
-            size="xs"
-            label={t("Coach.Doubtful")}
-            checked={doubtful}
-            onChange={(event) => onDoubtful(event.currentTarget.checked)}
+          <ReportButton
+            subject={{
+              kind: "explanation",
+              ...request,
+              text: sentences.map((sentence) => sentence.text).join(" "),
+              grade: verdict.grade,
+              lines: explanation.lines,
+            }}
+            reported={doubtful}
+            onReported={onDoubtful}
           />
         )}
       </footer>

@@ -98,6 +98,9 @@ export function ExplainPanel({
     [move, againstBot, unsolved, node.fen],
   );
   const moveText = useMoveText(coachLanguage(i18n.language));
+  const openingIdea = idea && parent && move && (
+    <OpeningIdea idea={idea} fen={parent.fen} move={move} />
+  );
 
   const { explain, result, setDoubtful, error, isLoading, hasEngine } = useExplain(
     tab.value,
@@ -198,7 +201,7 @@ export function ExplainPanel({
             moveClass={moveClass ?? verdictClass(result.explanation.verdict)}
             lines={lines}
             mode={mode}
-            idea={idea && <OpeningIdea idea={idea} />}
+            idea={openingIdea}
             active={shown?.ref ?? null}
             onShow={show}
             onDoubtful={(doubtful) =>
@@ -229,7 +232,7 @@ export function ExplainPanel({
                 </p>
               </div>
             </header>
-            {idea && <OpeningIdea idea={idea} />}
+            {openingIdea}
             {name && (
               <Button
                 size="md"

@@ -26,6 +26,8 @@ Si en **Usuario** tienes cuentas de varios jugadores, cada jugador es un **perfi
 
 En **Ajustes > Recursos** decides cuántos hilos del procesador y cuánta memoria usa el análisis.
 
+Si una explicación o el texto de una apertura no te convence, pulsa **Marcar como dudosa** y, si quieres, escribe qué falla. Se envían la posición, la jugada, el texto y tu comentario, sin tu nombre ni tus cuentas. Los casos confirmados se corrigen en una versión posterior.
+
 Las partidas, los análisis y las notas se guardan en tu equipo.
 
 ## Desarrollo
