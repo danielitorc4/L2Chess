@@ -1,0 +1,127 @@
+{
+  "id": "nimzo-rubinstein",
+  "side": "white",
+  "name": {
+    "es": "Nimzoindia, variante Rubinstein",
+    "en": "Nimzo-Indian, Rubinstein Variation"
+  },
+  "family": "nimzo-indian",
+  "main": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7",
+  "start": 6,
+  "ideas": [
+    {
+      "es": "Sostiene d4 y deja salir al [Bf1], sin prisa por resolver la clavada.",
+      "en": "It holds d4 and lets the [Bf1] out, in no hurry to settle the pin.",
+      "see": ["e3>d4"]
+    },
+    {
+      "es": "El rey, a salvo antes de elegir estructura.",
+      "en": "The king gets safe before choosing a structure."
+    },
+    {
+      "es": "Desarrolla hacia h7 y vigila e4.",
+      "en": "It develops towards h7 and watches e4.",
+      "see": ["Bd3>h7", "Bd3>e4"]
+    },
+    {
+      "es": "Ocupa el centro e impide {e4}.",
+      "en": "It takes the centre and stops {e4}.",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "Desarrolla y prepara el enroque.",
+      "en": "It develops and prepares castling."
+    },
+    {
+      "es": "Ataca el [d4].",
+      "en": "It attacks the [d4].",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "El rey, a salvo: el [Nc3] ya puede moverse.",
+      "en": "The king gets safe: the [Nc3] is free to move."
+    },
+    {
+      "es": "Suma presión al [d4].",
+      "en": "It adds pressure on the [d4].",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Pregunta al [Bb4].",
+      "en": "It questions the [Bb4].",
+      "see": ["a3>b4"]
+    },
+    {
+      "es": "Cede el alfil para doblar peones.",
+      "en": "It gives up the bishop to double the pawns."
+    },
+    {
+      "es": "Recupera: la pareja de alfiles contra los peones doblados.",
+      "en": "It recaptures: the bishop pair against the doubled pawns."
+    },
+    {
+      "es": "Resuelve la tensión.",
+      "en": "It resolves the tension."
+    },
+    {
+      "es": "Recupera con el alfil activo.",
+      "en": "It recaptures with an active bishop."
+    },
+    {
+      "es": "Mira al [Bc4] tras el peón y prepara {e5}.",
+      "en": "It eyes the [Bc4] behind the pawn and prepares {e5}.",
+      "see": ["Qc7>e5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 7,
+      "move": "c5",
+      "es": "Ataca el [d4] antes de enrocar.",
+      "en": "It attacks the [d4] before castling.",
+      "see": ["c5>d4"]
+    },
+    {
+      "at": 7,
+      "move": "b6",
+      "es": "Prepara {Bb7} para controlar e4.",
+      "en": "It prepares {Bb7} to control e4.",
+      "see": ["Bb4>c3"]
+    },
+    {
+      "at": 8,
+      "move": "Ne2",
+      "es": "Prepara {a3} para recuperar en c3 con el caballo y evitar doblados.",
+      "en": "It prepares {a3}, to recapture on c3 with the knight and avoid doubled pawns."
+    }
+  ],
+  "idea": {
+    "es": "El plan más sólido: desarrollar el flanco de rey y aceptar, si hace falta, peones doblados a cambio de la pareja de alfiles.",
+    "en": "The most solid plan: develop the kingside and accept doubled pawns if needed in return for the bishop pair."
+  },
+  "plans": {
+    "white": {
+      "es": "Preparar {e4} para abrir el juego a los alfiles.",
+      "en": "Prepare {e4} to open the game for the bishops."
+    },
+    "black": {
+      "es": "Atacar d4 con {c5} y {Nc6}, y frenar el centro o abrirlo con {e5}.",
+      "en": "Attack d4 with {c5} and {Nc6}, and restrain the centre or open it with {e5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Ne2 c6 a3",
+      "from": 8,
+      "by": "white",
+      "es": "{Ne2} y {a3}: el caballo recuperará en c3.",
+      "en": "{Ne2} and {a3}: the knight will recapture on c3."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 c5 Nf3 b6 O-O Bb7 e4 Bxc3",
+    "error": 15,
+    "es": "Avanzar {e4} sin prepararlo. {Bxc3} elimina al defensor y el [Bb7] se queda con el peón; antes hacía falta {Re1}.",
+    "en": "Pushing {e4} unprepared. {Bxc3} removes the defender and the [Bb7] wins the pawn; {Re1} was needed first."
+  }
+}

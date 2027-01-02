@@ -1,0 +1,149 @@
+{
+  "id": "colle-zukertort",
+  "side": "white",
+  "name": {
+    "es": "Sistema Colle-Zukertort",
+    "en": "Colle-Zukertort System"
+  },
+  "book": "colle",
+  "main": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2",
+  "start": 4,
+  "also": ["d4 Nf6 Nf3 e6 e3"],
+  "ideas": [
+    {
+      "es": "Encierra a propósito el [Bc1]: saldrá por b2. A cambio, el [d4] queda firme y el otro alfil ya puede ir a d3.",
+      "en": "It shuts in the [Bc1] on purpose: it will come out on b2. In return, the [d4] is firm and the other bishop can go to d3.",
+      "see": ["e3>d4"]
+    },
+    {
+      "es": "Hace lo mismo: un centro sólido a costa de encerrar el [Bc8], que luego buscará salida por b7.",
+      "en": "Black does the same: a solid centre at the cost of shutting in the [Bc8], which will later look for a way out on b7.",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "Apunta a h7 y controla e4, la casilla que las negras querrían para su caballo.",
+      "en": "It aims at h7 and controls e4, the square Black would like for a knight.",
+      "see": ["Bd3>h7", "Bd3>e4"]
+    },
+    {
+      "es": "Ataca el [d4] y gana espacio antes de que las blancas completen su montaje.",
+      "en": "It attacks the [d4] and gains space before White completes the setup.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "La marca de Zukertort: el alfil irá a b2 para vigilar e5. En el Colle clásico se juega {c3} y se rompe con {e4}.",
+      "en": "Zukertort's trademark: the bishop will go to b2 to watch e5. In the classical Colle, White plays {c3} and breaks with {e4}.",
+      "see": ["b3>c4"]
+    },
+    {
+      "es": "Presiona el [d4] y controla e5, justo donde las blancas quieren poner su caballo.",
+      "en": "It presses the [d4] and controls e5, exactly where White wants to put the knight.",
+      "see": ["Nc6>d4", "Nc6>e5"]
+    },
+    {
+      "es": "Primero el rey, porque el plan que viene después usa la torre.",
+      "en": "King first, because the plan that follows uses the rook."
+    },
+    {
+      "es": "Suma otra pieza al control de e5 y prepara el enroque.",
+      "en": "It adds another piece to the control of e5 and prepares castling.",
+      "see": ["Bd6>e5"]
+    },
+    {
+      "es": "El alfil refuerza e5 desde lejos, a través del [d4]. Si el centro se abre, mirará directamente a g7.",
+      "en": "The bishop backs up e5 from afar, through the [d4]. If the centre opens, it will look straight at g7.",
+      "see": ["Bb2>d4>e5"]
+    },
+    {
+      "es": "Rey a salvo. Ahora {e5} es una idea seria de las negras, así que conviene tenerla en cuenta.",
+      "en": "King safe. Now {e5} is a serious idea for Black, so keep an eye on it."
+    },
+    {
+      "es": "Apoya {Ne5} y {e4}, y deja libre la columna c para el peón.",
+      "en": "It supports {Ne5} and {e4}, and leaves the c-pawn free to move.",
+      "see": ["Nd2>e4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "Bf5",
+      "es": "La mejor forma de evitar problemas: cambia o neutraliza el [Bf1] antes de que apunte a h7.",
+      "en": "The cleanest way to avoid trouble: it trades or neutralises the [Bf1] before it points at h7.",
+      "see": ["Bf5>d3"]
+    },
+    {
+      "at": 5,
+      "move": "c5",
+      "es": "Ataca el centro sin decidir todavía dónde irá el [Bc8].",
+      "en": "It hits the centre without yet deciding where the [Bc8] will go.",
+      "see": ["c5>d4"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas montan casi la misma formación contra todo: peones en d4 y e3, [Bd3], [Bb2] y un [Ne5]. Cuando todo está listo, el ataque contra h7 y g7 llega solo.",
+    "en": "White builds almost the same formation against everything: pawns on d4 and e3, [Bd3], [Bb2] and a [Ne5]. Once it is all ready, the attack on h7 and g7 flows naturally."
+  },
+  "plans": {
+    "white": {
+      "es": "Jugar {Ne5} y {f4}, llevar la torre por f3 a h3 y atacar al rey.",
+      "en": "Play {Ne5} and {f4}, swing the rook via f3 to h3 and attack the king."
+    },
+    "black": {
+      "es": "Cambiar el [Bd3] con {Nb4} o {Ba6}, abrir la columna c y no dejar que el caballo se instale en e5.",
+      "en": "Trade the [Bd3] with {Nb4} or {Ba6}, open the c-file and keep the knight from settling on e5."
+    }
+  },
+  "structure": {
+    "line": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O",
+    "es": "Peones en b3, d4 y e3 frente a c5, d5 y e6. La casilla clave es e5: si las blancas la ocupan, atacan; si las negras consiguen avanzar allí, se liberan.",
+    "en": "Pawns on b3, d4 and e3 against c5, d5 and e6. The key square is e5: if White occupies it, White attacks; if Black manages to advance there, Black is free."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2",
+      "from": 5,
+      "by": "white",
+      "es": "El montaje del sistema: un alfil a d3 y el otro a b2, los dos mirando hacia el rey negro.",
+      "en": "The system's setup: one bishop to d3 and the other to b2, both facing the black king."
+    },
+    {
+      "line": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 O-O Nc6 b3 Bd6 Bb2 O-O",
+      "from": 7,
+      "by": "white",
+      "es": "También vale enrocar antes: el orden cambia, pero {b3} y {Bb2} llegan igual.",
+      "en": "Castling first also works: the order changes, but {b3} and {Bb2} arrive all the same."
+    },
+    {
+      "line": "d4 d5 Nf3 Nf6 e3 e6 Bd3 b6 O-O Bb7",
+      "from": 5,
+      "by": "black",
+      "es": "Las negras resuelven el problema de su alfil malo con {b6} y {Bb7}, desde donde controla e4.",
+      "en": "Black solves the problem of the bad bishop with {b6} and {Bb7}, from where it controls e4."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 e5 dxe5 Nxe5 Nxe5",
+      "error": 16,
+      "es": "{e5} es la ruptura que las negras desean, pero sin preparar pierde una pieza: tras los cambios, el [Bb2] y el caballo suman más fuerza sobre esa casilla.",
+      "en": "{e5} is the break Black wants, but unprepared it loses a piece: after the exchanges, the [Bb2] and the knight bring more force to that square."
+    },
+    {
+      "line": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Qa5+ c3 cxd4 exd4 Ne4 O-O Nxc3 Qc2",
+      "error": 16,
+      "es": "El [c3] parece gratis. Tras {Qc2}, el [Nc3] no puede irse porque la dama entraría en c8.",
+      "en": "The [c3] looks free. After {Qc2}, the [Nc3] cannot leave because the queen would invade on c8."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Ne5 Nd7 Bxh7+ Kxh7",
+    "error": 17,
+    "es": "Lanzar el sacrificio {Bxh7+} en cuanto el alfil apunta a h7. Sin otras piezas cerca del rey no hay mate; primero hacen falta {f4} y la torre.",
+    "en": "Launching the {Bxh7+} sacrifice as soon as the bishop points at h7. Without other pieces near the king there is no mate; {f4} and the rook must come first."
+  },
+  "endgame": {
+    "es": "Si el ataque no llega y se cambian piezas, los finales suelen ser iguales. Las negras buscan la columna c, y las blancas, aprovechar e5 para el caballo.",
+    "en": "If the attack does not come and pieces are traded, the endings are usually level. Black looks to the c-file, and White to using e5 for the knight."
+  }
+}

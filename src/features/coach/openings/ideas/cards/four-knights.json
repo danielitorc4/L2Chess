@@ -1,0 +1,151 @@
+{
+  "id": "four-knights",
+  "side": "white",
+  "name": {
+    "es": "Apertura de los Cuatro Caballos",
+    "en": "Four Knights Game"
+  },
+  "main": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O O-O",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Cada lado tiene sus dos caballos fuera. Este ataca el [e4].",
+      "en": "Each side has both knights out. This one attacks the [e4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Abre el centro con más fuerza que en la Escocesa normal.",
+      "en": "It opens the centre with more force than in the ordinary Scotch."
+    },
+    {
+      "es": "Toman para que no avance {d5}.",
+      "en": "Black takes so that {d5} does not come."
+    },
+    {
+      "es": "Recupera el peón y centra el caballo.",
+      "en": "It regains the pawn and centralises the knight."
+    },
+    {
+      "es": "Clava el [Nc3], así que el [e4] queda sin defensa.",
+      "en": "It pins the [Nc3], so the [e4] is left undefended.",
+      "see": ["Bb4>c3>e1"]
+    },
+    {
+      "es": "Cambia antes de ocuparse del [e4].",
+      "en": "It trades before dealing with the [e4]."
+    },
+    {
+      "es": "Toma hacia el centro y prepara {d5}.",
+      "en": "It takes towards the centre and prepares {d5}."
+    },
+    {
+      "es": "Defiende el [e4] y prepara el enroque.",
+      "en": "It defends the [e4] and prepares castling.",
+      "see": ["Bd3>e4"]
+    },
+    {
+      "es": "La ruptura que libera a las negras: ataca el [e4].",
+      "en": "The break that frees Black: it attacks the [e4].",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "Cambia para abrir la columna e.",
+      "en": "It trades to open the e-file."
+    },
+    {
+      "es": "Recupera el peón con un centro móvil.",
+      "en": "It regains the pawn with a mobile centre."
+    },
+    {
+      "es": "El rey, a salvo: la columna e está abierta.",
+      "en": "The king gets safe: the e-file is open."
+    },
+    {
+      "es": "Las negras hacen lo mismo. Posición igualada, con piezas activas en los dos bandos.",
+      "en": "Black does the same. A level position with active pieces on both sides."
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "Bb5",
+      "es": "La Española de los Cuatro Caballos: presiona el [Nc6].",
+      "en": "The Spanish Four Knights: it presses the [Nc6].",
+      "see": ["Bb5>c6"]
+    },
+    {
+      "at": 6,
+      "move": "Bc4",
+      "es": "Apunta a f7, pero permite {Nxe4} y luego {d5}.",
+      "en": "It aims at f7, but allows {Nxe4} followed by {d5}.",
+      "see": ["Bc4>f7"]
+    }
+  ],
+  "also": ["e4 e5 Nc3 Nf6 Nf3 Nc6", "e4 e5 Nf3 Nf6 Nc3 Nc6"],
+  "idea": {
+    "es": "Desarrollo clásico: los cuatro caballos salen antes que los alfiles. Es sólida y fácil de entender, con posiciones igualadas.",
+    "en": "Classical development: the four knights come out before the bishops. It is solid and easy to understand, with level positions."
+  },
+  "plans": {
+    "white": {
+      "es": "Abrir con {d4} o presionar con {Bb5}, enrocar y usar las columnas abiertas.",
+      "en": "Open with {d4} or press with {Bb5}, castle and use the open files."
+    },
+    "black": {
+      "es": "Clavar con {Bb4} y liberarse con {d5} en cuanto sea posible.",
+      "en": "Pin with {Bb4} and break free with {d5} as soon as possible."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5",
+    "es": "Las negras tienen peones en c7 y d5 sin peón b. El centro da actividad; el [c7], trabajo.",
+    "en": "Black has pawns on c7 and d5 and no b-pawn. The centre gives activity; the [c7] gives work to do."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5",
+      "from": 9,
+      "by": "black",
+      "es": "{Bb4}, {bxc6} y {d5}: las negras se liberan en tres jugadas.",
+      "en": "{Bb4}, {bxc6} and {d5}: Black breaks free in three moves."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3",
+      "from": 6,
+      "by": "white",
+      "es": "{d4}, {Nxc6} y {Bd3}: abrir, cambiar y defender el [e4] a tiempo.",
+      "en": "{d4}, {Nxc6} and {Bd3}: open, trade and defend the [e4] in time."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3",
+      "from": 6,
+      "by": "white",
+      "es": "{Bb5}, enroque y {d3}: la línea tranquila y simétrica.",
+      "en": "{Bb5}, castling and {d3}: the quiet, symmetrical line."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4 Nxe4 Nxe4 d5 Bxd5 Qxd5",
+      "error": 11,
+      "es": "El truco {Nxe4} y {d5} recupera la pieza. Tomar con {Bxd5} regala los dos alfiles y una dama activa.",
+      "en": "The {Nxe4} and {d5} trick wins the piece back. Taking with {Bxd5} hands over the bishop pair and an active queen."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4 Nxe4 Bxf7+ Kxf7 Nxe4 d5",
+      "error": 9,
+      "es": "Sacar al rey con {Bxf7+} impresiona, pero tras {d5} las negras tienen el centro y los alfiles.",
+      "en": "Dragging out the king with {Bxf7+} looks strong, but after {d5} Black has the centre and the bishops."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4",
+    "error": 10,
+    "es": "Cambiar en d4 pone la dama blanca en el centro sin caballo que la ataque. Mejor {Bb4}.",
+    "en": "Trading on d4 puts the white queen in the centre with no knight to attack it. {Bb4} is better."
+  },
+  "endgame": {
+    "es": "Si se cambian las piezas, los peones negros separados en a7 y c7 son el objetivo. Con piezas, el centro lo compensa.",
+    "en": "If pieces come off, Black's split pawns on a7 and c7 are the targets. With pieces on, the centre makes up for it."
+  }
+}

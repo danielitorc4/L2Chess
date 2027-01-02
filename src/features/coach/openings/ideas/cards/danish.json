@@ -1,0 +1,86 @@
+{
+  "id": "danish",
+  "side": "white",
+  "name": {
+    "es": "Gambito Danés",
+    "en": "Danish Gambit"
+  },
+  "family": "center-game",
+  "main": "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Be2 Nf6",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Ofrece un peón para abrir líneas y desarrollar deprisa. Es arriesgado: las negras pueden devolverlo e igualar.",
+      "en": "It offers a pawn to open lines and develop quickly. It is risky: Black can give it back and equalise."
+    },
+    {
+      "es": "Devuelve el peón y abre el centro: la respuesta más práctica.",
+      "en": "It gives the pawn back and opens the centre: the most practical answer.",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "Cambia en el centro.",
+      "en": "It trades in the centre."
+    },
+    {
+      "es": "Recupera con la dama: el [c3] quita al [Nb1] la casilla desde la que la echaría.",
+      "en": "It recaptures with the queen: the [c3] takes from the [Nb1] the square from which it would chase it."
+    },
+    {
+      "es": "Recupera el peón. El [d4] queda aislado, con juego libre para las piezas.",
+      "en": "It regains the pawn. The [d4] is isolated, with free play for the pieces."
+    },
+    {
+      "es": "Desarrolla y ataca el [d4].",
+      "en": "It develops and attacks the [d4].",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Defiende el [d4].",
+      "en": "It defends the [d4].",
+      "see": ["Nf3>d4"]
+    },
+    {
+      "es": "Clava el [Nf3], que sostiene el [d4].",
+      "en": "It pins the [Nf3], which holds the [d4].",
+      "see": ["Bg4>f3>d1"]
+    },
+    {
+      "es": "Rompe la clavada y prepara el enroque.",
+      "en": "It breaks the pin and prepares castling.",
+      "see": ["Be2>f3"]
+    },
+    {
+      "es": "Desarrolla. {Nc3} echará a la dama, pero las negras están cómodas.",
+      "en": "It develops. {Nc3} will chase the queen, but Black is comfortable."
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "dxc3",
+      "es": "Acepta. Tras {Nxc3} las blancas tienen un peón menos y más desarrollo.",
+      "en": "It accepts. After {Nxc3} White is a pawn down with better development."
+    }
+  ],
+  "idea": {
+    "es": "Las blancas entregan uno o dos peones por desarrollo y alfiles contra f7. Si las negras devuelven un peón con {d5}, la ventaja desaparece.",
+    "en": "White gives one or two pawns for development and bishops against f7. If Black returns a pawn with {d5}, the edge is gone."
+  },
+  "plans": {
+    "white": {
+      "es": "Desarrollar con {Nf3} y {Nc3}, enrocar y atacar antes de que las negras se ordenen.",
+      "en": "Develop with {Nf3} and {Nc3}, castle and attack before Black gets organised."
+    },
+    "black": {
+      "es": "Devolver el peón con {d5}, desarrollar y presionar el [d4] aislado.",
+      "en": "Return the pawn with {d5}, develop and press the isolated [d4]."
+    }
+  },
+  "mistake": {
+    "line": "e4 e5 d4 exd4 c3 dxc3 Nxc3 Nf6 e5",
+    "error": 8,
+    "es": "Sacar el caballo a f6 con el centro abierto. {e5} lo echa y las blancas ganan más tiempo.",
+    "en": "Bringing the knight to f6 with the centre open. {e5} kicks it and White gains even more time."
+  }
+}

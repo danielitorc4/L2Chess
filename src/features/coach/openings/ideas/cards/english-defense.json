@@ -1,0 +1,81 @@
+{
+  "id": "english-defense",
+  "side": "black",
+  "name": {
+    "es": "Defensa Inglesa",
+    "en": "English Defense"
+  },
+  "family": "owen",
+  "main": "d4 b6 c4 Bb7 Nc3 e6 e4 Bb4 Bd3 f5",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Ocupa más centro. A cambio, tendrá más que defender.",
+      "en": "It takes more of the centre. In return, there will be more to defend.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "El alfil mira a e4, la casilla que las blancas quieren ocupar.",
+      "en": "The bishop looks at e4, the square White wants to occupy.",
+      "see": ["Bb7>e4"]
+    },
+    {
+      "es": "Prepara {e4}.",
+      "en": "It prepares {e4}.",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "Abre paso al [Bf8] hacia b4, contra el [Nc3].",
+      "en": "It opens the way for the [Bf8] to b4, against the [Nc3]."
+    },
+    {
+      "es": "Ocupa todo el centro, que también habrá que sostener.",
+      "en": "It takes the whole centre, which will also need support."
+    },
+    {
+      "es": "Clava el [Nc3], defensor del [e4].",
+      "en": "It pins the [Nc3], a defender of the [e4].",
+      "see": ["Bb4>c3>e1", "Bb7>e4"]
+    },
+    {
+      "es": "Defiende el [e4].",
+      "en": "It defends the [e4].",
+      "see": ["Bd3>e4"]
+    },
+    {
+      "es": "Golpea otra vez el [e4]. Es agudo: abre la gran diagonal a cambio de debilitar al rey.",
+      "en": "It hits the [e4] again. It is sharp: it opens the long diagonal at the cost of weakening the king.",
+      "see": ["f5>e4"]
+    }
+  ],
+  "others": [],
+  "idea": {
+    "es": "Las negras dejan que las blancas ocupen el centro y lo atacan de inmediato con {Bb7}, {Bb4} y a menudo {f5}.",
+    "en": "Black lets White occupy the centre and attacks it at once with {Bb7}, {Bb4} and often {f5}."
+  },
+  "plans": {
+    "white": {
+      "es": "Sostener el centro con {Bd3} y {Qc2}, desarrollar y usar el espacio.",
+      "en": "Hold the centre with {Bd3} and {Qc2}, develop and use the space."
+    },
+    "black": {
+      "es": "Presionar e4 con {Bb7} y {Bb4}, sin dejar que el centro avance tranquilo.",
+      "en": "Press e4 with {Bb7} and {Bb4}, without letting the centre advance in peace."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 b6 c4 Bb7 Nc3 e6 a3",
+      "from": 4,
+      "by": "white",
+      "es": "{Nc3} y {a3}: las blancas gastan un tiempo para impedir {Bb4}.",
+      "en": "{Nc3} and {a3}: White spends a move to stop {Bb4}."
+    }
+  ],
+  "mistake": {
+    "line": "d4 b6 c4 Bb7 Nc3 e6 e4 Bb4 Bd3 Nf6 Qc2",
+    "error": 10,
+    "es": "Jugar {Nf6} en vez de cuestionar el centro. {Qc2} lo sostiene y las blancas quedan con más espacio.",
+    "en": "Playing {Nf6} instead of questioning the centre. {Qc2} holds it and White keeps more space."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": "trompowsky",
+  "side": "white",
+  "name": {
+    "es": "Ataque Trompowsky",
+    "en": "Trompowsky Attack"
+  },
+  "main": "d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Bd6 c4 dxc4 Bxc4 O-O",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Ataca el [Nf6] enseguida, con idea de cambiarlo y dañar los peones negros.",
+      "en": "It hits the [Nf6] at once, aiming to trade it and damage Black's pawns.",
+      "see": ["Bg5>f6"]
+    },
+    {
+      "es": "Ocupa el centro y permite los peones doblados.",
+      "en": "It takes the centre and allows the doubled pawns."
+    },
+    {
+      "es": "Da el alfil a cambio de una estructura mejor.",
+      "en": "It gives up the bishop for a better structure."
+    },
+    {
+      "es": "Abre paso al [Bf8] y mantiene al rey cubierto.",
+      "en": "It makes way for the [Bf8] and keeps the king covered."
+    },
+    {
+      "es": "Refuerza el [d4] y libera al [Bf1].",
+      "en": "It backs up the [d4] and frees the [Bf1].",
+      "see": ["e3>d4"]
+    },
+    {
+      "es": "Una diagonal activa hacia el flanco de rey.",
+      "en": "An active diagonal towards the kingside."
+    },
+    {
+      "es": "Ataca el [d5] para abrir líneas.",
+      "en": "It attacks the [d5] to open lines.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Toman para dar vida a sus alfiles.",
+      "en": "Black takes to bring the bishops to life."
+    },
+    {
+      "es": "Recupera el peón y mira a f7.",
+      "en": "It regains the pawn and looks at f7.",
+      "see": ["Bc4>f7"]
+    },
+    {
+      "es": "El rey, a salvo. Las negras tienen la pareja de alfiles; las blancas, mejores peones.",
+      "en": "The king gets safe. Black has the bishop pair; White, the better pawns."
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "Ne4",
+      "es": "Ataca el [Bg5] y lo obliga a decidir.",
+      "en": "It attacks the [Bg5] and forces a decision.",
+      "see": ["Ne4>g5"]
+    },
+    {
+      "at": 3,
+      "move": "e6",
+      "es": "Evita los peones doblados. Las blancas ocupan el centro con {e4}.",
+      "en": "It avoids the doubled pawns. White takes the centre with {e4}."
+    }
+  ],
+  "idea": {
+    "es": "El alfil sale en la segunda jugada para plantear problemas pronto y evitar la teoría de las Indias.",
+    "en": "The bishop comes out on move two to pose early problems and avoid Indian theory."
+  },
+  "plans": {
+    "white": {
+      "es": "Cambiar en f6 cuando doble peones, o ocupar el centro con {e4}.",
+      "en": "Trade on f6 when it doubles pawns, or take the centre with {e4}."
+    },
+    "black": {
+      "es": "Aceptar los peones doblados a cambio de los dos alfiles, o atacar el [Bg5] con {Ne4} y {h6}.",
+      "en": "Accept the doubled pawns in return for the two bishops, or hit the [Bg5] with {Ne4} and {h6}."
+    }
+  },
+  "structure": {
+    "line": "d4 Nf6 Bg5 d5 Bxf6 exf6",
+    "es": "Las negras tienen dos peones en la columna f. La mayoría del flanco de rey pierde valor, pero los alfiles tienen diagonales abiertas.",
+    "en": "Black has two pawns on the f-file. The kingside majority loses value, but the bishops have open diagonals."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6",
+      "from": 3,
+      "by": "black",
+      "es": "{e4} y {Bxf6}: centro primero, cambio después.",
+      "en": "{e4} and {Bxf6}: centre first, trade later."
+    },
+    {
+      "line": "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6",
+      "from": 3,
+      "by": "black",
+      "es": "{Ne4}, {c5} y {Qa5+}: la respuesta más activa, antes de volver con {Nf6}.",
+      "en": "{Ne4}, {c5} and {Qa5+}: the most active reply, before going back with {Nf6}."
+    },
+    {
+      "line": "d4 Nf6 Bg5 Ne4 Bf4 d5 f3",
+      "from": 3,
+      "by": "black",
+      "es": "{Bf4} y {f3}: el alfil se guarda y el peón echa al caballo.",
+      "en": "{Bf4} and {f3}: the bishop is kept and the pawn chases the knight."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 Bg5 e6 e4 h6 Bh4 g5",
+      "error": 7,
+      "es": "Ya no se puede mantener la clavada: tras {g5} y {Nxe4} cae el [e4]. Había que cambiar con {Bxf6}.",
+      "en": "The pin can no longer be kept: after {g5} and {Nxe4} the [e4] falls. {Bxf6} was needed."
+    },
+    {
+      "line": "d4 Nf6 Bg5 g6 Nc3 Bg7 e4 d6 e5 dxe5 dxe5 Qxd1+ Rxd1 Ng4 f3",
+      "error": 14,
+      "es": "En g4 el caballo ataca el [e5], pero {f3} lo echa y queda atrapado.",
+      "en": "On g4 the knight attacks the [e5], but {f3} kicks it and it is trapped."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 Bg5 g6 Nc3 Bg7 e4 d6 Bxf6 exf6",
+    "error": 9,
+    "es": "Cambiar en f6 sin motivo cuando ya hay buen centro. Las negras consiguen los dos alfiles gratis.",
+    "en": "Trading on f6 for no reason when the centre is already good. Black gets the two bishops for free."
+  },
+  "endgame": {
+    "es": "Los peones doblados negros favorecen a las blancas en los finales sin alfiles. Con los dos alfiles, las negras se defienden bien.",
+    "en": "Black's doubled pawns favour White in endings without bishops. With both bishops, Black holds well."
+  }
+}

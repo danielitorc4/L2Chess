@@ -1,0 +1,94 @@
+{
+  "id": "french-advance",
+  "side": "white",
+  "name": {
+    "es": "Francesa, variante del Avance",
+    "en": "French, Advance Variation"
+  },
+  "book": "french",
+  "family": "french",
+  "main": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Gana espacio y encierra al [Bc8]. A cambio, la cadena blanca queda fija y las negras saben dónde golpear.",
+      "en": "It gains space and shuts in the [Bc8]. In return, White's chain is fixed and Black knows where to strike."
+    },
+    {
+      "es": "Golpea la base de la cadena, no la punta.",
+      "en": "It strikes the base of the chain, not its head.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Refuerza el [d4] para recapturar con un peón.",
+      "en": "It supports the [d4] so as to recapture with a pawn.",
+      "see": ["c3>d4"]
+    },
+    {
+      "es": "Segunda pieza contra d4.",
+      "en": "A second piece against d4.",
+      "see": ["Nc6>d4", "Nc6>e5"]
+    },
+    {
+      "es": "Defiende los dos peones de la cadena.",
+      "en": "It defends both pawns of the chain.",
+      "see": ["Nf3>d4", "Nf3>e5"]
+    },
+    {
+      "es": "Tercera pieza contra d4, y además ataca el [b2].",
+      "en": "A third piece against d4, and it also attacks the [b2].",
+      "see": ["Qb6>b2"]
+    },
+    {
+      "es": "Prepara {b4} para ganar espacio y quitar presión al [d4].",
+      "en": "It prepares {b4} to gain space and relieve the [d4].",
+      "see": ["a3>b4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 9,
+      "move": "Bd7",
+      "es": "Desarrolla y prepara {Nge7} y {Nf5}, también contra d4.",
+      "en": "It develops and prepares {Nge7} and {Nf5}, also against d4.",
+      "see": ["Bd7>c6"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas cierran el centro con {e5} y juegan con más espacio. Toda la lucha gira en torno al [d4].",
+    "en": "White closes the centre with {e5} and plays with more space. The whole fight turns on the [d4]."
+  },
+  "plans": {
+    "white": {
+      "es": "Sostener el [d4] y usar el espacio en el flanco de rey.",
+      "en": "Hold the [d4] and use the space on the kingside."
+    },
+    "black": {
+      "es": "Acumular piezas contra d4: {Nc6}, {Qb6} y {Nf5}. Después, {f6} ataca también la punta.",
+      "en": "Pile up on d4: {Nc6}, {Qb6} and {Nf5}. Then {f6} hits the head of the chain too."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Nge7 Bd3 cxd4 cxd4 Nf5",
+      "from": 5,
+      "by": "black",
+      "es": "Las negras suman atacantes: el último caballo llega a f5 por e7.",
+      "en": "Black adds attackers: the last knight reaches f5 via e7."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 Bb5 Nxe5",
+      "error": 11,
+      "es": "{Bb5} parece clavar el caballo, pero ya no hay clavada: {Nxe5} descubre el [Bd7] contra el [Bb5].",
+      "en": "{Bb5} seems to pin the knight, but there is no pin any more: {Nxe5} uncovers the [Bd7] against the [Bb5]."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be3 Qxb2",
+    "error": 11,
+    "es": "Defender el [d4] con {Be3} abandona el [b2]: la dama lo toma y sale con ventaja.",
+    "en": "Defending the [d4] with {Be3} abandons the [b2]: the queen takes it and comes out ahead."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "english-symmetrical",
+  "side": "white",
+  "name": {
+    "es": "Inglesa, variante Simétrica",
+    "en": "English, Symmetrical Variation"
+  },
+  "book": "english",
+  "family": "english",
+  "main": "c4 c5 Nf3 Nf6 Nc3 d5 cxd5 Nxd5 g3 Nc6 Bg2",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "Controla d4 e imita a las blancas.",
+      "en": "It controls d4 and copies White.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Prepara {d4}.",
+      "en": "It prepares {d4}.",
+      "see": ["Nf3>d4"]
+    },
+    {
+      "es": "Desarrolla y prepara {d5}.",
+      "en": "It develops and prepares {d5}.",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "Controla d5 y e4.",
+      "en": "It controls d5 and e4.",
+      "see": ["Nc3>d5", "Nc3>e4"]
+    },
+    {
+      "es": "Rompe la simetría en el centro.",
+      "en": "It breaks the symmetry in the centre.",
+      "see": ["d5>c4"]
+    },
+    {
+      "es": "Cambia un peón lateral por uno central.",
+      "en": "It trades a side pawn for a central one."
+    },
+    {
+      "es": "Recupera con el caballo en el centro.",
+      "en": "It recaptures with the knight in the centre."
+    },
+    {
+      "es": "El alfil irá a g2, a la diagonal del [Nd5].",
+      "en": "The bishop will go to g2, on the diagonal of the [Nd5]."
+    },
+    {
+      "es": "Desarrolla y controla d4.",
+      "en": "It develops and controls d4.",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "La diagonal cruza el centro hasta el flanco de dama.",
+      "en": "The diagonal runs through the centre to the queenside."
+    }
+  ],
+  "others": [
+    {
+      "at": 2,
+      "move": "Nc3",
+      "es": "Desarrolla sin decidir todavía el otro caballo.",
+      "en": "It develops without committing the other knight yet."
+    },
+    {
+      "at": 2,
+      "move": "g3",
+      "es": "Lleva el alfil a g2 antes que nada.",
+      "en": "It sends the bishop to g2 first."
+    }
+  ],
+  "idea": {
+    "es": "Las negras copian {c4} para impedir {d4} con ventaja. La simetría dura poco: quien primero juegue {d4} o {d5} define la partida.",
+    "en": "Black copies {c4} to prevent a favourable {d4}. The symmetry does not last: whoever plays {d4} or {d5} first sets the course of the game."
+  },
+  "plans": {
+    "white": {
+      "es": "Presionar las casillas claras con {g3} y {Bg2}, o abrir con {d4}.",
+      "en": "Press the light squares with {g3} and {Bg2}, or open with {d4}."
+    },
+    "black": {
+      "es": "Romper con {d5}, o copiar el esquema con {g6}.",
+      "en": "Break with {d5}, or copy the set-up with {g6}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "c4 c5 Nc3 Nc6 g3 Nf6 Bg2",
+      "from": 2,
+      "by": "white",
+      "es": "{Nc3}, {g3} y {Bg2}: el esquema clásico de la Inglesa.",
+      "en": "{Nc3}, {g3} and {Bg2}: the classic English set-up."
+    }
+  ],
+  "mistake": {
+    "line": "c4 c5 e3 e6 d4 Nc6 d5",
+    "error": 6,
+    "es": "Con {Nc6} demasiado pronto, {d5} ataca el caballo y gana espacio.",
+    "en": "With {Nc6} too early, {d5} attacks the knight and gains space."
+  }
+}

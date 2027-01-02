@@ -1,0 +1,146 @@
+{
+  "id": "vienna",
+  "side": "white",
+  "name": {
+    "es": "Apertura Vienesa",
+    "en": "Vienna Game"
+  },
+  "main": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O Bd3",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Defiende el [e4] antes de nada y deja libre el peón f. Es la diferencia con {Nf3}: aquí {f4} sigue siendo posible.",
+      "en": "It defends the [e4] first and leaves the f-pawn free. That is the difference from {Nf3}: here {f4} is still possible.",
+      "see": ["Nc3>e4", "Nc3>d5"]
+    },
+    {
+      "es": "Controla d5 y prepara esa ruptura, que es la mejor respuesta a los planes agresivos.",
+      "en": "It controls d5 and prepares that break, the best answer to aggressive plans.",
+      "see": ["Nf6>d5", "Nf6>e4"]
+    },
+    {
+      "es": "El gambito Vienés: ataca el [e5] para desviarlo. Si las negras lo aceptan, {e5} deja al [Nf6] sin buena casilla.",
+      "en": "The Vienna Gambit: it attacks the [e5] to deflect it. If Black accepts, {e5} leaves the [Nf6] without a good square.",
+      "see": ["f4>e5"]
+    },
+    {
+      "es": "La respuesta correcta: contraataca en el centro en lugar de aceptar el regalo.",
+      "en": "The right answer: it hits back in the centre instead of accepting the gift.",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "Gana espacio y ataca el [Nf6], que tiene que moverse.",
+      "en": "It gains space and attacks the [Nf6], which has to move.",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "Salta al centro. La columna f está abierta para las blancas, pero el [Ne4] estorba todos sus planes.",
+      "en": "It jumps into the centre. The f-file is open for White, but the [Ne4] gets in the way of every plan."
+    },
+    {
+      "es": "Desarrolla y quita a la dama negra la casilla h4, que era un jaque muy molesto.",
+      "en": "It develops and takes the h4-square from the black queen, which was a very annoying check.",
+      "see": ["Nf3>h4"]
+    },
+    {
+      "es": "Prepara el enroque enseguida: con la columna f abierta, el rey no puede quedarse en el centro.",
+      "en": "It prepares castling at once: with the f-file open, the king cannot stay in the centre."
+    },
+    {
+      "es": "Sostiene el [e5] y libera el [Bc1].",
+      "en": "It supports the [e5] and frees the [Bc1].",
+      "see": ["d4>e5"]
+    },
+    {
+      "es": "Rey a salvo. Ahora las negras pueden discutir el centro con {f6} o {c5}.",
+      "en": "King safe. Now Black can challenge the centre with {f6} or {c5}."
+    },
+    {
+      "es": "Ataca el [Ne4], la mejor pieza negra, y se prepara para apuntar a h7 cuando desaparezca.",
+      "en": "It attacks the [Ne4], Black's best piece, and gets ready to point at h7 once it is gone.",
+      "see": ["Bd3>e4", "Bd3>e4>h7"]
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "Bc4",
+      "es": "La vía tranquila: apunta a f7 y controla d5. Las negras tienen el truco {Nxe4}, porque si el caballo recaptura, {d5} ataca dos piezas.",
+      "en": "The quiet way: it aims at f7 and controls d5. Black has the trick {Nxe4}, since if the knight recaptures, {d5} forks two pieces.",
+      "see": ["Bc4>f7", "Bc4>d5"]
+    },
+    {
+      "at": 3,
+      "move": "Nc6",
+      "es": "También natural, pero ya no ataca e4, y {Bc4} o {f4} ganan fuerza.",
+      "en": "Natural too, but it no longer attacks e4, and {Bc4} or {f4} gain strength.",
+      "see": ["Nc6>d4"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas refuerzan e4 para poder lanzar {f4} en buenas condiciones: un gambito de rey con más seguridad. Si prefieren calma, {Bc4} y {d3} dan una Italiana con otro orden.",
+    "en": "White reinforces e4 in order to launch {f4} under good conditions: a safer King's Gambit. For a calmer game, {Bc4} and {d3} give an Italian with a different move order."
+  },
+  "plans": {
+    "white": {
+      "es": "Abrir la columna f, enrocar corto y atacar con {Bd3} y la dama.",
+      "en": "Open the f-file, castle short and attack with {Bd3} and the queen."
+    },
+    "black": {
+      "es": "Responder a {f4} con {d5}, mantener el [Ne4] y deshacer el centro con {c5} o {f6}.",
+      "en": "Meet {f4} with {d5}, keep the [Ne4] and break up the centre with {c5} or {f6}."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O",
+    "es": "Los peones de d4 y e5 dan espacio a las blancas, y la columna f es suya. Las negras tienen el [d5], que sujeta el [Ne4].",
+    "en": "The pawns on d4 and e5 give White space, and the f-file is White's. Black has the [d5], which holds the [Ne4]."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nc3 Nf6 Bc4 Nc6 d3 Bb4 Nf3",
+      "from": 4,
+      "by": "white",
+      "es": "La colocación tranquila: {Bc4}, {d3} y {Nf3}. Se parece a la Italiana, pero con el caballo ya en c3.",
+      "en": "The quiet setup: {Bc4}, {d3} and {Nf3}. It resembles the Italian, but with the knight already on c3."
+    },
+    {
+      "line": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4",
+      "from": 3,
+      "by": "black",
+      "es": "Ante {f4}, las tres jugadas clave: {Nf6}, {d5} y {Nxe4}. El caballo centralizado frena el ataque.",
+      "en": "Against {f4}, the three key moves: {Nf6}, {d5} and {Nxe4}. The centralised knight holds up the attack."
+    },
+    {
+      "line": "e4 e5 Nc3 Nf6 Bc4 Nc6 d3 Bb4",
+      "from": 3,
+      "by": "black",
+      "es": "Contra la línea tranquila, {Bb4} clava el [Nc3] y prepara {d5}.",
+      "en": "Against the quiet line, {Bb4} pins the [Nc3] and prepares {d5}."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 Nf3 d6 Nd5",
+      "error": 12,
+      "es": "Tras aceptar el gambito, {d6} quiere deshacerse del [e5], pero {Nd5} ataca la dama y también c7.",
+      "en": "After accepting the gambit, {d6} tries to get rid of the [e5], but {Nd5} hits the queen and c7 as well."
+    },
+    {
+      "line": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Bc4 Nxc3 dxc3 Qh4+ g3 Qxc4",
+      "error": 9,
+      "es": "{Bc4} parece atacar d5, pero deja pasar {Qh4+}: el jaque gana el [Bc4]. Por eso se juega antes {Nf3}.",
+      "en": "{Bc4} seems to attack d5, but it allows {Qh4+}: the check wins the [Bc4]. That is why {Nf3} comes first."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3",
+    "error": 6,
+    "es": "Aceptar el gambito con {exf4}. {e5} obliga al caballo a volver a g8, y las blancas desarrollan con varios tiempos de ventaja.",
+    "en": "Accepting the gambit with {exf4}. {e5} forces the knight back to g8, and White develops several tempi ahead."
+  },
+  "endgame": {
+    "es": "Con el centro abierto se cambian muchas piezas. Los finales suelen depender de si el [e5] sigue vivo y bien defendido o si se ha quedado aislado.",
+    "en": "With an open centre many pieces are traded. Endings usually depend on whether the [e5] is alive and well defended or has become isolated."
+  }
+}

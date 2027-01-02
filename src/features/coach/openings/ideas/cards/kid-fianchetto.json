@@ -1,0 +1,95 @@
+{
+  "id": "kid-fianchetto",
+  "side": "black",
+  "name": {
+    "es": "India de Rey, variante Fianchetto",
+    "en": "King's Indian, Fianchetto Variation"
+  },
+  "book": "kingsIndian",
+  "family": "kings-indian",
+  "main": "d4 Nf6 c4 g6 Nc3 Bg7 Nf3 O-O g3 d6 Bg2 Nbd7 O-O e5 e4 c6 h3",
+  "start": 8,
+  "ideas": [
+    {
+      "es": "El alfil irá a g2: protege al rey y quita fuerza al ataque negro.",
+      "en": "The bishop will go to g2: it shelters the king and takes the sting out of Black's attack.",
+      "see": ["g3>f4"]
+    },
+    {
+      "es": "Prepara {e5}.",
+      "en": "It prepares {e5}.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Domina la gran diagonal y apoya el centro.",
+      "en": "It rules the long diagonal and supports the centre."
+    },
+    {
+      "es": "Apoya {e5} sin tapar el peón c.",
+      "en": "It supports {e5} without blocking the c-pawn.",
+      "see": ["Nd7>e5"]
+    },
+    {
+      "es": "El rey, muy seguro detrás del [Bg2].",
+      "en": "The king is very safe behind the [Bg2]."
+    },
+    {
+      "es": "Ataca el [d4], como en toda la India de Rey.",
+      "en": "It attacks the [d4], as in every King's Indian.",
+      "see": ["e5>d4"]
+    },
+    {
+      "es": "Ocupa el centro.",
+      "en": "It takes the centre."
+    },
+    {
+      "es": "Da salida a la dama y controla d5.",
+      "en": "It gives the queen a way out and controls d5.",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "Evita {Ng4} y prepara {Be3}.",
+      "en": "It prevents {Ng4} and prepares {Be3}.",
+      "see": ["h3>g4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 11,
+      "move": "Nc6",
+      "es": "Presiona el [d4] y prepara {a6} con {Rb8}.",
+      "en": "It presses the [d4] and prepares {a6} with {Rb8}.",
+      "see": ["Nc6>d4"]
+    }
+  ],
+  "also": ["d4 Nf6 c4 g6 Nf3 Bg7 g3"],
+  "idea": {
+    "es": "Las blancas ponen el alfil delante del rey y el ataque negro habitual pierde fuerza. La lucha pasa al centro y al flanco de dama.",
+    "en": "White puts the bishop in front of the king and Black's usual attack loses its bite. The fight moves to the centre and the queenside."
+  },
+  "plans": {
+    "white": {
+      "es": "Mantener el centro, usar el espacio y presionar con el [Bg2].",
+      "en": "Keep the centre, use the space and press with the [Bg2]."
+    },
+    "black": {
+      "es": "Cambiar en d4 y atacar el [e4], o preparar {b5} con {a6}.",
+      "en": "Trade on d4 and attack the [e4], or prepare {b5} with {a6}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 Nf3 O-O g3 d6 Bg2 Nbd7 O-O e5",
+      "from": 9,
+      "by": "black",
+      "es": "{d6}, {Nbd7} y {e5}: el plan clásico.",
+      "en": "{d6}, {Nbd7} and {e5}: the classical plan."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 g6 Nc3 Bg7 Nf3 O-O g3 d6 Bg2 Nc6 O-O e5 d5 Nd4 Nxd4 exd4 Qxd4",
+    "error": 16,
+    "es": "Saltar a d4 pierde un peón: no hay jaque a la descubierta que lo recupere.",
+    "en": "Jumping to d4 loses a pawn: there is no discovered attack to win it back."
+  }
+}

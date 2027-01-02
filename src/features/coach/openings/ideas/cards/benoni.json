@@ -1,0 +1,158 @@
+{
+  "id": "benoni",
+  "side": "black",
+  "name": {
+    "es": "Defensa Benoni",
+    "en": "Benoni Defense"
+  },
+  "main": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 e4 Bg7 Be2 O-O O-O Re8",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Ataca el [d4] para obligarlo a decidir.",
+      "en": "It attacks the [d4] to force a decision.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Gana espacio: el peón parte la posición en dos.",
+      "en": "It gains space: the pawn cuts the position in two."
+    },
+    {
+      "es": "Ataca el [d5] para abrir la columna e.",
+      "en": "It attacks the [d5] to open the e-file.",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "Defiende el [d5].",
+      "en": "It defends the [d5].",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "Cambia, para quedarse con tres peones contra dos en el flanco de dama.",
+      "en": "It trades, to get three pawns against two on the queenside."
+    },
+    {
+      "es": "Mantiene el [d5] y una mayoría en el centro.",
+      "en": "It keeps the [d5] and a majority in the centre."
+    },
+    {
+      "es": "Frena el [d5] y deja salir al [Bc8].",
+      "en": "It stops the [d5] and lets the [Bc8] out."
+    },
+    {
+      "es": "Desarrolla; el caballo puede ir a d2 y c4, contra el [d6].",
+      "en": "It develops; the knight can go to d2 and c4, against the [d6]."
+    },
+    {
+      "es": "El alfil irá a g7: la gran diagonal está abierta.",
+      "en": "The bishop will go to g7: the long diagonal is open."
+    },
+    {
+      "es": "Ocupa el centro y prepara {e5}.",
+      "en": "It takes the centre and prepares {e5}.",
+      "see": ["e4>d5"]
+    },
+    {
+      "es": "El alfil ocupa la gran diagonal. Cuando se mueva el [Nf6], también frenará {e5}.",
+      "en": "The bishop takes the long diagonal. Once the [Nf6] moves, it will also hold back {e5}."
+    },
+    {
+      "es": "Desarrollo tranquilo.",
+      "en": "Quiet development."
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Las blancas ya pueden preparar {e5}.",
+      "en": "White can now prepare {e5}."
+    },
+    {
+      "es": "Presiona el [e4] y frena {e5}.",
+      "en": "It presses the [e4] and holds back {e5}.",
+      "see": ["Re8>e4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "b5",
+      "es": "El gambito Benko: entrega un peón por las columnas a y b.",
+      "en": "The Benko Gambit: it gives a pawn for the a- and b-files.",
+      "see": ["b5>c4"]
+    },
+    {
+      "at": 5,
+      "move": "g6",
+      "es": "Retrasa {e6} y puede acabar en una India de Rey.",
+      "en": "It delays {e6} and can turn into a King's Indian."
+    }
+  ],
+  "idea": {
+    "es": "Una posición desequilibrada desde el principio: las blancas tienen mayoría en el centro y las negras, en el flanco de dama y un gran [Bg7].",
+    "en": "An unbalanced position from the start: White has the central majority, and Black the queenside one and a great [Bg7]."
+  },
+  "plans": {
+    "white": {
+      "es": "Preparar {e5} con piezas y peones, y atacar el [d6] desde c4.",
+      "en": "Prepare {e5} with pieces and pawns, and attack the [d6] from c4."
+    },
+    "black": {
+      "es": "Frenar {e5} con {Re8} y avanzar la mayoría con {a6} y {b5}.",
+      "en": "Hold back {e5} with {Re8} and advance the majority with {a6} and {b5}."
+    }
+  },
+  "structure": {
+    "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6",
+    "es": "Mayoría blanca en el centro contra mayoría negra en el flanco de dama. El [d6] es el punto débil; las casillas e5 y c4, la clave.",
+    "en": "White's central majority against Black's queenside majority. The [d6] is the weak point; the squares e5 and c4 are the key."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6",
+      "from": 5,
+      "by": "black",
+      "es": "{e6}, {exd5} y {d6}: la estructura Benoni, en tres jugadas.",
+      "en": "{e6}, {exd5} and {d6}: the Benoni structure, in three moves."
+    },
+    {
+      "line": "d4 Nf6 c4 c5 d5 g6 Nc3 Bg7 Nf3 O-O",
+      "from": 5,
+      "by": "black",
+      "es": "{g6}, {Bg7} y enroque: el rey seguro antes de tocar el centro.",
+      "en": "{g6}, {Bg7} and castling: king safety before touching the centre."
+    },
+    {
+      "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 Nd2",
+      "from": 6,
+      "by": "white",
+      "es": "{cxd5}, {Nf3} y {Nd2}: el caballo busca c4 para mirar al [d6].",
+      "en": "{cxd5}, {Nf3} and {Nd2}: the knight heads for c4 to look at the [d6]."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 c4 c5 d5 b5 Nc3 b4",
+      "error": 7,
+      "es": "{Nc3} ignora el golpe en b5: {b4} echa al caballo y gana espacio.",
+      "en": "{Nc3} ignores the strike on b5: {b4} kicks the knight and gains space."
+    },
+    {
+      "line": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 Nc3 g6 e4",
+      "error": 10,
+      "es": "En el Benko, no tomar en b5 a tiempo deja a las blancas con {e4}, el centro y el peón.",
+      "en": "In the Benko, not taking on b5 in time leaves White with {e4}, the centre and the pawn."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 c5 d5 e6 dxe6 fxe6",
+    "error": 7,
+    "es": "Cambiar en e6 regala a las negras un centro fuerte y la columna f. Mejor {Nc3}.",
+    "en": "Trading on e6 hands Black a strong centre and the f-file. {Nc3} is better."
+  },
+  "endgame": {
+    "es": "En los finales manda la mayoría negra del flanco de dama, si el [d6] no cae antes.",
+    "en": "In the endings Black's queenside majority rules, if the [d6] does not fall first."
+  }
+}

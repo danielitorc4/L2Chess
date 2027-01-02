@@ -36,6 +36,19 @@
     "builtin": true
   },
   "globals": {},
+  "overrides": [
+    {
+      "files": ["src/features/coach/**/*.test.{ts,tsx}"],
+      "rules": {
+        "vitest/require-mock-type-parameters": "off",
+        "vitest/require-to-throw-message": "off",
+        "vitest/no-conditional-expect": "off",
+        "vitest/valid-expect": ["warn", { "maxArgs": 2 }],
+        "react/globals": "off",
+        "react/immutability": "off"
+      }
+    }
+  ],
   "ignorePatterns": [
     "public/**/*",
     "src-tauri/**/*",

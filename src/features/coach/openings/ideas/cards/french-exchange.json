@@ -1,0 +1,104 @@
+{
+  "id": "french-exchange",
+  "side": "white",
+  "name": {
+    "es": "Francesa, variante del Cambio",
+    "en": "French, Exchange Variation"
+  },
+  "book": "french",
+  "family": "french",
+  "main": "e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 O-O O-O Bg5 Bg4",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Cambia y deja una posición simétrica, con la columna e abierta.",
+      "en": "It trades and leaves a symmetrical position, with the e-file open."
+    },
+    {
+      "es": "El [Bc8], el problema de la Francesa, queda libre.",
+      "en": "The [Bc8], the problem piece of the French, is free."
+    },
+    {
+      "es": "Desarrolla y controla e5.",
+      "en": "It develops and controls e5.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Hace lo mismo y controla e4.",
+      "en": "Black does the same and controls e4.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "El alfil mira al flanco de rey y controla e4.",
+      "en": "The bishop looks at the kingside and controls e4.",
+      "see": ["Bd3>e4"]
+    },
+    {
+      "es": "La mejor diagonal, también para las negras.",
+      "en": "The best diagonal, for Black as well.",
+      "see": ["Bd6>h2"]
+    },
+    {
+      "es": "El rey, a salvo antes de que una torre llegue a la columna e.",
+      "en": "The king gets safe before a rook reaches the e-file."
+    },
+    {
+      "es": "Las negras siguen el mismo camino.",
+      "en": "Black follows the same path."
+    },
+    {
+      "es": "Clava el [Nf6].",
+      "en": "It pins the [Nf6].",
+      "see": ["Bg5>f6>d8"]
+    },
+    {
+      "es": "Clava el [Nf3]: la simetría continúa.",
+      "en": "It pins the [Nf3]: the symmetry goes on.",
+      "see": ["Bg4>f3>d1"]
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "Bd3",
+      "es": "Retrasa el [Ng1], que también puede ir a e2.",
+      "en": "It holds back the [Ng1], which can also go to e2."
+    },
+    {
+      "at": 6,
+      "move": "c4",
+      "es": "Rompe la simetría a cambio de un posible peón aislado.",
+      "en": "It breaks the symmetry in return for a possible isolated pawn.",
+      "see": ["c4>d5"]
+    }
+  ],
+  "idea": {
+    "es": "La forma más simple de jugar contra la Francesa. Es igualada, pero no está muerta: quien rompa bien la simetría tendrá juego.",
+    "en": "The simplest way to meet the French. It is level, but not dead: whoever breaks the symmetry well will have play."
+  },
+  "plans": {
+    "white": {
+      "es": "Ocupar la columna e, o desequilibrar con {c4}.",
+      "en": "Take the e-file, or unbalance the game with {c4}."
+    },
+    "black": {
+      "es": "Desarrollar con naturalidad. Para evitar la simetría, {Nc6} y enrocar largo.",
+      "en": "Develop naturally. To avoid the symmetry, {Nc6} and queenside castling."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e6 d4 d5 exd5 exd5 Bd3 Bd6 Nf3 Nf6 O-O",
+      "from": 6,
+      "by": "white",
+      "es": "{Bd3}, {Nf3} y enroque: desarrollo sencillo.",
+      "en": "{Bd3}, {Nf3} and castling: simple development."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Nc3 Bd6 Bg5 O-O Nxd5",
+    "error": 12,
+    "es": "Enrocar sin ver que el [Nf6] está clavado: {Nxd5} gana un peón.",
+    "en": "Castling without noticing that the [Nf6] is pinned: {Nxd5} wins a pawn."
+  }
+}

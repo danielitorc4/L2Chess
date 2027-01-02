@@ -1,0 +1,116 @@
+{
+  "id": "ruy-exchange",
+  "side": "white",
+  "name": {
+    "es": "Española, variante del Cambio",
+    "en": "Ruy Lopez, Exchange Variation"
+  },
+  "book": "spanish",
+  "family": "ruy-lopez",
+  "main": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1",
+  "start": 6,
+  "ideas": [
+    {
+      "es": "Cambia el alfil por el caballo para doblar los peones negros.",
+      "en": "It trades the bishop for the knight to double Black's pawns."
+    },
+    {
+      "es": "Toma con el peón d: abre paso al [Bc8] y a la dama.",
+      "en": "It takes with the d-pawn and opens the way for the [Bc8] and the queen."
+    },
+    {
+      "es": "Ahora sí amenaza {Nxe5}, porque la torre irá a la columna e.",
+      "en": "Now {Nxe5} is a real threat, because the rook will come to the e-file.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Defiende el [e5] con firmeza.",
+      "en": "It defends the [e5] firmly.",
+      "see": ["f6>e5"]
+    },
+    {
+      "es": "Abre el centro: las blancas quieren cambiar piezas.",
+      "en": "It opens the centre: White wants to trade pieces.",
+      "see": ["d4>e5"]
+    },
+    {
+      "es": "Toman antes de perder el peón.",
+      "en": "Black takes before losing the pawn."
+    },
+    {
+      "es": "Recupera, con cuatro peones contra tres en el flanco de rey.",
+      "en": "It recaptures, with four pawns against three on the kingside."
+    },
+    {
+      "es": "Echa al [Nd4] y ofrece cambiar damas.",
+      "en": "It kicks the [Nd4] and offers to trade queens.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Se aparta y ataca el [c5].",
+      "en": "It steps aside and attacks the [c5].",
+      "see": ["Nb3>c5"]
+    },
+    {
+      "es": "Cambian damas: los dos alfiles compensan los peones.",
+      "en": "Queens come off: the two bishops make up for the pawns."
+    },
+    {
+      "es": "Recupera con la torre en la columna abierta.",
+      "en": "It recaptures with the rook on the open file."
+    }
+  ],
+  "others": [
+    {
+      "at": 9,
+      "move": "Bg4",
+      "es": "Clava el [Nf3] en vez de defender el [e5].",
+      "en": "It pins the [Nf3] instead of defending the [e5].",
+      "see": ["Bg4>f3>d1"]
+    },
+    {
+      "at": 9,
+      "move": "Qd6",
+      "es": "Defiende el [e5] y prepara el enroque largo.",
+      "en": "It defends the [e5] and prepares queenside castling.",
+      "see": ["Qd6>e5"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas dan la pareja de alfiles a cambio de una estructura mejor: todos los finales de peones les favorecen.",
+    "en": "White gives up the bishop pair for a better structure: the pawn endings all favour White."
+  },
+  "plans": {
+    "white": {
+      "es": "Abrir con {d4}, cambiar piezas y hacer valer la mayoría del flanco de rey.",
+      "en": "Open with {d4}, trade pieces and make the kingside majority count."
+    },
+    "black": {
+      "es": "Conservar los dos alfiles, abrir la posición y evitar los cambios sin motivo.",
+      "en": "Keep the two bishops, open the position and avoid needless trades."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4",
+      "from": 8,
+      "by": "white",
+      "es": "Enroque, {d4} y {Nxd4}: abrir el centro para simplificar.",
+      "en": "Castling, {d4} and {Nxd4}: open the centre to simplify."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 Nxe5 Qd4 Nxf7 Qxe4+",
+      "error": 11,
+      "es": "El [e5] no se gana todavía: {Qd4} ataca el caballo y el [e4], y {Nxf7} pierde una pieza tras {Qxe4+}.",
+      "en": "The [e5] cannot be won yet: {Qd4} attacks the knight and the [e4], and {Nxf7} loses a piece after {Qxe4+}."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O Nf6 Nxe5",
+    "error": 10,
+    "es": "Olvidar que tras el enroque el [e5] sí está amenazado. {Nxe5} gana un peón.",
+    "en": "Forgetting that after castling the [e5] really is threatened. {Nxe5} wins a pawn."
+  }
+}

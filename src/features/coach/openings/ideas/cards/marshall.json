@@ -1,0 +1,112 @@
+{
+  "id": "marshall",
+  "side": "black",
+  "name": {
+    "es": "Española, ataque Marshall",
+    "en": "Ruy Lopez, Marshall Attack"
+  },
+  "book": "spanish",
+  "family": "ruy-lopez",
+  "main": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3",
+  "start": 15,
+  "ideas": [
+    {
+      "es": "Entrega el [e5] para atacar al rey mientras el [Nb1] sigue en casa.",
+      "en": "It gives up the [e5] to go after the king while the [Nb1] is still at home.",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "Aceptan el reto.",
+      "en": "White accepts the challenge."
+    },
+    {
+      "es": "Recupera y deja el [e5] sin defensa a propósito.",
+      "en": "It recaptures and leaves the [e5] hanging on purpose.",
+      "see": ["Re1>e5"]
+    },
+    {
+      "es": "Toma el peón.",
+      "en": "It takes the pawn."
+    },
+    {
+      "es": "Cambia para atraer a la torre.",
+      "en": "It trades to lure the rook."
+    },
+    {
+      "es": "La torre se queda expuesta a los alfiles.",
+      "en": "The rook is exposed to the bishops.",
+      "see": ["Re5>d5"]
+    },
+    {
+      "es": "Defiende el [Nd5] y deja libres los alfiles.",
+      "en": "It defends the [Nd5] and frees the bishops.",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "Gana espacio y libera al [Bc1].",
+      "en": "It gains space and frees the [Bc1]."
+    },
+    {
+      "es": "Ataca la [Re5] y apunta a h2.",
+      "en": "It attacks the [Re5] and aims at h2.",
+      "see": ["Bd6>e5"]
+    },
+    {
+      "es": "La torre vuelve a defender la primera fila.",
+      "en": "The rook goes back to defend the first rank.",
+      "see": ["Re1>e8"]
+    },
+    {
+      "es": "Amenaza mate en h2.",
+      "en": "It threatens mate on h2.",
+      "see": ["Qh4>h2"]
+    },
+    {
+      "es": "Para el mate, pero debilita las casillas claras.",
+      "en": "It stops the mate, but weakens the light squares.",
+      "see": ["g3>h4"]
+    },
+    {
+      "es": "Ocupa la casilla débil: faltan el [Bc8] y una torre para completar el ataque.",
+      "en": "It occupies the weak square: the [Bc8] and a rook will join in."
+    }
+  ],
+  "others": [
+    {
+      "at": 22,
+      "move": "d3",
+      "es": "Más modesta: permite defender con la torre por e4.",
+      "en": "More modest: it allows the rook to help out from e4.",
+      "see": ["d3>e4"]
+    }
+  ],
+  "idea": {
+    "es": "Un peón a cambio de un ataque directo. Está muy estudiado y, bien jugado, suele acabar en tablas.",
+    "en": "A pawn in return for a direct attack. It has been studied deeply and, well played, usually ends in a draw."
+  },
+  "plans": {
+    "white": {
+      "es": "Parar las amenazas, desarrollar el flanco de dama y devolver el peón si hace falta.",
+      "en": "Stop the threats, develop the queenside and give the pawn back if needed."
+    },
+    "black": {
+      "es": "Dama a h3, {Bg4}, {Re8} y presión contra el rey antes de que las blancas se desarrollen.",
+      "en": "Queen to h3, {Bg4}, {Re8} and pressure on the king before White develops."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d3 Bd6",
+      "from": 16,
+      "by": "white",
+      "es": "{Nxd5}, {c6} y {Bd6}: el peón por desarrollo y amenazas.",
+      "en": "{Nxd5}, {c6} and {Bd6}: the pawn for development and threats."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 h3 Bxh3",
+    "error": 27,
+    "es": "Parar el mate con {h3} ofrece un blanco. {Bxh3} destruye el enroque; hay que jugar {g3}.",
+    "en": "Stopping the mate with {h3} offers a target. {Bxh3} wrecks the castled position; {g3} is necessary."
+  }
+}

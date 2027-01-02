@@ -1,0 +1,76 @@
+{
+  "id": "hungarian-defense",
+  "side": "black",
+  "name": {
+    "es": "Italiana, defensa Húngara",
+    "en": "Italian, Hungarian Defense"
+  },
+  "book": "italian",
+  "family": "italian",
+  "main": "e4 e5 Nf3 Nc6 Bc4 Be7 O-O Nf6 d3 O-O Re1 d6",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Evita {Ng5} y las líneas agudas, a cambio de un alfil más pasivo.",
+      "en": "It avoids {Ng5} and the sharp lines, in return for a more passive bishop.",
+      "see": ["Be7>g5"]
+    },
+    {
+      "es": "Desarrollo natural. Abrir con {d4} también es bueno.",
+      "en": "Natural development. Opening with {d4} is good too."
+    },
+    {
+      "es": "Ataca el [e4] y prepara el enroque.",
+      "en": "It attacks the [e4] and prepares castling.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4].",
+      "en": "It defends the [e4].",
+      "see": ["d3>e4"]
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Refuerza el [e4] y libera f1 para un caballo.",
+      "en": "It backs up the [e4] and frees f1 for a knight.",
+      "see": ["d3>e4"]
+    },
+    {
+      "es": "Defiende el [e5] y abre al [Bc8].",
+      "en": "It defends the [e5] and opens up the [Bc8].",
+      "see": ["d6>e5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "d4",
+      "es": "La más enérgica: gana espacio antes de que las negras terminen.",
+      "en": "The most energetic: it gains space before Black is ready.",
+      "see": ["d4>e5"]
+    }
+  ],
+  "idea": {
+    "es": "Una defensa tranquila contra la Italiana: {Be7} en lugar de {Bc5}. Sólida, con algo menos de espacio.",
+    "en": "A quiet defence to the Italian: {Be7} instead of {Bc5}. Solid, with slightly less space."
+  },
+  "plans": {
+    "white": {
+      "es": "Ganar espacio con {d4}, o jugar despacio con {d3} y {c3}.",
+      "en": "Gain space with {d4}, or play slowly with {d3} and {c3}."
+    },
+    "black": {
+      "es": "Desarrollar con {Nf6} y {d6}, enrocar y esperar el momento de {d5}.",
+      "en": "Develop with {Nf6} and {d6}, castle and wait for the moment to play {d5}."
+    }
+  },
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bc4 Be7 d4 d6 dxe5 Nxe5 Nxe5 dxe5 Qh5",
+    "error": 10,
+    "es": "Recuperar con el caballo. {Qh5} ataca f7 y el [e5] a la vez; había que tomar con {dxe5}.",
+    "en": "Recapturing with the knight. {Qh5} attacks f7 and the [e5] at once; {dxe5} was the right capture."
+  }
+}

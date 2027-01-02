@@ -1,0 +1,82 @@
+{
+  "id": "sicilian-four-knights",
+  "side": "black",
+  "name": {
+    "es": "Siciliana, Cuatro Caballos",
+    "en": "Sicilian, Four Knights Variation"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Ndb5 d6 Bf4 e5 Bg5",
+  "start": 9,
+  "ideas": [
+    {
+      "es": "Todo desarrollo: los dos caballos atacan el centro antes de mover el peón d.",
+      "en": "Pure development: both knights hit the centre before the d-pawn moves.",
+      "see": ["Nc6>d4", "Nf6>e4"]
+    },
+    {
+      "es": "Apunta a d6, la casilla que {e6} ha dejado débil.",
+      "en": "It aims at d6, the square that {e6} has weakened.",
+      "see": ["Nb5>d6"]
+    },
+    {
+      "es": "Tapa la entrada a tiempo.",
+      "en": "It shuts the entrance in time.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Ataca el [d6] y obliga a avanzar.",
+      "en": "It attacks the [d6] and forces an advance.",
+      "see": ["Bf4>d6"]
+    },
+    {
+      "es": "Echa al alfil y llega a la Sveshnikov por otro camino.",
+      "en": "It kicks the bishop and reaches the Sveshnikov by another route.",
+      "see": ["e5>f4"]
+    },
+    {
+      "es": "Clava el [Nf6] para dominar d5.",
+      "en": "It pins the [Nf6] to dominate d5.",
+      "see": ["Bg5>f6>d8"]
+    }
+  ],
+  "others": [
+    {
+      "at": 10,
+      "move": "Nxc6",
+      "es": "Cambia antes de {e5} y gana espacio tras {bxc6}.",
+      "en": "It trades before {e5} and gains space after {bxc6}."
+    }
+  ],
+  "also": ["e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e6"],
+  "idea": {
+    "es": "Desarrollo rápido y sin rodeos. El precio es la casilla d6, y por eso suele acabar en la Sveshnikov.",
+    "en": "Fast, direct development. The price is the d6-square, which is why it often ends in the Sveshnikov."
+  },
+  "plans": {
+    "white": {
+      "es": "Aprovechar d6 con {Ndb5}, o ganar espacio con {Nxc6} y {e5}.",
+      "en": "Exploit d6 with {Ndb5}, or gain space with {Nxc6} and {e5}."
+    },
+    "black": {
+      "es": "Responder a {Ndb5} con {d6}, o presionar el [Nc3] con {Bb4} si las blancas juegan despacio.",
+      "en": "Meet {Ndb5} with {d6}, or press the [Nc3] with {Bb4} if White plays slowly."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Nxc6 bxc6 e5 Nd5 Ne4",
+      "from": 10,
+      "by": "white",
+      "es": "{Nxc6}, {e5} y {Ne4}: el caballo también mira a d6.",
+      "en": "{Nxc6}, {e5} and {Ne4}: this knight looks at d6 as well."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Ndb5 d5 exd5 exd5 Bf4",
+    "error": 12,
+    "es": "Abrir el centro con {d5} cuando el [Nb5] ya está encima. {Bf4} prepara {Nc7+}.",
+    "en": "Opening the centre with {d5} when the [Nb5] is already at the door. {Bf4} prepares {Nc7+}."
+  }
+}

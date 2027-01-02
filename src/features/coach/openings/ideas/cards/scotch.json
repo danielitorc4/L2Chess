@@ -1,0 +1,146 @@
+{
+  "id": "scotch",
+  "side": "white",
+  "name": {
+    "es": "Apertura Escocesa",
+    "en": "Scotch Game"
+  },
+  "main": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Abre el centro sin esperar: ataca el [e5] y libera de golpe el [Bc1] y la dama.",
+      "en": "It opens the centre without waiting: it attacks the [e5] and frees the [Bc1] and the queen at once.",
+      "see": ["d4>e5"]
+    },
+    {
+      "es": "Casi obligada: defender el peón cede demasiado terreno. Con el cambio, las blancas quedan con algo más de espacio, pero sin un [d4].",
+      "en": "Almost forced: defending the pawn concedes too much ground. After the exchange White has a bit more space, but no [d4].",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Recupera el peón y coloca un caballo en el centro. El [e4] ya no tiene un peón negro enfrente.",
+      "en": "It regains the pawn and centralises a knight. The [e4] no longer faces a black pawn."
+    },
+    {
+      "es": "Ataca el [e4] y desarrolla. La alternativa es {Bc5}, contra el [Nd4].",
+      "en": "It attacks the [e4] while developing. The alternative is {Bc5}, against the [Nd4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Cambia para poder avanzar {e5} sin que el [Nc6] capture allí.",
+      "en": "It trades so that {e5} can be played without the [Nc6] capturing there."
+    },
+    {
+      "es": "Recaptura hacia el centro: los peones negros quedan doblados, pero controlan d5 y la columna b se abre.",
+      "en": "It recaptures towards the centre: Black's pawns are doubled, but they control d5 and the b-file opens.",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "Gana espacio y ataca el [Nf6], que no tiene una retirada cómoda.",
+      "en": "It gains space and attacks the [Nf6], which has no comfortable retreat.",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "Clava el [e5] contra el rey: ahora no puede capturar el caballo. Por el camino encierra el [Bf8], y ese es el precio.",
+      "en": "It pins the [e5] to the king: now it cannot take the knight. It also shuts in the [Bf8], which is the price.",
+      "see": ["Qe7>e5>e1"]
+    },
+    {
+      "es": "Rompe la clavada y vuelve a amenazar el [Nf6]. También encierra el alfil propio: las dos partes pagan lo mismo.",
+      "en": "It breaks the pin and threatens the [Nf6] again. It also shuts in White's own bishop: both sides pay the same price.",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "El caballo se instala en el centro, donde solo un peón puede molestarlo.",
+      "en": "The knight settles in the centre, where only a pawn can bother it."
+    },
+    {
+      "es": "Lo expulsa y gana más espacio. Desde aquí la lucha es clara: espacio blanco contra piezas negras activas.",
+      "en": "It chases the knight and gains more space. From here the battle is clear: White's space against Black's active pieces.",
+      "see": ["c4>d5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 7,
+      "move": "Bc5",
+      "es": "La otra línea principal: ataca el [Nd4] y mira a f2. Las blancas responden con {Be3}, {Nxc6} o {Nb3}.",
+      "en": "The other main line: it attacks the [Nd4] and eyes f2. White replies with {Be3}, {Nxc6} or {Nb3}.",
+      "see": ["Bc5>d4", "Bc5>d4>f2"]
+    },
+    {
+      "at": 6,
+      "move": "Bc4",
+      "es": "El gambito Escocés: deja el peón de momento y apunta a f7 para desarrollarse más deprisa.",
+      "en": "The Scotch Gambit: it leaves the pawn for now and aims at f7 to develop faster.",
+      "see": ["Bc4>f7"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas abren el centro en la tercera jugada, antes de que las negras terminen de colocarse. Consiguen espacio y líneas abiertas; las negras, a cambio, desarrollan las piezas atacando.",
+    "en": "White opens the centre on move three, before Black has finished getting organised. White gets space and open lines; in return, Black develops pieces with threats."
+  },
+  "plans": {
+    "white": {
+      "es": "Usar el espacio que da {e5}, desarrollar el flanco de dama con {b3} y el alfil en la diagonal larga, y presionar los peones doblados de la columna c.",
+      "en": "Use the space gained by {e5}, develop the queenside with {b3} and the bishop on the long diagonal, and press the doubled c-pawns."
+    },
+    "black": {
+      "es": "Atacar el [e5] con piezas y con {d6}, y aprovechar la columna b y el [Ba6].",
+      "en": "Attack the [e5] with pieces and {d6}, and use the b-file and a [Ba6]."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6",
+    "es": "El [e5] da espacio, pero también es un blanco. Las negras tienen los peones c doblados, y a cambio la columna b abierta.",
+    "en": "The [e5] gives space, but it is also a target. Black has doubled c-pawns and, in return, an open b-file."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2",
+      "from": 8,
+      "by": "white",
+      "es": "{Nxc6}, {e5} y {Qe2} van juntas: primero se quita el defensor de e5, luego se avanza y por último se sostiene el peón.",
+      "en": "{Nxc6}, {e5} and {Qe2} go together: first remove the defender of e5, then advance, and finally support the pawn."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6",
+      "from": 11,
+      "by": "black",
+      "es": "{Ba6} clava el [c4] contra la dama blanca, así que el [Nd5] puede quedarse donde está.",
+      "en": "{Ba6} pins the [c4] to the white queen, so the [Nd5] can stay where it is."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 Bd3 d5 exd5 cxd5",
+      "from": 7,
+      "by": "black",
+      "es": "Si las blancas juegan tranquilas con {Bd3}, {d5} iguala: cambia un peón doblado y abre las diagonales.",
+      "en": "If White plays quietly with {Bd3}, {d5} equalises: it trades off a doubled pawn and opens the diagonals."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nge7 Nc3 g6 Bg5 Bg7 Nd5",
+      "error": 10,
+      "es": "{g6} prepara un alfil activo, pero olvida f6: con {Bg5} y {Nd5}, las blancas entran justo por ahí.",
+      "en": "{g6} prepares an active bishop, but forgets f6: with {Bg5} and {Nd5}, White breaks in right there."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 Nb5 Bxe3 fxe3 Qh4+ g3 Qxe4",
+      "error": 11,
+      "es": "{Nb5} mira a c7 y parece fuerte, pero abandona el centro: {Qh4+} y {Qxe4} atacan la [Rh1] y recuperan la iniciativa.",
+      "en": "{Nb5} eyes c7 and looks strong, but it abandons the centre: {Qh4+} and {Qxe4} hit the [Rh1] and seize the initiative."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Ne4 Nd2",
+    "error": 12,
+    "es": "Llevar el caballo a e4 tras {e5}. Parece activo, pero {Nd2} lo cambia y las negras se quedan con los peones débiles y sin compensación. Lo correcto es {Qe7}.",
+    "en": "Moving the knight to e4 after {e5}. It looks active, but {Nd2} trades it and leaves Black with weak pawns and no compensation. The right move is {Qe7}."
+  },
+  "endgame": {
+    "es": "Las damas suelen cambiarse pronto en la columna e. Entonces importan dos cosas: si el [e5] es fuerte o débil, y si los peones doblados negros pueden defenderse.",
+    "en": "Queens often come off early on the e-file. Then two things matter: whether the [e5] is strong or weak, and whether Black's doubled pawns can be defended."
+  }
+}

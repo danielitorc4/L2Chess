@@ -1,0 +1,141 @@
+{
+  "id": "bishops",
+  "side": "white",
+  "name": {
+    "es": "Apertura del Alfil",
+    "en": "Bishop's Opening"
+  },
+  "main": "e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 Bd6 O-O O-O",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Apunta a f7 y retrasa el [Ng1]: el avance {f4} sigue disponible.",
+      "en": "It aims at f7 and holds back the [Ng1]: the {f4} advance is still available.",
+      "see": ["Bc4>f7"]
+    },
+    {
+      "es": "Ataca el [e4] enseguida, ya que el [e5] no está atacado.",
+      "en": "It attacks the [e4] at once, since the [e5] is not under attack.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4] y abre la diagonal del [Bc1].",
+      "en": "It defends the [e4] and opens the diagonal of the [Bc1].",
+      "see": ["d3>e4"]
+    },
+    {
+      "es": "Prepara {d5} para ganar el centro y echar al [Bc4].",
+      "en": "It prepares {d5} to win the centre and kick the [Bc4].",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "Ahora sí, el caballo ataca el [e5].",
+      "en": "Now the knight comes out and attacks the [e5].",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Ocupa el centro y ataca el [Bc4].",
+      "en": "It occupies the centre and attacks the [Bc4].",
+      "see": ["d5>c4"]
+    },
+    {
+      "es": "Se retira sin dejar de presionar el [d5].",
+      "en": "It retreats and keeps pressing the [d5].",
+      "see": ["Bb3>d5"]
+    },
+    {
+      "es": "Defiende el [e5] y prepara el enroque.",
+      "en": "It defends the [e5] and prepares castling.",
+      "see": ["Bd6>e5"]
+    },
+    {
+      "es": "El rey, a salvo: la torre irá a e1 contra el [e5].",
+      "en": "The king gets safe: the rook will go to e1 against the [e5]."
+    },
+    {
+      "es": "También enrocan. El centro negro es grande, pero hay que mantenerlo.",
+      "en": "Black castles too. The black centre is big, but it has to be kept up."
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "Nc6",
+      "es": "Desarrolla sin prisa. Tras {Nf3} se llega a la Italiana.",
+      "en": "It develops without hurry. {Nf3} then leads to the Italian."
+    },
+    {
+      "at": 4,
+      "move": "Nc3",
+      "es": "Defiende el [e4] con una pieza y lleva a la Vienesa.",
+      "en": "It defends the [e4] with a piece and leads to the Vienna.",
+      "see": ["Nc3>e4"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas sacan el alfil antes que el caballo. Evitan la Petrov y conservan {f4}, a cambio de no presionar todavía el [e5].",
+    "en": "White brings out the bishop before the knight. This avoids the Petrov and keeps {f4}, at the cost of not yet pressing the [e5]."
+  },
+  "plans": {
+    "white": {
+      "es": "Desarrollar con calma, enrocar y presionar el centro negro con {Re1}.",
+      "en": "Develop calmly, castle and press the black centre with {Re1}."
+    },
+    "black": {
+      "es": "Ocupar el centro con {c6} y {d5}, o desarrollar con {Nc6} y {Bc5}.",
+      "en": "Take the centre with {c6} and {d5}, or develop with {Nc6} and {Bc5}."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 Bd6",
+    "es": "Peones en e4 y d3 contra d5 y e5. Las negras tienen más espacio; las blancas, un blanco fijo en e5.",
+    "en": "Pawns on e4 and d3 against d5 and e5. Black has more space; White has a fixed target on e5."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Bc4 Nf6 d3 Nc6 Nf3 Bc5 Bb3",
+      "from": 4,
+      "by": "white",
+      "es": "{d3}, {Nf3} y {Bb3}: el alfil se aparta antes de que lo ataquen.",
+      "en": "{d3}, {Nf3} and {Bb3}: the bishop steps back before it is attacked."
+    },
+    {
+      "line": "e4 e5 Bc4 Nf6 d3 c6 Bb3 d5",
+      "from": 5,
+      "by": "black",
+      "es": "{c6} y {d5}: las negras levantan el centro ganando tiempo.",
+      "en": "{c6} and {d5}: Black builds the centre and gains time."
+    },
+    {
+      "line": "e4 e5 Bc4 Nf6 d3 Be7 Nf3 Nc6 O-O O-O Re1",
+      "from": 4,
+      "by": "white",
+      "es": "{Nf3}, enroque y {Re1}: la torre presiona la columna e.",
+      "en": "{Nf3}, castling and {Re1}: the rook presses on the e-file."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 Bc4 Nf6 Nc3 Nc6 Nf3 d6 Ng5",
+      "error": 8,
+      "es": "Parece que {d6} sostiene el centro, pero {Ng5} ataca f7 con dos piezas.",
+      "en": "{d6} seems to hold the centre, but {Ng5} attacks f7 with two pieces."
+    },
+    {
+      "line": "e4 e5 Bc4 Nf6 Nf3 h6 Nxe5",
+      "error": 6,
+      "es": "Perder un tiempo con {h6} deja el [e5] sin defensa.",
+      "en": "Spending a move on {h6} leaves the [e5] undefended."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Bc4 Nf6 Nf3 Bc5 Nxe5",
+    "error": 6,
+    "es": "Desarrollar con {Bc5} sin ver que {Nf3} ataca el [e5]. {Nxe5} gana un peón limpio.",
+    "en": "Developing with {Bc5} without noticing that {Nf3} attacks the [e5]. {Nxe5} wins a clean pawn."
+  },
+  "endgame": {
+    "es": "Si las negras cambian en e4 o las blancas en d5, la columna e queda abierta y el [e5] puede acabar débil.",
+    "en": "If Black trades on e4 or White on d5, the e-file opens and the [e5] can end up weak."
+  }
+}

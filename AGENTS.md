@@ -30,6 +30,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 | `src/features/coach/books/`                        | **Propio.** Biblioteca: catálogo de libros, filtros y seguimiento                |
 | `src/features/coach/openings/`                     | **Propio.** Vista Apertura: qué se juega en la posición y qué opina el motor     |
 | `src/features/coach/profiles/`                     | **Propio.** Perfil en uso: qué cuentas y partidas se enseñan                     |
+| `src/features/coach/openings/ideas/`               | **Propio.** Fichas de aperturas: ideas, planes, maniobras y trampas              |
 | `src/features/coach/updates/`                      | **Propio.** Botón «Actualizar» de la barra lateral                               |
 | `src-tauri/src/main.rs`                            | Registro de comandos y eventos de Tauri, estado global                           |
 | `src-tauri/src/engine/`, `chess.rs`                | Procesos UCI, análisis en directo y de partidas                                  |
@@ -151,6 +152,20 @@ Daniel elige hilos y memoria en Ajustes > Recursos (`resources.ts`). Valen para 
 - La fecha la calcula la interfaz con `ts-fsrs` (`mistakes/schedule.ts`), por días enteros. Solo cuenta la primera respuesta.
 - Vale cualquier jugada a menos de 3 puntos de la mejor. Si no está en las líneas guardadas, `exercise.rs` la analiza el mismo tiempo que ellas; si cambia el de `review.rs`, cambia también ese.
 
+## Fichas de aperturas
+
+`src/features/coach/openings/ideas/`. Cada ficha es un JSON de `cards/`, en los dos idiomas; `common.json` tiene ideas de una frase para las jugadas más frecuentes que no están en ninguna ficha. Las redacta una IA al desarrollar; la app no llama a ninguna y lo dice («Redactado por IA»). `OpeningIdea` enseña la idea de la jugada en Explicar y `OpeningCard`, la ficha completa, debajo de las jugadas de la vista Apertura. A la vista quedan la idea y los planes; lo demás se abre al pulsarlo.
+
+- En los textos, las piezas van entre corchetes (`[Bb5]`, `[e5]`) y las jugadas entre llaves (`{Nf3}`). Así se escriben en cada idioma y `check.ts` comprueba que están en el tablero o que son posibles. Si una frase dice que algo ataca o defiende, el ataque va en `see` (`Bb5>c6`), que también dibuja la flecha.
+- Las familias llevan la ficha completa. Las variantes dicen cuál es su familia en `family`, empiezan (`start`) donde se separan de ella y solo llevan lo que cambia: idea, planes, error y, si aporta algo, alguna maniobra o trampa. Un botón abre la ficha de la familia.
+- Ninguna ficha entra sin pasar los dos controles:
+  - `cards.test.ts`, en cada `pnpm test`: jugadas legales y de esa apertura, y afirmaciones comprobadas en el tablero.
+  - `scripts/openings-evidence.test.ts`, a mano con `STOCKFISH=… MASTERS=… pnpm test openings-evidence`: ninguna jugada recomendada pierde más de medio peón (un peón la que da nombre a la apertura, como en los gambitos, y la ficha lo dice), los errores lo son y cada maniobra aparece en al menos 5 partidas de maestros. Las ideas de `common.json` tampoco pueden perder más de medio peón. Guarda en `evidence.json` las líneas que pasan, y `cards.test.ts` falla si una ficha las cambia sin repetirlo.
+- `MASTERS` es un archivo con una partida por línea, en SAN y ordenadas: 240.000 al azar entre jugadores de 2400 o más, sin las jugadas en línea de Lichess, del conjunto `angeluriot/chess_games` de Hugging Face.
+- Daniel recortó el lote a las aperturas que se juegan: antes de añadir subvariantes raras, mira qué jugadas frecuentes siguen sin idea. Las aperturas muy jugadas pero malas (Damiano, Busch-Gass) no pasan el control del motor y no llevan ficha.
+- Los errores salen de partidas de Lichess entre jugadores de 1000 a 2000 (`Lichess/standard-chess-games`, también en Hugging Face): los que más se repiten y Stockfish confirma.
+- Las trampas y los errores se eligen primero con el motor y las partidas, y después se escriben. De memoria salen mal a menudo.
+
 ## Biblioteca
 
 El catálogo es `src/features/coach/books/catalog.ts`: viene con la app y solo tiene referencias, nunca contenido. En `coach.db`, la tabla `reading` guarda lo que anota el usuario, enlazado por el `id` del libro, que no se cambia nunca.
@@ -198,6 +213,8 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `README.md`                                                                  | Presentación propia, con la autoría original                                                                                                                          |
 | `.oxfmtrc.json`                                                              | No formatear `contract.ts`, que es generado                                                                                                                           |
+| `.oxlintrc.json`                                                             | Reglas de estilo que no aportan en las pruebas de `coach`                                                                                                             |
+| `.github/workflows/test.yml`                                                 | Versiones de las acciones que ya usan Node 24                                                                                                                         |
 | `src-tauri/Cargo.toml`, `Cargo.lock`                                         | Workspace con el crate `coach`, y la app depende de él                                                                                                                |
 | `src-tauri/src/main.rs`                                                      | Registro de los comandos de `coach` y apertura de `coach.db`                                                                                                          |
 | `src/bindings/generated.ts`                                                  | Generado: incluye los comandos de `coach`                                                                                                                             |
@@ -219,7 +236,7 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src/translation/es-ES.json`, `en-US.json`, `i18next.config.ts`              | Textos propios, solo en los dos idiomas                                                                                                                               |
 | `src/routeTree.gen.ts`                                                       | Generado: incluye las rutas `/games`, `/mistakes` y `/library`                                                                                                        |
 
-Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml`, `src/routes/games.tsx`, `src/routes/mistakes.tsx`, `src/routes/library.tsx`, `public/board/slate.svg` y `src-tauri/tauri.windows.conf.json`. También `scripts/publish-windows-release.ps1`. `tauri.windows.conf.json` da a L2Chess nombre y carpeta de datos propios y dirige el actualizador a este repositorio; el de En Croissant lo instalaría encima.
+Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml`, `src/routes/games.tsx`, `src/routes/mistakes.tsx`, `src/routes/library.tsx`, `public/board/slate.svg` y `src-tauri/tauri.windows.conf.json`. También `scripts/publish-windows-release.ps1` y `scripts/openings-evidence.test.ts`. `tauri.windows.conf.json` da a L2Chess nombre y carpeta de datos propios y dirige el actualizador a este repositorio; el de En Croissant lo instalaría encima.
 
 ## Incorporar mejoras de En Croissant
 

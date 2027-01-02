@@ -1,0 +1,106 @@
+{
+  "id": "scandi-modern",
+  "side": "black",
+  "name": {
+    "es": "Escandinava, variante Moderna",
+    "en": "Scandinavian, Modern Variation"
+  },
+  "family": "scandinavian",
+  "main": "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6 Be2 Bg7 O-O O-O c4 Nb6",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Recuperará el [d5] con el caballo, sin exponer la dama.",
+      "en": "It will win back the [d5] with the knight, without exposing the queen.",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "Devuelve el peón a cambio del centro.",
+      "en": "It gives the pawn back in return for the centre."
+    },
+    {
+      "es": "Recupera el peón con el caballo en el centro.",
+      "en": "It regains the pawn with the knight in the centre."
+    },
+    {
+      "es": "Desarrolla y espera el momento de {c4}.",
+      "en": "It develops and waits for the moment to play {c4}."
+    },
+    {
+      "es": "El alfil irá a g7, contra el [d4].",
+      "en": "The bishop will go to g7, against the [d4]."
+    },
+    {
+      "es": "Prepara el enroque.",
+      "en": "It prepares castling."
+    },
+    {
+      "es": "Presiona el [d4].",
+      "en": "It presses the [d4].",
+      "see": ["Bg7>d4"]
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Las negras también están listas.",
+      "en": "Black is ready too."
+    },
+    {
+      "es": "Gana espacio y echa al [Nd5].",
+      "en": "It gains space and kicks the [Nd5].",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Desde aquí el caballo ataca el [c4].",
+      "en": "From here the knight attacks the [c4].",
+      "see": ["Nb6>c4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "Bb5+",
+      "es": "Intenta conservar el peón; {Bd7} suele bastar.",
+      "en": "It tries to keep the pawn; {Bd7} is usually enough.",
+      "see": ["Bb5>e8"]
+    },
+    {
+      "at": 4,
+      "move": "c4",
+      "es": "Defiende el peón. Tras {e6} o {c6}, las negras lo entregan por desarrollo.",
+      "en": "It defends the pawn. With {e6} or {c6}, Black gives it up for development.",
+      "see": ["c4>d5"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras retrasan la captura en d5 para tomar con el caballo. Evitan perder tiempos con la dama, y a cambio las blancas ganan espacio.",
+    "en": "Black delays the capture on d5 in order to take with the knight. No time is lost with the queen; in return White gains space."
+  },
+  "plans": {
+    "white": {
+      "es": "Ganar espacio con {d4} y {c4}, y desarrollar sin prisa.",
+      "en": "Gain space with {d4} and {c4}, and develop without hurry."
+    },
+    "black": {
+      "es": "Presionar el [d4] con {Bg7} y {Nc6}, o clavar con {Bg4}.",
+      "en": "Press the [d4] with {Bg7} and {Nc6}, or pin with {Bg4}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6 Be2 Bg7 O-O O-O",
+      "from": 5,
+      "by": "black",
+      "es": "{g6}, {Bg7} y enroque: el plan más seguro.",
+      "en": "{g6}, {Bg7} and castling: the safest plan."
+    }
+  ],
+  "mistake": {
+    "line": "e4 d5 exd5 Nf6 Nf3 Qxd5 Nc3 Qd8 Bc4 Bg4 Ne5",
+    "error": 10,
+    "es": "Clavar el [Nf3] sin cuidar f7. {Ne5} ataca el [Bg4] y f7 a la vez.",
+    "en": "Pinning the [Nf3] without looking after f7. {Ne5} attacks the [Bg4] and f7 at once."
+  }
+}

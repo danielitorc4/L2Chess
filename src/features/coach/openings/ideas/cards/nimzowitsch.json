@@ -1,0 +1,142 @@
+{
+  "id": "nimzowitsch",
+  "side": "black",
+  "name": {
+    "es": "Defensa Nimzowitsch",
+    "en": "Nimzowitsch Defense"
+  },
+  "main": "e4 Nc6 Nf3 d6 d4 Nf6 Nc3 g6 h3 Bg7 Be3 O-O",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "Desarrolla antes de mover un peón central. Es flexible, pero deja el centro a las blancas.",
+      "en": "It develops before moving a central pawn. It is flexible, but leaves White the centre."
+    },
+    {
+      "es": "Espera: {e5} llevaría a las aperturas abiertas normales.",
+      "en": "It waits: {e5} would lead to the usual open games."
+    },
+    {
+      "es": "Evita {e5} y deja salir al [Bc8].",
+      "en": "It prevents {e5} and lets the [Bc8] out.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Ocupa el centro.",
+      "en": "It takes the centre."
+    },
+    {
+      "es": "Ataca el [e4].",
+      "en": "It attacks the [e4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4].",
+      "en": "It defends the [e4].",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "El alfil irá a g7 para mirar al [d4].",
+      "en": "The bishop will go to g7 to look at the [d4]."
+    },
+    {
+      "es": "Impide {Bg4}, que molestaría al defensor del [d4].",
+      "en": "It prevents {Bg4}, which would bother the defender of the [d4].",
+      "see": ["h3>g4", "Nf3>d4"]
+    },
+    {
+      "es": "Se coloca en la gran diagonal y prepara el enroque.",
+      "en": "It takes the long diagonal and prepares castling."
+    },
+    {
+      "es": "Refuerza el [d4].",
+      "en": "It backs up the [d4].",
+      "see": ["Be3>d4"]
+    },
+    {
+      "es": "El rey, a salvo. Falta disputar el centro con {e5}.",
+      "en": "The king gets safe. Now the centre has to be contested with {e5}."
+    }
+  ],
+  "others": [
+    {
+      "at": 2,
+      "move": "d4",
+      "es": "Ocupa todo el centro. Las negras responden con {d5} o {e5}.",
+      "en": "It takes the whole centre. Black answers with {d5} or {e5}."
+    },
+    {
+      "at": 3,
+      "move": "e5",
+      "es": "Vuelve a las aperturas abiertas, como la Española o la Italiana.",
+      "en": "It returns to the open games, such as the Spanish or the Italian.",
+      "see": ["Nc6>e5"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras sacan el [Nc6] y esperan a ver el plan blanco. Evita mucha teoría a cambio de un centro más pequeño.",
+    "en": "Black brings out the [Nc6] and waits to see White's plan. It avoids a lot of theory in return for a smaller centre."
+  },
+  "plans": {
+    "white": {
+      "es": "Ocupar el centro con {d4}, desarrollar y ganar espacio con {d5} cuando convenga.",
+      "en": "Take the centre with {d4}, develop and gain space with {d5} when it suits."
+    },
+    "black": {
+      "es": "Atacar el [e4] con {Nf6}, cambiar piezas con {Bg4} y golpear con {e5}.",
+      "en": "Attack the [e4] with {Nf6}, trade pieces with {Bg4} and strike with {e5}."
+    }
+  },
+  "structure": {
+    "line": "e4 Nc6 Nf3 d6 d4 Nf6",
+    "es": "Peones en e4 y d4 contra d6. Las blancas tienen más espacio; el [Nc6] teme el avance {d5}.",
+    "en": "Pawns on e4 and d4 against d6. White has more space; the [Nc6] fears the {d5} advance."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 Nc6 Nf3 d6 d4 Nf6 Nc3 Bg4",
+      "from": 3,
+      "by": "black",
+      "es": "{d6}, {Nf6} y {Bg4}: presionar el centro con piezas.",
+      "en": "{d6}, {Nf6} and {Bg4}: put pressure on the centre with pieces."
+    },
+    {
+      "line": "e4 Nc6 Nf3 d6 d4 Nf6 Nc3 Bg4 Be3",
+      "from": 4,
+      "by": "white",
+      "es": "{d4}, {Nc3} y {Be3}: centro, desarrollo y el [d4] bien cubierto.",
+      "en": "{d4}, {Nc3} and {Be3}: centre, development and the [d4] well covered."
+    },
+    {
+      "line": "e4 Nc6 d4 d6 Nc3 g6 Be3 Bg7 Qd2",
+      "from": 2,
+      "by": "white",
+      "es": "{d4}, {Nc3}, {Be3} y {Qd2}: esquema de ataque con enroque largo.",
+      "en": "{d4}, {Nc3}, {Be3} and {Qd2}: an attacking set-up with queenside castling."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 Nc6 Nf3 e5 d4 exd4 Nxd4 Nxd4 Qxd4 Nf6 e5",
+      "error": 10,
+      "es": "Desarrollar con {Nf6} invita a {e5}: la [Qd4] apoya el avance y el caballo tiene que irse a una mala casilla.",
+      "en": "Developing with {Nf6} invites {e5}: the [Qd4] backs the advance and the knight has to go to a bad square."
+    },
+    {
+      "line": "e4 Nc6 Nf3 e5 Bc4 Nd4 Nxd4",
+      "error": 6,
+      "es": "Saltar a d4 cambia el único caballo desarrollado y deja un peón débil.",
+      "en": "Jumping to d4 trades the only developed knight and leaves a weak pawn."
+    }
+  ],
+  "mistake": {
+    "line": "e4 Nc6 d4 e5 d5 Nd4 c3",
+    "error": 6,
+    "es": "El caballo avanza cuando {d5} lo ataca. {c3} lo deja casi sin casillas: hay que retirarse con {Nce7}.",
+    "en": "The knight goes forward when {d5} hits it. {c3} leaves it almost without squares: {Nce7} is the way back."
+  },
+  "endgame": {
+    "es": "Con menos espacio, las negras agradecen los cambios. Si el centro blanco avanza a d5, la casilla e5 puede ser fuerte para un caballo.",
+    "en": "With less space, Black welcomes trades. If White's centre advances to d5, the e5-square can be strong for a knight."
+  }
+}

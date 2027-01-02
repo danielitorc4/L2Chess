@@ -1,0 +1,95 @@
+{
+  "id": "kid-samisch",
+  "side": "white",
+  "name": {
+    "es": "India de Rey, variante Sämisch",
+    "en": "King's Indian, Sämisch Variation"
+  },
+  "book": "kingsIndian",
+  "family": "kings-indian",
+  "main": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3",
+  "start": 8,
+  "ideas": [
+    {
+      "es": "Blinda el [e4], impide {Ng4} y prepara el avance {g4}.",
+      "en": "It bolsters the [e4], stops {Ng4} and prepares the {g4} advance.",
+      "see": ["f3>e4", "f3>g4"]
+    },
+    {
+      "es": "El rey se pone a salvo, aunque las blancas pueden ir a por él.",
+      "en": "The king gets safe, though White can still go after it."
+    },
+    {
+      "es": "Una casilla segura: ningún caballo la molestará.",
+      "en": "A safe square: no knight will bother it.",
+      "see": ["Be3>d4"]
+    },
+    {
+      "es": "Ataca el [d4]. Es un sacrificio de peón si las blancas toman.",
+      "en": "It attacks the [d4]. It is a pawn sacrifice if White takes.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Defiende el [d4].",
+      "en": "It defends the [d4].",
+      "see": ["Ne2>d4"]
+    },
+    {
+      "es": "Ataca el [d4] otra vez.",
+      "en": "It attacks the [d4] again.",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Cierra el centro y echa al [Nc6].",
+      "en": "It closes the centre and kicks the [Nc6].",
+      "see": ["d5>c6"]
+    },
+    {
+      "es": "El caballo se coloca en el centro y ataca el [c4].",
+      "en": "The knight takes a central post and attacks the [c4].",
+      "see": ["Ne5>c4"]
+    },
+    {
+      "es": "Deja salir al [Bf1] y prepara {f4}.",
+      "en": "It lets the [Bf1] out and prepares {f4}."
+    }
+  ],
+  "others": [
+    {
+      "at": 11,
+      "move": "e5",
+      "es": "La respuesta clásica, antes de que avance {d5}.",
+      "en": "The classical reply, before {d5} comes.",
+      "see": ["e5>d4"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas aseguran el centro con {f3} y guardan el ataque con {g4}, {h4} y enroque largo. El precio es un desarrollo lento.",
+    "en": "White secures the centre with {f3} and keeps the attack with {g4}, {h4} and queenside castling in hand. The price is slow development."
+  },
+  "plans": {
+    "white": {
+      "es": "{Be3}, {Qd2}, enroque largo y avance de peones contra el rey.",
+      "en": "{Be3}, {Qd2}, queenside castling and a pawn advance against the king."
+    },
+    "black": {
+      "es": "Golpear el centro con {c5} o {e5} antes de que llegue el ataque.",
+      "en": "Strike at the centre with {c5} or {e5} before the attack arrives."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 d5 e6 Qd2",
+      "from": 10,
+      "by": "white",
+      "es": "{Be3}, {d5} y {Qd2}: centro cerrado y ataque a la vista.",
+      "en": "{Be3}, {d5} and {Qd2}: a closed centre with an attack in sight."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e6 Qd2 d5 cxd5 exd5 e5",
+    "error": 14,
+    "es": "Abrir con {d5} contra un centro tan firme. {cxd5} y {e5} ganan espacio y echan al [Nf6].",
+    "en": "Opening with {d5} against such a firm centre. {cxd5} and {e5} gain space and kick the [Nf6]."
+  }
+}

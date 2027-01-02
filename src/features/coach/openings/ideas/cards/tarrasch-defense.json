@@ -1,0 +1,101 @@
+{
+  "id": "tarrasch-defense",
+  "side": "black",
+  "name": {
+    "es": "Gambito de Dama, defensa Tarrasch",
+    "en": "Queen's Gambit, Tarrasch Defense"
+  },
+  "book": "queensGambitDeclined",
+  "family": "qgd",
+  "main": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Disputa el centro enseguida y acepta un peón aislado a cambio de piezas libres.",
+      "en": "It contests the centre at once and accepts an isolated pawn in return for free pieces.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Cambia para aislar el peón d negro.",
+      "en": "It trades to isolate Black's d-pawn."
+    },
+    {
+      "es": "Recupera y deja salir al [Bc8].",
+      "en": "It recaptures and lets the [Bc8] out."
+    },
+    {
+      "es": "Desarrolla y defiende el [d4].",
+      "en": "It develops and defends the [d4].",
+      "see": ["Nf3>d4"]
+    },
+    {
+      "es": "Presiona el [d4].",
+      "en": "It presses the [d4].",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "El alfil irá a g2, contra el [d5].",
+      "en": "The bishop will go to g2, against the [d5]."
+    },
+    {
+      "es": "Defiende el [d5].",
+      "en": "It defends the [d5].",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "Apunta al [d5] detrás del [Nf3].",
+      "en": "It aims at the [d5] from behind the [Nf3].",
+      "see": ["Bg2>f3>d5"]
+    },
+    {
+      "es": "Prepara el enroque.",
+      "en": "It prepares castling."
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Desarrollo completo: la lucha gira alrededor del [d5].",
+      "en": "Full development: the fight revolves around the [d5]."
+    }
+  ],
+  "others": [
+    {
+      "at": 8,
+      "move": "dxc5",
+      "es": "Gana un tiempo para presionar el [d5], pero ayuda a salir al [Bf8].",
+      "en": "It gains time to go for the [d5], but helps the [Bf8] out.",
+      "see": ["Nc3>d5"]
+    }
+  ],
+  "idea": {
+    "es": "El peón d quedará aislado: da a las negras columnas, casillas y juego activo, y a las blancas un blanco claro.",
+    "en": "The d-pawn will be isolated: it gives Black files, squares and active play, and White a clear target."
+  },
+  "plans": {
+    "white": {
+      "es": "Bloquear d4, presionar el [d5] con {g3} y {Bg2}, y cambiar piezas.",
+      "en": "Blockade d4, press the [d5] with {g3} and {Bg2}, and trade pieces."
+    },
+    "black": {
+      "es": "Jugar activo con {Nc6}, {Nf6} y {Re8}, y evitar los cambios.",
+      "en": "Play actively with {Nc6}, {Nf6} and {Re8}, and avoid trades."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O",
+      "from": 8,
+      "by": "white",
+      "es": "{Nf3}, {g3} y {Bg2}: el sistema Rubinstein contra el [d5].",
+      "en": "{Nf3}, {g3} and {Bg2}: the Rubinstein system against the [d5]."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 c4 e6 Nc3 c5 Bf4 cxd4",
+    "error": 7,
+    "es": "Desarrollar con {Bf4} sin resolver el centro. {cxd4} ataca el [Nc3] y luego {e5} gana tiempo con el alfil.",
+    "en": "Developing with {Bf4} without settling the centre. {cxd4} attacks the [Nc3] and then {e5} gains time on the bishop."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "chigorin",
+  "side": "black",
+  "name": {
+    "es": "Gambito de Dama, defensa Chigorin",
+    "en": "Queen's Gambit, Chigorin Defense"
+  },
+  "family": "queens-gambit",
+  "main": "d4 d5 c4 Nc6 cxd5 Qxd5 e3 e5 Nc3 Bb4 Bd2 Bxc3 Bxc3",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Ataca el [d4] con una pieza en vez de sostener el [d5].",
+      "en": "It attacks the [d4] with a piece instead of holding the [d5].",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Cambia para sacar a la dama.",
+      "en": "It trades to draw out the queen."
+    },
+    {
+      "es": "Recupera y mantiene la presión sobre el [d4].",
+      "en": "It recaptures and keeps pressing the [d4].",
+      "see": ["Qd5>d4"]
+    },
+    {
+      "es": "Defiende el [d4] y prepara {Nc3}.",
+      "en": "It defends the [d4] and prepares {Nc3}.",
+      "see": ["e3>d4"]
+    },
+    {
+      "es": "Golpea el centro con ayuda de la dama.",
+      "en": "It strikes at the centre with the queen's help.",
+      "see": ["e5>d4"]
+    },
+    {
+      "es": "Ataca la dama.",
+      "en": "It attacks the queen.",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "Clava el [Nc3]: la dama no tiene que moverse.",
+      "en": "It pins the [Nc3]: the queen does not have to move.",
+      "see": ["Bb4>c3>e1"]
+    },
+    {
+      "es": "Rompe la clavada y renueva la amenaza.",
+      "en": "It breaks the pin and renews the threat.",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "Cambia el alfil para no perder tiempo.",
+      "en": "It trades the bishop to avoid losing time."
+    },
+    {
+      "es": "Recupera con los dos alfiles; las negras tienen desarrollo.",
+      "en": "It recaptures with the bishop pair; Black has development."
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "Nc3",
+      "es": "Mantiene la tensión. Las negras siguen con {dxc4} o {Nf6}.",
+      "en": "It keeps the tension. Black goes on with {dxc4} or {Nf6}.",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "at": 4,
+      "move": "Nf3",
+      "es": "Evita {e5}. Las negras suelen clavar con {Bg4}.",
+      "en": "It prevents {e5}. Black often pins with {Bg4}.",
+      "see": ["Nf3>e5"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras juegan con piezas y no con peones. Ceden los alfiles con facilidad a cambio de tiempo y presión en el [d4].",
+    "en": "Black plays with pieces rather than pawns. The bishops are given up easily in return for time and pressure on the [d4]."
+  },
+  "plans": {
+    "white": {
+      "es": "Conservar la pareja de alfiles y avanzar el centro cuando esté preparado.",
+      "en": "Keep the bishop pair and advance the centre when it is ready."
+    },
+    "black": {
+      "es": "Presionar el [d4] con {Bg4} y {e5}, y mantener las piezas activas.",
+      "en": "Press the [d4] with {Bg4} and {e5}, and keep the pieces active."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 c4 Nc6 cxd5 Qxd5 e3 e5 Nc3 Bb4",
+      "from": 4,
+      "by": "white",
+      "es": "{Qxd5}, {e5} y {Bb4}: cada jugada crea una amenaza.",
+      "en": "{Qxd5}, {e5} and {Bb4}: every move makes a threat."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 c4 Nc6 Nf3 Bf5 cxd5",
+    "error": 6,
+    "es": "Sacar el alfil sin atender el [d5]. {cxd5} ataca el [Nc6] y el centro blanco avanza.",
+    "en": "Bringing out the bishop without minding the [d5]. {cxd5} hits the [Nc6] and White's centre advances."
+  }
+}

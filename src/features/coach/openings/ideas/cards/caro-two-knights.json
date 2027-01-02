@@ -1,0 +1,92 @@
+{
+  "id": "caro-two-knights",
+  "side": "white",
+  "name": {
+    "es": "Caro-Kann, dos caballos",
+    "en": "Caro-Kann, Two Knights Attack"
+  },
+  "book": "caroKann",
+  "family": "caro-kann",
+  "main": "e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 Be2 Nf6 O-O",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Desarrolla los dos caballos y retrasa {d4}: la salida habitual {Bf5} deja de ser cómoda.",
+      "en": "It develops both knights and delays {d4}: the usual {Bf5} is no longer comfortable."
+    },
+    {
+      "es": "Clava el [Nf3] y resuelve el problema del alfil.",
+      "en": "It pins the [Nf3] and solves the bishop's problem.",
+      "see": ["Bg4>f3>d1"]
+    },
+    {
+      "es": "Pregunta al alfil.",
+      "en": "It asks the bishop.",
+      "see": ["h3>g4"]
+    },
+    {
+      "es": "Cambia para no quedar atrapado tras {g4} y {Ne5}.",
+      "en": "It trades so as not to get trapped after {g4} and {Ne5}."
+    },
+    {
+      "es": "Recupera con la dama activa.",
+      "en": "It recaptures with an active queen."
+    },
+    {
+      "es": "Refuerza el [d5].",
+      "en": "It backs up the [d5].",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "Prepara el enroque.",
+      "en": "It prepares castling."
+    },
+    {
+      "es": "Ataca el [e4].",
+      "en": "It attacks the [e4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "El rey, a salvo. Dos alfiles contra una estructura muy firme.",
+      "en": "The king gets safe. Two bishops against a very firm structure."
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "dxe4",
+      "es": "Simplifica. Tras {Nxe4}, lo más seguro es {Nf6}.",
+      "en": "It simplifies. After {Nxe4}, {Nf6} is the safest."
+    }
+  ],
+  "also": ["e4 c6 Nf3 d5 Nc3"],
+  "idea": {
+    "es": "Las blancas desarrollan antes de ocupar el centro. Evitan líneas muy conocidas y plantean trampas al alfil negro.",
+    "en": "White develops before taking the centre. It avoids well-known lines and sets traps for Black's bishop."
+  },
+  "plans": {
+    "white": {
+      "es": "Conseguir los dos alfiles y abrir el centro con {d4} cuando convenga.",
+      "en": "Get the two bishops and open the centre with {d4} when it suits."
+    },
+    "black": {
+      "es": "Cambiar en f3, cerrar con {e6} y desarrollar sin debilidades.",
+      "en": "Trade on f3, close with {e6} and develop without weaknesses."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6",
+      "from": 5,
+      "by": "black",
+      "es": "{Bg4}, {Bxf3} y {e6}: la receta sólida.",
+      "en": "{Bg4}, {Bxf3} and {e6}: the solid recipe."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c6 Nc3 d5 Nf3 dxe4 Nxe4 Bf5 Ng3 Bg6 d4 h6 Ne5",
+    "error": 12,
+    "es": "Jugar como en la variante Clásica: {Ne5} ataca el [Bg6] antes de que haya defensa.",
+    "en": "Playing as in the Classical: {Ne5} attacks the [Bg6] before a defence is ready."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "pirc-austrian",
+  "side": "white",
+  "name": {
+    "es": "Pirc, ataque Austríaco",
+    "en": "Pirc, Austrian Attack"
+  },
+  "family": "pirc",
+  "main": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 Na6 O-O c5 d5",
+  "start": 6,
+  "ideas": [
+    {
+      "es": "Construye un centro de tres peones y prepara {e5}. Es la respuesta más agresiva.",
+      "en": "It builds a three-pawn centre and prepares {e5}. It is the most aggressive answer.",
+      "see": ["f4>e5"]
+    },
+    {
+      "es": "El alfil ocupa la gran diagonal, que se abrirá si el [Nf6] se mueve.",
+      "en": "The bishop takes the long diagonal, which opens if the [Nf6] moves."
+    },
+    {
+      "es": "Apoya {e5} y sostiene el [d4].",
+      "en": "It backs {e5} and holds the [d4].",
+      "see": ["Nf3>e5", "Nf3>d4"]
+    },
+    {
+      "es": "El rey, a salvo antes de romper en el centro.",
+      "en": "The king gets safe before the central break."
+    },
+    {
+      "es": "Sostiene el [e4] y mira al rey negro.",
+      "en": "It holds the [e4] and looks towards the black king.",
+      "see": ["Bd3>e4"]
+    },
+    {
+      "es": "Prepara {c5}: el caballo irá a c7.",
+      "en": "It prepares {c5}: the knight will go to c7."
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Ataca el [d4].",
+      "en": "It attacks the [d4].",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Gana espacio y cierra el centro.",
+      "en": "It gains space and closes the centre."
+    }
+  ],
+  "others": [
+    {
+      "at": 9,
+      "move": "c5",
+      "es": "Ataca el [d4] antes de enrocar.",
+      "en": "It attacks the [d4] before castling.",
+      "see": ["c5>d4"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas quieren arrollar con {e5} y atacar al rey. Las negras deben golpear el centro a tiempo con {c5} o {e5}.",
+    "en": "White wants to roll forward with {e5} and attack the king. Black must strike the centre in time with {c5} or {e5}."
+  },
+  "plans": {
+    "white": {
+      "es": "Apoyar {e5} con {Nf3} y {Bd3}, enrocar y atacar.",
+      "en": "Back {e5} with {Nf3} and {Bd3}, castle and attack."
+    },
+    "black": {
+      "es": "Enrocar y romper con {c5} antes de que el centro avance.",
+      "en": "Castle and break with {c5} before the centre advances."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 c5 Bb5+ Bd7 e5",
+      "from": 9,
+      "by": "black",
+      "es": "{Bb5+} y {e5}: la línea más aguda, antes de que las negras enroquen.",
+      "en": "{Bb5+} and {e5}: the sharpest line, before Black castles."
+    }
+  ],
+  "mistake": {
+    "line": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 Bg4 Be3",
+    "error": 10,
+    "es": "Clavar con {Bg4} sin tocar el centro. Tras {h3} las negras tendrán que ceder el alfil y el centro blanco seguirá intacto.",
+    "en": "Pinning with {Bg4} without touching the centre. After {h3} Black must give up the bishop and White's centre stays intact."
+  }
+}

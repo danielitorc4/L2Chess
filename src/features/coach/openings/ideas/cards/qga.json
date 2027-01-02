@@ -1,0 +1,133 @@
+{
+  "id": "qga",
+  "side": "black",
+  "name": {
+    "es": "Gambito de Dama Aceptado",
+    "en": "Queen's Gambit Accepted"
+  },
+  "main": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Toma el peón, no para guardarlo, sino para desarrollar mientras las blancas lo recuperan.",
+      "en": "It takes the pawn, not to keep it, but to develop while White wins it back."
+    },
+    {
+      "es": "Impide {e5} antes de recuperar el peón.",
+      "en": "It prevents {e5} before regaining the pawn.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Desarrolla y controla e4.",
+      "en": "It develops and controls e4.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Abre la diagonal del [Bf1], que ataca el [c4].",
+      "en": "It opens the diagonal of the [Bf1], which attacks the [c4].",
+      "see": ["Bf1>c4"]
+    },
+    {
+      "es": "Prepara {c5} y el desarrollo del [Bf8].",
+      "en": "It prepares {c5} and the development of the [Bf8]."
+    },
+    {
+      "es": "Recupera el peón con el alfil bien colocado.",
+      "en": "It regains the pawn with the bishop well placed."
+    },
+    {
+      "es": "Ataca el [d4]: la ruptura básica de esta defensa.",
+      "en": "It attacks the [d4]: the basic break of this defence.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "El rey, a salvo. La torre podrá ir a d1.",
+      "en": "The king gets safe. The rook can go to d1."
+    },
+    {
+      "es": "Prepara {b5}, que echa al [Bc4] y abre sitio al [Bc8].",
+      "en": "It prepares {b5}, which kicks the [Bc4] and makes room for the [Bc8].",
+      "see": ["a6>b5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "e4",
+      "es": "Ocupa todo el centro. Las negras responden con {e5} o {Nf6}.",
+      "en": "It takes the whole centre. Black answers with {e5} or {Nf6}."
+    },
+    {
+      "at": 4,
+      "move": "e3",
+      "es": "Recupera el peón enseguida, pero permite {e5}.",
+      "en": "It regains the pawn at once, but allows {e5}."
+    }
+  ],
+  "idea": {
+    "es": "Las negras ceden el centro a cambio de un desarrollo libre: el [Bc8] no queda encerrado como en el Gambito Rehusado.",
+    "en": "Black gives up the centre in return for free development: the [Bc8] is not shut in as in the Declined."
+  },
+  "plans": {
+    "white": {
+      "es": "Recuperar el peón, ocupar el centro con {e4} y usar la ventaja de espacio.",
+      "en": "Regain the pawn, take the centre with {e4} and use the space advantage."
+    },
+    "black": {
+      "es": "Atacar el centro con {c5}, ganar espacio con {a6} y {b5}, y no aferrarse al peón.",
+      "en": "Attack the centre with {c5}, gain space with {a6} and {b5}, and do not cling to the pawn."
+    }
+  },
+  "structure": {
+    "line": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O cxd4 exd4",
+    "es": "Si se cambia en d4, las blancas quedan con un peón aislado: da espacio y ataque, pero es débil en los finales.",
+    "en": "If there is a trade on d4, White gets an isolated pawn: it gives space and attack, but is weak in the endings."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6",
+      "from": 7,
+      "by": "black",
+      "es": "{e6}, {c5} y {a6}: la receta clásica antes de {b5}.",
+      "en": "{e6}, {c5} and {a6}: the classical recipe before {b5}."
+    },
+    {
+      "line": "d4 d5 c4 dxc4 e4 Nf6 e5 Nd5 Bxc4",
+      "from": 4,
+      "by": "white",
+      "es": "{e4}, {e5} y {Bxc4}: ganan espacio y recuperan el peón.",
+      "en": "{e4}, {e5} and {Bxc4}: they gain space and regain the pawn."
+    },
+    {
+      "line": "d4 d5 c4 dxc4 Nf3 Nf6 e3 Bg4 Bxc4",
+      "from": 4,
+      "by": "white",
+      "es": "{Nf3}, {e3} y {Bxc4}: recuperar el peón sin complicaciones.",
+      "en": "{Nf3}, {e3} and {Bxc4}: regaining the pawn without complications."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3",
+      "error": 8,
+      "es": "Defender el peón cuesta caro: {Qf3} ataca la [Ra8] y ya no hay buena defensa.",
+      "en": "Holding on to the pawn is costly: {Qf3} attacks the [Ra8] and there is no good defence left."
+    },
+    {
+      "line": "d4 d5 c4 dxc4 Nc3 Nf6 e4 Bg4 f3",
+      "error": 8,
+      "es": "{Bg4} ataca la dama, pero {f3} lo echa y refuerza el centro gratis.",
+      "en": "{Bg4} attacks the queen, but {f3} kicks it and strengthens the centre for free."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 c4 dxc4 Nc3 Bf5 e4",
+    "error": 6,
+    "es": "Sacar el alfil a f5 sin controlar e4. {e4} gana un tiempo y todo el centro.",
+    "en": "Bringing the bishop to f5 without controlling e4. {e4} gains a tempo and the whole centre."
+  },
+  "endgame": {
+    "es": "Con el peón d aislado, cada cambio acerca a las negras a un final cómodo. Si los peones son simétricos, la partida está igualada.",
+    "en": "With an isolated d-pawn, every trade brings Black closer to a comfortable ending. If the pawns are symmetrical, the game is level."
+  }
+}

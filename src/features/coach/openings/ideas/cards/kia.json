@@ -1,0 +1,151 @@
+{
+  "id": "kia",
+  "side": "white",
+  "name": {
+    "es": "Ataque Indio de Rey",
+    "en": "King's Indian Attack"
+  },
+  "main": "Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7 d3 O-O Nbd2 c5 e4 Nc6 Re1",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "El alfil irá a g2. Las blancas montan su esquema casi sin mirar lo que hace el rival.",
+      "en": "The bishop will go to g2. White builds the set-up almost regardless of what the opponent does."
+    },
+    {
+      "es": "Desarrolla y controla e4.",
+      "en": "It develops and controls e4.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "El alfil mira a la gran diagonal.",
+      "en": "The bishop looks down the long diagonal."
+    },
+    {
+      "es": "Sostiene el [d5].",
+      "en": "It supports the [d5].",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "El rey, a salvo antes de abrir nada.",
+      "en": "The king gets safe before anything opens."
+    },
+    {
+      "es": "Prepara el enroque.",
+      "en": "It prepares castling."
+    },
+    {
+      "es": "Prepara {e4}, la jugada clave del esquema.",
+      "en": "It prepares {e4}, the key move of the set-up.",
+      "see": ["d3>e4"]
+    },
+    {
+      "es": "También enrocan.",
+      "en": "Black castles too."
+    },
+    {
+      "es": "Apoya {e4} sin tapar al [Bg2].",
+      "en": "It supports {e4} without blocking the [Bg2].",
+      "see": ["Nd2>e4"]
+    },
+    {
+      "es": "Gana espacio en el flanco de dama.",
+      "en": "It gains space on the queenside."
+    },
+    {
+      "es": "Ataca el [d5] y prepara {e5}.",
+      "en": "It attacks the [d5] and prepares {e5}.",
+      "see": ["e4>d5"]
+    },
+    {
+      "es": "Desarrolla y controla e5.",
+      "en": "It develops and controls e5.",
+      "see": ["Nc6>e5"]
+    },
+    {
+      "es": "Apoya {e5}: desde ahí empieza el juego contra el rey.",
+      "en": "It supports {e5}: the play against the king starts there."
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "Bg4",
+      "es": "Saca el alfil antes de {e6}.",
+      "en": "It brings out the bishop before {e6}."
+    },
+    {
+      "at": 3,
+      "move": "c6",
+      "es": "Una cadena sólida que limita la gran diagonal.",
+      "en": "A solid chain that blunts the long diagonal.",
+      "see": ["c6>d5"]
+    }
+  ],
+  "idea": {
+    "es": "Un esquema fijo: {g3}, {Bg2}, enroque, {d3} y {e4}. Sirve contra casi todo y deja la teoría en segundo plano.",
+    "en": "A fixed set-up: {g3}, {Bg2}, castling, {d3} and {e4}. It works against almost everything and puts theory in the background."
+  },
+  "plans": {
+    "white": {
+      "es": "Avanzar con {e4} y {e5}, y atacar al rey con piezas y el peón h.",
+      "en": "Advance with {e4} and {e5}, and attack the king with pieces and the h-pawn."
+    },
+    "black": {
+      "es": "Ganar espacio con {c5} y avanzar los peones del flanco de dama antes de que llegue el ataque.",
+      "en": "Gain space with {c5} and advance the queenside pawns before the attack arrives."
+    }
+  },
+  "structure": {
+    "line": "Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7 d3 O-O Nbd2 c5 e4 Nc6 e5 Nd7",
+    "es": "Con las blancas ya en e5, estas juegan en el flanco de rey y las negras en el de dama.",
+    "en": "With White already on e5, White plays on the kingside and Black on the queenside."
+  },
+  "maneuvers": [
+    {
+      "line": "Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7 d3 O-O Nbd2",
+      "from": 4,
+      "by": "white",
+      "es": "{Bg2}, enroque y {d3}: el esquema se monta solo.",
+      "en": "{Bg2}, castling and {d3}: the set-up builds itself."
+    },
+    {
+      "line": "Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7",
+      "from": 3,
+      "by": "black",
+      "es": "{Nf6}, {e6} y {Be7}: desarrollo clásico de las negras.",
+      "en": "{Nf6}, {e6} and {Be7}: classical development for Black."
+    },
+    {
+      "line": "Nf3 d5 g3 g6 Bg2 Bg7 O-O Nf6",
+      "from": 3,
+      "by": "black",
+      "es": "{g6}, {Bg7} y {Nf6}: las negras copian el esquema y oponen su alfil.",
+      "en": "{g6}, {Bg7} and {Nf6}: Black copies the set-up and opposes with a bishop."
+    }
+  ],
+  "traps": [
+    {
+      "line": "Nf3 d5 g3 Nc6 Bg2 e5 d3 e4 dxe4 dxe4 Qxd8+",
+      "error": 8,
+      "es": "{e4} avanza demasiado pronto: tras el cambio de damas, el [e4] no tiene quien lo sostenga.",
+      "en": "{e4} comes too early: after the queen trade, nothing holds the [e4]."
+    },
+    {
+      "line": "Nf3 d5 g3 Bg4 Bg2 Bxf3 Bxf3 e5 c4",
+      "error": 8,
+      "es": "Las negras ya no tienen el [Bc8], que cuidaba las casillas claras. {c4} ataca el [d5] y abre la gran diagonal.",
+      "en": "Black no longer has the [Bc8], which looked after the light squares. {c4} attacks the [d5] and opens the long diagonal."
+    }
+  ],
+  "mistake": {
+    "line": "Nf3 d5 g3 c5 Bg2 Nc6 O-O e5 d3 f5 c4",
+    "error": 10,
+    "es": "Ocupar el centro con tres peones sin desarrollar. {c4} lo ataca cuando aún faltan piezas.",
+    "en": "Taking the centre with three pawns before developing. {c4} attacks it while pieces are still missing."
+  },
+  "endgame": {
+    "es": "Con la cadena cerrada, los finales dependen de quién abra su flanco. El [Bg2] gana fuerza si el centro se abre.",
+    "en": "With the chain closed, the endings depend on who opens their wing. The [Bg2] grows stronger if the centre opens."
+  }
+}

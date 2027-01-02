@@ -1,0 +1,135 @@
+{
+  "id": "ponziani",
+  "side": "white",
+  "name": {
+    "es": "Apertura Ponziani",
+    "en": "Ponziani Opening"
+  },
+  "main": "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 cxd4 d6 Bb5",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Prepara {d4} para ocupar el centro, pero quita c3 al [Nb1] y da un respiro a las negras.",
+      "en": "It prepares {d4} to take the centre, but takes c3 away from the [Nb1] and gives Black a breather.",
+      "see": ["c3>d4"]
+    },
+    {
+      "es": "La mejor respuesta: ataca el [e4], y el [Nb1] ya no tiene c3 para defenderlo.",
+      "en": "The best reply: it attacks the [e4], and the [Nb1] no longer has c3 to defend it.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Sigue con el plan y ataca el [e5].",
+      "en": "It carries on with the plan and attacks the [e5].",
+      "see": ["d4>e5"]
+    },
+    {
+      "es": "Abre el centro antes de que las blancas lo cierren.",
+      "en": "It opens the centre before White closes it."
+    },
+    {
+      "es": "Echa al [Nf6] y gana espacio.",
+      "en": "It kicks the [Nf6] and gains space.",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "El caballo se queda en el centro, sin peones que lo molesten de momento.",
+      "en": "The knight stays in the centre, with no pawns to bother it for now."
+    },
+    {
+      "es": "Recupera el peón con dos peones centrales.",
+      "en": "It regains the pawn with two central pawns."
+    },
+    {
+      "es": "Ataca la punta del centro.",
+      "en": "It attacks the tip of the centre.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Clava el [Nc6] y prepara el enroque.",
+      "en": "It pins the [Nc6] and prepares castling.",
+      "see": ["Bb5>c6>e8"]
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "d5",
+      "es": "También buena: golpea el centro antes de {d4}.",
+      "en": "Also good: it strikes at the centre before {d4}.",
+      "see": ["d5>e4"]
+    },
+    {
+      "at": 7,
+      "move": "Nxe4",
+      "es": "Toma el peón. Las blancas siguen con {d5} y echan al caballo.",
+      "en": "It takes the pawn. White goes on with {d5} and kicks the knight."
+    }
+  ],
+  "idea": {
+    "es": "Las blancas quieren un centro de dos peones con {c3} y {d4}. Es una idea clara, aunque lenta: con {Nf6} o {d5} las negras igualan.",
+    "en": "White wants a two-pawn centre with {c3} and {d4}. The idea is clear, though slow: with {Nf6} or {d5} Black equalises."
+  },
+  "plans": {
+    "white": {
+      "es": "Conseguir {d4}, ganar espacio con {e5} o {d5} y desarrollar detrás.",
+      "en": "Get in {d4}, gain space with {e5} or {d5} and develop behind it."
+    },
+    "black": {
+      "es": "Atacar el [e4] enseguida con {Nf6} o {d5}, antes de que el centro esté listo.",
+      "en": "Attack the [e4] at once with {Nf6} or {d5}, before the centre is ready."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 cxd4",
+    "es": "Peones blancos en d4 y e5 sin peones negros en el centro. Dan espacio, y {d6} es la forma de atacarlos.",
+    "en": "White pawns on d4 and e5 with no black pawns in the centre. They give space, and {d6} is the way to attack them."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5",
+      "from": 6,
+      "by": "white",
+      "es": "{d4} y {d5}: echan al [Nc6] para recuperar el peón.",
+      "en": "{d4} and {d5}: they kick the [Nc6] to regain the pawn."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 c3 Nf6 d3 d5 Nbd2",
+      "from": 6,
+      "by": "white",
+      "es": "{d3} y {Nbd2}: la versión tranquila, con {c3} para más tarde.",
+      "en": "{d3} and {Nbd2}: the quiet version, with {c3} for later use."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 c3 Nf6 d3 g6 Be2 Bg7 O-O O-O",
+      "from": 7,
+      "by": "black",
+      "es": "{g6}, {Bg7} y enroque: contra el juego lento, desarrollo cómodo.",
+      "en": "{g6}, {Bg7} and castling: against slow play, easy development."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 Nf3 Nc6 c3 Bc5 d4",
+      "error": 6,
+      "es": "{Bc5} invita a {d4}, que gana un tiempo atacando el alfil y levanta el centro.",
+      "en": "{Bc5} invites {d4}, which gains time by hitting the bishop and builds the centre."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Ng4 cxd4",
+      "error": 10,
+      "es": "En g4 el caballo no tiene apoyo: tras {cxd4} y {h3} queda fuera de juego.",
+      "en": "On g4 the knight has no support: after {cxd4} and {h3} it is out of play."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 cxd4 Nxe4",
+    "error": 9,
+    "es": "Recuperar en d4 y olvidar el [e4]. Antes había que avanzar con {e5}.",
+    "en": "Recapturing on d4 and forgetting the [e4]. First came the {e5} advance."
+  },
+  "endgame": {
+    "es": "Si los peones centrales blancos sobreviven, dan ventaja de espacio también en los finales. Si caen, no queda nada a cambio.",
+    "en": "If White's central pawns survive, they give a space advantage in the endings too. If they fall, there is nothing to show for them."
+  }
+}
