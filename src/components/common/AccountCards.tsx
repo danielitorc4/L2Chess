@@ -13,6 +13,7 @@ import { useAtom, useAtomValue } from "jotai";
 import { useEffect, useRef, useState } from "react";
 import type { DatabaseInfo } from "@/bindings";
 import { sessionsAtom } from "@/state/atoms";
+import { UseProfileButton } from "@/features/coach/profiles/ProfileMenu";
 import { getChessComAccount, getStats } from "@/utils/chess.com/api";
 import { getLichessAccount } from "@/utils/lichess/api";
 import type { Session } from "@/utils/session";
@@ -104,6 +105,7 @@ function PlayerSession({
           </Text>
         )}
         <Group>
+          <UseProfileButton name={name} />
           {edit ? (
             <ActionIcon
               size="sm"

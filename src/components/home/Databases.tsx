@@ -10,7 +10,7 @@ import {
   Title,
 } from "@mantine/core";
 import { IconDatabaseOff } from "@tabler/icons-react";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import useSWRImmutable from "swr/immutable";
@@ -18,6 +18,7 @@ import type { DatabaseInfo as PlainDatabaseInfo, PlayerGameInfo } from "@/bindin
 import { commands, events } from "@/bindings";
 import { sessionsAtom } from "@/state/atoms";
 import { activeDatabaseViewStore } from "@/state/store/database";
+import { activeProfileAtom } from "@/features/coach/profiles";
 import { getDatabases, query_players } from "@/utils/db";
 import type { Session } from "@/utils/session";
 import { unwrap } from "@/utils/unwrap";
@@ -68,12 +69,8 @@ function Databases() {
       ),
   }));
 
-  const [name, setName] = useState("");
-  useEffect(() => {
-    if (sessions.length > 0) {
-      setName(sessions[0].player || getSessionUsername(sessions[0]));
-    }
-  }, [sessions]);
+  const [profile, setName] = useAtom(activeProfileAtom);
+  const name = profile?.name ?? "";
 
   const { data: databases } = useSWRImmutable<DatabaseInfo[]>(
     sessions.length === 0 ? null : ["personalDatabases", sessions],

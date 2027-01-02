@@ -22,7 +22,9 @@ export function useTrendGames(): {
             // De una en una: cada análisis trae todas sus líneas y aquí solo se guarda el resumen.
             for (const { game } of reviewed) {
                 const review = unwrap(await commands.getGameReview(game.key));
-                if (review) games.push(trendGame(game, review));
+                // Entre cuentas de dos perfiles, el análisis es solo de uno de los bandos.
+                if (!review || (game.player && review.player !== game.player)) continue;
+                games.push(trendGame(game, review));
             }
             return games;
         },

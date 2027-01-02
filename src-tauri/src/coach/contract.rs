@@ -651,6 +651,9 @@ pub struct GameWeights {
     pub games: HashMap<String, f64>,
     /// Para las que no están en `games`.
     pub other: f64,
+    /// Con qué nombres juega el perfil en uso, en minúsculas. Solo cuentan sus
+    /// partidas y las de `games`.
+    pub players: Vec<String>,
 }
 
 /// Un fallo propio convertido en ejercicio: hay que encontrar algo mejor.

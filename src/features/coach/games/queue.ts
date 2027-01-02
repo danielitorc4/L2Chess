@@ -6,6 +6,7 @@ import { commands } from "@/bindings";
 import { databaseConversionStateAtom, sessionsAtom } from "@/state/atoms";
 import type { EngineSettings, ReviewSummary, Side } from "../contract";
 import { engineAtom } from "../explain";
+import { activeProfileAtom, atomPerProfile } from "../profiles";
 import { timeFactor } from "../resources";
 import { importPgnText, type StoredGame, storedGames, syncAccounts } from "./library";
 import { reviewInterest } from "./pace";
@@ -39,11 +40,15 @@ export const pausedAtom = atomWithStorage("coach-reviews-paused", false, undefin
  * la más nueva que tenía delante: las posteriores se analizan solas. Se guarda
  * para seguir donde iba al volver a abrir la app. Nulo si nunca ha elegido.
  */
-export const selectionAtom = atomWithStorage<{ keys: string[]; since: number } | null>(
-    "coach-review-selection",
-    null,
-    undefined,
-    { getOnInit: true },
+export const selectionAtom = atomPerProfile(
+    "coach-review-selections",
+    // Lo elegido antes de haber perfiles, con partidas de todas las cuentas.
+    atomWithStorage<{ keys: string[]; since: number } | null>(
+        "coach-review-selection",
+        null,
+        undefined,
+        { getOnInit: true },
+    ),
 );
 /** Cuántas se analizan mientras el usuario no haya elegido. */
 export const reviewLimitAtom = atomWithStorage("coach-review-limit", 50, undefined, {
@@ -140,11 +145,12 @@ function wanted(games: StoredGame[]): (StoredGame & { player: Side })[] {
     return [...keys.flatMap((key) => own.get(key) ?? []), ...later.slice(0, MAX_AUTOMATIC)];
 }
 
-/** Rehace la parte automática de la cola. Las pedidas a mano no se tocan. */
+/** Rehace la parte automática de la cola, solo con el perfil en uso. Las pedidas a mano no se tocan. */
 async function enqueueWanted() {
     // Puede terminar mientras se consulta qué hay analizado.
     const { reviewing: running } = store.get(queueAtom);
-    const games = await storedGames(store.get(sessionsAtom));
+    const own = store.get(activeProfileAtom)?.sessions ?? [];
+    const games = await storedGames(own, store.get(sessionsAtom));
     const reviews = await loadReviews();
     const reviewed = new Set(reviews.map(({ key }) => key));
     const outdated = new Set(reviews.filter((r) => r.outdated).map(({ key }) => key));
@@ -168,6 +174,13 @@ async function enqueueWanted() {
     void reviewPending();
 }
 
+/** Pone la cola al día sin descargar nada. */
+export function updateQueue() {
+    imports = imports
+        .then(enqueueWanted)
+        .catch((cause) => logError(`Could not update the queue: ${message(cause)}`));
+}
+
 /** Deja en la cola solo `chosen`, en ese orden. `offered` son las que el usuario tenía delante. */
 export function chooseReviews(chosen: StoredGame[], offered: StoredGame[]) {
     const keys = chosen.map(({ key }) => key);
@@ -179,9 +192,7 @@ export function chooseReviews(chosen: StoredGame[], offered: StoredGame[]) {
         // Volver a marcar una que falló es pedir otro intento.
         failed: Object.fromEntries(Object.entries(failed).filter(([key]) => !keys.includes(key))),
     }));
-    imports = imports
-        .then(enqueueWanted)
-        .catch((cause) => logError(`Could not update the queue: ${message(cause)}`));
+    updateQueue();
 }
 
 /** Pone una partida la primera. `player` hace falta si no se reconoce al usuario. */

@@ -10,6 +10,7 @@ import classes from "./HomePanels.module.css";
 import { formatDay } from "./mistakes/schedule";
 import { useStudyQueue } from "./mistakes/useStudyQueue";
 import { useOpenGame } from "./openGame";
+import { useProfileKey } from "./profiles";
 import { byTime, MIN_ERRORS, trends } from "./trends/trends";
 import { useTrendGames } from "./trends/useTrendGames";
 
@@ -53,10 +54,11 @@ export function LatestGames() {
 /** Lo que toca repasar y el error que más se repite, con acceso a Errores. */
 export function PracticeSummary() {
   const { t } = useTranslation();
+  const profile = useProfileKey();
   return (
     <div className={classes.practice}>
-      <Today />
-      <Pattern />
+      <Today key={`today ${profile}`} />
+      <Pattern key={`pattern ${profile}`} />
       <Button
         component={Link}
         to="/mistakes"

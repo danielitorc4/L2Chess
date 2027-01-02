@@ -9,6 +9,7 @@ import type { LichessGameSpeed, LichessRating } from "@/utils/lichess/explorer";
 import type { Session } from "@/utils/session";
 import type { Level, OpeningMove } from "../contract";
 import { coachLevelAtom } from "../explain";
+import { activeProfileAtom } from "../profiles";
 
 export type OpeningSource = "players" | "masters" | "local";
 
@@ -75,7 +76,7 @@ export function ratingRange(ratings: LichessRating[]): { from: number; to: numbe
 }
 
 export function useRatings(group: RatingGroup): LichessRating[] {
-    const sessions = useAtomValue(sessionsAtom);
+    const sessions = useAtomValue(activeProfileAtom)?.sessions ?? [];
     const level = useAtomValue(coachLevelAtom);
     return group === "own" ? ownRatings(sessions, level) : RATING_GROUPS[group];
 }
@@ -179,6 +180,7 @@ async function searchLocal({ fen, source, ratings, database }: Question): Promis
 export function useOpeningStats(fen: string) {
     const { source, level, speed } = useAtomValue(openingFiltersAtom);
     const ratings = useRatings(level);
+    // Cualquier sesión sirve para descargar: las estadísticas no son de nadie.
     const token = useAtomValue(sessionsAtom).find((s) => s.lichess?.accessToken)?.lichess
         ?.accessToken;
     const database = useAtomValue(referenceDbAtom) ?? null;

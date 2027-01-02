@@ -976,7 +976,12 @@ games: Partial<{ [key in string]: number }>;
 /**
  * Para las que no están en `games`.
  */
-other: number }
+other: number; 
+/**
+ * Con qué nombres juega el perfil en uso, en minúsculas. Solo cuentan sus
+ * partidas y las de `games`.
+ */
+players: string[] }
 export type GoMode = { t: "PlayersTime"; c: PlayersTime } | { t: "Depth"; c: number } | { t: "Time"; c: number } | { t: "Nodes"; c: number } | { t: "Infinite" }
 export type Grade = "best" | "good" | "inaccuracy" | "mistake" | "blunder"
 /**
