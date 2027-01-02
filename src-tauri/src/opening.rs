@@ -22,6 +22,17 @@ pub struct OutOpening {
     fen: String,
 }
 
+impl From<&Opening> for OutOpening {
+    fn from(opening: &Opening) -> Self {
+        Self {
+            name: opening.name.clone(),
+            fen: Fen::try_from_setup(opening.setup.clone())
+                .unwrap()
+                .to_string(),
+        }
+    }
+}
+
 #[derive(Deserialize)]
 struct OpeningRecord {
     eco: String,
@@ -114,14 +125,17 @@ pub async fn search_opening_name(query: String) -> Result<Vec<OutOpening>, Error
 
     let best_matches_names = best_matches
         .iter()
-        .map(|(o, _)| o.clone())
         .take(15)
-        .map(|o| OutOpening {
-            name: o.name,
-            fen: Fen::try_from_setup(o.setup.clone()).unwrap().to_string(),
-        })
+        .map(|(o, _)| OutOpening::from(o))
         .collect();
     Ok(best_matches_names)
+}
+
+/// Todas: con los nombres traducidos, la búsqueda se hace en la interfaz.
+#[tauri::command]
+#[specta::specta]
+pub async fn list_openings() -> Vec<OutOpening> {
+    OPENINGS.iter().map(OutOpening::from).collect()
 }
 
 lazy_static! {
@@ -215,5 +229,16 @@ mod tests {
     #[test]
     fn a_position_without_a_name_keeps_the_previous_one() {
         assert_eq!(name_after("e4 e5 Nf3 d6 a3 a6"), "Philidor Defense");
+    }
+
+    #[test]
+    fn the_list_has_every_opening_with_its_position() {
+        let openings = tauri::async_runtime::block_on(list_openings());
+        assert_eq!(openings.len(), OPENINGS.len());
+        let philidor = openings
+            .iter()
+            .find(|o| o.name == "Philidor Defense")
+            .unwrap();
+        assert_eq!(get_opening_from_fen(&philidor.fen).unwrap(), philidor.name);
     }
 }

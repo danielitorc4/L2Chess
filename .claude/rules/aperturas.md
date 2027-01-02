@@ -16,6 +16,14 @@ En las pestañas de análisis, `StudyPanel.tsx` reparte el sitio de Explicar en 
 - La descarga y la búsqueda local son las de En Croissant (`utils/lichess/api.tsx`, `utils/db.ts`). Su pestaña Base de datos sigue en el modo experto, con las partidas y más filtros.
 - `scores.ts` lanza un solo motor a la vez y las valoraciones no se guardan. Se enseñan desde las blancas, como en el resto de la app.
 
+## Nombres en castellano
+
+El catálogo de `src-tauri/data` solo trae los nombres en inglés y no se modifica. En inglés se guardan en `coach.db` y se agrupan en las tendencias: se traducen solo al enseñarlos, con `useOpeningName` (`openings/names/`). Un nombre del catálogo nunca se enseña sin pasar por ahí.
+
+- No hay una lista de nombres traducidos: `names.ts` los compone con las piezas de `es.json`, que son adjetivos y complementos (`words`) y las frases que no siguen la regla (`phrases`). Los nombres propios se quedan como están.
+- Las mayúsculas siguen las de las fichas: «Defensa Siciliana: variante del Cambio».
+- Si la fusión mensual trae nombres nuevos, `names.test.ts` avisa de las palabras inglesas más comunes que queden sin traducir. Las raras hay que mirarlas a mano.
+
 ## Repertorio y huecos
 
 La página Repertorio (`openings/repertoire/`) no pide al usuario que escriba su repertorio: lo deduce de sus partidas, y lo que elige en la página manda sobre lo jugado.

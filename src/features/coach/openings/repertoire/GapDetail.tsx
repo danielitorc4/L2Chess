@@ -16,6 +16,7 @@ import { MistakeBoard } from "../../mistakes/MistakeBoard";
 import { useMoveText } from "../../MoveChip";
 import { findIdea } from "../ideas/catalog";
 import { OpeningIdea } from "../ideas/OpeningIdea";
+import { useOpeningName } from "../names/names";
 import { fenAfter, type Gap } from "./gaps";
 import { formatLine, formatMove } from "./line";
 import type { Played } from "./played";
@@ -38,6 +39,7 @@ export function GapDetail({
 }) {
   const { t, i18n } = useTranslation();
   const moveText = useMoveText(coachLanguage(i18n.language));
+  const openingName = useOpeningName();
   const situation = useSituation();
   const { proposals, error, hasEngine } = useProposals(gap, played);
   const [saving, setSaving] = useState(false);
@@ -74,7 +76,7 @@ export function GapDetail({
         </TreeStateContext.Provider>
       </div>
       <div className={classes.proposals}>
-        <h2>{name || t("Coach.Opening.Unnamed")}</h2>
+        <h2>{openingName(name ?? "") || t("Coach.Opening.Unnamed")}</h2>
         <p>{formatLine(gap.line, moveText)}</p>
         <p>{situation(gap)}</p>
         <h3>{t("Coach.Repertoire.Proposals")}</h3>

@@ -9,6 +9,7 @@ import { commands } from "@/bindings";
 import { positionFromFen } from "@/utils/chessops";
 import type { FactKind, GamePhase, GameReview, Grade, Mistake } from "../contract";
 import { coachLanguage, coachLevelAtom, engineAtom } from "../explain";
+import { useOpeningName } from "../openings/names/names";
 import type { StoredGame } from "./library";
 import { paceOf } from "./pace";
 import { toReview } from "./pgn";
@@ -281,6 +282,7 @@ export function useGameNotes(
     const level = useAtomValue(coachLevelAtom);
     const engine = useAtomValue(engineAtom);
     const language = coachLanguage(i18n.language);
+    const openingName = useOpeningName();
     const notes = useMemo(() => gameNotes(stored, review), [stored, review]);
     const mistake = keyMistake(notes);
 
@@ -297,5 +299,6 @@ export function useGameNotes(
         },
         { shouldRetryOnError: false },
     );
-    return { notes, texts: noteTexts(notes, t, moveText), explanation: data || null };
+    const named = { ...notes, opening: notes.opening && openingName(notes.opening) };
+    return { notes, texts: noteTexts(named, t, moveText), explanation: data || null };
 }

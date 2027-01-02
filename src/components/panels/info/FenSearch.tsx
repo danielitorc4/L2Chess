@@ -2,10 +2,13 @@ import { Combobox, Group, InputBase, Loader, ScrollArea, Text, useCombobox } fro
 import { type FenError, parseFen } from "chessops/fen";
 import { use, useEffect, useRef, useState } from "react";
 import useSWRImmutable from "swr/immutable";
+import { useTranslation } from "react-i18next";
 import { useStore } from "zustand";
 import ImportImageButton from "@/components/common/ImportImageButton";
 import { commands } from "@/bindings";
 import { TreeStateContext } from "@/components/common/TreeStateContext";
+import { coachLanguage } from "@/features/coach/explain";
+import { matchOpenings } from "@/features/coach/openings/names/names";
 import { chessopsError } from "@/utils/chessops";
 
 export default function FenSearch({ currentFen: currentFenInput }: { currentFen?: string }) {
@@ -48,8 +51,13 @@ export default function FenSearch({ currentFen: currentFenInput }: { currentFen?
     setHasTyped(false);
   }, [currentFen]);
 
-  const { data, isLoading } = useSWRImmutable(
-    hasTyped ? ["search_opening_name", search] : null,
+  const translated = coachLanguage(useTranslation().i18n.language) === "es";
+  const { data: openings, isLoading: isListing } = useSWRImmutable(
+    hasTyped && translated ? "list_openings" : null,
+    () => commands.listOpenings(),
+  );
+  const { data: found, isLoading: isSearching } = useSWRImmutable(
+    hasTyped && !translated ? ["search_opening_name", search] : null,
     async ([, search]) => {
       const res = await commands.searchOpeningName(search);
       if (res.status === "ok") {
@@ -58,6 +66,9 @@ export default function FenSearch({ currentFen: currentFenInput }: { currentFen?
       throw new Error(res.error);
     },
   );
+
+  const data = openings ? matchOpenings(openings, search) : found;
+  const isLoading = isListing || isSearching;
 
   const exactOptionMatch = data?.some((item) => item.fen === search);
 

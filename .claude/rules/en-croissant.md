@@ -18,7 +18,8 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 - `.oxlintrc.json`: reglas de estilo que no aportan en las pruebas de `coach`
 - `.github/workflows/test.yml`: versiones de las acciones que ya usan Node 24
 - `src-tauri/Cargo.toml`, `Cargo.lock`: workspace con el crate `coach`, y la app depende de él
-- `src-tauri/src/opening.rs`: el nombre de una apertura no depende de los contadores de jugadas, para reconocerla por cualquier orden
+- `src-tauri/src/opening.rs`: el nombre de una apertura no depende de los contadores de jugadas, para reconocerla por cualquier orden, y `list_openings` da la lista entera
+- `src/components/common/OpeningName.tsx`, `panels/info/FenSearch.tsx`: enseñar y buscar las aperturas por su nombre en castellano
 - `src-tauri/src/main.rs`: registro de los comandos de `coach` y apertura de `coach.db`
 - `src/bindings/generated.ts`: generado; incluye los comandos de `coach`
 - `src/App.tsx`: arranque de la importación y el análisis en segundo plano, y tono de los botones. Sin telemetría no se carga PostHog. La búsqueda de versiones pasa a `coach/updates`
