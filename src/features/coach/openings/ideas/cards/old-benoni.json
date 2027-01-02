@@ -1,0 +1,103 @@
+{
+  "id": "old-benoni",
+  "side": "black",
+  "name": {
+    "es": "Benoni Antigua",
+    "en": "Old Benoni"
+  },
+  "family": "benoni",
+  "main": "d4 c5 d5 d6 e4 g6 Nf3 Bg7 Nc3 Nf6 Be2 O-O O-O",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "Ataca el [d4] desde el flanco. Invita a {d5}, que da espacio a las blancas.",
+      "en": "It attacks the [d4] from the side. It invites {d5}, which gives White space.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Gana espacio y quita c6 al [Nb8].",
+      "en": "It gains space and takes c6 from the [Nb8]."
+    },
+    {
+      "es": "Frena el avance del [d5] y defiende el [c5].",
+      "en": "It stops the [d5] and defends the [c5].",
+      "see": ["d6>c5"]
+    },
+    {
+      "es": "Ocupa el centro: el peón c se queda atrás, y c4 será una buena casilla para un caballo.",
+      "en": "It takes the centre: the c-pawn stays back, and c4 will be a good square for a knight."
+    },
+    {
+      "es": "Prepara {Bg7}: con el centro blanco avanzado, la gran diagonal queda abierta.",
+      "en": "It prepares {Bg7}: with White's centre advanced, the long diagonal is open."
+    },
+    {
+      "es": "Desarrolla. El caballo puede ir más tarde a d2 y c4.",
+      "en": "It develops. The knight may later head for d2 and c4."
+    },
+    {
+      "es": "El alfil domina la gran diagonal.",
+      "en": "The bishop rules the long diagonal."
+    },
+    {
+      "es": "Sostiene el [e4].",
+      "en": "It holds the [e4].",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "Ataca el [e4].",
+      "en": "It attacks the [e4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Prepara el enroque.",
+      "en": "It prepares castling."
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Blancas: espacio y centro. Negras: alfil fuerte y juego con {b5} o {e6}.",
+      "en": "White has space and the centre. Black has a strong bishop and play with {b5} or {e6}."
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "Nf6",
+      "es": "Ataca el [d5]. Con {c4} se pasa a la Benoni.",
+      "en": "It attacks the [d5]. {c4} then leads to the Benoni.",
+      "see": ["Nf6>d5"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras desafían d4 desde la primera jugada y aceptan menos espacio. Sin {c4}, las blancas tienen esa casilla para un caballo.",
+    "en": "Black challenges d4 from move one and accepts less space. Without {c4}, White can use that square for a knight."
+  },
+  "plans": {
+    "white": {
+      "es": "Usar el espacio: {e4}, {Nc3} y un caballo hacia c4.",
+      "en": "Use the space: {e4}, {Nc3} and a knight heading for c4."
+    },
+    "black": {
+      "es": "Fianchetto en g7 y rupturas con {b5} o {e6}.",
+      "en": "Fianchetto on g7 and breaks with {b5} or {e6}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 c5 d5 Nf6 Nc3 d6 e4 g6 Nf3 Bg7 Be2 O-O",
+      "from": 3,
+      "by": "black",
+      "es": "{Nf6}, {g6} y {Bg7}: el alfil busca la gran diagonal.",
+      "en": "{Nf6}, {g6} and {Bg7}: the bishop seeks the long diagonal."
+    }
+  ],
+  "mistake": {
+    "line": "d4 c5 Bf4 cxd4",
+    "error": 3,
+    "es": "Ignorar el ataque al centro. {cxd4} elimina el peón blanco y {Qxd4} saca pronto a la dama.",
+    "en": "Ignoring the attack on the centre. {cxd4} removes White's pawn and {Qxd4} brings the queen out early."
+  }
+}

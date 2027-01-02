@@ -1,0 +1,102 @@
+{
+  "id": "scotch-classical",
+  "side": "black",
+  "name": {
+    "es": "Escocesa, variante Clásica",
+    "en": "Scotch, Classical Variation"
+  },
+  "family": "scotch",
+  "main": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 Ne5 Be2 Qg6",
+  "start": 7,
+  "ideas": [
+    {
+      "es": "Ataca el [Nd4] con dos piezas.",
+      "en": "It attacks the [Nd4] with two pieces.",
+      "see": ["Bc5>d4", "Nc6>d4"]
+    },
+    {
+      "es": "Defiende el [Nd4] y prepara descubiertas contra el [Bc5].",
+      "en": "It defends the [Nd4] and prepares discoveries against the [Bc5].",
+      "see": ["Be3>d4"]
+    },
+    {
+      "es": "Suma otro atacante al [Nd4].",
+      "en": "It adds another attacker to the [Nd4].",
+      "see": ["Qf6>d4"]
+    },
+    {
+      "es": "Sostiene el [Nd4].",
+      "en": "It holds the [Nd4].",
+      "see": ["c3>d4"]
+    },
+    {
+      "es": "Defiende el [Nc6] sin estorbar a la dama y prepara el enroque.",
+      "en": "It defends the [Nc6] without getting in the queen's way and prepares castling.",
+      "see": ["Ne7>c6"]
+    },
+    {
+      "es": "Apunta a f7.",
+      "en": "It aims at f7.",
+      "see": ["Bc4>f7"]
+    },
+    {
+      "es": "Ataca el [Bc4] y se instala en el centro.",
+      "en": "It attacks the [Bc4] and settles in the centre.",
+      "see": ["Ne5>c4"]
+    },
+    {
+      "es": "El alfil se retira a una casilla segura.",
+      "en": "The bishop steps back to a safe square."
+    },
+    {
+      "es": "Ataca el [e4] y el [g2].",
+      "en": "It attacks the [e4] and the [g2].",
+      "see": ["Qg6>e4", "Qg6>g2"]
+    }
+  ],
+  "others": [
+    {
+      "at": 8,
+      "move": "Nxc6",
+      "es": "Cambia antes de que aumente la presión. La respuesta es {Qf6}, con amenaza de mate en f2.",
+      "en": "It trades before the pressure grows. The answer is {Qf6}, threatening mate on f2.",
+      "see": ["Bc5>f2"]
+    },
+    {
+      "at": 8,
+      "move": "Nb3",
+      "es": "Aparta el caballo y ataca el [Bc5].",
+      "en": "It moves the knight and attacks the [Bc5].",
+      "see": ["Nb3>c5"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras presionan d4 con alfil, caballo y dama, y obligan a las blancas a defenderlo.",
+    "en": "Black presses d4 with bishop, knight and queen, and makes White defend it."
+  },
+  "plans": {
+    "white": {
+      "es": "Sostener d4 con {Be3} y {c3}, desarrollar y ganar tiempos contra la dama negra.",
+      "en": "Hold d4 with {Be3} and {c3}, develop and gain time on the black queen."
+    },
+    "black": {
+      "es": "Completar el desarrollo con {Nge7}, enrocar y preparar {d5}.",
+      "en": "Finish developing with {Nge7}, castle and prepare {d5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Nf6 Qe2",
+      "from": 8,
+      "by": "white",
+      "es": "{Nb3}, {Nc3} y {Qe2}: las blancas preparan el enroque largo.",
+      "en": "{Nb3}, {Nc3} and {Qe2}: White prepares to castle long."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Nf6 Nxc6",
+    "error": 10,
+    "es": "Desarrollar con {Nf6} y olvidar el [Bc5]. {Nxc6} descubre al [Be3] contra él y cae una pieza.",
+    "en": "Developing with {Nf6} and forgetting the [Bc5]. {Nxc6} uncovers the [Be3] against it and a piece falls."
+  }
+}

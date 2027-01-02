@@ -1,0 +1,89 @@
+{
+  "id": "italian-pianissimo",
+  "side": "white",
+  "name": {
+    "es": "Italiana, Giuoco Pianissimo",
+    "en": "Italian, Giuoco Pianissimo"
+  },
+  "family": "italian",
+  "main": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O d6 c3 a6 a4 Ba7 Re1 O-O",
+  "start": 6,
+  "ideas": [
+    {
+      "es": "Sostiene el [e4] y abre paso al [Bc1]: partida lenta, sin cambios tempranos.",
+      "en": "It holds the [e4] and opens the [Bc1]'s way: a slow game without early trades.",
+      "see": ["d3>e4"]
+    },
+    {
+      "es": "Desarrolla y mira al [e4].",
+      "en": "It develops and looks at the [e4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Sostiene el [e5] y abre paso al [Bc8].",
+      "en": "It holds the [e5] and opens the [Bc8]'s way.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Prepara {d4} y da una casilla de retirada al [Bc4].",
+      "en": "It prepares {d4} and gives the [Bc4] a retreat."
+    },
+    {
+      "es": "Da una casilla al [Bc5] en a7, por si llegan {b4} o {d4}.",
+      "en": "It gives the [Bc5] a retreat on a7, in case {b4} or {d4} comes."
+    },
+    {
+      "es": "Gana espacio y frena {b5}.",
+      "en": "It gains space and holds back {b5}.",
+      "see": ["a4>b5"]
+    },
+    {
+      "es": "El alfil se aparta antes de que lo ataquen y sigue mirando a f2.",
+      "en": "The bishop steps away before it is chased and still looks at f2.",
+      "see": ["Ba7>f2"]
+    },
+    {
+      "es": "Sostiene el [e4] y prepara {d4}.",
+      "en": "It holds the [e4] and prepares {d4}.",
+      "see": ["Re1>e4"]
+    },
+    {
+      "es": "El rey, a salvo. El [Nb1] irá hacia g3 por d2 y f1.",
+      "en": "The king gets safe. The [Nb1] will head for g3 via d2 and f1."
+    }
+  ],
+  "others": [],
+  "idea": {
+    "es": "Hoy es la Italiana más jugada por los maestros: todo queda en el tablero y gana quien maniobra mejor.",
+    "en": "Today it is the Italian most played by masters: everything stays on the board and the better manoeuvring wins."
+  },
+  "plans": {
+    "white": {
+      "es": "Preparar {d4} con {c3} y {Re1}, y llevar el caballo de dama a g3.",
+      "en": "Prepare {d4} with {c3} and {Re1}, and bring the queen's knight to g3."
+    },
+    "black": {
+      "es": "Asegurar el alfil con {a6}, enrocar y buscar {d5}.",
+      "en": "Secure the bishop with {a6}, castle and look for {d5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O O-O c3",
+      "from": 7,
+      "by": "black",
+      "es": "{O-O} y {c3}: primero el rey, después el centro.",
+      "en": "{O-O} and {c3}: first the king, then the centre."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Ng5 O-O Nxf7 Rxf7",
+    "error": 11,
+    "es": "Cambiar caballo y alfil por torre y peón. Las piezas menores valen más en la apertura y las negras quedan mejor.",
+    "en": "Trading knight and bishop for a rook and a pawn. The minor pieces are worth more in the opening and Black is better."
+  }
+}

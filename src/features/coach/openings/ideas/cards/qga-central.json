@@ -1,0 +1,90 @@
+{
+  "id": "qga-central",
+  "side": "white",
+  "name": {
+    "es": "Gambito de Dama aceptado, variante central",
+    "en": "Queen's Gambit Accepted, Central Variation"
+  },
+  "family": "qga",
+  "main": "d4 d5 c4 dxc4 e4 Nf6 e5 Nd5 Bxc4 Nb6 Bd3 Nc6",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Ocupa todo el centro y abre paso al [Bf1] hacia el [c4].",
+      "en": "It takes the whole centre and opens the [Bf1]'s path to the [c4].",
+      "see": ["Bf1>c4"]
+    },
+    {
+      "es": "Ataca el [e4].",
+      "en": "It attacks the [e4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Gana espacio y echa al [Nf6].",
+      "en": "It gains space and kicks the [Nf6].",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "El caballo ocupa d5: ya no hay peón blanco que lo eche de ahí.",
+      "en": "The knight takes d5, where no white pawn can chase it."
+    },
+    {
+      "es": "Recupera el peón y ataca el [Nd5].",
+      "en": "It regains the pawn and attacks the [Nd5].",
+      "see": ["Bc4>d5"]
+    },
+    {
+      "es": "Se retira atacando el [Bc4].",
+      "en": "It retreats while attacking the [Bc4].",
+      "see": ["Nb6>c4"]
+    },
+    {
+      "es": "El alfil mira a h7.",
+      "en": "The bishop looks at h7.",
+      "see": ["Bd3>h7"]
+    },
+    {
+      "es": "Ataca el [d4] y el [e5].",
+      "en": "It attacks the [d4] and the [e5].",
+      "see": ["Nc6>d4", "Nc6>e5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "e5",
+      "es": "Golpea el [d4] enseguida. {Nf3} es la respuesta: tomar en e5 lleva al cambio de damas.",
+      "en": "It hits the [d4] at once. {Nf3} is the answer: taking on e5 leads to a queen trade.",
+      "see": ["e5>d4"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas aprovechan que las negras han dejado el centro. Es ambicioso: los peones de d4 y e5 dan espacio y también un blanco.",
+    "en": "White uses the centre Black has left. It is ambitious: pawns on d4 and e5 give space and also a target."
+  },
+  "plans": {
+    "white": {
+      "es": "Mantener el centro, desarrollar con {Nf3} y {Nc3}, y atacar al rey.",
+      "en": "Keep the centre, develop with {Nf3} and {Nc3}, and attack the king."
+    },
+    "black": {
+      "es": "Atacar el centro con {Nf6}, {e5} o {Nc6}, y bloquear d5.",
+      "en": "Attack the centre with {Nf6}, {e5} or {Nc6}, and blockade d5."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 c4 dxc4 e4 e5 Nf3 exd4 Bxc4 Nc6",
+      "from": 5,
+      "by": "black",
+      "es": "{Nf3} y {Bxc4}: las blancas desarrollan deprisa antes de recuperar d4.",
+      "en": "{Nf3} and {Bxc4}: White develops quickly before regaining d4."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 c4 dxc4 e4 e5 d5 Nf6",
+    "error": 7,
+    "es": "Cerrar con {d5} en vez de desarrollar. {Nf6} ataca el [e4] y {b5} sostendrá el [c4].",
+    "en": "Closing with {d5} instead of developing. {Nf6} attacks the [e4] and {b5} will hold the [c4]."
+  }
+}

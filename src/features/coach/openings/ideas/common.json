@@ -371,8 +371,8 @@
     "see": ["Bf4>e5"]
   },
   "d4 e6 Bf4 d5 e3": {
-    "es": "Refuerza el [d4] y deja salir al [Bf1].",
-    "en": "It backs up the [d4] and lets the [Bf1] out.",
+    "es": "Sostiene el [d4] con el alfil ya fuera.",
+    "en": "It holds the [d4] with the bishop already out.",
     "see": ["e3>d4"]
   },
   "d4 d6": {
@@ -1138,5 +1138,1373 @@
     "es": "Vuelve atacando el [Bb5]: el camino al final de la Berlinesa.",
     "en": "It goes back while attacking the [Bb5]: the road to the Berlin endgame.",
     "see": ["Nd6>b5"]
+  },
+  "Nf3 c6": {
+    "es": "Apoya {d5} y construye una estructura de Eslava o Caro-Kann.",
+    "en": "It backs {d5} and builds a Slav or Caro-Kann structure."
+  },
+  "Nf3 f5": {
+    "es": "Cubre e4: es una Holandesa.",
+    "en": "It covers e4: this is a Dutch."
+  },
+  "b3 Nf6": {
+    "es": "Desarrolla sin mostrar aún los peones centrales.",
+    "en": "It develops without showing the centre pawns yet."
+  },
+  "b3 Nf6 Bb2": {
+    "es": "El alfil mira al [Nf6] y a g7.",
+    "en": "The bishop looks at the [Nf6] and g7.",
+    "see": ["Bb2>f6"]
+  },
+  "c4 Nf6 Nf3 b6": {
+    "es": "Prepara {Bb7} para disputar e4.",
+    "en": "It prepares {Bb7} to contest e4."
+  },
+  "c4 Nf6 Nf3 g6 g3": {
+    "es": "Prepara {Bg2}: habrá dos alfiles frente a frente en diagonales largas.",
+    "en": "It prepares {Bg2}: both sides will have a bishop on a long diagonal."
+  },
+  "c4 Nf6 Nf3 g6 g3 Bg7": {
+    "es": "El alfil ocupa la gran diagonal antes de decidir el centro.",
+    "en": "The bishop takes the long diagonal before the centre is settled."
+  },
+  "c4 Nf6 g3": {
+    "es": "El alfil irá a g2, a reforzar d5 junto al [c4].",
+    "en": "The bishop will go to g2, backing up d5 together with the [c4]."
+  },
+  "c4 c5 Nc3 Nc6": {
+    "es": "Las negras copian: cada bando domina una casilla central, d5 y d4.",
+    "en": "Black copies: each side takes hold of a central square, d5 and d4."
+  },
+  "c4 c5 Nc3 Nc6 Nf3": {
+    "es": "Prepara {d4} para romper la simetría.",
+    "en": "It prepares {d4} to break the symmetry."
+  },
+  "c4 c5 Nc3 Nc6 Nf3 Nf6": {
+    "es": "Desarrolla y prepara {d5}.",
+    "en": "It develops and prepares {d5}."
+  },
+  "c4 c5 Nc3 Nc6 Nf3 Nf6 d4 cxd4 Nxd4": {
+    "es": "El caballo queda centralizado y las blancas, con más espacio.",
+    "en": "The knight is centralised and White has more space."
+  },
+  "c4 c5 Nc3 Nf6": {
+    "es": "Desarrolla y prepara {d5}.",
+    "en": "It develops and prepares {d5}."
+  },
+  "c4 c5 Nc3 Nf6 Nf3 e6": {
+    "es": "Prepara {d5} y deja salir al [Bf8].",
+    "en": "It prepares {d5} and lets the [Bf8] out."
+  },
+  "c4 c5 Nf3 Nc6 d4 cxd4 Nxd4": {
+    "es": "Centraliza el caballo y conserva el [c4], que frena {d5}.",
+    "en": "It centralises the knight and keeps the [c4], which holds back {d5}."
+  },
+  "c4 c5 g3 g6 Bg2 Bg7 Nc3": {
+    "es": "Refuerza d5, la casilla de este esquema.",
+    "en": "It strengthens d5, the key square of this setup.",
+    "see": ["Nc3>d5"]
+  },
+  "c4 c5 g3 g6 Bg2 Bg7 Nc3 Nc6": {
+    "es": "Refuerza d4, la casilla equivalente para las negras.",
+    "en": "It strengthens d4, the matching square for Black.",
+    "see": ["Nc6>d4"]
+  },
+  "c4 c5 g3 g6 Bg2 Bg7 Nc3 Nc6 Nf3": {
+    "es": "Desarrolla y disputa d4.",
+    "en": "It develops and contests d4.",
+    "see": ["Nf3>d4"]
+  },
+  "c4 c6 Nf3": {
+    "es": "Desarrolla y espera a {d5} para decidir entre {d4} y {g3}.",
+    "en": "It develops and waits for {d5} before choosing {d4} or {g3}."
+  },
+  "c4 c6 Nf3 Nf6": {
+    "es": "Desarrolla y retrasa {d5} una jugada.",
+    "en": "It develops and delays {d5} by a move."
+  },
+  "c4 c6 d4": {
+    "es": "Ocupa el centro: con {d5} se llega a la Eslava.",
+    "en": "It takes the centre: {d5} leads to the Slav."
+  },
+  "c4 d5 Nf3 c6 e3": {
+    "es": "Sostiene el [c4] y deja {d4} para después.",
+    "en": "It holds the [c4] and saves {d4} for later."
+  },
+  "c4 d5 Nf3 c6 e3 Nf6": {
+    "es": "Desarrolla y refuerza el [d5].",
+    "en": "It develops and backs up the [d5].",
+    "see": ["Nf6>d5"]
+  },
+  "c4 d5 Nf3 c6 e3 Nf6 Nc3": {
+    "es": "Suma otra pieza contra el [d5].",
+    "en": "It adds another piece against the [d5].",
+    "see": ["Nc3>d5"]
+  },
+  "c4 d5 Nf3 e6 e3 Nf6": {
+    "es": "Desarrolla y refuerza el [d5].",
+    "en": "It develops and backs up the [d5].",
+    "see": ["Nf6>d5"]
+  },
+  "c4 d5 cxd5": {
+    "es": "Cambia un peón lateral por uno central; si {Qxd5}, {Nc3} gana un tiempo.",
+    "en": "It trades a wing pawn for a centre pawn; if {Qxd5}, {Nc3} gains time."
+  },
+  "c4 d5 cxd5 Qxd5": {
+    "es": "Recupera el peón, pero expone la dama a {Nc3}.",
+    "en": "It regains the pawn, but exposes the queen to {Nc3}."
+  },
+  "c4 d5 cxd5 Qxd5 Nc3": {
+    "es": "Desarrolla atacando a la [Qd5].",
+    "en": "It develops while attacking the [Qd5].",
+    "see": ["Nc3>d5"]
+  },
+  "c4 d5 d4 Nf6 cxd5": {
+    "es": "Aprovecha que no hay un peón detrás: si {Nxd5}, {e4} echará al caballo.",
+    "en": "It uses the lack of a supporting pawn: if {Nxd5}, {e4} will kick the knight."
+  },
+  "c4 d5 d4 Nf6 cxd5 Nxd5": {
+    "es": "Recupera, aunque el caballo puede ser echado con {e4}.",
+    "en": "It recaptures, though {e4} can kick the knight."
+  },
+  "c4 d5 d4 Nf6 e3 dxc4 Bxc4": {
+    "es": "Recupera el peón desarrollando el alfil.",
+    "en": "It regains the pawn while developing the bishop."
+  },
+  "c4 d5 d4 c6 Nc3 Nf6 cxd5 cxd5 Nf3": {
+    "es": "Desarrollo tranquilo en una estructura simétrica.",
+    "en": "Quiet development in a symmetrical structure."
+  },
+  "c4 d5 d4 c6 Nc3 Nf6 cxd5 cxd5 Nf3 Nc6": {
+    "es": "Desarrolla a la casilla natural, libre tras el cambio.",
+    "en": "It develops to the natural square, freed by the trade."
+  },
+  "c4 d5 d4 c6 e3": {
+    "es": "Defiende el [c4] sin complicaciones, aunque encierra al [Bc1].",
+    "en": "It defends the [c4] without complications, though it shuts in the [Bc1].",
+    "see": ["e3>d4", "Bf1>c4"]
+  },
+  "c4 d5 d4 c6 e3 Nf6": {
+    "es": "Desarrolla y deja libre el camino del [Bc8].",
+    "en": "It develops and keeps the [Bc8]'s path clear."
+  },
+  "c4 d5 d4 c6 e3 Nf6 Nf3 Bf5 Nc3": {
+    "es": "Desarrolla; {Nh4} puede perseguir al [Bf5].",
+    "en": "It develops; {Nh4} may chase the [Bf5]."
+  },
+  "c4 d5 d4 c6 e3 Nf6 Nf3 Bf5 Nc3 e6": {
+    "es": "Cierra la cadena con el alfil ya fuera: el ideal de la Eslava.",
+    "en": "It closes the chain with the bishop already out: the Slav ideal."
+  },
+  "c4 d5 d4 c6 e3 Nf6 Nf3 Bg4": {
+    "es": "Saca el alfil antes de {e6} y clava el [Nf3].",
+    "en": "It brings the bishop out before {e6} and pins the [Nf3].",
+    "see": ["Bg4>f3>d1"]
+  },
+  "c4 d5 d4 e6 Nc3 Be7 Nf3": {
+    "es": "Desarrolla y deja abierta la salida del [Bc1].",
+    "en": "It develops and keeps the [Bc1]'s way out open."
+  },
+  "c4 d5 d4 e6 Nc3 Nf6 Bg5 Be7 e3": {
+    "es": "Sostiene el [d4] y da paso al [Bf1].",
+    "en": "It holds the [d4] and lets the [Bf1] out.",
+    "see": ["e3>d4"]
+  },
+  "c4 d5 d4 e6 Nc3 Nf6 Nf3 Bb4 cxd5 exd5": {
+    "es": "Recupera y abre la diagonal del [Bc8].",
+    "en": "It recaptures and opens the [Bc8]'s diagonal."
+  },
+  "c4 d5 d4 e6 Nc3 Nf6 Nf3 Be7 Bg5 O-O": {
+    "es": "El rey, a salvo antes de discutir el centro.",
+    "en": "The king gets safe before the centre is contested."
+  },
+  "c4 d5 d4 e6 Nc3 Nf6 Nf3 Nbd7": {
+    "es": "Apoya el [Nf6] y prepara {c5}.",
+    "en": "It backs up the [Nf6] and prepares {c5}.",
+    "see": ["Nd7>f6"]
+  },
+  "c4 d5 d4 e6 Nc3 Nf6 Nf3 c6 Bg5 h6": {
+    "es": "Pregunta al [Bg5]: con {Bxf6} las negras quedan con la pareja de alfiles.",
+    "en": "It questions the [Bg5]: {Bxf6} leaves Black with the bishop pair.",
+    "see": ["h6>g5"]
+  },
+  "c4 d5 d4 e6 Nc3 Nf6 Nf3 dxc4": {
+    "es": "Toma el peón y obliga a mostrar el plan: {e4} ocupa todo el centro.",
+    "en": "It takes the pawn and forces a decision: {e4} takes the whole centre."
+  },
+  "c4 d5 d4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6": {
+    "es": "Asegura el [d5] con otro peón.",
+    "en": "It secures the [d5] with another pawn.",
+    "see": ["c6>d5"]
+  },
+  "c4 d5 d4 e6 Nc3 c5 Nf3 Nf6": {
+    "es": "Desarrolla y mantiene la tensión en el centro.",
+    "en": "It develops and keeps the central tension."
+  },
+  "c4 d5 d4 e6 Nc3 c5 Nf3 Nf6 cxd5": {
+    "es": "Cambia para dejar a las negras con un peón aislado.",
+    "en": "It trades to leave Black with an isolated pawn."
+  },
+  "c4 d5 d4 e6 Nc3 c6 Nf3": {
+    "es": "Desarrolla y permite {dxc4}, que las negras intentarían sostener con {b5}.",
+    "en": "It develops and allows {dxc4}, which Black would try to hold with {b5}."
+  },
+  "c4 d5 d4 e6 Nc3 c6 e3": {
+    "es": "Sostiene el [c4] y evita complicaciones, a costa del [Bc1].",
+    "en": "It holds the [c4] and avoids complications, at the [Bc1]'s expense."
+  },
+  "c4 d5 d4 e6 Nf3 Nf6 Bg5": {
+    "es": "Clava el [Nf6], uno de los defensores del [d5].",
+    "en": "It pins the [Nf6], one of the defenders of the [d5].",
+    "see": ["Bg5>f6>d8"]
+  },
+  "c4 d5 d4 e6 cxd5": {
+    "es": "Fija la estructura: después, los peones blancos del flanco de dama podrán avanzar contra c6.",
+    "en": "It fixes the structure: later, White's queenside pawns can advance towards c6."
+  },
+  "c4 d5 d4 e6 e3": {
+    "es": "Defiende el [c4] y deja al [Bc1] detrás de los peones.",
+    "en": "It defends the [c4] and leaves the [Bc1] behind the pawns.",
+    "see": ["Bf1>c4"]
+  },
+  "c4 d5 d4 e6 e3 Nf6 Nf3": {
+    "es": "Desarrollo sólido, sin prisa por abrir el centro.",
+    "en": "Solid development, in no hurry to open the centre."
+  },
+  "c4 d5 d4 e6 e3 Nf6 Nf3 c6": {
+    "es": "Forma la Semieslava y prepara {Nbd7}.",
+    "en": "It forms a Semi-Slav and prepares {Nbd7}."
+  },
+  "c4 d6 d4 Nf6 Nf3": {
+    "es": "Desarrolla y dificulta {e5}.",
+    "en": "It develops and makes {e5} harder.",
+    "see": ["Nf3>e5"]
+  },
+  "c4 e5 Nc3 Bb4": {
+    "es": "Ofrece cambiar el alfil por el caballo que domina d5.",
+    "en": "It offers to trade the bishop for the knight that rules d5.",
+    "see": ["Nc3>d5"]
+  },
+  "c4 e5 Nc3 Nf6 Nf3 Nc6 g3": {
+    "es": "Prepara {Bg2} para reforzar d5.",
+    "en": "It prepares {Bg2} to strengthen d5."
+  },
+  "c4 e5 g3 Nf6": {
+    "es": "Desarrolla y prepara {d5}.",
+    "en": "It develops and prepares {d5}."
+  },
+  "c4 e6 Nc3 Nf6": {
+    "es": "Desarrolla y deja elegir entre {d5} y {Bb4}.",
+    "en": "It develops and keeps both {d5} and {Bb4} possible."
+  },
+  "c4 e6 Nc3 Nf6 Nf3 d5": {
+    "es": "Ocupa el centro. Con {d4} se pasa al Gambito de Dama.",
+    "en": "It takes the centre. {d4} leads to a Queen's Gambit."
+  },
+  "c4 e6 d4 Bb4+": {
+    "es": "Da jaque para cambiar alfiles o ganar un tiempo.",
+    "en": "It checks to trade bishops or gain a tempo.",
+    "see": ["Bb4>e1"]
+  },
+  "c4 e6 d4 Nf6 Nc3 Bb4 Nf3 b6": {
+    "es": "Prepara {Bb7} para reforzar e4 junto con la clavada.",
+    "en": "It prepares {Bb7} to add to the pin's effect on e4.",
+    "see": ["Bb4>c3>e1"]
+  },
+  "c4 e6 d4 Nf6 Nf3 b6 Nc3": {
+    "es": "Prepara {e4} y permite {Bb4}.",
+    "en": "It prepares {e4} and allows {Bb4}."
+  },
+  "c4 e6 d4 Nf6 Nf3 b6 a3 Bb7": {
+    "es": "El alfil mira a e4 y d5.",
+    "en": "The bishop looks at e4 and d5.",
+    "see": ["Bb7>e4"]
+  },
+  "c4 e6 d4 Nf6 Nf3 b6 g3 Bb7 Bg2 Be7": {
+    "es": "Prepara el enroque: los dos alfiles quedan enfrentados en la gran diagonal.",
+    "en": "It prepares castling: the two bishops face each other on the long diagonal."
+  },
+  "c4 e6 d4 Nf6 g3 c5": {
+    "es": "Ataca el [d4] antes de que el alfil llegue a g2.",
+    "en": "It attacks the [d4] before the bishop reaches g2.",
+    "see": ["c5>d4"]
+  },
+  "c4 e6 d4 b6": {
+    "es": "Prepara {Bb7} y deja que las blancas ocupen el centro.",
+    "en": "It prepares {Bb7} and lets White occupy the centre."
+  },
+  "c4 e6 d4 b6 Nc3 Bb7 Nf3 Nf6": {
+    "es": "Desarrolla y cubre e4.",
+    "en": "It develops and covers e4.",
+    "see": ["Nf6>e4"]
+  },
+  "c4 e6 g3": {
+    "es": "Prepara {Bg2}, con ideas de Catalana o de Reti.",
+    "en": "It prepares {Bg2}, with Catalan or Réti ideas."
+  },
+  "c4 e6 g3 d5": {
+    "es": "Ocupa el centro y ataca el [c4].",
+    "en": "It takes the centre and attacks the [c4].",
+    "see": ["d5>c4"]
+  },
+  "c4 e6 g3 d5 Bg2": {
+    "es": "El alfil mira al [d5]; el [c4] se puede recuperar más tarde.",
+    "en": "The bishop looks at the [d5]; the [c4] can be regained later.",
+    "see": ["Bg2>d5"]
+  },
+  "c4 e6 g3 d5 Bg2 Nf6": {
+    "es": "Desarrolla y refuerza el [d5].",
+    "en": "It develops and backs up the [d5].",
+    "see": ["Nf6>d5"]
+  },
+  "c4 f5 d4 Nf6": {
+    "es": "Refuerza e4, la casilla de la Holandesa.",
+    "en": "It strengthens e4, the key square of the Dutch.",
+    "see": ["Nf6>e4"]
+  },
+  "c4 g6 Nc3": {
+    "es": "Refuerza d5 y prepara {e4}.",
+    "en": "It strengthens d5 and prepares {e4}."
+  },
+  "c4 g6 Nc3 Bg7": {
+    "es": "El alfil mira al [Nc3].",
+    "en": "The bishop looks at the [Nc3].",
+    "see": ["Bg7>c3"]
+  },
+  "c4 g6 Nc3 Nf6": {
+    "es": "Desarrolla y mantiene la opción de {d5}.",
+    "en": "It develops and keeps {d5} possible."
+  },
+  "c4 g6 Nc3 Nf6 Nf3 Bg7 e4": {
+    "es": "Ocupa el centro e impide {d5}.",
+    "en": "It takes the centre and stops {d5}.",
+    "see": ["e4>d5"]
+  },
+  "c4 g6 Nc3 Nf6 Nf3 Bg7 e4 d6": {
+    "es": "Prepara {e5} y el enroque, como en la India de Rey.",
+    "en": "It prepares {e5} and castling, as in the King's Indian."
+  },
+  "c4 g6 d4 Bg7 Nc3 Nf6 e4 O-O": {
+    "es": "Enroca antes de mostrar el plan central.",
+    "en": "It castles before showing the central plan."
+  },
+  "c4 g6 d4 Bg7 Nc3 d6": {
+    "es": "Frena {e5} y retrasa {Nf6}.",
+    "en": "It holds back {e5} and delays {Nf6}.",
+    "see": ["d6>e5"]
+  },
+  "c4 g6 d4 Bg7 Nf3": {
+    "es": "Desarrolla y sostiene el [d4].",
+    "en": "It develops and holds the [d4].",
+    "see": ["Nf3>d4"]
+  },
+  "c4 g6 d4 Bg7 Nf3 Nf6": {
+    "es": "Desarrolla hacia el enroque y cubre e4.",
+    "en": "It develops towards castling and covers e4.",
+    "see": ["Nf6>e4"]
+  },
+  "c4 g6 d4 Bg7 Nf3 Nf6 g3": {
+    "es": "Prepara {Bg2}: la variante más sólida contra la India de Rey.",
+    "en": "It prepares {Bg2}: the most solid line against the King's Indian."
+  },
+  "c4 g6 d4 Bg7 Nf3 Nf6 g3 O-O": {
+    "es": "El rey, a salvo; falta elegir entre {d6} y {d5}.",
+    "en": "The king gets safe; {d6} or {d5} comes next."
+  },
+  "c4 g6 d4 Bg7 Nf3 d6": {
+    "es": "Prepara {e5} y frena el avance blanco a esa casilla.",
+    "en": "It prepares {e5} and stops White's own advance there.",
+    "see": ["d6>e5"]
+  },
+  "c4 g6 d4 Bg7 Nf3 d6 Nc3": {
+    "es": "Prepara {e4} para ocupar todo el centro.",
+    "en": "It prepares {e4} to take the whole centre."
+  },
+  "c4 g6 d4 Bg7 Nf3 d6 Nc3 Nf6": {
+    "es": "Desarrolla y cubre e4.",
+    "en": "It develops and covers e4.",
+    "see": ["Nf6>e4"]
+  },
+  "c4 g6 d4 Nf6 Nc3 d6 e4": {
+    "es": "Ocupa todo el centro; las negras lo atacarán con {e5} o {c5}.",
+    "en": "It takes the whole centre; Black will go for it with {e5} or {c5}.",
+    "see": ["e4>d5"]
+  },
+  "c4 g6 d4 Nf6 Nf3": {
+    "es": "Desarrolla sin permitir aún la Grünfeld más aguda.",
+    "en": "It develops and keeps the sharpest Grünfeld lines out for now."
+  },
+  "c4 g6 d4 Nf6 Nf3 d6": {
+    "es": "Frena {Ne5} y prepara {Bg7} y {e5}.",
+    "en": "It stops {Ne5} and prepares {Bg7} and {e5}.",
+    "see": ["d6>e5"]
+  },
+  "c4 g6 d4 Nf6 g3 Bg7 Bg2 O-O": {
+    "es": "El rey, a salvo antes de elegir entre {d5} y {d6}.",
+    "en": "The king gets safe before choosing {d5} or {d6}."
+  },
+  "c4 g6 d4 Nf6 g3 Bg7 Bg2 O-O Nc3": {
+    "es": "Refuerza d5 y prepara {e4}.",
+    "en": "It strengthens d5 and prepares {e4}."
+  },
+  "c4 g6 d4 Nf6 g3 Bg7 Bg2 O-O Nc3 d6": {
+    "es": "Prepara {e5} o {c5} contra el centro.",
+    "en": "It prepares {e5} or {c5} against the centre."
+  },
+  "c4 g6 g3 Bg7 Bg2 Nf6 Nf3 O-O": {
+    "es": "El rey, a salvo; el centro se decide después.",
+    "en": "The king gets safe; the centre comes later."
+  },
+  "c4 g6 g3 Bg7 Bg2 Nf6 Nf3 O-O O-O": {
+    "es": "Los dos reyes, a salvo: ahora se elige el plan en el centro.",
+    "en": "Both kings are safe: now the central plan is chosen."
+  },
+  "d3 d5": {
+    "es": "Ocupa el centro que las blancas han cedido.",
+    "en": "It takes the centre White has given up."
+  },
+  "d3 e5": {
+    "es": "Ocupa el centro: las blancas juegan una defensa con un tiempo de más.",
+    "en": "It takes the centre: White is playing a defence with an extra tempo."
+  },
+  "d4 c6 Bf4": {
+    "es": "Saca el alfil antes de {e3}: el sistema Londres sirve contra casi todo.",
+    "en": "It brings the bishop out before {e3}: the London works against almost everything."
+  },
+  "d4 c6 Nf3": {
+    "es": "Desarrolla; con {d5} se llega a una Eslava.",
+    "en": "It develops; {d5} leads to a Slav."
+  },
+  "d4 d5 Bf4 Bf5 e3 e6": {
+    "es": "Cierra la cadena con el alfil fuera: posición casi simétrica.",
+    "en": "It closes the chain with the bishop outside: a nearly symmetrical position."
+  },
+  "d4 d5 Bf4 Nc6 e3 Bf5": {
+    "es": "Saca el alfil antes de {e6}.",
+    "en": "It brings the bishop out before {e6}."
+  },
+  "d4 d5 Bf4 c5": {
+    "es": "Ataca el [d4] enseguida; {Qb6} molestará en b2.",
+    "en": "It attacks the [d4] at once; {Qb6} will bother b2.",
+    "see": ["c5>d4"]
+  },
+  "d4 d5 Bf4 c6": {
+    "es": "Sostiene el [d5] y abre la diagonal de la dama hacia b6.",
+    "en": "It holds the [d5] and opens the queen's path to b6.",
+    "see": ["c6>d5"]
+  },
+  "d4 d5 Bf4 c6 e3": {
+    "es": "Sostiene el [d4] y da paso al [Bf1].",
+    "en": "It holds the [d4] and lets the [Bf1] out.",
+    "see": ["e3>d4"]
+  },
+  "d4 d5 Nf3 Nc6 Bf4": {
+    "es": "Desarrolla y mira a c7 y e5.",
+    "en": "It develops and looks at c7 and e5.",
+    "see": ["Bf4>e5", "Bf4>c7"]
+  },
+  "d4 d5 Nf3 Nf6 Bf4 Nc6 e3": {
+    "es": "Sostiene el [d4] con el alfil ya fuera.",
+    "en": "It holds the [d4] with the bishop already out.",
+    "see": ["e3>d4"]
+  },
+  "d4 d5 Nf3 c5": {
+    "es": "Ataca el [d4] al instante, como un Gambito de Dama con colores cambiados.",
+    "en": "It attacks the [d4] at once, like a Queen's Gambit with colours reversed.",
+    "see": ["c5>d4"]
+  },
+  "d4 d5 c3": {
+    "es": "Refuerza el [d4]. Es sólido, pero renuncia a {c4}.",
+    "en": "It backs up the [d4]. It is solid, but gives up {c4} for now.",
+    "see": ["c3>d4"]
+  },
+  "d4 d6 Bf4": {
+    "es": "Saca el alfil antes de {e3} y dificulta {e5}.",
+    "en": "It brings the bishop out before {e3} and makes {e5} harder.",
+    "see": ["Bf4>e5"]
+  },
+  "d4 e5 dxe5 d6 exd6": {
+    "es": "Toma otro peón: la ventaja es clara si las blancas se desarrollan con cuidado.",
+    "en": "It takes another pawn: the edge is clear if White develops carefully."
+  },
+  "d4 e5 dxe5 d6 exd6 Bxd6": {
+    "es": "Recupera uno de los dos peones y desarrolla; la compensación es insuficiente.",
+    "en": "It wins back one of the two pawns and develops; the compensation is not enough."
+  },
+  "d4 e6 Bf4 Nf6 e3": {
+    "es": "Sostiene el [d4]: la pirámide del sistema Londres.",
+    "en": "It holds the [d4]: the London pyramid.",
+    "see": ["e3>d4"]
+  },
+  "d4 e6 Bf4 d5": {
+    "es": "Ocupa el centro, aunque el [Bc8] queda encerrado.",
+    "en": "It takes the centre, though the [Bc8] is shut in."
+  },
+  "d4 e6 Bf4 d5 e3 Bd6": {
+    "es": "Ofrece cambiar el alfil más activo de las blancas.",
+    "en": "It offers to trade White's most active bishop.",
+    "see": ["Bd6>f4"]
+  },
+  "d4 e6 Bf4 d5 e3 Nf6": {
+    "es": "Desarrolla y cubre e4.",
+    "en": "It develops and covers e4.",
+    "see": ["Nf6>e4"]
+  },
+  "d4 e6 Nc3": {
+    "es": "Prepara {e4}: tras {d5} se pasa a la Francesa.",
+    "en": "It prepares {e4}: after {d5} it becomes a French."
+  },
+  "d4 e6 Nf3 Nf6 Bf4": {
+    "es": "Saca el alfil antes de {e3}: sistema Londres.",
+    "en": "It brings the bishop out before {e3}: the London System."
+  },
+  "d4 e6 Nf3 Nf6 g3": {
+    "es": "Prepara {Bg2}, que mirará al centro desde lejos.",
+    "en": "It prepares {Bg2}, looking at the centre from afar."
+  },
+  "d4 e6 Nf3 d5 Bf4": {
+    "es": "Saca el alfil antes de {e3}: sistema Londres.",
+    "en": "It brings the bishop out before {e3}: the London System."
+  },
+  "d4 e6 Nf3 d5 Bf4 Nf6 e3 Bd6": {
+    "es": "Ofrece cambiar el alfil más activo de las blancas.",
+    "en": "It offers to trade White's most active bishop.",
+    "see": ["Bd6>f4"]
+  },
+  "d4 f5 Nf3": {
+    "es": "Desarrolla y cubre e5, donde el [f5] ha dejado una debilidad.",
+    "en": "It develops and covers e5, where the [f5] has left a weakness.",
+    "see": ["Nf3>e5"]
+  },
+  "d4 f5 Nf3 Nf6": {
+    "es": "Refuerza e4.",
+    "en": "It strengthens e4.",
+    "see": ["Nf6>e4"]
+  },
+  "d4 g6 Bf4 Bg7": {
+    "es": "El alfil mira al [d4].",
+    "en": "The bishop looks at the [d4].",
+    "see": ["Bg7>d4"]
+  },
+  "d4 g6 Bf4 Bg7 e3 Nf6 Nf3": {
+    "es": "Desarrolla y sostiene el [d4].",
+    "en": "It develops and holds the [d4].",
+    "see": ["Nf3>d4"]
+  },
+  "d4 g6 Bf4 Nf6 Nf3": {
+    "es": "Desarrolla y sostiene el [d4].",
+    "en": "It develops and holds the [d4].",
+    "see": ["Nf3>d4"]
+  },
+  "d4 g6 Bf4 Nf6 e3": {
+    "es": "Sostiene el [d4] con el alfil ya fuera.",
+    "en": "It holds the [d4] with the bishop already out.",
+    "see": ["e3>d4"]
+  },
+  "d4 g6 Nf3 Bg7 g3 Nf6": {
+    "es": "Desarrolla y prepara el enroque.",
+    "en": "It develops and prepares castling."
+  },
+  "d4 g6 Nf3 Bg7 g3 Nf6 Bg2 O-O": {
+    "es": "El rey, a salvo; falta elegir entre {d5} y {d6}.",
+    "en": "The king gets safe; {d5} or {d6} comes next."
+  },
+  "d4 g6 Nf3 Bg7 g3 Nf6 Bg2 O-O O-O d5": {
+    "es": "Impide {e4} de momento. {c4} lo cuestionará.",
+    "en": "It stops {e4} for now. {c4} will question it.",
+    "see": ["d5>e4"]
+  },
+  "d4 g6 Nf3 Bg7 g3 Nf6 Bg2 d5": {
+    "es": "Ocupa el centro y estorba al [Bg2].",
+    "en": "It takes the centre and gets in the [Bg2]'s way."
+  },
+  "d4 g6 Nf3 Nf6 Bg5": {
+    "es": "Mira al [Nf6]: {Bxf6} doblaría peones.",
+    "en": "It looks at the [Nf6]: {Bxf6} would double pawns.",
+    "see": ["Bg5>f6"]
+  },
+  "d4 g6 Nf3 Nf6 Bg5 Bg7": {
+    "es": "Cubre el [Nf6] y prepara el enroque.",
+    "en": "It covers the [Nf6] and prepares castling.",
+    "see": ["Bg7>f6"]
+  },
+  "d4 g6 Nf3 Nf6 Bg5 Bg7 Nbd2": {
+    "es": "Prepara {e4} sin estorbar a {c3}.",
+    "en": "It prepares {e4} and keeps {c3} available."
+  },
+  "d4 g6 Nf3 d6": {
+    "es": "Frena {Ne5} y mantiene flexible el caballo de rey.",
+    "en": "It stops {Ne5} and keeps the king's knight flexible.",
+    "see": ["d6>e5"]
+  },
+  "e3 c5": {
+    "es": "Ocupa espacio en el flanco y mira a d4.",
+    "en": "It takes space on the wing and looks at d4.",
+    "see": ["c5>d4"]
+  },
+  "e3 d5 Nf3": {
+    "es": "Desarrolla y cubre e5.",
+    "en": "It develops and covers e5.",
+    "see": ["Nf3>e5"]
+  },
+  "e3 d5 Nf3 Nf6": {
+    "es": "Desarrolla y cubre e4.",
+    "en": "It develops and covers e4.",
+    "see": ["Nf6>e4"]
+  },
+  "e3 d5 Nf3 Nf6 c4": {
+    "es": "Ataca el [d5] desde el flanco.",
+    "en": "It attacks the [d5] from the side.",
+    "see": ["c4>d5"]
+  },
+  "e3 d5 d4 Bf5": {
+    "es": "Saca el alfil antes de {e6}.",
+    "en": "It brings the bishop out before {e6}."
+  },
+  "e3 e5 d4": {
+    "es": "Ataca el [e5]: es una Francesa con colores cambiados y un tiempo de más.",
+    "en": "It attacks the [e5]: a French with colours reversed and an extra tempo.",
+    "see": ["d4>e5"]
+  },
+  "e3 e5 d4 exd4": {
+    "es": "Cambia, como en la Francesa del cambio.",
+    "en": "It trades, as in the French Exchange."
+  },
+  "e3 e6": {
+    "es": "Abre paso al [Bf8] y espera a ver el plan blanco.",
+    "en": "It opens the [Bf8]'s way and waits to see White's plan."
+  },
+  "e3 e6 d4 Nf6 Nf3": {
+    "es": "Desarrollo sólido; {Bd3} y {c4} suelen seguir.",
+    "en": "Solid development; {Bd3} and {c4} usually follow."
+  },
+  "e4 Nf6 e5 Nd5 c4 Nb6": {
+    "es": "El caballo se retira mirando al [c4]. Las negras atacarán el centro con {d6}.",
+    "en": "The knight steps back, looking at the [c4]. Black will go for the centre with {d6}.",
+    "see": ["Nb6>c4"]
+  },
+  "e4 a6": {
+    "es": "Prepara {b5} y luego sacar el [Bc8] por b7. Es flexible, pero cede el centro.",
+    "en": "It prepares {b5} and then the [Bc8] going to b7. It is flexible, but gives up the centre."
+  },
+  "e4 c5 Bc4 d6": {
+    "es": "Frena {e5} y abre paso al [Bc8].",
+    "en": "It holds back {e5} and opens the [Bc8]'s way.",
+    "see": ["d6>e5"]
+  },
+  "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6": {
+    "es": "Cambia para doblar peones y jugar con caballos contra alfiles.",
+    "en": "It trades to double the pawns, playing knights against bishops."
+  },
+  "e4 c5 Nf3 a6": {
+    "es": "Prepara {b5} y espera: es la variante O'Kelly.",
+    "en": "It prepares {b5} and waits: the O'Kelly Variation."
+  },
+  "e4 c5 Nf3 d6 Bb5+ Nc6 O-O": {
+    "es": "Enroca y prepara {c3} y {d4}.",
+    "en": "It castles and prepares {c3} and {d4}."
+  },
+  "e4 c5 Nf3 d6 Bb5+ Nc6 O-O Bd7": {
+    "es": "Rompe la clavada del [Nc6].",
+    "en": "It breaks the pin on the [Nc6].",
+    "see": ["Bb5>c6", "Bd7>c6"]
+  },
+  "e4 c5 Nf3 d6 Bc4 Nf6": {
+    "es": "Ataca el [e4].",
+    "en": "It attacks the [e4].",
+    "see": ["Nf6>e4"]
+  },
+  "e4 c5 Nf3 d6 Bc4 e6": {
+    "es": "Cierra la diagonal del [Bc4] y prepara {d5}.",
+    "en": "It shuts the [Bc4]'s diagonal and prepares {d5}."
+  },
+  "e4 c5 Nf3 d6 Nc3 Nf6": {
+    "es": "Desarrolla y mira al [e4]; {d4} sigue siendo posible.",
+    "en": "It develops and looks at the [e4]; {d4} is still possible.",
+    "see": ["Nf6>e4"]
+  },
+  "e4 c5 Nf3 e6 Bb5 Nc6 O-O": {
+    "es": "Enroca; {Bxc6} sigue en el aire.",
+    "en": "It castles; {Bxc6} stays in the air."
+  },
+  "e4 c5 Nf3 e6 Bb5 Nc6 O-O Nge7": {
+    "es": "Sostiene el [Nc6] para recuperar sin doblar peones.",
+    "en": "It backs up the [Nc6], to recapture without doubled pawns.",
+    "see": ["Ne7>c6"]
+  },
+  "e4 c5 Nf3 e6 Nc3 Nc6": {
+    "es": "Desarrolla y cubre d4.",
+    "en": "It develops and covers d4.",
+    "see": ["Nc6>d4"]
+  },
+  "e4 c5 Nf3 e6 Nc3 a6": {
+    "es": "Quita b5 a las piezas blancas antes de que se abra el centro.",
+    "en": "It takes b5 away from White's pieces before the centre opens.",
+    "see": ["a6>b5"]
+  },
+  "e4 c5 c3 Nc6 d4": {
+    "es": "Construye el centro; si {cxd4}, {cxd4} recupera con peón.",
+    "en": "It builds the centre; if {cxd4}, {cxd4} recaptures with a pawn."
+  },
+  "e4 c5 c3 Nc6 d4 cxd4": {
+    "es": "Cambia, aunque deja a las blancas dos peones centrales.",
+    "en": "It trades, though White keeps two centre pawns."
+  },
+  "e4 c5 c3 Nc6 d4 cxd4 cxd4": {
+    "es": "Recupera con el centro ideal; {d5} lo cuestionará.",
+    "en": "It recaptures with the ideal centre; {d5} will question it."
+  },
+  "e4 c5 c3 d5 exd5 Qxd5 d4": {
+    "es": "Ocupa el centro; con el [c3] ahí, el [Nb1] no puede salir a echar a la [Qd5].",
+    "en": "It takes the centre; with the [c3] there, the [Nb1] cannot come out and chase the [Qd5]."
+  },
+  "e4 c5 c3 d6 Nf3 Nf6": {
+    "es": "Ataca el [e4]; el [c3] ocupa la casilla que necesitaría el caballo.",
+    "en": "It attacks the [e4]; the [c3] stands on the square a knight would want.",
+    "see": ["Nf6>e4"]
+  },
+  "e4 c5 c3 d6 d4": {
+    "es": "Construye el centro que el [c3] preparaba.",
+    "en": "It builds the centre that the [c3] prepared."
+  },
+  "e4 c5 c3 e6": {
+    "es": "Prepara {d5} para recuperar con peón.",
+    "en": "It prepares {d5}, to recapture with a pawn."
+  },
+  "e4 c5 c3 e6 Nf3": {
+    "es": "Desarrolla y mantiene {d4}.",
+    "en": "It develops and keeps {d4} available."
+  },
+  "e4 c5 c3 e6 Nf3 d5": {
+    "es": "Desafía el [e4] sin exponer la dama.",
+    "en": "It challenges the [e4] without exposing the queen.",
+    "see": ["d5>e4"]
+  },
+  "e4 c5 c3 e6 d4": {
+    "es": "Ocupa el centro. Con {d5} y {e5} se pasa a la Francesa del avance.",
+    "en": "It takes the centre. {d5} and {e5} then lead to a French Advance."
+  },
+  "e4 c5 c4": {
+    "es": "Domina d5, pero deja un agujero en d4 para las negras.",
+    "en": "It takes hold of d5, but leaves a hole on d4 for Black.",
+    "see": ["c4>d5"]
+  },
+  "e4 c5 d3 Nc6": {
+    "es": "Domina d4.",
+    "en": "It takes hold of d4.",
+    "see": ["Nc6>d4"]
+  },
+  "e4 c5 d3 e6 Nf3": {
+    "es": "Desarrolla; seguirá {g3} y el [Bf1] irá a g2, el plan Indio de Rey.",
+    "en": "It develops; {g3} follows and the [Bf1] goes to g2, the King's Indian plan."
+  },
+  "e4 c5 d4 Nc6 Nf3 cxd4 Nxd4 g6 c4 Bg7": {
+    "es": "Ataca el [Nd4] desde lejos.",
+    "en": "It attacks the [Nd4] from afar.",
+    "see": ["Bg7>d4"]
+  },
+  "e4 c5 d4 d6 Nf3 Nf6": {
+    "es": "Ataca el [e4] antes de cambiar en d4.",
+    "en": "It attacks the [e4] before trading on d4.",
+    "see": ["Nf6>e4"]
+  },
+  "e4 c5 d4 d6 Nf3 Nf6 Nc3": {
+    "es": "Defiende el [e4].",
+    "en": "It defends the [e4].",
+    "see": ["Nc3>e4"]
+  },
+  "e4 c5 d4 d6 Nf3 Nf6 Nc3 cxd4": {
+    "es": "Cambia un peón lateral por uno central.",
+    "en": "It trades a wing pawn for a centre pawn."
+  },
+  "e4 c5 d4 d6 Nf3 cxd4 Nxd4 Nc6 Nc3": {
+    "es": "Desarrolla y sostiene el [e4].",
+    "en": "It develops and holds the [e4].",
+    "see": ["Nc3>e4"]
+  },
+  "e4 c5 d4 d6 Nf3 cxd4 Qxd4": {
+    "es": "Recupera con la dama: si {Nc6}, el [Bf1] clavará el caballo desde b5.",
+    "en": "It recaptures with the queen: if {Nc6}, the [Bf1] will pin the knight from b5.",
+    "see": ["Bf1>b5"]
+  },
+  "e4 c5 d4 e6 Nf3 Nc6 Nc3 cxd4": {
+    "es": "Cambia un peón lateral por uno central.",
+    "en": "It trades a wing pawn for a centre pawn."
+  },
+  "e4 c5 d4 e6 Nf3 a6 Nc3 cxd4 Nxd4 Nc6": {
+    "es": "Ataca el [Nd4]; el [a6] ya cubre b5.",
+    "en": "It attacks the [Nd4]; the [a6] already covers b5.",
+    "see": ["Nc6>d4", "a6>b5"]
+  },
+  "e4 c5 d4 e6 Nf3 a6 Nc3 cxd4 Nxd4 Qc7": {
+    "es": "La dama ocupa la columna c y mira a e5 y h2.",
+    "en": "The queen takes the c-file and looks at e5 and h2.",
+    "see": ["Qc7>c3", "Qc7>h2"]
+  },
+  "e4 c5 f4 Nc6 Nf3": {
+    "es": "Desarrolla y prepara {Bb5} o {Bc4}: es el sistema Grand Prix.",
+    "en": "It develops and prepares {Bb5} or {Bc4}: the Grand Prix system."
+  },
+  "e4 c6 d3": {
+    "es": "Evita la Caro-Kann normal: plan de ataque Indio de Rey con {Nd2} y {g3}.",
+    "en": "It avoids a normal Caro-Kann: a King's Indian Attack plan with {Nd2} and {g3}.",
+    "see": ["d3>e4"]
+  },
+  "e4 c6 f4": {
+    "es": "Gana espacio, pero debilita al rey y retrasa el desarrollo.",
+    "en": "It gains space, but weakens the king and delays development."
+  },
+  "e4 c6 f4 d5": {
+    "es": "Ataca el [e4], como de costumbre en la Caro-Kann.",
+    "en": "It attacks the [e4], as usual in the Caro-Kann.",
+    "see": ["d5>e4"]
+  },
+  "e4 c6 f4 d5 e5": {
+    "es": "Cierra el centro; el [Bc8] saldrá cómodo por f5.",
+    "en": "It closes the centre; the [Bc8] will come out easily to f5."
+  },
+  "e4 d5 Nc3 c6 exd5": {
+    "es": "Cambia antes de desarrollar más.",
+    "en": "It trades before developing further."
+  },
+  "e4 d5 Nc3 c6 exd5 cxd5": {
+    "es": "Recupera con peón y conserva el centro.",
+    "en": "It recaptures with a pawn and keeps the centre."
+  },
+  "e4 d5 Nc3 d4": {
+    "es": "Gana espacio y echa al [Nc3].",
+    "en": "It gains space and kicks the [Nc3].",
+    "see": ["d4>c3"]
+  },
+  "e4 d5 Nf3 c6 Nc3 dxe4 Nxe4": {
+    "es": "Recupera con el caballo centralizado.",
+    "en": "It recaptures with a centralised knight."
+  },
+  "e4 d5 Nf3 c6 d3": {
+    "es": "Sostiene el [e4]; {dxe4} permitiría cambiar damas.",
+    "en": "It holds the [e4]; {dxe4} would allow a queen trade.",
+    "see": ["d3>e4"]
+  },
+  "e4 d5 Nf3 c6 e5 Bg4": {
+    "es": "Saca el alfil antes de {e6} y clava el [Nf3].",
+    "en": "It brings the bishop out before {e6} and pins the [Nf3].",
+    "see": ["Bg4>f3>d1"]
+  },
+  "e4 d5 Nf3 dxe4": {
+    "es": "Acepta el peón y ataca el [Nf3]: gambito Tennison.",
+    "en": "It accepts the pawn and attacks the [Nf3]: the Tennison Gambit.",
+    "see": ["e4>f3"]
+  },
+  "e4 d5 Nf3 dxe4 Ng5": {
+    "es": "Va por el [e4] y mira a f7.",
+    "en": "It goes for the [e4] and looks at f7.",
+    "see": ["Ng5>e4", "Ng5>f7"]
+  },
+  "e4 d5 d4 c6 Nc3 dxe4 Nxe4 Nd7": {
+    "es": "Prepara {Ngf6} para recuperar con el otro caballo.",
+    "en": "It prepares {Ngf6}, ready to recapture with the other knight."
+  },
+  "e4 d5 d4 c6 Nc3 dxe4 Nxe4 Nf6 Nxf6+": {
+    "es": "Cambia y obliga a doblar los peones.",
+    "en": "It trades and forces doubled pawns."
+  },
+  "e4 d5 d4 c6 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6": {
+    "es": "Abre líneas para desarrollar rápido; a cambio, la mayoría blanca del flanco de dama pesará en el final.",
+    "en": "It opens lines for quick development; in return, White's queenside majority counts in the ending."
+  },
+  "e4 d5 d4 c6 e5 c5 c3": {
+    "es": "Sostiene el [d4].",
+    "en": "It holds the [d4].",
+    "see": ["c3>d4"]
+  },
+  "e4 d5 d4 c6 e5 c5 c3 Nc6": {
+    "es": "Suma presión al [d4].",
+    "en": "It adds pressure on the [d4].",
+    "see": ["Nc6>d4", "c5>d4"]
+  },
+  "e4 d5 d4 c6 exd5 cxd5 Nc3": {
+    "es": "Desarrolla; el [d5] está bien sostenido por la dama.",
+    "en": "It develops towards the [d5], which the queen holds.",
+    "see": ["Qd8>d5"]
+  },
+  "e4 d5 d4 c6 exd5 cxd5 Nf3": {
+    "es": "Desarrolla y cubre e5.",
+    "en": "It develops and covers e5.",
+    "see": ["Nf3>e5"]
+  },
+  "e4 d5 d4 c6 exd5 cxd5 Nf3 Nf6": {
+    "es": "Desarrolla y cubre e4.",
+    "en": "It develops and covers e4.",
+    "see": ["Nf6>e4"]
+  },
+  "e4 d5 d4 c6 f3": {
+    "es": "Sostiene el [e4] con otro peón: la variante Fantasía.",
+    "en": "It holds the [e4] with another pawn: the Fantasy Variation.",
+    "see": ["f3>e4"]
+  },
+  "e4 d5 d4 e6 Nc3 Nf6 Bg5 dxe4 Nxe4": {
+    "es": "Recupera y suma otra pieza contra el [Nf6].",
+    "en": "It recaptures and adds another piece against the [Nf6].",
+    "see": ["Ne4>f6", "Bg5>f6"]
+  },
+  "e4 d5 d4 e6 Nd2 Nf6 e5": {
+    "es": "Gana espacio y echa al [Nf6].",
+    "en": "It gains space and kicks the [Nf6].",
+    "see": ["e5>f6"]
+  },
+  "e4 d5 d4 e6 Nd2 Nf6 e5 Nfd7": {
+    "es": "Se retira y prepara {c5} contra el centro.",
+    "en": "It retreats and prepares {c5} against the centre."
+  },
+  "e4 d5 d4 e6 Nd2 c5 Ngf3": {
+    "es": "Desarrolla y sostiene el [d4].",
+    "en": "It develops and holds the [d4].",
+    "see": ["Nf3>d4"]
+  },
+  "e4 d5 d4 e6 exd5 exd5 Nc3": {
+    "es": "Desarrolla y mira al [d5].",
+    "en": "It develops and looks at the [d5].",
+    "see": ["Nc3>d5"]
+  },
+  "e4 d5 d4 e6 exd5 exd5 Nc3 Nf6": {
+    "es": "Desarrolla y sostiene el [d5].",
+    "en": "It develops and holds the [d5].",
+    "see": ["Nf6>d5"]
+  },
+  "e4 d5 d4 e6 exd5 exd5 Nf3 Bd6": {
+    "es": "Ocupa la diagonal hacia h2 y prepara el enroque.",
+    "en": "It takes the diagonal towards h2 and prepares castling.",
+    "see": ["Bd6>h2"]
+  },
+  "e4 d5 e5 Bf5": {
+    "es": "Saca el alfil antes de {e6}, como en la Caro-Kann.",
+    "en": "It brings the bishop out before {e6}, as in the Caro-Kann."
+  },
+  "e4 d5 e5 Bf5 d4 c6 Bd3": {
+    "es": "Ofrece cambiar el mejor alfil negro.",
+    "en": "It offers to trade Black's best bishop.",
+    "see": ["Bd3>f5"]
+  },
+  "e4 d5 e5 Bf5 d4 c6 h4": {
+    "es": "Gana espacio y prepara perseguir al [Bf5] con {g4}.",
+    "en": "It gains space and prepares to chase the [Bf5] with {g4}."
+  },
+  "e4 d5 e5 c5": {
+    "es": "Ocupa espacio y dificulta {d4}.",
+    "en": "It takes space and makes {d4} harder.",
+    "see": ["c5>d4"]
+  },
+  "e4 d5 e5 c5 d4 e6 Nf3": {
+    "es": "Desarrolla y sostiene el [d4].",
+    "en": "It develops and holds the [d4].",
+    "see": ["Nf3>d4"]
+  },
+  "e4 d5 e5 c5 d4 e6 Nf3 Nc6": {
+    "es": "Suma presión al [d4].",
+    "en": "It adds pressure on the [d4].",
+    "see": ["Nc6>d4", "c5>d4"]
+  },
+  "e4 d5 e5 e6": {
+    "es": "Construye una Francesa. {c5} vendrá contra el centro.",
+    "en": "It builds a French. {c5} will come against the centre."
+  },
+  "e4 d5 exd5 Nf6 Nc3 Nxd5 Nxd5": {
+    "es": "Cambia para sacar a la dama.",
+    "en": "It trades to draw out the queen."
+  },
+  "e4 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5": {
+    "es": "La dama queda segura en el centro: ya no hay caballo que la eche.",
+    "en": "The queen sits safely in the centre: there is no queen's knight left to chase it."
+  },
+  "e4 d5 exd5 Nf6 Nf3": {
+    "es": "Desarrolla y deja que las negras recuperen el [d5].",
+    "en": "It develops and lets Black regain the [d5]."
+  },
+  "e4 d5 exd5 Qxd5 Nc3 Qd8 Nf3 Nf6": {
+    "es": "Desarrolla y cubre e4 y d5.",
+    "en": "It develops and covers e4 and d5.",
+    "see": ["Nf6>e4"]
+  },
+  "e4 d5 exd5 Qxd5 Nc3 Qe5+": {
+    "es": "Da jaque, pero la dama seguirá expuesta y las blancas ganan tiempo al cubrirse.",
+    "en": "It checks, but the queen stays exposed and White gains time while blocking.",
+    "see": ["Qe5>e1"]
+  },
+  "e4 d5 exd5 Qxd5 Nc3 Qe5+ Be2": {
+    "es": "Cubre el jaque desarrollando; {Nf3} ganará otro tiempo.",
+    "en": "It blocks the check while developing; {Nf3} will gain another tempo."
+  },
+  "e4 d5 exd5 Qxd5 Nc3 Qe6+": {
+    "es": "Da jaque, pero la dama estorba al [Bc8].",
+    "en": "It checks, but the queen blocks the [Bc8].",
+    "see": ["Qe6>e1"]
+  },
+  "e4 d5 exd5 Qxd5 Nc3 Qe6+ Be2": {
+    "es": "Cubre el jaque desarrollando.",
+    "en": "It blocks the check while developing."
+  },
+  "e4 d5 exd5 c6": {
+    "es": "Ofrece un peón por desarrollo rápido.",
+    "en": "It offers a pawn for quick development."
+  },
+  "e4 d5 exd5 e6 Nc3 exd5": {
+    "es": "Recupera el peón y abre paso a los dos alfiles.",
+    "en": "It regains the pawn and opens the way for both bishops."
+  },
+  "e4 d6 Nc3": {
+    "es": "Sostiene el [e4] y se guarda {f4} o {d4}.",
+    "en": "It holds the [e4] and keeps {f4} or {d4} in reserve.",
+    "see": ["Nc3>e4"]
+  },
+  "e4 d6 Nf3 Nf6 Nc3": {
+    "es": "Defiende el [e4].",
+    "en": "It defends the [e4].",
+    "see": ["Nc3>e4"]
+  },
+  "e4 d6 d4 Nf6 Bd3": {
+    "es": "Defiende el [e4] y deja libre {c3}.",
+    "en": "It defends the [e4] and keeps {c3} available.",
+    "see": ["Bd3>e4"]
+  },
+  "e4 e5 Bc4 Nc6 Qf3": {
+    "es": "Amenaza mate en f7, pero estorba al caballo de rey; {Nf6} lo para desarrollando.",
+    "en": "It threatens mate on f7, but takes the king's knight's square; {Nf6} stops it while developing.",
+    "see": ["Qf3>f7", "Bc4>f7"]
+  },
+  "e4 e5 Bc4 Nc6 Qf3 Nf6": {
+    "es": "Para el mate cerrando la columna f y desarrolla.",
+    "en": "It stops the mate by closing the f-file and develops."
+  },
+  "e4 e5 Bc4 Nc6 d3 Nf6": {
+    "es": "Desarrolla y mira al [e4].",
+    "en": "It develops and looks at the [e4].",
+    "see": ["Nf6>e4"]
+  },
+  "e4 e5 Bc4 Nf6 d3 Bc5": {
+    "es": "Desarrolla hacia f2 y prepara el enroque.",
+    "en": "It develops towards f2 and prepares castling.",
+    "see": ["Bc5>f2"]
+  },
+  "e4 e5 Nc3 Bc5": {
+    "es": "Desarrolla hacia f2.",
+    "en": "It develops towards f2.",
+    "see": ["Bc5>f2"]
+  },
+  "e4 e5 Nc3 Nc6 Bc4 Nf6 d3": {
+    "es": "Sostiene el [e4] y abre paso al [Bc1].",
+    "en": "It holds the [e4] and opens the [Bc1]'s way.",
+    "see": ["d3>e4"]
+  },
+  "e4 e5 Nf3 Nc6 Bb5 Nf6 Bxc6": {
+    "es": "Cambia al defensor del [e5].",
+    "en": "It trades off the defender of the [e5].",
+    "see": ["Nf3>e5"]
+  },
+  "e4 e5 Nf3 Nc6 Bb5 Nge7": {
+    "es": "Sostiene el [Nc6] y evita peones doblados, pero encierra al [Bf8].",
+    "en": "It backs up the [Nc6] and avoids doubled pawns, but shuts in the [Bf8].",
+    "see": ["Ne7>c6"]
+  },
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 d3": {
+    "es": "Sostiene el [e4] sin abrir el centro: la Española tranquila.",
+    "en": "It holds the [e4] without opening the centre: the quiet Spanish.",
+    "see": ["d3>e4"]
+  },
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5": {
+    "es": "Echa al [Ba4] y acaba con la presión sobre el [Nc6].",
+    "en": "It kicks the [Ba4] and ends the pressure on the [Nc6].",
+    "see": ["b5>a4"]
+  },
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3": {
+    "es": "El alfil pasa a mirar a f7.",
+    "en": "The bishop now looks at f7.",
+    "see": ["Bb3>f7"]
+  },
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6": {
+    "es": "Sostiene el [e5], a costa de dejar clavado el [Nc6].",
+    "en": "It holds the [e5], at the cost of a pinned [Nc6].",
+    "see": ["d6>e5", "Ba4>c6>e8"]
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 d6": {
+    "es": "Sostiene el [e5] y abre paso al [Bc8].",
+    "en": "It holds the [e5] and opens the [Bc8]'s way.",
+    "see": ["d6>e5"]
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O d6": {
+    "es": "Sostiene el [e5] y abre paso al [Bc8].",
+    "en": "It holds the [e5] and opens the [Bc8]'s way.",
+    "see": ["d6>e5"]
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 d6": {
+    "es": "Sostiene el [e5] y abre paso al [Bc8].",
+    "en": "It holds the [e5] and opens the [Bc8]'s way.",
+    "see": ["d6>e5"]
+  },
+  "e4 e5 Nf3 Nc6 Bc4 h6 Nc3": {
+    "es": "Desarrolla: las blancas llevan ventaja de un tiempo.",
+    "en": "It develops: White is a tempo ahead."
+  },
+  "e4 e5 Nf3 Nc6 Bc4 h6 O-O": {
+    "es": "Enroca; las negras han gastado un tiempo y {d4} será más fuerte.",
+    "en": "It castles; Black has spent a tempo and {d4} will be stronger."
+  },
+  "e4 e5 Nf3 Nc6 Bc4 h6 c3": {
+    "es": "Prepara {d4} para aprovechar el tiempo ganado.",
+    "en": "It prepares {d4} to use the extra tempo."
+  },
+  "e4 e5 Nf3 Nc6 Bc4 h6 d3": {
+    "es": "Sostiene el [e4]; es sólido, aunque {d4} era más ambicioso.",
+    "en": "It holds the [e4]; solid, though {d4} was more ambitious.",
+    "see": ["d3>e4"]
+  },
+  "e4 e5 Nf3 Nf6 Bc4 Nc6 d3 Bc5 O-O O-O": {
+    "es": "Los dos reyes, a salvo: Italiana tranquila.",
+    "en": "Both kings are safe: a quiet Italian."
+  },
+  "e4 e5 Nf3 Nf6 Bc4 Nc6 d3 Bc5 O-O d6": {
+    "es": "Sostiene el [e5] y abre paso al [Bc8].",
+    "en": "It holds the [e5] and opens the [Bc8]'s way.",
+    "see": ["d6>e5"]
+  },
+  "e4 e5 Nf3 Nf6 Bc4 Nc6 d3 h6": {
+    "es": "Impide {Ng5} a costa de un tiempo.",
+    "en": "It stops {Ng5} at the cost of a tempo.",
+    "see": ["h6>g5"]
+  },
+  "e4 e5 Nf3 Nf6 Nc3 Bb4": {
+    "es": "Presiona el [Nc3], defensor del [e4].",
+    "en": "It puts pressure on the [Nc3], defender of the [e4].",
+    "see": ["Bb4>c3"]
+  },
+  "e4 e5 Nf3 Nf6 Nc3 Nc6 Bc4 Nxe4": {
+    "es": "Recupera la pieza con {d5}: si {Nxe4}, la horquilla ataca caballo y alfil.",
+    "en": "It wins the piece back with {d5}: if {Nxe4}, that fork attacks knight and bishop.",
+    "see": ["Ne4>c3"]
+  },
+  "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6": {
+    "es": "Cambia y conserva el peón de más.",
+    "en": "It trades and keeps the extra pawn."
+  },
+  "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6": {
+    "es": "Gambito Stafford: un peón por líneas abiertas y trampas. {d3} lo neutraliza.",
+    "en": "The Stafford Gambit: a pawn for open lines and traps. {d3} neutralises it."
+  },
+  "e4 e5 Nf3 Qf6 Bc4": {
+    "es": "Desarrolla deprisa: la [Qf6] ocupa el sitio del caballo.",
+    "en": "It develops quickly: the [Qf6] sits on the knight's square."
+  },
+  "e4 e5 Nf3 Qf6 Nc3": {
+    "es": "Prepara {Nd5}, que atacará a la [Qf6] y c7.",
+    "en": "It prepares {Nd5}, which will attack the [Qf6].",
+    "see": ["Nc3>d5"]
+  },
+  "e4 e5 Nf3 d6 Bc4 Be7": {
+    "es": "Desarrolla e impide {Ng5}.",
+    "en": "It develops and stops {Ng5}.",
+    "see": ["Be7>g5"]
+  },
+  "e4 e5 Nf3 d6 Bc4 Nc6 d3": {
+    "es": "Sostiene el [e4]; es tranquilo, {c3} y {d4} eran más ambiciosos.",
+    "en": "It holds the [e4]; quiet, as {c3} or {d4} were more ambitious.",
+    "see": ["d3>e4"]
+  },
+  "e4 e5 Nf3 d6 Bc4 Nf6": {
+    "es": "Ataca el [e4], pero permite {Ng5} contra f7.",
+    "en": "It attacks the [e4], but allows {Ng5} against f7.",
+    "see": ["Nf6>e4", "Bc4>f7"]
+  },
+  "e4 e5 Nf3 d6 h3": {
+    "es": "Impide {Bg4}, pero gasta un tiempo que {d4} aprovecharía mejor.",
+    "en": "It stops {Bg4}, but {d4} would use the tempo better.",
+    "see": ["h3>g4"]
+  },
+  "e4 e5 Qf3 Nc6": {
+    "es": "Desarrolla y prepara {Nd4} contra la dama.",
+    "en": "It develops and prepares {Nd4}, chasing the queen.",
+    "see": ["Nc6>d4"]
+  },
+  "e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6": {
+    "es": "Para el nuevo mate en f7 desarrollando. La dama blanca ha perdido tiempo.",
+    "en": "It stops the new mate on f7 while developing. White's queen has lost time.",
+    "see": ["Bc4>f7"]
+  },
+  "e4 e5 c3 Nc6 Nf3 Bc5 Bc4 d6": {
+    "es": "Sostiene el [e5] ante {d4}.",
+    "en": "It holds the [e5] before {d4} comes.",
+    "see": ["d6>e5"]
+  },
+  "e4 e5 d3 Nf6": {
+    "es": "Desarrolla y prepara {d5}: las negras ya están cómodas.",
+    "en": "It develops and prepares {d5}: Black is already comfortable."
+  },
+  "e4 e5 d4 Nc6 d5 Nce7": {
+    "es": "El caballo se retira y podrá ir a g6.",
+    "en": "The knight retreats and may go to g6.",
+    "see": ["Ne7>g6"]
+  },
+  "e4 e5 d4 Nf6 Nf3 Nxe4": {
+    "es": "Toma el peón del centro: se llega a la Petrov.",
+    "en": "It takes the centre pawn, reaching a Petrov."
+  },
+  "e4 e5 d4 d6 Nf3 Nf6 Nc3 Nbd7 Bc4": {
+    "es": "Apunta a f7: ojo a {Ng5} y {Bxf7+}.",
+    "en": "It aims at f7: watch for {Ng5} and {Bxf7+}.",
+    "see": ["Bc4>f7"]
+  },
+  "e4 e5 d4 d6 Nf3 Nf6 Nc3 Nbd7 Bc4 Be7": {
+    "es": "Prepara el enroque, que protege f7.",
+    "en": "It prepares castling, which guards f7.",
+    "see": ["Ke8>f7"]
+  },
+  "e4 e5 d4 exd4 Qxd4 Nc6 Qd1": {
+    "es": "La dama vuelve a casa: las negras han ganado un tiempo y ya están igualadas.",
+    "en": "The queen goes home: Black has gained a tempo and is already equal."
+  },
+  "e4 e5 d4 exd4 c3 dxc3 Bc4": {
+    "es": "Ofrece un segundo peón para abrir las dos diagonales de los alfiles.",
+    "en": "It offers a second pawn to open diagonals for both bishops."
+  },
+  "e4 e5 f4 d6 Nf3 Nc6 Bc4": {
+    "es": "Apunta a f7, que la columna f abrirá.",
+    "en": "It aims at f7, where the f-file may open.",
+    "see": ["Bc4>f7"]
+  },
+  "e4 e6 Bc4 d5": {
+    "es": "Echa al [Bc4]: por eso no es buena casilla contra la Francesa.",
+    "en": "It kicks the [Bc4]: that is why c4 is a poor square against the French.",
+    "see": ["d5>c4"]
+  },
+  "e4 e6 Bc4 d5 exd5": {
+    "es": "Cambia antes de retirar el alfil.",
+    "en": "It trades before moving the bishop."
+  },
+  "e4 e6 Bc4 d5 exd5 exd5": {
+    "es": "Recupera atacando el [Bc4].",
+    "en": "It recaptures, attacking the [Bc4].",
+    "see": ["d5>c4"]
+  },
+  "e4 e6 Bc4 d5 exd5 exd5 Bb3": {
+    "es": "El alfil se retira; las negras ya ocupan el centro.",
+    "en": "The bishop retreats; Black already has the centre."
+  },
+  "e4 e6 d4 d6": {
+    "es": "Posición cerrada y flexible, pero con poco espacio.",
+    "en": "A closed, flexible setup, but short of space."
+  },
+  "e4 g6 Bc4": {
+    "es": "Apunta a f7, aunque {e6} cerrará la diagonal.",
+    "en": "It aims at f7, though {e6} will shut the diagonal.",
+    "see": ["Bc4>f7"]
+  },
+  "e4 g6 Bc4 Bg7": {
+    "es": "El alfil domina la gran diagonal y mira a b2.",
+    "en": "The bishop rules the long diagonal and looks at b2.",
+    "see": ["Bg7>b2"]
+  },
+  "e4 g6 Nc3": {
+    "es": "Desarrolla y se guarda {d4} o {f4}.",
+    "en": "It develops and keeps {d4} or {f4} in reserve."
+  },
+  "e4 g6 Nc3 Bg7": {
+    "es": "El alfil mira al [Nc3].",
+    "en": "The bishop looks at the [Nc3].",
+    "see": ["Bg7>c3"]
+  },
+  "e4 g6 Nf3 Bg7 Bc4": {
+    "es": "Apunta a f7.",
+    "en": "It aims at f7.",
+    "see": ["Bc4>f7"]
+  },
+  "e4 g6 d4 Bg7 Nc3 c6": {
+    "es": "Prepara {d5} o {b5} sin {Nf6}.",
+    "en": "It prepares {d5} or {b5} without {Nf6}."
+  },
+  "e4 g6 d4 d6 Nc3": {
+    "es": "Sostiene el [e4].",
+    "en": "It holds the [e4].",
+    "see": ["Nc3>e4"]
+  },
+  "e4 g6 d4 d6 Nc3 Bg7 Nf3": {
+    "es": "Desarrolla y cubre el [d4].",
+    "en": "It develops and covers the [d4].",
+    "see": ["Nf3>d4"]
+  },
+  "e4 g6 d4 d6 Nf3": {
+    "es": "Desarrolla y cubre el [d4].",
+    "en": "It develops and covers the [d4].",
+    "see": ["Nf3>d4"]
+  },
+  "e4 g6 d4 d6 Nf3 Bg7 Bc4": {
+    "es": "Apunta a f7.",
+    "en": "It aims at f7.",
+    "see": ["Bc4>f7"]
+  },
+  "e4 g6 d4 d6 c4 Bg7": {
+    "es": "El alfil ataca el [d4].",
+    "en": "The bishop attacks the [d4].",
+    "see": ["Bg7>d4"]
+  },
+  "e4 g6 d4 d6 c4 Bg7 Nc3": {
+    "es": "Sostiene el centro: con {Nf6} se llega a la India de Rey.",
+    "en": "It supports the centre: {Nf6} leads to the King's Indian."
+  },
+  "e4 g6 d4 d6 c4 Bg7 Nc3 Nf6 Be2 O-O": {
+    "es": "Enroca; {e5} o {c5} irán contra el centro.",
+    "en": "It castles; {e5} or {c5} will go for the centre."
+  },
+  "e4 g6 d4 d6 f4 Bg7 Nc3 Nf6": {
+    "es": "Ataca el [e4]: ataque Austríaco de la Pirc.",
+    "en": "It attacks the [e4]: the Austrian Attack of the Pirc.",
+    "see": ["Nf6>e4"]
+  },
+  "g3 Nf6 Nf3 g6 Bg2 Bg7 O-O": {
+    "es": "El rey, a salvo antes de mostrar el centro.",
+    "en": "The king gets safe before the centre is shown."
+  },
+  "g3 Nf6 Nf3 g6 Bg2 Bg7 O-O O-O": {
+    "es": "Las negras copian: posición simétrica.",
+    "en": "Black copies: a symmetrical position."
+  },
+  "g3 c5 Nf3": {
+    "es": "Desarrolla y cubre d4.",
+    "en": "It develops and covers d4.",
+    "see": ["Nf3>d4"]
+  },
+  "g3 d5 Bg2 Nf6": {
+    "es": "Desarrolla y sostiene el [d5].",
+    "en": "It develops and holds the [d5].",
+    "see": ["Nf6>d5"]
+  },
+  "g3 d5 Bg2 c6 Nf3 Bg4": {
+    "es": "Saca el alfil antes de {e6} y mira al [Nf3].",
+    "en": "It brings the bishop out before {e6} and looks at the [Nf3].",
+    "see": ["Bg4>f3"]
+  },
+  "g3 d5 Bg2 c6 Nf3 Nf6 O-O": {
+    "es": "El rey, a salvo; {d3}, {d4} y {c4} siguen disponibles.",
+    "en": "The king gets safe; {d3}, {d4} and {c4} stay available."
+  },
+  "g3 d5 Nf3 Bg4 Bg2": {
+    "es": "Cubre el [Nf3] y prepara el enroque.",
+    "en": "It covers the [Nf3] and prepares castling.",
+    "see": ["Bg2>f3"]
+  },
+  "g3 d5 Nf3 g6": {
+    "es": "Prepara {Bg7}: otro alfil para la gran diagonal.",
+    "en": "It prepares {Bg7}: another bishop for the long diagonal."
+  },
+  "g3 d5 Nf3 g6 Bg2": {
+    "es": "El alfil se coloca tras el [Nf3], listo para enrocar.",
+    "en": "The bishop sits behind the [Nf3], ready for castling."
+  },
+  "g3 d5 Nf3 g6 Bg2 Bg7": {
+    "es": "El alfil domina d4 y e5.",
+    "en": "The bishop rules d4 and e5.",
+    "see": ["Bg7>d4"]
+  },
+  "g4 d5": {
+    "es": "Ocupa el centro y ataca el [g4] con el [Bc8].",
+    "en": "It takes the centre and attacks the [g4] with the [Bc8].",
+    "see": ["Bc8>g4"]
   }
 }

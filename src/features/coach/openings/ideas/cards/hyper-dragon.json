@@ -1,0 +1,100 @@
+{
+  "id": "hyper-dragon",
+  "side": "black",
+  "name": {
+    "es": "Siciliana, Dragón hiperacelerado",
+    "en": "Sicilian, Hyperaccelerated Dragon"
+  },
+  "family": "sicilian",
+  "main": "e4 c5 Nf3 g6 d4 cxd4 Nxd4 Nc6 Nc3 Bg7 Be3 Nf6 Bc4 O-O",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Prepara {Bg7} antes de {d6}: quiere llegar a {d5} en una sola jugada.",
+      "en": "It prepares {Bg7} before {d6}: it hopes to play {d5} in one go."
+    },
+    {
+      "es": "Abre el centro.",
+      "en": "It opens the centre.",
+      "see": ["d4>c5"]
+    },
+    {
+      "es": "Cambia un peón lateral por uno central.",
+      "en": "It trades a wing pawn for a centre pawn."
+    },
+    {
+      "es": "El caballo queda en el centro.",
+      "en": "The knight stands in the centre."
+    },
+    {
+      "es": "Ataca el [Nd4].",
+      "en": "It attacks the [Nd4].",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Desarrolla. Con {c4} se llegaría al bloqueo Maroczy.",
+      "en": "It develops. {c4} would lead to the Maroczy Bind."
+    },
+    {
+      "es": "El alfil se suma al ataque contra el [Nd4].",
+      "en": "The bishop joins the attack on the [Nd4].",
+      "see": ["Bg7>d4"]
+    },
+    {
+      "es": "Defiende el [Nd4].",
+      "en": "It defends the [Nd4].",
+      "see": ["Be3>d4"]
+    },
+    {
+      "es": "Ataca el [e4].",
+      "en": "It attacks the [e4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Apunta a f7 y frena {d5}.",
+      "en": "It aims at f7 and holds back {d5}.",
+      "see": ["Bc4>f7", "Bc4>d5"]
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "c3",
+      "es": "Prepara {d4} con dos peones en el centro.",
+      "en": "It prepares {d4} with two pawns in the centre."
+    }
+  ],
+  "idea": {
+    "es": "Es el Dragón sin {d6}. Las negras buscan {d5} de una vez; a cambio, permiten el bloqueo con {c4}.",
+    "en": "It is the Dragon without {d6}. Black aims for {d5} in one go; in return, the {c4} bind is allowed."
+  },
+  "plans": {
+    "white": {
+      "es": "Elegir entre el bloqueo con {c4} y el desarrollo rápido con {Nc3} y {Be3}.",
+      "en": "Choose between the {c4} bind and quick development with {Nc3} and {Be3}."
+    },
+    "black": {
+      "es": "Presionar d4 con {Bg7} y {Nc6}, y romper con {d5}.",
+      "en": "Press d4 with {Bg7} and {Nc6}, and break with {d5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 g6 d4 cxd4 Nxd4 Bg7 c4",
+      "from": 7,
+      "by": "black",
+      "es": "{c4}: el bloqueo Maroczy impide {d5}.",
+      "en": "{c4}: the Maroczy Bind stops {d5}."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 g6 d4 cxd4 Nxd4 Nc6 Nc3 Bg7 Be3 e6 Ndb5",
+    "error": 12,
+    "es": "{e6} debilita d6. {Ndb5} se dirige allí y el rey negro pierde el enroque.",
+    "en": "{e6} weakens d6. {Ndb5} heads there and the black king loses castling."
+  }
+}

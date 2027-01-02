@@ -1,0 +1,99 @@
+{
+  "id": "falkbeer",
+  "side": "black",
+  "name": {
+    "es": "Gambito de Rey, contragambito Falkbeer",
+    "en": "King's Gambit, Falkbeer Countergambit"
+  },
+  "family": "kings-gambit",
+  "main": "e4 e5 f4 d5 exd5 exf4 Nf3 Nf6 Bc4 Nxd5 O-O Be7 d4 O-O",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Contraataca en el centro en vez de tomar el peón.",
+      "en": "It counterattacks in the centre instead of taking the pawn.",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "Lo mejor: tomar en e5 perdería por {Qh4+}.",
+      "en": "Best: taking on e5 would lose to {Qh4+}."
+    },
+    {
+      "es": "Ahora sí toma: se pasa a la variante Moderna, con el centro abierto.",
+      "en": "Now it takes: this becomes the Modern Variation, with an open centre."
+    },
+    {
+      "es": "Impide {Qh4+} y desarrolla.",
+      "en": "It stops {Qh4+} and develops.",
+      "see": ["Nf3>h4"]
+    },
+    {
+      "es": "Desarrolla y ataca el [d5].",
+      "en": "It develops and attacks the [d5].",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "Defiende el [d5].",
+      "en": "It defends the [d5].",
+      "see": ["Bc4>d5"]
+    },
+    {
+      "es": "Recupera el peón y protege el [f4].",
+      "en": "It regains the pawn and protects the [f4].",
+      "see": ["Nd5>f4"]
+    },
+    {
+      "es": "El rey, a salvo, y la torre en la columna f.",
+      "en": "The king gets safe, with the rook on the f-file."
+    },
+    {
+      "es": "Prepara el enroque.",
+      "en": "It prepares castling."
+    },
+    {
+      "es": "Ocupa el centro y abre paso al [Bc1] hacia f4.",
+      "en": "It takes the centre and opens the [Bc1]'s path to f4."
+    },
+    {
+      "es": "Ambos reyes están a salvo: posición abierta y equilibrada.",
+      "en": "Both kings are safe: an open, balanced position."
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "e4",
+      "es": "El Falkbeer clásico: un peón por espacio. {d3} lo cuestiona enseguida.",
+      "en": "The classical Falkbeer: a pawn for space. {d3} questions it at once."
+    }
+  ],
+  "idea": {
+    "es": "Las negras abren el centro cuando el rey blanco ya se ha debilitado con {f4}.",
+    "en": "Black opens the centre once {f4} has weakened the white king."
+  },
+  "plans": {
+    "white": {
+      "es": "Desarrollar con {Nf3} y {Bc4}, enrocar pronto y recuperar f4.",
+      "en": "Develop with {Nf3} and {Bc4}, castle early and regain f4."
+    },
+    "black": {
+      "es": "Desarrollar con {Nf6} y {Be7}, enrocar y devolver el peón sin problemas.",
+      "en": "Develop with {Nf6} and {Be7}, castle and return the pawn without trouble."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 f4 d5 exd5 exf4 Bb5+ c6 dxc6 Nxc6 d4",
+      "from": 6,
+      "by": "white",
+      "es": "{Bb5+} y {d4}: las blancas abren líneas a cambio de dejar desarrollarse a las negras.",
+      "en": "{Bb5+} and {d4}: White opens lines while letting Black develop."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 f4 d5 fxe5 Qh4+",
+    "error": 5,
+    "es": "Tomar el peón equivocado. {Qh4+} gana: si {g3}, {Qxe4+} ataca al rey y a la torre.",
+    "en": "Taking the wrong pawn. {Qh4+} wins: if {g3}, {Qxe4+} hits king and rook."
+  }
+}

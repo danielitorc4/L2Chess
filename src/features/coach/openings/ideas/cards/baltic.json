@@ -1,0 +1,83 @@
+{
+  "id": "baltic",
+  "side": "black",
+  "name": {
+    "es": "Gambito de Dama, defensa Báltica",
+    "en": "Queen's Gambit, Baltic Defense"
+  },
+  "family": "queens-gambit",
+  "main": "d4 d5 Nf3 Bf5 c4 e6 Nc3 c6 Qb3 Qb6 c5 Qc7 Bf4",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Saca el alfil antes de cerrarle el paso con {e6}.",
+      "en": "It brings the bishop out before shutting it in with {e6}."
+    },
+    {
+      "es": "Ataca el [d5] y abre la diagonal d1-b3 para la dama, contra b7.",
+      "en": "It attacks the [d5] and clears the queen's path to b3, towards b7.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Defiende el [d5].",
+      "en": "It defends the [d5].",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "Presiona el [d5].",
+      "en": "It presses the [d5].",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "Forma una cadena sólida, como en la Eslava pero con el alfil fuera.",
+      "en": "It forms a solid chain, like the Slav but with the bishop outside.",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "Ataca el [b7], que el [Bf5] ha dejado sin defensa.",
+      "en": "It attacks the [b7], which the [Bf5] left behind.",
+      "see": ["Qb3>b7"]
+    },
+    {
+      "es": "Ofrece el cambio de damas y defiende el [b7].",
+      "en": "It offers a queen trade and defends the [b7].",
+      "see": ["Qb6>b7"]
+    },
+    {
+      "es": "Echa a la dama y gana espacio.",
+      "en": "It kicks the queen and gains space.",
+      "see": ["c5>b6"]
+    },
+    {
+      "es": "La dama se retira y sigue defendiendo el [b7].",
+      "en": "The queen steps back, still defending the [b7].",
+      "see": ["Qc7>b7"]
+    },
+    {
+      "es": "Gana un tiempo contra la dama.",
+      "en": "It gains time on the queen.",
+      "see": ["Bf4>c7"]
+    }
+  ],
+  "others": [],
+  "idea": {
+    "es": "Las negras resuelven el problema del alfil de casillas claras, pero dejan b7 sin defensa.",
+    "en": "Black solves the problem of the light-squared bishop, but leaves b7 undefended."
+  },
+  "plans": {
+    "white": {
+      "es": "Jugar {c4} y {Qb3} enseguida, contra d5 y b7.",
+      "en": "Play {c4} and {Qb3} at once, against d5 and b7."
+    },
+    "black": {
+      "es": "Sostener con {e6} y {c6}, y cambiar damas en b6 si conviene.",
+      "en": "Hold with {e6} and {c6}, and trade queens on b6 when it suits."
+    }
+  },
+  "mistake": {
+    "line": "d4 d5 Nf3 Bf5 c4 dxc4 Nc3 e6 e4",
+    "error": 8,
+    "es": "Tomar en c4 y seguir con {e6}. {e4} ocupa el centro y echa al [Bf5].",
+    "en": "Taking on c4 and carrying on with {e6}. {e4} takes the centre and kicks the [Bf5]."
+  }
+}

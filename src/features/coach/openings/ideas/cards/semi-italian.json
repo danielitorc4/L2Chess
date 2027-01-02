@@ -1,0 +1,79 @@
+{
+  "id": "semi-italian",
+  "side": "black",
+  "name": {
+    "es": "Italiana, defensa Semiitaliana",
+    "en": "Italian, Semi-Italian (Paris) Defense"
+  },
+  "family": "italian",
+  "main": "e4 e5 Nf3 Nc6 Bc4 d6 c3 Nf6 d3 Be7 O-O O-O Re1",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Defiende el [e5], pero encierra al [Bf8].",
+      "en": "It defends the [e5], but shuts in the [Bf8].",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Prepara {d4}.",
+      "en": "It prepares {d4}.",
+      "see": ["c3>d4"]
+    },
+    {
+      "es": "Ataca el [e4] antes de que llegue {d4}.",
+      "en": "It attacks the [e4] before {d4} arrives.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4] y deja {d4} para más tarde.",
+      "en": "It defends the [e4] and saves {d4} for later.",
+      "see": ["d3>e4"]
+    },
+    {
+      "es": "Prepara el enroque.",
+      "en": "It prepares castling."
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Las negras también enrocan: posición sólida y algo pasiva.",
+      "en": "Black castles too: a solid, slightly passive position."
+    },
+    {
+      "es": "Apoya el [e4] y prepara {d4}.",
+      "en": "It supports the [e4] and prepares {d4}.",
+      "see": ["Re1>e4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "d4",
+      "es": "Aprovecha el momento para abrir el centro y atacar el [e5].",
+      "en": "It uses the moment to open the centre and attack the [e5].",
+      "see": ["d4>e5"]
+    }
+  ],
+  "idea": {
+    "es": "Una defensa prudente: el centro queda firme, pero el alfil de casillas oscuras tiene menos vida que en c5.",
+    "en": "A cautious defence: the centre is firm, but the dark-squared bishop has less scope than on c5."
+  },
+  "plans": {
+    "white": {
+      "es": "Ganar espacio con {c3} y {d4}, o abrir enseguida con {d4}.",
+      "en": "Gain space with {c3} and {d4}, or open at once with {d4}."
+    },
+    "black": {
+      "es": "Desarrollar con {Nf6} y {Be7}, enrocar y mantener e5.",
+      "en": "Develop with {Nf6} and {Be7}, castle and hold e5."
+    }
+  },
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5 Nxe5",
+    "error": 10,
+    "es": "Mantener la clavada a toda costa. {Nxe5} gana: si {Bxd1}, {Bxf7+} y mate; si {Nxe5}, {Qxh5}.",
+    "en": "Keeping the pin at all costs. {Nxe5} wins: if {Bxd1}, {Bxf7+} leads to mate; if {Nxe5}, {Qxh5}."
+  }
+}
