@@ -1,0 +1,15 @@
+---
+paths:
+  - ".github/workflows/**"
+  - "scripts/**"
+  - "src-tauri/tauri*.json"
+  - "src/features/coach/updates/**"
+---
+
+# Versiones y actualizaciones
+
+- Cada cambio en `main`, salvo los que solo tocan documentación, lanza el flujo `Windows`: compila, pasa las pruebas y publica en GitHub la versión `1.0.<número de ejecución>`. Tarda unos 10 minutos; sin caché, hora y media.
+- En otra rama se lanza a mano, con «Run workflow»: deja el instalador como artefacto y no publica nada.
+- La app consulta `latest.json` de la última versión al abrirse y cada hora. Si hay una nueva, aparecen el botón «Actualizar» y un punto azul en el menú Ayuda y en «Buscar actualizaciones».
+- Las versiones van firmadas con el secreto `TAURI_PRIVATE_KEY` del repositorio. La clave pública está en `tauri.windows.conf.json`. Si se cambian, las apps ya instaladas rechazan las versiones nuevas y hay que reinstalar a mano.
+- No uses `release.yml`: es el de En Croissant.
