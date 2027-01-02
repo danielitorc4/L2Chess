@@ -36,10 +36,9 @@ function positions() {
     return index;
 }
 
-/** Idea de la última jugada. `fens` va de la raíz a la posición actual. */
-export function findIdea(fens: string[]): Idea | null {
-    const last = fens[fens.length - 1];
-    return (last && positions().ideas.get(positionKey(last))) || null;
+/** Idea de la jugada que lleva a la posición. */
+export function findIdea(fen: string): Idea | null {
+    return positions().ideas.get(positionKey(fen)) ?? null;
 }
 
 /** Ficha de la posición o, si no tiene, de la más cercana hacia atrás. */

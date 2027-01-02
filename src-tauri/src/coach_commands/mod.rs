@@ -4,6 +4,7 @@
 //! El motor y sus recursos llegan desde la interfaz, igual que en `get_best_moves`.
 
 pub mod explain;
+pub mod opening;
 pub mod reading;
 pub mod review;
 pub mod study;

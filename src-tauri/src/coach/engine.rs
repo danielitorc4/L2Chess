@@ -187,7 +187,7 @@ impl Engine {
         })
     }
 
-    /// Analiza `fen`, o solo la jugada `only`. Las variantes salen de mejor a
+    /// Analiza `fen`, o solo las jugadas `only`, separadas por espacios. Las variantes salen de mejor a
     /// peor y siempre hay al menos una. `fen` puede terminar en ` moves ...`,
     /// para que el motor conozca las repeticiones de la partida.
     pub async fn search(

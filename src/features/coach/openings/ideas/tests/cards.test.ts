@@ -30,11 +30,11 @@ test("the checks reject what is not on the board", () => {
 });
 
 test("a position finds its idea and its card, also by transposition", () => {
-    expect(findIdea(fens("e4 e5 Nf3 Nc6 Bb5"))?.see).toContain("Bb5>c6");
+    expect(findIdea(fens("e4 e5 Nf3 Nc6 Bb5").pop()!)?.see).toContain("Bb5>c6");
     expect(findCard(fens("e4 e5 Nf3 Nc6 Bb5"))?.id).toBe("ruy-lopez");
     expect(findCard(fens("Nf3 Nc6 e4 e5 Bb5"))?.id).toBe("ruy-lopez");
     // Más allá de la ficha vale la última posición conocida; la idea, no.
     expect(findCard(fens("e4 e5 Nf3 Nc6 Bb5 h5 a3"))?.id).toBe("ruy-lopez");
-    expect(findIdea(fens("e4 e5 Nf3 Nc6 Bb5 h5 a3"))).toBeNull();
+    expect(findIdea(fens("e4 e5 Nf3 Nc6 Bb5 h5 a3").pop()!)).toBeNull();
     expect(findCard(fens("e4 e5"))).toBeNull();
 });

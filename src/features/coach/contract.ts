@@ -366,6 +366,15 @@ moment: boolean;
  */
 lines: EngineLine[]; facts: Fact[] }
 
+/**
+ * Qué se ha jugado en una posición, según el explorador de Lichess.
+ */
+export type OpeningMove = { san: string; 
+/**
+ * Partidas que ganaron las blancas.
+ */
+white: number; draws: number; black: number }
+
 export type PieceAt = { side: Side; role: Role; square: Square }
 
 /**
@@ -430,6 +439,15 @@ reasonFound: boolean;
  * Daniel ha marcado el texto como dudoso.
  */
 doubtful: boolean }
+
+/**
+ * Una consulta al explorador ya descargada.
+ */
+export type StoredOpening = { moves: OpeningMove[]; 
+/**
+ * Fecha de la descarga, en ISO 8601 y UTC.
+ */
+fetchedAt: string }
 
 /**
  * Resultado de un ejercicio. Los días son locales, en formato `AAAA-MM-DD`.

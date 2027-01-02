@@ -48,11 +48,6 @@ function restingShapes({ verdict }: Explanation, lines: LineMove[][]): BoardPrev
   );
 }
 
-/** Idea de la última jugada, si es de una apertura con ficha. */
-function openingIdea(root: TreeNode, position: number[]): Idea | null {
-  return findIdea(position.map((_, i) => getNodeAtPath(root, position.slice(0, i + 1)).fen));
-}
-
 /** Los ataques que nombra la idea de la apertura. */
 function ideaShapes(idea: Idea | null, fen: string): BoardPreview["shapes"] {
   const [board] = positionFromFen(fen);
@@ -99,8 +94,8 @@ export function ExplainPanel({
   const moveClass = useReviewedPosition(tab.value)?.moveClass;
   // Contra el bot y en un ejercicio sin resolver sería una pista.
   const idea = useMemo(
-    () => (move && !againstBot && !unsolved ? openingIdea(root, position) : null),
-    [move, againstBot, unsolved, root, position],
+    () => (move && !againstBot && !unsolved ? findIdea(node.fen) : null),
+    [move, againstBot, unsolved, node.fen],
   );
   const moveText = useMoveText(coachLanguage(i18n.language));
 
