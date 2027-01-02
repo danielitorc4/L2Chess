@@ -1,0 +1,163 @@
+{
+  "id": "english",
+  "side": "white",
+  "name": {
+    "es": "Apertura Inglesa",
+    "en": "English Opening"
+  },
+  "book": "english",
+  "main": "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3 Nc6 O-O Be7",
+  "start": 0,
+  "ideas": [
+    {
+      "es": "Controla d5 desde un lado y guarda en secreto los peones centrales. Es una Siciliana con los colores cambiados y una jugada de más.",
+      "en": "It controls d5 from the side and keeps the central pawns in reserve. It is a Sicilian with colours reversed and an extra move.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Ocupa el centro que las blancas han dejado libre y controla d4.",
+      "en": "It occupies the centre White has left free and controls d4.",
+      "see": ["e5>d4"]
+    },
+    {
+      "es": "Refuerza el control de d5, la casilla alrededor de la que gira toda la apertura.",
+      "en": "It strengthens the control of d5, the square the whole opening revolves around.",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "Disputa d5 y prepara esa ruptura.",
+      "en": "It contests d5 and prepares that break.",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "El alfil irá a g2 y sumará una tercera pieza sobre d5 sin tocar los peones del centro.",
+      "en": "The bishop will go to g2 and add a third attacker on d5 without touching the central pawns.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Rompe antes de que las blancas dominen la casilla por completo. Ahora son las negras quienes juegan una Siciliana abierta, pero con las blancas.",
+      "en": "It breaks before White fully controls the square. Now Black is playing an Open Sicilian as if with the white pieces.",
+      "see": ["d5>c4"]
+    },
+    {
+      "es": "Cambia un peón lateral por uno central, igual que hacen las negras en la Siciliana.",
+      "en": "It trades a wing pawn for a central one, just as Black does in the Sicilian."
+    },
+    {
+      "es": "Recupera el peón. El caballo está bien en el centro, pero las blancas ya lo tienen en el punto de mira.",
+      "en": "It regains the pawn. The knight is well placed in the centre, but White already has it in the crosshairs.",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "Ataca el [Nd5] por segunda vez, así que las negras tienen que decidir ya.",
+      "en": "It attacks the [Nd5] a second time, so Black has to decide now.",
+      "see": ["Bg2>d5", "Nc3>d5"]
+    },
+    {
+      "es": "Se retira sin cambiar, para no reforzar el centro blanco con otro peón. Desde b6 vigila c4 y d5.",
+      "en": "It retreats without trading, so as not to strengthen White's centre with another pawn. From b6 it controls c4 and d5.",
+      "see": ["Nb6>c4", "Nb6>d5"]
+    },
+    {
+      "es": "Ataca el [e5] y prepara el enroque.",
+      "en": "It attacks the [e5] and prepares castling.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Defiende el [e5] con una pieza y controla d4, donde las blancas querrán romper.",
+      "en": "It defends the [e5] with a piece and controls d4, where White will want to break.",
+      "see": ["Nc6>e5", "Nc6>d4"]
+    },
+    {
+      "es": "Pone el rey a salvo. Ahora las blancas jugarán en el flanco de dama, donde el [Bg2] apunta.",
+      "en": "It gets the king safe. Now White will play on the queenside, where the [Bg2] is pointing.",
+      "see": ["Bg2>f3>c6"]
+    },
+    {
+      "es": "Desarrolla sin exponerse y prepara el enroque. Las negras tienen más espacio; las blancas, una posición sin debilidades.",
+      "en": "It develops without risk and prepares castling. Black has more space; White has a position without weaknesses."
+    }
+  ],
+  "others": [
+    {
+      "at": 1,
+      "move": "Nf6",
+      "es": "Espera. Si las blancas juegan {d4}, se llega a aperturas de peón dama, así que conviene conocerlas.",
+      "en": "It waits. If White plays {d4}, the game becomes a queen's pawn opening, so it helps to know those.",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "at": 1,
+      "move": "c5",
+      "es": "La Simétrica: controla d4 igual que el [c4] controla d5. La lucha es por quién rompe antes en el centro.",
+      "en": "The Symmetrical: it controls d4 just as the [c4] controls d5. The fight is over who breaks first in the centre.",
+      "see": ["c5>d4", "c4>d5"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas controlan d5 desde los lados, con el [c4], el [Nc3] y el [Bg2], y retrasan el avance central. Es flexible y puede convertirse en muchas otras aperturas.",
+    "en": "White controls d5 from the sides, with the [c4], the [Nc3] and the [Bg2], and delays the central advance. It is flexible and can turn into many other openings."
+  },
+  "plans": {
+    "white": {
+      "es": "Presionar en la diagonal larga, avanzar {b4} para ganar espacio en el flanco de dama y romper con {d4} cuando convenga.",
+      "en": "Press along the long diagonal, push {b4} to gain queenside space and break with {d4} when it suits."
+    },
+    "black": {
+      "es": "Usar su espacio en el centro, sostener el [e5] y buscar juego en el flanco de rey con {f5}.",
+      "en": "Use the extra central space, hold the [e5] and seek play on the kingside with {f5}."
+    }
+  },
+  "structure": {
+    "line": "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3 Nc6 O-O Be7 d3 O-O",
+    "es": "Una Dragón con los colores cambiados: las blancas tienen dos peones centrales contra uno, y la columna c semiabierta. Las negras tienen más espacio con el [e5].",
+    "en": "A reversed Dragon: White has two central pawns against one, and the half-open c-file. Black has more space thanks to the [e5]."
+  },
+  "maneuvers": [
+    {
+      "line": "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5",
+      "from": 2,
+      "by": "white",
+      "es": "{g3}, {Bg2} y el cambio en d5: el alfil queda apuntando al centro y al flanco de dama.",
+      "en": "{g3}, {Bg2} and the exchange on d5: the bishop ends up pointing at the centre and the queenside."
+    },
+    {
+      "line": "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5",
+      "from": 3,
+      "by": "black",
+      "es": "Desarrollar los dos caballos y romper con {d5}: la forma más activa de igualar.",
+      "en": "Develop both knights and break with {d5}: the most active way to equalise."
+    },
+    {
+      "line": "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4",
+      "from": 3,
+      "by": "black",
+      "es": "La alternativa es {Bb4}: amenaza con cambiar el [Nc3], que es quien controla d5.",
+      "en": "The alternative is {Bb4}: it threatens to trade the [Nc3], the piece that controls d5."
+    }
+  ],
+  "traps": [
+    {
+      "line": "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nc6 Bxd5",
+      "error": 10,
+      "es": "{Nc6} desarrolla, pero el [Nd5] estaba atacado dos veces y defendido una: se pierde una pieza.",
+      "en": "{Nc6} develops, but the [Nd5] was attacked twice and defended once: a piece is lost."
+    },
+    {
+      "line": "c4 e5 Nc3 Nf6 Nf3 e4 Ng5 h6 Ngxe4",
+      "error": 8,
+      "es": "{h6} quiere expulsar al caballo, pero el [e4] se queda sin defensa suficiente y las blancas lo capturan.",
+      "en": "{h6} tries to chase the knight away, but the [e4] is left without enough defence and White takes it."
+    }
+  ],
+  "mistake": {
+    "line": "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3 Bd6 O-O",
+    "error": 12,
+    "es": "Defender el [e5] con el alfil en lugar del caballo. Las piezas quedan torpes, y {d4} llega con más fuerza.",
+    "en": "Defending the [e5] with the bishop instead of the knight. The pieces become clumsy, and {d4} comes with more force."
+  },
+  "endgame": {
+    "es": "La columna c y el [Bg2] suelen dar a las blancas finales cómodos, con presión sobre b7. Las negras deben evitar que sus peones del flanco de dama queden fijos.",
+    "en": "The c-file and the [Bg2] often give White comfortable endings, with pressure on b7. Black must avoid having the queenside pawns fixed."
+  }
+}

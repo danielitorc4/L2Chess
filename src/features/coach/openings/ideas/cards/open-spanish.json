@@ -1,0 +1,99 @@
+{
+  "id": "open-spanish",
+  "side": "black",
+  "name": {
+    "es": "Española Abierta",
+    "en": "Ruy Lopez, Open Variation"
+  },
+  "book": "spanish",
+  "family": "ruy-lopez",
+  "main": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2 Nc5 c3",
+  "start": 9,
+  "ideas": [
+    {
+      "es": "Toma el peón para conseguir actividad, no para quedárselo.",
+      "en": "It takes the pawn for activity, not to keep it."
+    },
+    {
+      "es": "Abre el centro con el rey negro todavía en medio.",
+      "en": "It opens the centre while the black king is still in the middle.",
+      "see": ["d4>e5"]
+    },
+    {
+      "es": "Aparta al alfil antes de {d5}.",
+      "en": "It pushes the bishop away before {d5}.",
+      "see": ["b5>a4"]
+    },
+    {
+      "es": "Mira a d5 y f7.",
+      "en": "It looks at d5 and f7.",
+      "see": ["Bb3>f7"]
+    },
+    {
+      "es": "Sostiene el [Ne4] y cierra la diagonal.",
+      "en": "It supports the [Ne4] and shuts the diagonal.",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "Recupera el peón y gana espacio.",
+      "en": "It regains the pawn and gains space."
+    },
+    {
+      "es": "Defiende el [d5].",
+      "en": "It defends the [d5].",
+      "see": ["Be6>d5"]
+    },
+    {
+      "es": "Ataca el [Ne4].",
+      "en": "It attacks the [Ne4].",
+      "see": ["Nd2>e4"]
+    },
+    {
+      "es": "Evita el cambio y ataca el [Bb3].",
+      "en": "It avoids the trade and attacks the [Bb3].",
+      "see": ["Nc5>b3"]
+    },
+    {
+      "es": "Da una casilla en c2 al alfil y controla d4.",
+      "en": "It gives the bishop the c2-square and controls d4.",
+      "see": ["c3>d4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 16,
+      "move": "c3",
+      "es": "Prepara {Bc2} antes que nada.",
+      "en": "It prepares {Bc2} first of all."
+    }
+  ],
+  "idea": {
+    "es": "Las negras juegan con piezas activas en lugar de defender. A cambio, el [e5] blanco da a las blancas opciones de ataque.",
+    "en": "Black plays with active pieces instead of defending. In return, White's [e5] gives attacking chances on the kingside."
+  },
+  "plans": {
+    "white": {
+      "es": "Echar al [Ne4], colocar {c3} y {Bc2} y atacar en el flanco de rey.",
+      "en": "Dislodge the [Ne4], set up {c3} and {Bc2} and attack on the kingside."
+    },
+    "black": {
+      "es": "Mantener el [Ne4] o llevarlo a c5, y avanzar con {d4} o {c5}.",
+      "en": "Keep the [Ne4] or bring it to c5, and advance with {d4} or {c5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6",
+      "from": 11,
+      "by": "black",
+      "es": "{b5}, {d5} y {Be6}: el orden exacto para sostener el centro.",
+      "en": "{b5}, {d5} and {Be6}: the exact order to hold the centre."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 exd4 Re1",
+    "error": 12,
+    "es": "Aceptar también este peón. {Re1} clava el [Ne4] y las blancas recuperan todo con ataque.",
+    "en": "Taking this pawn too. {Re1} pins the [Ne4] and White regains everything with an attack."
+  }
+}

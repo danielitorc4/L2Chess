@@ -254,3 +254,20 @@ test.each([
   await vi.waitFor(() => expect(title()).toBe(`Coach.Grade.${after}`));
   expect(mark()).toBe(`Coach.Grade.${after}`);
 });
+
+test("says why an opening move is played without asking the engine", async () => {
+  const { tree, atoms, container } = await render("analysis");
+  expect(container.textContent).not.toContain("Coach.Opening.Idea");
+
+  await act(async () => {
+    tree.getState().setFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+    for (const payload of ["e4", "e5", "Nf3", "Nc6", "Bb5"]) tree.getState().makeMove({ payload });
+  });
+  expect(container.textContent).toContain("Coach.Opening.Idea");
+  expect(atoms.get(boardPreviewAtom)?.shapes).toContainEqual({
+    orig: "b5",
+    dest: "c6",
+    brush: "green",
+  });
+  expect(explainMove).not.toHaveBeenCalled();
+});

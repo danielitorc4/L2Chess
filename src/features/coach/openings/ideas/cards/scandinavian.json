@@ -1,0 +1,156 @@
+{
+  "id": "scandinavian",
+  "side": "black",
+  "name": {
+    "es": "Defensa Escandinava",
+    "en": "Scandinavian Defense"
+  },
+  "main": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "Ataca el [e4] en la primera jugada. Las negras eligen la apertura: las blancas no pueden llevar la partida a su terreno.",
+      "en": "It attacks the [e4] on move one. Black chooses the opening: White cannot steer the game to familiar ground.",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "Lo natural: toma el peón e invita a la dama a salir demasiado pronto.",
+      "en": "The natural reply: it takes the pawn and invites the queen out too early."
+    },
+    {
+      "es": "Recupera el peón. La dama está activa, pero va a tener que moverse otra vez.",
+      "en": "It regains the pawn. The queen is active, but it will have to move again."
+    },
+    {
+      "es": "Desarrolla ganando un tiempo, porque ataca la [Qd5]. Esa es la ventaja de las blancas en esta apertura.",
+      "en": "It develops with a gain of time, because it attacks the [Qd5]. That is White's advantage in this opening.",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "La retirada clásica: desde a5 la dama clava el [Nc3] cuando se mueva el [d2], y sigue activa.",
+      "en": "The classical retreat: from a5 the queen will pin the [Nc3] once the [d2] moves, and it stays active.",
+      "see": ["Qa5>c3"]
+    },
+    {
+      "es": "Ocupa el centro y abre las diagonales de los alfiles.",
+      "en": "It takes the centre and opens the bishops' diagonals.",
+      "see": ["d4>e5"]
+    },
+    {
+      "es": "Desarrolla y controla d5 y e4, las casillas por donde las blancas querrían avanzar.",
+      "en": "It develops and controls d5 and e4, the squares where White would like to advance.",
+      "see": ["Nf6>d5", "Nf6>e4"]
+    },
+    {
+      "es": "Desarrolla y prepara {Ne5}, que puede molestar mucho a los alfiles negros.",
+      "en": "It develops and prepares {Ne5}, which can be very annoying for Black's bishops.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Abre una retirada a la dama por c7 o d8 y controla d5. Es casi obligatoria tarde o temprano.",
+      "en": "It gives the queen a retreat to c7 or d8 and controls d5. Sooner or later it is almost compulsory.",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "Apunta a f7 y apoya un futuro {d5}.",
+      "en": "It aims at f7 and supports a future {d5}.",
+      "see": ["Bc4>f7", "Bc4>d5"]
+    },
+    {
+      "es": "El alfil sale antes de {e6}, igual que en la Caro-Kann. De hecho, la estructura será la misma.",
+      "en": "The bishop comes out before {e6}, just as in the Caro-Kann. In fact, the structure will be the same."
+    },
+    {
+      "es": "Prepara un salto del [Nc3] que descubra el [Bd2] contra la [Qa5]. Hay que tenerlo en cuenta en cada jugada.",
+      "en": "It prepares a jump by the [Nc3] that uncovers the [Bd2] against the [Qa5]. Keep it in mind on every move.",
+      "see": ["Bd2>c3>a5"]
+    },
+    {
+      "es": "Cierra la cadena, controla d5 y da salida al [Bf8].",
+      "en": "It closes the chain, controls d5 and lets the [Bf8] out.",
+      "see": ["e6>d5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "Nf6",
+      "es": "La Moderna: no saca la dama. Recupera el peón con el caballo, o lo ofrece como gambito si las blancas lo defienden con {c4}.",
+      "en": "The Modern: it keeps the queen at home. It regains the pawn with the knight, or offers it as a gambit if White defends it with {c4}.",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "at": 5,
+      "move": "Qd6",
+      "es": "Hoy muy popular: la dama queda más cerca del centro y las negras preparan {a6} y {b5}. A cambio, puede molestarla {Nb5}.",
+      "en": "Very popular today: the queen stays closer to the centre and Black prepares {a6} and {b5}. In return, {Nb5} can bother it.",
+      "see": ["Qd6>d4"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras eliminan el [e4] enseguida y montan una estructura como la de la Caro-Kann. Pagan con un tiempo, porque la dama se mueve dos veces.",
+    "en": "Black removes the [e4] at once and sets up a Caro-Kann type structure. The price is a tempo, because the queen moves twice."
+  },
+  "plans": {
+    "white": {
+      "es": "Aprovechar la ventaja de desarrollo: {Ne5}, {g4} contra el alfil y la ruptura {d5}.",
+      "en": "Exploit the lead in development: {Ne5}, {g4} against the bishop and the {d5} break."
+    },
+    "black": {
+      "es": "Colocar los peones en c6 y e6, sacar el [Bc8] antes y cambiar piezas para aliviar la falta de espacio.",
+      "en": "Set the pawns on c6 and e6, bring out the [Bc8] first and trade pieces to ease the lack of space."
+    }
+  },
+  "structure": {
+    "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6",
+    "es": "El [d4] contra los peones de c6 y e6. Las blancas tienen más espacio y la ruptura {d5}; las negras no tienen ninguna debilidad.",
+    "en": "The [d4] against pawns on c6 and e6. White has more space and the {d5} break; Black has no weaknesses."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6",
+      "from": 3,
+      "by": "black",
+      "es": "Las tres primeras: {Qxd5}, {Qa5} y {Nf6}. La dama ya no se mueve hasta que haga falta.",
+      "en": "The first three: {Qxd5}, {Qa5} and {Nf6}. The queen then stays put until it needs to move."
+    },
+    {
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3",
+      "from": 4,
+      "by": "white",
+      "es": "{Nc3}, {d4} y {Nf3}: desarrollo rápido para aprovechar el tiempo que ha perdido la dama.",
+      "en": "{Nc3}, {d4} and {Nf3}: quick development to exploit the time the queen has lost."
+    },
+    {
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6",
+      "from": 3,
+      "by": "black",
+      "es": "La otra retirada: {Qxd5}, {Qd6} y {Nf6}. La dama se queda en el centro, frente al [d4], a cambio de estar más expuesta.",
+      "en": "The other retreat: {Qxd5}, {Qd6} and {Nf6}. The queen stays in the centre, facing the [d4], at the cost of being more exposed."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3 Qxd4 Qxb7",
+      "error": 14,
+      "es": "{Qxd4} parece un peón gratis, pero la dama deja solo el flanco de dama: {Qxb7} gana la [Ra8]. Hacía falta {c6}.",
+      "en": "{Qxd4} looks like a free pawn, but the queen abandons the queenside: {Qxb7} wins the [Ra8]. {c6} was needed."
+    },
+    {
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bg4 h3 Bh5 g4 Bg6 Ne5 c6 h4",
+      "error": 16,
+      "es": "El alfil ha quedado en g6 sin escapatoria. {c6} no se da cuenta de que {h4} amenaza encerrarlo con {h5}.",
+      "en": "The bishop has ended up on g6 with no escape. {c6} misses that {h4} threatens to shut it in with {h5}."
+    }
+  ],
+  "mistake": {
+    "line": "e4 d5 exd5 Qxd5 Nc3 Qe5+ Be2 Bg4 d4",
+    "error": 6,
+    "es": "Dar jaque en e5 porque sí. {Be2} lo tapa desarrollando, y {d4} volverá a atacar la dama: otro tiempo perdido.",
+    "en": "Giving check on e5 just because. {Be2} blocks it while developing, and {d4} will hit the queen again: another lost tempo."
+  },
+  "endgame": {
+    "es": "Los finales se parecen a los de la Caro-Kann: peones negros sólidos en c6 y e6, y mayoría blanca en el flanco de dama. Cambiar piezas suele ayudar a las negras.",
+    "en": "The endings resemble those of the Caro-Kann: solid black pawns on c6 and e6, and a white queenside majority. Trading pieces usually helps Black."
+  }
+}

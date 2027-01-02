@@ -1,0 +1,86 @@
+{
+  "id": "lowenthal",
+  "side": "black",
+  "name": {
+    "es": "Siciliana, variante Löwenthal",
+    "en": "Sicilian, Löwenthal Variation"
+  },
+  "family": "sicilian",
+  "main": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 c4 Be7 N1c3 a6 Na3 Be6",
+  "start": 7,
+  "ideas": [
+    {
+      "es": "Echa al [Nd4] enseguida, a cambio de debilitar d5 y d6.",
+      "en": "It kicks the [Nd4] at once, at the cost of weakening d5 and d6.",
+      "see": ["e5>d4"]
+    },
+    {
+      "es": "Va hacia d6, la casilla débil.",
+      "en": "It heads for d6, the weak square.",
+      "see": ["Nb5>d6"]
+    },
+    {
+      "es": "Impide el jaque en d6. Es la variante Kalashnikov.",
+      "en": "It stops the check on d6. This is the Kalashnikov."
+    },
+    {
+      "es": "Domina d5 con los peones antes de desarrollar.",
+      "en": "It takes hold of d5 with the pawns before developing.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Desarrolla y prepara {Bg5}, que cambiaría el alfil malo.",
+      "en": "It develops and prepares {Bg5}, which would trade the bad bishop.",
+      "see": ["Be7>g5"]
+    },
+    {
+      "es": "Refuerza d5.",
+      "en": "It strengthens d5.",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "Echa al [Nb5].",
+      "en": "It kicks the [Nb5].",
+      "see": ["a6>b5"]
+    },
+    {
+      "es": "El caballo queda lejos del centro: es lo que buscaban las negras.",
+      "en": "The knight ends up far from the centre: that is what Black wanted."
+    },
+    {
+      "es": "Vigila d5.",
+      "en": "It watches d5.",
+      "see": ["Be6>d5"]
+    }
+  ],
+  "others": [],
+  "idea": {
+    "es": "Las negras aceptan un agujero en d5 para ganar tiempo contra los caballos blancos.",
+    "en": "Black accepts a hole on d5 to gain time against the white knights."
+  },
+  "plans": {
+    "white": {
+      "es": "Ocupar d5 con una pieza, con {c4} o con {N1c3} y {Nd5}.",
+      "en": "Put a piece on d5, with {c4} or with {N1c3} and {Nd5}."
+    },
+    "black": {
+      "es": "Ganar tiempo con {a6}, cambiar el alfil malo con {Bg5} y romper con {f5} o {b5}.",
+      "en": "Gain time with {a6}, trade the bad bishop with {Bg5} and break with {f5} or {b5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 N1c3 a6 Na3 b5 Nd5",
+      "from": 10,
+      "by": "white",
+      "es": "{N1c3}, {Na3} y {Nd5}: el caballo ocupa la casilla débil.",
+      "en": "{N1c3}, {Na3} and {Nd5}: the knight takes the weak square."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 N1c3 Nf6 Bg5 Be7 Bxf6",
+    "error": 14,
+    "es": "{Be7} no basta para sostener f6. Tras {Bxf6} hay que doblar peones con {gxf6} y d5 queda para las blancas.",
+    "en": "{Be7} does not hold f6 well. After {Bxf6} Black must double pawns with {gxf6} and d5 belongs to White."
+  }
+}

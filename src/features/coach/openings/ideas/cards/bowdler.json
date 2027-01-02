@@ -1,0 +1,101 @@
+{
+  "id": "bowdler",
+  "side": "white",
+  "name": {
+    "es": "Siciliana, ataque Bowdler",
+    "en": "Sicilian, Bowdler Attack"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 Bc4 e6 Nf3 d5 exd5 exd5 Bb5+ Bd7 Bxd7+ Nxd7 O-O Ngf6 d4",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Apunta a f7 como en la Italiana, pero aquí las negras tienen {e6} y {d5}.",
+      "en": "It aims at f7 as in the Italian, but here Black has {e6} and {d5}.",
+      "see": ["Bc4>f7"]
+    },
+    {
+      "es": "Cierra la diagonal y prepara {d5} ganando un tiempo.",
+      "en": "It shuts the diagonal and prepares {d5} with gain of time.",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "Desarrolla y prepara el enroque.",
+      "en": "It develops and prepares castling."
+    },
+    {
+      "es": "Ocupa el centro y ataca el [Bc4].",
+      "en": "It takes the centre and attacks the [Bc4].",
+      "see": ["d5>c4"]
+    },
+    {
+      "es": "Cambia antes de mover el alfil.",
+      "en": "It trades before moving the bishop."
+    },
+    {
+      "es": "Recupera y sigue atacando el [Bc4].",
+      "en": "It recaptures and still attacks the [Bc4].",
+      "see": ["d5>c4"]
+    },
+    {
+      "es": "El jaque salva el tiempo perdido.",
+      "en": "The check makes up for the lost time.",
+      "see": ["Bb5>e8"]
+    },
+    {
+      "es": "Tapa y ofrece el cambio.",
+      "en": "It blocks and offers a trade.",
+      "see": ["Bd7>b5"]
+    },
+    {
+      "es": "Cambia el alfil que había movido tres veces.",
+      "en": "It trades the bishop that had moved so often."
+    },
+    {
+      "es": "Recupera desarrollando.",
+      "en": "It recaptures while developing."
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Las dos partes desarrollan; la posición está igualada.",
+      "en": "Both sides develop; the position is level."
+    },
+    {
+      "es": "Abre el centro y deja un posible peón aislado en d5.",
+      "en": "It opens the centre and may leave an isolated pawn on the d-file.",
+      "see": ["d4>c5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "Nc6",
+      "es": "Desarrollo normal. Aún queda {e6} y {d5}.",
+      "en": "Normal development. {e6} and {d5} are still to come."
+    }
+  ],
+  "idea": {
+    "es": "Muy jugada entre aficionados y casi nada entre maestros: el [Bc4] se convierte en blanco de {e6} y {d5}.",
+    "en": "Very common among amateurs and hardly ever seen among masters: the [Bc4] becomes a target for {e6} and {d5}."
+  },
+  "plans": {
+    "white": {
+      "es": "Jugar {c3} o {d3} para dar una casilla al alfil, y enrocar pronto.",
+      "en": "Play {c3} or {d3} to give the bishop a square, and castle early."
+    },
+    "black": {
+      "es": "Jugar {e6} y {d5} ganando tiempo con el [Bc4].",
+      "en": "Play {e6} and {d5}, gaining time on the [Bc4]."
+    }
+  },
+  "mistake": {
+    "line": "e4 c5 Bc4 Nc6 Nf3 g6 Ng5 e6",
+    "error": 7,
+    "es": "Atacar f7 con dos piezas sueltas. {e6} lo para todo y el caballo tendrá que volver.",
+    "en": "Going for f7 with two lone pieces. {e6} stops everything and the knight will have to go back."
+  }
+}

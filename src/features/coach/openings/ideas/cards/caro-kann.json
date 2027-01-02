@@ -1,0 +1,146 @@
+{
+  "id": "caro-kann",
+  "side": "black",
+  "name": {
+    "es": "Defensa Caro-Kann",
+    "en": "Caro-Kann Defense"
+  },
+  "book": "caroKann",
+  "main": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O Ne7",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "Prepara {d5} con apoyo, como la Francesa, pero sin encerrar el [Bc8]. El precio es ocupar la mejor casilla del caballo.",
+      "en": "It prepares {d5} with support, like the French, but without shutting in the [Bc8]. The price is taking the knight's best square.",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "Ocupa el centro mientras puede.",
+      "en": "It takes the centre while it can.",
+      "see": ["d4>e5"]
+    },
+    {
+      "es": "Ataca el [e4]. Las blancas deben avanzarlo, cambiarlo o defenderlo.",
+      "en": "It attacks the [e4]. White must advance it, exchange it or defend it.",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "La variante del Avance: gana espacio y quita f6 al caballo negro. Hoy es la más jugada.",
+      "en": "The Advance Variation: it gains space and takes f6 from the black knight. It is the most popular today.",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "La razón de ser de la apertura: el alfil sale antes de jugar {e6}. En la Francesa se quedaría encerrado.",
+      "en": "The whole point of the opening: the bishop comes out before {e6}. In the French it would be shut in."
+    },
+    {
+      "es": "La forma tranquila: desarrollar y mantener el espacio, sin lanzarse a por el alfil con {g4}.",
+      "en": "The quiet way: develop and keep the space, without rushing at the bishop with {g4}."
+    },
+    {
+      "es": "Cierra la cadena con el alfil ya fuera. Ahora las negras preparan {c5}.",
+      "en": "It closes the chain with the bishop already outside. Now Black prepares {c5}.",
+      "see": ["e6>d5", "e6>f5"]
+    },
+    {
+      "es": "Modesta pero útil: prepara el enroque y evita que el [Nf3] quede clavado con {Bg4}.",
+      "en": "Modest but useful: it prepares castling and keeps the [Nf3] from being pinned with {Bg4}.",
+      "see": ["Be2>f3"]
+    },
+    {
+      "es": "Apoya {c5} y presiona el [e5] sin mostrar todavía dónde irá el otro caballo.",
+      "en": "It supports {c5} and presses the [e5] without yet revealing where the other knight will go.",
+      "see": ["Nd7>c5", "Nd7>e5"]
+    },
+    {
+      "es": "Rey a salvo antes de que el centro se abra.",
+      "en": "King safe before the centre opens."
+    },
+    {
+      "es": "El caballo sale por e7, ya que f6 está prohibida. Desde allí apoya el [Bf5] y puede ir a g6 o c8.",
+      "en": "The knight comes out via e7, since f6 is off limits. From there it supports the [Bf5] and can go to g6 or c8.",
+      "see": ["Ne7>f5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "Nc3",
+      "es": "La Clásica: defiende el [e4]. Tras {dxe4}, el caballo llega al centro y las negras lo atacan con {Bf5}.",
+      "en": "The Classical: it defends the [e4]. After {dxe4}, the knight reaches the centre and Black attacks it with {Bf5}.",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "at": 4,
+      "move": "exd5",
+      "es": "La variante del Cambio: tras {cxd5}, las blancas pueden seguir con {Bd3}, o con {c4} para llegar a un peón aislado.",
+      "en": "The Exchange: after {cxd5}, White can continue with {Bd3}, or with {c4} to reach an isolated pawn."
+    }
+  ],
+  "idea": {
+    "es": "Las negras discuten el centro sin crear debilidades ni encerrar su alfil. Es más lenta que otras defensas, pero muy difícil de romper.",
+    "en": "Black contests the centre without creating weaknesses or shutting in the bishop. It is slower than other defences, but very hard to break."
+  },
+  "plans": {
+    "white": {
+      "es": "Usar el espacio del [e5] para expulsar al [Bf5] o para preparar {c4}.",
+      "en": "Use the space given by the [e5] to chase the [Bf5] or to prepare {c4}."
+    },
+    "black": {
+      "es": "Golpear la base de la cadena con {c5}, llevar los caballos por d7 y e7, y mantener activo el [Bf5].",
+      "en": "Strike the base of the chain with {c5}, route the knights via d7 and e7, and keep the [Bf5] active."
+    }
+  },
+  "structure": {
+    "line": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7",
+    "es": "Las mismas cadenas que en la Francesa, d4 y e5 contra d5 y e6, pero con el alfil negro fuera. A cambio, {c5} llega una jugada más tarde.",
+    "en": "The same chains as in the French, d4 and e5 against d5 and e6, but with the black bishop outside. In return, {c5} comes one move later."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5",
+      "from": 5,
+      "by": "black",
+      "es": "{Bf5}, {e6} y {c5}: el peón c gasta dos jugadas, pero ataca el [d4] con el alfil ya activo.",
+      "en": "{Bf5}, {e6} and {c5}: the c-pawn spends two moves, but attacks the [d4] with the bishop already active."
+    },
+    {
+      "line": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7",
+      "from": 5,
+      "by": "black",
+      "es": "La versión tranquila: {Nd7} primero, y {c5} cuando todo esté preparado.",
+      "en": "The quiet version: {Nd7} first, and {c5} once everything is ready."
+    },
+    {
+      "line": "e4 c6 d4 d5 e5 Bf5 h4 h5 Bd3 Bxd3 Qxd3",
+      "from": 4,
+      "by": "white",
+      "es": "{h4} amenaza encerrar al [Bf5] con {g4}. Cuando las negras responden {h5}, {Bd3} cambia su mejor pieza.",
+      "en": "{h4} threatens to trap the [Bf5] with {g4}. Once Black replies {h5}, {Bd3} trades off Black's best piece."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6 Nd6#",
+      "error": 10,
+      "es": "{Ngf6} parece automática, pero la [Qe2] clava el [e7] y {Nd6#} es mate. Hay que mover antes el otro caballo.",
+      "en": "{Ngf6} looks automatic, but the [Qe2] pins the [e7] and {Nd6#} is mate. The other knight must move first."
+    },
+    {
+      "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 e6 h5 Bf5 Nxf5",
+      "error": 12,
+      "es": "Con {h4} las blancas amenazan encerrar el [Bg6]. {e6} lo olvida y cede el alfil con mala estructura; hace falta {h6}.",
+      "en": "With {h4} White threatens to trap the [Bg6]. {e6} forgets this and gives up the bishop with a bad structure; {h6} is needed."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c6 d4 d5 e5 e6 Nf3",
+    "error": 6,
+    "es": "Jugar {e6} antes de sacar el alfil. Queda una Francesa con una jugada de menos, justo lo que la Caro-Kann quería evitar.",
+    "en": "Playing {e6} before bringing out the bishop. The result is a French a move down, exactly what the Caro-Kann wanted to avoid."
+  },
+  "endgame": {
+    "es": "Es una apertura famosa por sus buenos finales: la estructura negra apenas tiene debilidades. En la Clásica, las blancas tienen mayoría en el flanco de dama y las negras, en el de rey.",
+    "en": "The opening is famous for its good endings: Black's structure has hardly any weaknesses. In the Classical, White has a queenside majority and Black a kingside one."
+  }
+}

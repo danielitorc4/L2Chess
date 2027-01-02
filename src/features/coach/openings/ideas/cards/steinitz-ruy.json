@@ -1,0 +1,85 @@
+{
+  "id": "steinitz-ruy",
+  "side": "black",
+  "name": {
+    "es": "Española, defensa Steinitz",
+    "en": "Ruy Lopez, Steinitz Defense"
+  },
+  "book": "spanish",
+  "family": "ruy-lopez",
+  "main": "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Defiende el [e5] con un peón. El [Nc6] queda clavado y hay poco espacio.",
+      "en": "It defends the [e5] with a pawn. The [Nc6] is now pinned and space is short.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Aprovecha la clavada para atacar el centro.",
+      "en": "It uses the pin to hit the centre.",
+      "see": ["Bb5>c6>e8", "d4>e5"]
+    },
+    {
+      "es": "Rompe la clavada.",
+      "en": "It breaks the pin.",
+      "see": ["Bd7>c6"]
+    },
+    {
+      "es": "Defiende el [e4].",
+      "en": "It defends the [e4].",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "Ataca el [e4] y desarrolla.",
+      "en": "It attacks the [e4] and develops.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "El rey, a salvo: ahora {Re1} amenaza ganar el [e5].",
+      "en": "The king gets safe: {Re1} next will threaten to win the [e5].",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Prepara el enroque; cuidado con el orden, que aquí hay una trampa famosa.",
+      "en": "It prepares castling; careful with the order, as there is a famous trap here."
+    }
+  ],
+  "others": [
+    {
+      "at": 7,
+      "move": "exd4",
+      "es": "Cede el centro para desarrollar más fácil.",
+      "en": "It gives up the centre for easier development."
+    }
+  ],
+  "idea": {
+    "es": "Sólida y pasiva. Las negras aguantan el [e5] hasta que tienen que ceder el centro.",
+    "en": "Solid and passive. Black holds the [e5] until the centre has to be given up."
+  },
+  "plans": {
+    "white": {
+      "es": "Abrir con {d4}, enrocar y usar la ventaja de espacio.",
+      "en": "Open with {d4}, castle and use the space advantage."
+    },
+    "black": {
+      "es": "Romper la clavada con {Bd7}, desarrollar y cambiar piezas.",
+      "en": "Break the pin with {Bd7}, develop and trade pieces."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 exd4 Nxd4",
+      "from": 6,
+      "by": "white",
+      "es": "{d4}, {Nc3} y {Nxd4}: centro libre y desarrollo.",
+      "en": "{d4}, {Nc3} and {Nxd4}: a free centre and development."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bb5 d6 d4 a6 Bxc6+ bxc6 dxe5",
+    "error": 8,
+    "es": "Preguntar al alfil con el centro en tensión. {Bxc6+} y {dxe5} ganan un peón.",
+    "en": "Asking the bishop while the centre is under tension. {Bxc6+} and {dxe5} win a pawn."
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "qgd",
+  "side": "black",
+  "name": {
+    "es": "Gambito de Dama Rehusado",
+    "en": "Queen's Gambit Declined"
+  },
+  "book": "queensGambitDeclined",
+  "main": "d4 d5 c4 e6 Nf3 Nf6 Nc3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Sostiene el [d5] con un peón y abre la diagonal del [Bf8]. El precio es encerrar al [Bc8], el problema de toda la apertura.",
+      "en": "It supports the [d5] with a pawn and opens the diagonal of the [Bf8]. The price is shutting in the [Bc8], the problem of the whole opening.",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "Desarrolla y controla e5.",
+      "en": "It develops and controls e5.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Defiende el [d5] otra vez y vigila e4.",
+      "en": "It defends the [d5] again and guards e4.",
+      "see": ["Nf6>d5", "Nf6>e4"]
+    },
+    {
+      "es": "Aumenta la presión sobre d5.",
+      "en": "It increases the pressure on d5.",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "Desarrollo sencillo: prepara el enroque y quita molestia a {Bg5}.",
+      "en": "Simple development: it prepares castling and takes the sting out of {Bg5}."
+    },
+    {
+      "es": "Saca el alfil antes de {e3} y controla las casillas oscuras.",
+      "en": "It brings out the bishop before {e3} and controls the dark squares.",
+      "see": ["Bf4>e5"]
+    },
+    {
+      "es": "El rey, a salvo antes de abrir el centro.",
+      "en": "The king gets safe before the centre opens."
+    },
+    {
+      "es": "Sostiene el [d4] y abre paso al [Bf1].",
+      "en": "It supports the [d4] and makes way for the [Bf1].",
+      "see": ["e3>d4"]
+    },
+    {
+      "es": "La ruptura que buscan las negras: disputa el centro y da vida a sus piezas.",
+      "en": "The break Black is looking for: it contests the centre and brings the pieces to life.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Cambia para dejar después un peón d aislado con {cxd5}.",
+      "en": "It trades so that {cxd5} can later leave an isolated d-pawn."
+    },
+    {
+      "es": "Recupera el peón con el alfil activo.",
+      "en": "It regains the pawn with an active bishop."
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "g3",
+      "es": "Lleva a la Catalana: el alfil irá a g2 para presionar en la gran diagonal.",
+      "en": "It leads to the Catalan: the bishop will go to g2 to press along the long diagonal.",
+      "see": ["g3>f4"]
+    },
+    {
+      "at": 7,
+      "move": "c6",
+      "es": "Muy sólido, y se acerca a la Semieslava.",
+      "en": "Very solid, and close to the Semi-Slav.",
+      "see": ["c6>d5"]
+    },
+    {
+      "at": 7,
+      "move": "Bb4",
+      "es": "La defensa Ragozin: clava el caballo y busca una partida más activa.",
+      "en": "The Ragozin: it pins the knight and seeks a more active game.",
+      "see": ["Bb4>c3>e1"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras mantienen el [d5] y aceptan un [Bc8] pasivo a cambio de solidez. Más adelante se liberan con {c5} o {dxc4}.",
+    "en": "Black keeps the [d5] and accepts a passive [Bc8] in return for solidity. Later Black breaks free with {c5} or {dxc4}."
+  },
+  "plans": {
+    "white": {
+      "es": "Presionar d5, o cambiar allí y atacar con la mayoría en el centro o con el avance {b4} y {b5}.",
+      "en": "Press d5, or trade there and play with the central majority or with the {b4} and {b5} advance."
+    },
+    "black": {
+      "es": "Desarrollar con calma, enrocar y romper con {c5}. Encontrar sitio al [Bc8] es la tarea principal.",
+      "en": "Develop calmly, castle and break with {c5}. Finding a place for the [Bc8] is the main task."
+    }
+  },
+  "structure": {
+    "line": "d4 d5 c4 e6 Nf3 Nf6 Nc3 Be7 Bf4 O-O e3",
+    "es": "Peones en d4 y c4 contra d5 y e6. Si se cambia en d5, las blancas suelen avanzar los peones a y b para crear una debilidad en c6.",
+    "en": "Pawns on d4 and c4 against d5 and e6. If White trades on d5, the a- and b-pawns often advance to create a weakness on c6."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 c4 e6 Nf3 Nf6 Nc3 Be7 Bf4 O-O",
+      "from": 5,
+      "by": "black",
+      "es": "{Nf6}, {Be7} y enroque: tres jugadas naturales antes de tocar el centro.",
+      "en": "{Nf6}, {Be7} and castling: three natural moves before touching the centre."
+    },
+    {
+      "line": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3",
+      "from": 6,
+      "by": "white",
+      "es": "{cxd5}, {Bg5} y {e3}: la variante del Cambio, con un plan claro en el flanco de dama.",
+      "en": "{cxd5}, {Bg5} and {e3}: the Exchange, with a clear queenside plan."
+    },
+    {
+      "line": "d4 d5 c4 e6 Nf3 Nf6 Nc3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5",
+      "from": 9,
+      "by": "black",
+      "es": "Enroque, {c5} y {Bxc5}: las negras se liberan en cuanto el rey está seguro.",
+      "en": "Castling, {c5} and {Bxc5}: Black breaks free as soon as the king is safe."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+",
+      "error": 11,
+      "es": "La trampa del Elefante: el [Nf6] parece clavado, pero lo suelta igual. {Bb4+} obliga a devolver la dama y las negras ganan una pieza.",
+      "en": "The Elephant Trap: the [Nf6] looks pinned, but it takes anyway. {Bb4+} forces White to give the queen back and Black wins a piece."
+    },
+    {
+      "line": "d4 d5 c4 e6 Nc3 c6 Nf3 Bd6 e4",
+      "error": 8,
+      "es": "El [Bd6] no frena el centro: {e4} amenaza {e5}, que atacaría al alfil y ganaría mucho espacio.",
+      "en": "The [Bd6] does not stop the centre: {e4} threatens {e5}, which would hit the bishop and gain a lot of space."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 c4 e6 Nc3 dxc4 e4 Nc6 Nf3",
+    "error": 8,
+    "es": "Ceder el centro con {dxc4} y no contestarlo. Tras {e4} y {Nf3} las blancas tienen dos peones centrales y desarrollo fácil.",
+    "en": "Giving up the centre with {dxc4} and not challenging it. After {e4} and {Nf3}, White has two central pawns and easy development."
+  },
+  "endgame": {
+    "es": "La posición negra es sólida en los finales si el [Bc8] ya ha salido. Con un peón d aislado, las negras necesitan piezas: cada cambio favorece a las blancas.",
+    "en": "Black's position is solid in the endings if the [Bc8] has already come out. With an isolated d-pawn Black needs pieces: every trade favours White."
+  }
+}

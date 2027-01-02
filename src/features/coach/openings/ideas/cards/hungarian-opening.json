@@ -1,0 +1,146 @@
+{
+  "id": "hungarian-opening",
+  "side": "white",
+  "name": {
+    "es": "Apertura Húngara",
+    "en": "Hungarian Opening"
+  },
+  "main": "g3 d5 Bg2 e5 d3 Nf6 Nf3 Nc6 O-O Be7 c3 O-O",
+  "start": 0,
+  "ideas": [
+    {
+      "es": "Prepara el alfil para la gran diagonal y no enseña el plan todavía.",
+      "en": "It prepares the bishop for the long diagonal and does not show the plan yet."
+    },
+    {
+      "es": "Ocupa el centro.",
+      "en": "It takes the centre."
+    },
+    {
+      "es": "Presiona el [d5].",
+      "en": "It presses the [d5].",
+      "see": ["Bg2>d5"]
+    },
+    {
+      "es": "Todo el centro para las negras. Habrá que mantenerlo.",
+      "en": "The whole centre for Black. It will have to be maintained."
+    },
+    {
+      "es": "Limita el centro negro e impide {e4}.",
+      "en": "It restrains Black's centre and prevents {e4}.",
+      "see": ["d3>e4"]
+    },
+    {
+      "es": "Defiende el [d5].",
+      "en": "It defends the [d5].",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "Ataca el [e5].",
+      "en": "It attacks the [e5].",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Defiende el [e5].",
+      "en": "It defends the [e5].",
+      "see": ["Nc6>e5"]
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Prepara el enroque.",
+      "en": "It prepares castling."
+    },
+    {
+      "es": "Prepara {b4} y quita d4 al [Nc6].",
+      "en": "It prepares {b4} and takes d4 away from the [Nc6].",
+      "see": ["c3>d4"]
+    },
+    {
+      "es": "Posición de India de Rey con los colores cambiados.",
+      "en": "A King's Indian position with colours reversed."
+    }
+  ],
+  "others": [
+    {
+      "at": 1,
+      "move": "e5",
+      "es": "Ocupa el centro. Las blancas siguen con {Bg2} y {d3} o {c4}.",
+      "en": "It takes the centre. White goes on with {Bg2} and {d3} or {c4}."
+    },
+    {
+      "at": 1,
+      "move": "g6",
+      "es": "Responde con la misma idea.",
+      "en": "It answers with the same idea."
+    }
+  ],
+  "idea": {
+    "es": "Una apertura de espera: el alfil va a g2 y el plan se decide después. Puede llevar a la Inglesa, la Réti o el Ataque Indio de Rey.",
+    "en": "A waiting opening: the bishop goes to g2 and the plan is chosen later. It can lead to the English, the Réti or the King's Indian Attack."
+  },
+  "plans": {
+    "white": {
+      "es": "Enrocar corto y atacar el centro con {c4}, o con {d3} y {e4}.",
+      "en": "Castle kingside and attack the centre with {c4}, or with {d3} and {e4}."
+    },
+    "black": {
+      "es": "Ocupar el centro con {d5} y {e5}, y sostenerlo con piezas.",
+      "en": "Take the centre with {d5} and {e5}, and support it with pieces."
+    }
+  },
+  "structure": {
+    "line": "g3 d5 Bg2 e5 d3 Nf6 Nf3 Nc6",
+    "es": "Las negras tienen peones en d5 y e5; las blancas los presionan con el [Bg2] y el [Nf3].",
+    "en": "Black has pawns on d5 and e5; White presses them with the [Bg2] and the [Nf3]."
+  },
+  "maneuvers": [
+    {
+      "line": "g3 Nf6 Bg2 d5 d3 c5 Nf3",
+      "from": 1,
+      "by": "black",
+      "es": "{Bg2}, {d3} y {Nf3}: el camino al Ataque Indio de Rey.",
+      "en": "{Bg2}, {d3} and {Nf3}: the road to the King's Indian Attack."
+    },
+    {
+      "line": "g3 Nf6 Bg2 c5 c4 Nc6 Nc3",
+      "from": 1,
+      "by": "black",
+      "es": "{Bg2}, {c4} y {Nc3}: el camino a la Inglesa.",
+      "en": "{Bg2}, {c4} and {Nc3}: the road to the English."
+    },
+    {
+      "line": "g3 Nf6 Bg2 d5 Nf3 e6 O-O Be7",
+      "from": 1,
+      "by": "black",
+      "es": "{d5}, {e6} y {Be7}: desarrollo clásico y sólido.",
+      "en": "{d5}, {e6} and {Be7}: classical, solid development."
+    }
+  ],
+  "traps": [
+    {
+      "line": "g3 d5 Bg2 e5 e3 e4 d3",
+      "error": 6,
+      "es": "{e4} avanza sin apoyo: {d3} lo ataca y abre la diagonal del [Bg2].",
+      "en": "{e4} advances without support: {d3} attacks it and opens the diagonal of the [Bg2]."
+    },
+    {
+      "line": "g3 e5 Bg2 Nc6 Nf3 e4",
+      "error": 5,
+      "es": "{Nf3} ataca el [e5], pero {e4} echa al caballo y tapa al [Bg2]. Antes conviene {d3}.",
+      "en": "{Nf3} attacks the [e5], but {e4} kicks the knight and blocks the [Bg2]. {d3} should come first."
+    }
+  ],
+  "mistake": {
+    "line": "g3 e5 Bg2 Nc6 b3 d5",
+    "error": 5,
+    "es": "Dos alfiles de lado y ningún peón en el centro. {d5} deja a las negras con todo el espacio.",
+    "en": "Two flank bishops and no pawn in the centre. {d5} gives Black all the space."
+  },
+  "endgame": {
+    "es": "El [Bg2] es la pieza que decide: si su diagonal está abierta, los finales suelen ser agradables para las blancas.",
+    "en": "The [Bg2] is the deciding piece: if its diagonal is open, the endings tend to be pleasant for White."
+  }
+}

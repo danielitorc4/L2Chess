@@ -1,0 +1,144 @@
+{
+  "id": "modern",
+  "side": "black",
+  "name": {
+    "es": "Defensa Moderna",
+    "en": "Modern Defense"
+  },
+  "book": "pircModern",
+  "main": "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 b5 f3 Nd7",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "El alfil irá a g7. Deja el centro a las blancas para minarlo después.",
+      "en": "The bishop will go to g7. Black leaves White the centre, to undermine it later."
+    },
+    {
+      "es": "Aceptan la invitación y ocupan el centro.",
+      "en": "White accepts the invitation and takes the centre."
+    },
+    {
+      "es": "Presiona el [d4] desde lejos.",
+      "en": "It presses the [d4] from afar.",
+      "see": ["Bg7>d4"]
+    },
+    {
+      "es": "Defiende el [e4].",
+      "en": "It defends the [e4].",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "Impide {e5} y deja salir al [Bc8].",
+      "en": "It stops {e5} and lets the [Bc8] out.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Defiende el [d4] y prepara {Qd2}.",
+      "en": "It defends the [d4] and prepares {Qd2}.",
+      "see": ["Be3>d4"]
+    },
+    {
+      "es": "Prepara {b5} para ganar espacio lejos del centro.",
+      "en": "It prepares {b5} to gain space away from the centre.",
+      "see": ["a6>b5"]
+    },
+    {
+      "es": "Prepara el enroque largo y {Bh6} para cambiar el [Bg7].",
+      "en": "It prepares queenside castling and {Bh6} to trade the [Bg7]."
+    },
+    {
+      "es": "Gana espacio y amenaza {b4}, que echaría al [Nc3].",
+      "en": "It gains space and threatens {b4}, which would kick the [Nc3].",
+      "see": ["b5>c4"]
+    },
+    {
+      "es": "Defiende el [e4] y apoya {g4}.",
+      "en": "It defends the [e4] and supports {g4}.",
+      "see": ["f3>e4"]
+    },
+    {
+      "es": "Desarrolla y prepara {c5} contra el [d4].",
+      "en": "It develops and prepares {c5} against the [d4]."
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "Nf3",
+      "es": "Desarrollo tranquilo, con idea de enrocar pronto.",
+      "en": "Quiet development, with early castling in mind."
+    },
+    {
+      "at": 4,
+      "move": "c4",
+      "es": "Ocupa aún más centro y lleva a posiciones de India de Rey.",
+      "en": "It takes even more of the centre and leads to King's Indian positions."
+    }
+  ],
+  "idea": {
+    "es": "Las negras dejan que las blancas ocupen el centro y retrasan el [Ng8] para que {e5} no lo ataque. Después minan el centro con {c5} o {e5}.",
+    "en": "Black lets White take the centre and holds back the [Ng8] so that {e5} does not hit it. Later Black undermines the centre with {c5} or {e5}."
+  },
+  "plans": {
+    "white": {
+      "es": "Mantener el centro y atacar al rey con {Be3}, {Qd2} y el avance del peón h.",
+      "en": "Keep the centre and attack the king with {Be3}, {Qd2} and the advance of the h-pawn."
+    },
+    "black": {
+      "es": "Ganar espacio con {a6} y {b5}, y golpear el centro con {c5}. No enrocar antes de tiempo.",
+      "en": "Gain space with {a6} and {b5}, and strike at the centre with {c5}. Do not castle too soon."
+    }
+  },
+  "structure": {
+    "line": "e4 g6 d4 Bg7 Nc3 d6",
+    "es": "Centro blanco de e4 y d4 contra d6 y g6. Da espacio, pero es un blanco para el [Bg7].",
+    "en": "White's centre of e4 and d4 against d6 and g6. It gives space, but it is a target for the [Bg7]."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 b5",
+      "from": 5,
+      "by": "black",
+      "es": "{d6}, {a6} y {b5}: expansión en el flanco de dama antes de sacar el [Ng8].",
+      "en": "{d6}, {a6} and {b5}: queenside expansion before the [Ng8] comes out."
+    },
+    {
+      "line": "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2",
+      "from": 4,
+      "by": "white",
+      "es": "{Nc3}, {Be3} y {Qd2}: preparan {Bh6} y el enroque largo.",
+      "en": "{Nc3}, {Be3} and {Qd2}: they prepare {Bh6} and queenside castling."
+    },
+    {
+      "line": "e4 g6 d4 Bg7 Nf3 d6 Bc4 Nf6",
+      "from": 4,
+      "by": "white",
+      "es": "{d6} y {Nf6}: contra un desarrollo natural, atacar el [e4].",
+      "en": "{d6} and {Nf6}: against natural development, hit the [e4]."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 g6 d4 Bg7 Nf3 d6 Bc4 Bg4 Bxf7+ Kxf7 Ng5+",
+      "error": 8,
+      "es": "{Bg4} deja f7 solo con el rey. Tras {Bxf7+} y {Ng5+}, la dama toma el [Bg4].",
+      "en": "{Bg4} leaves f7 to the king alone. After {Bxf7+} and {Ng5+}, the queen takes the [Bg4]."
+    },
+    {
+      "line": "e4 g6 d4 Bg7 Nf3 d6 Bc4 Nd7 Bxf7+",
+      "error": 8,
+      "es": "{Nd7} encierra a su propia dama. Si {Kxf7}, {Ng5+} y el caballo llega a e6.",
+      "en": "{Nd7} shuts in its own queen. If {Kxf7}, then {Ng5+} and the knight reaches e6."
+    }
+  ],
+  "mistake": {
+    "line": "e4 g6 Bc4 Bg7 Qf3 Nf6 e5",
+    "error": 6,
+    "es": "Tapar el mate con {Nf6}. {e5} ataca el caballo, que no puede irse sin permitir mate en f7.",
+    "en": "Blocking the mate with {Nf6}. {e5} hits the knight, which cannot leave without allowing mate on f7."
+  },
+  "endgame": {
+    "es": "Si las blancas pierden el control de d4, el [Bg7] domina los finales. Si el centro aguanta, las negras quedan sin espacio.",
+    "en": "If White loses control of d4, the [Bg7] dominates the endings. If the centre holds, Black is left short of space."
+  }
+}

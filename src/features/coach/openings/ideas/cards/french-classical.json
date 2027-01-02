@@ -1,0 +1,110 @@
+{
+  "id": "french-classical",
+  "side": "black",
+  "name": {
+    "es": "Francesa Clásica",
+    "en": "French, Classical Variation"
+  },
+  "book": "french",
+  "family": "french",
+  "main": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O Nf3 c5",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Ataca el [e4] otra vez y obliga a las blancas a decidir en el centro.",
+      "en": "It attacks the [e4] again and makes White decide in the centre.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Clava el caballo y prepara {e5}.",
+      "en": "It pins the knight and prepares {e5}.",
+      "see": ["Bg5>f6>d8"]
+    },
+    {
+      "es": "El alfil se interpone y el [Nf6] vuelve a ser libre.",
+      "en": "The bishop steps in between and the [Nf6] is free again."
+    },
+    {
+      "es": "Gana espacio y echa al caballo.",
+      "en": "It gains space and chases the knight.",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "Retrocede para apoyar {c5}.",
+      "en": "It retreats to support {c5}.",
+      "see": ["Nd7>c5"]
+    },
+    {
+      "es": "Cambia el alfil que defendía las casillas oscuras negras.",
+      "en": "It trades the bishop that guarded Black's dark squares.",
+      "see": ["Be7>g5"]
+    },
+    {
+      "es": "La dama recaptura y desarrolla.",
+      "en": "The queen recaptures and develops."
+    },
+    {
+      "es": "Sostiene el [e5] con fuerza.",
+      "en": "It firmly supports the [e5].",
+      "see": ["f4>e5"]
+    },
+    {
+      "es": "Enrocar primero es importante: {c5} enseguida permitiría {Nb5}.",
+      "en": "Castling first matters: {c5} at once would allow {Nb5}."
+    },
+    {
+      "es": "Desarrolla y defiende el centro.",
+      "en": "It develops and defends the centre.",
+      "see": ["Nf3>d4", "Nf3>e5"]
+    },
+    {
+      "es": "Ahora sí: el ataque a la base de la cadena.",
+      "en": "Now it works: the attack on the base of the chain.",
+      "see": ["c5>d4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "e5",
+      "es": "La variante Steinitz: cierra el centro enseguida, y suele seguir {f4}.",
+      "en": "The Steinitz Variation: it closes the centre at once, and {f4} usually follows.",
+      "see": ["e5>f6"]
+    },
+    {
+      "at": 7,
+      "move": "dxe4",
+      "es": "La variante Burn: cede el centro para cambiar piezas y jugar con menos agobio.",
+      "en": "The Burn Variation: it gives up the centre to trade pieces and breathe more easily."
+    }
+  ],
+  "idea": {
+    "es": "Las negras presionan e4 con {Nf6}. El centro se cierra, y cada bando ataca por su lado: las blancas en el de rey y las negras con {c5}.",
+    "en": "Black presses e4 with {Nf6}. The centre closes and each side attacks on its own wing: White on the kingside and Black with {c5}."
+  },
+  "plans": {
+    "white": {
+      "es": "Mantener la cadena con {f4} y {Nf3}, y usar las casillas oscuras.",
+      "en": "Hold the chain with {f4} and {Nf3}, and use the dark squares."
+    },
+    "black": {
+      "es": "Atacar d4 con {c5} y {Nc6}, y abrir la posición con {f6}.",
+      "en": "Attack d4 with {c5} and {Nc6}, and open the position with {f6}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5",
+      "from": 5,
+      "by": "black",
+      "es": "{Nf6}, {Nfd7} y {c5}: provocar el avance, retroceder y golpear la base.",
+      "en": "{Nf6}, {Nfd7} and {c5}: provoke the advance, step back and hit the base."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 c5 Nb5",
+    "error": 14,
+    "es": "Jugar {c5} sin haber enrocado: {Nb5} amenaza un salto a c7 con ataque al rey y a la torre.",
+    "en": "Playing {c5} before castling: {Nb5} threatens a jump to c7 hitting the king and the rook."
+  }
+}

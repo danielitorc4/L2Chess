@@ -1,0 +1,101 @@
+{
+  "id": "sicilian-closed",
+  "side": "white",
+  "name": {
+    "es": "Siciliana Cerrada",
+    "en": "Closed Sicilian"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Renuncia a {d4} por ahora: las blancas quieren una partida lenta y jugar en el flanco de rey.",
+      "en": "It gives up {d4} for now: White wants a slow game and play on the kingside."
+    },
+    {
+      "es": "Toma el control de d4.",
+      "en": "It takes control of d4.",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Lleva el alfil a g2, detrás del [e4].",
+      "en": "It brings the bishop to g2, behind the [e4]."
+    },
+    {
+      "es": "Las negras copian la idea: su alfil dominará d4 y el flanco de dama.",
+      "en": "Black copies the idea: the bishop will rule d4 and the queenside."
+    },
+    {
+      "es": "El alfil refuerza el [e4] y las casillas claras.",
+      "en": "The bishop backs up the [e4] and the light squares.",
+      "see": ["Bg2>e4"]
+    },
+    {
+      "es": "El alfil domina la gran diagonal.",
+      "en": "The bishop rules the long diagonal.",
+      "see": ["Bg7>d4"]
+    },
+    {
+      "es": "Sostiene el [e4] y deja salir al [Bc1].",
+      "en": "It supports the [e4] and lets the [Bc1] out.",
+      "see": ["d3>e4"]
+    },
+    {
+      "es": "Frena {e5} y prepara el desarrollo.",
+      "en": "It holds back {e5} and prepares development.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Empieza el plan principal: {Nf3}, enroque y avance de los peones de ese lado.",
+      "en": "The main plan begins: {Nf3}, castling and a pawn advance on that side.",
+      "see": ["f4>e5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "e6",
+      "es": "Prepara {d5} para abrir el centro antes de que llegue el ataque.",
+      "en": "It prepares {d5} to open the centre before the attack arrives.",
+      "see": ["e6>d5"]
+    },
+    {
+      "at": 4,
+      "move": "Bb5",
+      "es": "Parecida al Rossolimo: cambia el [Nc6] o lo obliga a saltar a d4.",
+      "en": "Similar to the Rossolimo: it trades the [Nc6] or makes it jump to d4.",
+      "see": ["Bb5>c6"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas mantienen el centro cerrado con {d3} y atacan al rey con {f4}. Las negras responden en el flanco de dama.",
+    "en": "White keeps the centre closed with {d3} and attacks the king with {f4}. Black answers on the queenside."
+  },
+  "plans": {
+    "white": {
+      "es": "Jugar {Nf3}, enrocar y avanzar {f5} con ayuda de las piezas.",
+      "en": "Play {Nf3}, castle and push {f5} with the help of the pieces."
+    },
+    "black": {
+      "es": "Avanzar con {Rb8} y {b5}, ocupar d4 y frenar {f5} con {e6} o {f5}.",
+      "en": "Advance with {Rb8} and {b5}, occupy d4 and hold back {f5} with {e6} or {f5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7",
+      "from": 3,
+      "by": "black",
+      "es": "{Nc6}, {g6} y {Bg7}: las negras montan la defensa más fiable contra el ataque.",
+      "en": "{Nc6}, {g6} and {Bg7}: Black sets up the most reliable defence against the attack."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nc3 Nc6 Nf3 g6 d4 cxd4 Nxd4 Bg7 Be3 e6 Ndb5",
+    "error": 12,
+    "es": "Si las blancas abren con {d4}, ya es otra Siciliana: {e6} deja d6 sin defensa y {Ndb5} va directo allí.",
+    "en": "If White opens with {d4}, it is another Sicilian: {e6} leaves d6 undefended and {Ndb5} goes straight there."
+  }
+}

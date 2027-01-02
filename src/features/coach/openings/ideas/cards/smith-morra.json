@@ -1,0 +1,102 @@
+{
+  "id": "smith-morra",
+  "side": "white",
+  "name": {
+    "es": "Siciliana, gambito Smith-Morra",
+    "en": "Sicilian, Smith-Morra Gambit"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Abre el centro enseguida, dispuesto a dar un peón.",
+      "en": "It opens the centre at once, ready to give up a pawn.",
+      "see": ["d4>c5"]
+    },
+    {
+      "es": "Toman un peón central con uno lateral.",
+      "en": "Black takes a central pawn with a side pawn."
+    },
+    {
+      "es": "Ofrece el segundo paso: un peón por desarrollo.",
+      "en": "It offers the next step: a pawn for development.",
+      "see": ["c3>d4"]
+    },
+    {
+      "es": "Aceptan. Las negras tendrán que jugar con cuidado.",
+      "en": "Black accepts, and will have to play with care."
+    },
+    {
+      "es": "Recupera desarrollando: ya hay columnas abiertas para las torres.",
+      "en": "It recaptures while developing: there are open files for the rooks."
+    },
+    {
+      "es": "Desarrolla y vigila e5.",
+      "en": "It develops and guards e5.",
+      "see": ["Nc6>e5"]
+    },
+    {
+      "es": "Desarrolla y apoya {e5}.",
+      "en": "It develops and supports {e5}.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Frena {e5}.",
+      "en": "It stops {e5}.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Apunta a f7.",
+      "en": "It aims at f7.",
+      "see": ["Bc4>f7"]
+    },
+    {
+      "es": "Cierra la diagonal del [Bc4].",
+      "en": "It shuts the diagonal of the [Bc4]."
+    },
+    {
+      "es": "El rey, a salvo: tras {Qe2}, la torre irá a la columna d contra el [d6].",
+      "en": "The king gets safe: after {Qe2}, the rook will go to the d-file against the [d6]."
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "Nf6",
+      "es": "Rechaza el peón y ataca el [e4], como en la Alapin.",
+      "en": "It declines the pawn and attacks the [e4], as in the Alapin.",
+      "see": ["Nf6>e4"]
+    }
+  ],
+  "idea": {
+    "es": "Un peón a cambio de desarrollo y de las columnas c y d. Con buena defensa no da ventaja, pero un descuido negro cuesta caro.",
+    "en": "A pawn in return for development and the c- and d-files. Against good defence it gives no advantage, but a slip by Black is costly."
+  },
+  "plans": {
+    "white": {
+      "es": "Desarrollar deprisa, poner las torres en c1 y d1 y avanzar con {e5}.",
+      "en": "Develop quickly, put the rooks on c1 and d1 and advance with {e5}."
+    },
+    "black": {
+      "es": "Frenar {e5} con {d6} y {e6}, terminar el desarrollo y quedarse con el peón.",
+      "en": "Stop {e5} with {d6} and {e6}, complete development and keep the pawn."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4",
+      "from": 6,
+      "by": "white",
+      "es": "{Nxc3}, {Nf3} y {Bc4}: tres piezas fuera en tres jugadas.",
+      "en": "{Nxc3}, {Nf3} and {Bc4}: three pieces out in three moves."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e5 Bc4",
+    "error": 10,
+    "es": "Parar {e5} avanzando el propio peón. {Bc4} apunta a f7 y ya ningún peón le cierra la diagonal.",
+    "en": "Stopping {e5} by pushing one's own pawn. {Bc4} aims at f7 and no pawn can shut its diagonal any more."
+  }
+}

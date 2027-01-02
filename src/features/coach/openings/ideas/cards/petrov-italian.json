@@ -1,0 +1,70 @@
+{
+  "id": "petrov-italian",
+  "side": "white",
+  "name": {
+    "es": "Petrov, variante Italiana",
+    "en": "Petrov, Italian Variation"
+  },
+  "family": "petrov",
+  "main": "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 O-O d6",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Ignora el ataque al [e4] y apunta a f7.",
+      "en": "It ignores the attack on the [e4] and aims at f7.",
+      "see": ["Bc4>f7"]
+    },
+    {
+      "es": "Acepta el peón, que es lo correcto.",
+      "en": "It accepts the pawn, which is correct."
+    },
+    {
+      "es": "Ofrece el cambio para ganar desarrollo: el gambito Boden-Kieseritzky.",
+      "en": "It offers a trade to gain development: the Boden-Kieseritzky Gambit.",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "Cambia el caballo del centro.",
+      "en": "It trades the centralised knight."
+    },
+    {
+      "es": "Abre la columna d y la diagonal del [Bc1].",
+      "en": "It opens the d-file and the [Bc1]'s diagonal."
+    },
+    {
+      "es": "Defiende el [e5], aunque abre la diagonal del [Bc4] hacia g8.",
+      "en": "It defends the [e5], though it opens the [Bc4]'s diagonal to g8.",
+      "see": ["f6>e5"]
+    },
+    {
+      "es": "El rey, a salvo, y la torre lista para la columna e.",
+      "en": "The king gets safe, with the rook ready for the e-file."
+    },
+    {
+      "es": "Refuerza el [e5]. Las negras tienen un peón más y las blancas, más desarrollo.",
+      "en": "It supports the [e5]. Black has an extra pawn and White more development.",
+      "see": ["d6>e5"]
+    }
+  ],
+  "others": [],
+  "idea": {
+    "es": "Las blancas ofrecen el [e4] por desarrollo y presión en f7. Bien defendido, las negras quedan mejor.",
+    "en": "White offers the [e4] for development and pressure on f7. Well defended, Black is better."
+  },
+  "plans": {
+    "white": {
+      "es": "Enrocar, abrir líneas y buscar {Nh4} y la dama hacia h5.",
+      "en": "Castle, open lines and look for {Nh4} and the queen going to h5."
+    },
+    "black": {
+      "es": "Aceptar con {Nxe4}, sostener e5 y completar el desarrollo sin prisas.",
+      "en": "Accept with {Nxe4}, hold e5 and finish developing calmly."
+    }
+  },
+  "mistake": {
+    "line": "e4 e5 Nf3 Nf6 Bc4 Bc5 Nxe5",
+    "error": 6,
+    "es": "Desarrollar con {Bc5} deja el [Ne5] con un peón de más, ya que también apunta a f7.",
+    "en": "Developing with {Bc5} leaves the [Ne5] a pawn up, and it also aims at f7."
+  }
+}

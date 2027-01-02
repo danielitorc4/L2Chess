@@ -1,0 +1,75 @@
+{
+  "id": "scandi-qd8",
+  "side": "black",
+  "name": {
+    "es": "Escandinava, retirada a d8",
+    "en": "Scandinavian, Qd8 retreat"
+  },
+  "family": "scandinavian",
+  "main": "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3 c6",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "La dama vuelve a casa: pierde tiempo, pero nadie podrá molestarla.",
+      "en": "The queen goes home: it loses time, but nobody can bother it."
+    },
+    {
+      "es": "Ocupa el centro con ventaja de desarrollo.",
+      "en": "It takes the centre with a lead in development."
+    },
+    {
+      "es": "Desarrolla y vigila e4 y d5.",
+      "en": "It develops and watches e4 and d5.",
+      "see": ["Nf6>e4", "Nf6>d5"]
+    },
+    {
+      "es": "Desarrolla y defiende el [d4].",
+      "en": "It develops and defends the [d4].",
+      "see": ["Nf3>d4"]
+    },
+    {
+      "es": "Clava el [Nf3], defensor del [d4].",
+      "en": "It pins the [Nf3], a defender of the [d4].",
+      "see": ["Bg4>f3>d1"]
+    },
+    {
+      "es": "Obliga a decidir al [Bg4].",
+      "en": "It makes the [Bg4] decide.",
+      "see": ["h3>g4"]
+    },
+    {
+      "es": "Cambia: retirarse a h5 permite {g4} y perder más tiempo.",
+      "en": "It trades: going back to h5 allows {g4} and loses more time."
+    },
+    {
+      "es": "Recupera y apunta al [b7].",
+      "en": "It recaptures and aims at the [b7].",
+      "see": ["Qf3>b7"]
+    },
+    {
+      "es": "Cierra la diagonal de la dama y monta una estructura sólida.",
+      "en": "It shuts the queen's diagonal and builds a solid structure."
+    }
+  ],
+  "others": [],
+  "idea": {
+    "es": "Un planteamiento muy sólido: las negras ceden dos tiempos y aspiran a una estructura de Caro-Kann.",
+    "en": "A very solid approach: Black concedes two tempi and aims for a Caro-Kann structure."
+  },
+  "plans": {
+    "white": {
+      "es": "Desarrollar deprisa, enrocar y usar el espacio antes de que las negras se completen.",
+      "en": "Develop fast, castle and use the space before Black catches up."
+    },
+    "black": {
+      "es": "Sacar el alfil de casillas claras antes de {e6}, y cerrar con {c6} y {e6}.",
+      "en": "Bring out the light-squared bishop before {e6}, then close up with {c6} and {e6}."
+    }
+  },
+  "mistake": {
+    "line": "e4 d5 exd5 Qxd5 Nc3 Qd8 Nf3 Nf6 Bc4 Bg4 Ne5",
+    "error": 10,
+    "es": "Clavar con {Bg4} antes de tiempo. {Ne5} ataca f7 y el [Bg4]: si {Bxd1}, {Bxf7#}.",
+    "en": "Pinning with {Bg4} too soon. {Ne5} hits f7 and the [Bg4]: if {Bxd1}, {Bxf7#}."
+  }
+}

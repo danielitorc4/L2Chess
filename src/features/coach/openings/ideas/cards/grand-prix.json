@@ -1,0 +1,97 @@
+{
+  "id": "grand-prix",
+  "side": "white",
+  "name": {
+    "es": "Siciliana, ataque Grand Prix",
+    "en": "Sicilian, Grand Prix Attack"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4 O-O Nxb5 Nxb5 d5",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Gana espacio para atacar en el flanco de rey, sin abrir el centro.",
+      "en": "It gains space to play on the kingside, without opening the centre.",
+      "see": ["f4>e5"]
+    },
+    {
+      "es": "El alfil irá a la gran diagonal, que las blancas no disputan.",
+      "en": "The bishop will go to the long diagonal, which White does not contest."
+    },
+    {
+      "es": "Desarrolla y prepara el enroque.",
+      "en": "It develops and prepares castling."
+    },
+    {
+      "es": "Controla d4 y e5.",
+      "en": "It controls d4 and e5.",
+      "see": ["Bg7>d4", "Bg7>e5"]
+    },
+    {
+      "es": "Mira al [Nc6]: cambiarlo dañaría los peones negros.",
+      "en": "It looks at the [Nc6]: trading it would damage Black's pawns.",
+      "see": ["Bb5>c6"]
+    },
+    {
+      "es": "Evita los peones doblados y ataca el [Bb5].",
+      "en": "It avoids doubled pawns and attacks the [Bb5].",
+      "see": ["Nd4>b5"]
+    },
+    {
+      "es": "El rey, a salvo, con la torre detrás del [f4].",
+      "en": "The king gets safe, with the rook behind the [f4]."
+    },
+    {
+      "es": "Consigue la pareja de alfiles.",
+      "en": "It gets the bishop pair."
+    },
+    {
+      "es": "Recupera la pieza.",
+      "en": "It regains the piece."
+    },
+    {
+      "es": "Abre el centro antes de que empiece el ataque.",
+      "en": "It opens the centre before the kingside play starts.",
+      "see": ["d5>e4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "e6",
+      "es": "Prepara {d5} para frenar el juego blanco.",
+      "en": "It prepares {d5} to slow White down.",
+      "see": ["e6>d5"]
+    }
+  ],
+  "idea": {
+    "es": "Un plan claro: {f4}, {Nf3}, alfil fuera y la dama a h4 por {Qe1}. Peligroso si las negras no reaccionan en el centro.",
+    "en": "A clear plan: {f4}, {Nf3}, bishop out and the queen to h4 through {Qe1}. Dangerous if Black does not react in the centre."
+  },
+  "plans": {
+    "white": {
+      "es": "Enrocar corto, llevar la dama al flanco de rey y avanzar con {f5}.",
+      "en": "Castle kingside, bring the queen to the kingside and advance with {f5}."
+    },
+    "black": {
+      "es": "Ocupar d4 con {Nd4} y abrir el centro con {d5}.",
+      "en": "Occupy d4 with {Nd4} and open the centre with {d5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4",
+      "from": 5,
+      "by": "black",
+      "es": "{g6}, {Bg7} y {Nd4}: dominio de las casillas oscuras.",
+      "en": "{g6}, {Bg7} and {Nd4}: a grip on the dark squares."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 e6 Bxc6 bxc6 e5",
+    "error": 10,
+    "es": "Permitir {Bxc6} y {e5}: los peones quedan doblados y el [Bg7], encerrado.",
+    "en": "Allowing {Bxc6} and {e5}: the pawns are doubled and the [Bg7] is shut in."
+  }
+}

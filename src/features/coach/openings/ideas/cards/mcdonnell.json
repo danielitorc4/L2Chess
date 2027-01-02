@@ -1,0 +1,99 @@
+{
+  "id": "mcdonnell",
+  "side": "white",
+  "name": {
+    "es": "Siciliana, ataque McDonnell",
+    "en": "Sicilian, McDonnell Attack"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 f4 d5 exd5 Nf6 Bb5+ Bd7 Bxd7+ Qxd7 c4 e6 Qe2 Bd6",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Gana espacio enseguida, pero permite la mejor respuesta: {d5}.",
+      "en": "It gains space at once, but allows the best reply: {d5}.",
+      "see": ["f4>e5"]
+    },
+    {
+      "es": "Golpea el centro antes de que las blancas lo apoyen.",
+      "en": "It strikes the centre before White supports it.",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "Toma para no quedarse sin espacio.",
+      "en": "It takes so as not to lose space."
+    },
+    {
+      "es": "No recupera todavía: primero desarrolla.",
+      "en": "It does not recapture yet: development comes first.",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "Gana tiempo para conservar el peón.",
+      "en": "It gains time to keep the pawn.",
+      "see": ["Bb5>e8"]
+    },
+    {
+      "es": "Tapa el jaque y ofrece el cambio.",
+      "en": "It blocks the check and offers a trade.",
+      "see": ["Bd7>b5"]
+    },
+    {
+      "es": "Cambia para desviar a una pieza negra.",
+      "en": "It trades to divert a black piece."
+    },
+    {
+      "es": "Recupera y mira al [d5].",
+      "en": "It recaptures and looks at the [d5]."
+    },
+    {
+      "es": "Defiende el [d5].",
+      "en": "It defends the [d5].",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Entrega el peón para abrir la columna e.",
+      "en": "It gives up the pawn to open the e-file.",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "La dama frena la captura: el [e6] tapa al rey.",
+      "en": "The queen discourages the capture: the [e6] covers the king.",
+      "see": ["Qe2>e6"]
+    },
+    {
+      "es": "Desarrolla y ataca el [f4]. Las negras tienen compensación de sobra.",
+      "en": "It develops and attacks the [f4]. Black has full compensation.",
+      "see": ["Bd6>f4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "Nc6",
+      "es": "Desarrolla y deja {d5} para más tarde.",
+      "en": "It develops and keeps {d5} for later."
+    }
+  ],
+  "idea": {
+    "es": "Parecido al Grand Prix, pero sin {Nc3}: las negras pueden jugar {d5} de inmediato, y por eso se usa menos.",
+    "en": "Similar to the Grand Prix, but without {Nc3}: Black can play {d5} at once, which is why it is seen less."
+  },
+  "plans": {
+    "white": {
+      "es": "Desarrollar con {Nf3} y {Bb5}, enrocar y atacar con {f5}.",
+      "en": "Develop with {Nf3} and {Bb5}, castle and go forward with {f5}."
+    },
+    "black": {
+      "es": "Responder {d5} y desarrollar deprisa aunque cueste un peón.",
+      "en": "Reply {d5} and develop quickly even at the cost of a pawn."
+    }
+  },
+  "mistake": {
+    "line": "e4 c5 f4 Nc6 Nf3 d6 Bc4 Bg4 Bxf7+ Kxf7 Ng5+",
+    "error": 8,
+    "es": "{Bg4} deja f7 solo y el alfil colgando. {Bxf7+} y {Ng5+} lo castigan.",
+    "en": "{Bg4} leaves f7 alone and the bishop hanging. {Bxf7+} and {Ng5+} punish it."
+  }
+}

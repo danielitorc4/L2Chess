@@ -1,0 +1,143 @@
+{
+  "id": "old-indian",
+  "side": "black",
+  "name": {
+    "es": "Defensa India Antigua",
+    "en": "Old Indian Defense"
+  },
+  "main": "d4 Nf6 c4 d6 Nc3 e5 Nf3 Nbd7 e4 Be7 Be2 O-O O-O c6",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Prepara {e5} sin comprometer todavía al [Bf8].",
+      "en": "It prepares {e5} without committing the [Bf8] yet.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Desarrolla y prepara {e4}.",
+      "en": "It develops and prepares {e4}.",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "Ataca el [d4]: el cambio de damas no asusta a las negras.",
+      "en": "It attacks the [d4]: Black is not afraid of the queen trade.",
+      "see": ["e5>d4"]
+    },
+    {
+      "es": "Mantiene la tensión y ataca el [e5].",
+      "en": "It keeps the tension and attacks the [e5].",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Defiende el [e5].",
+      "en": "It defends the [e5].",
+      "see": ["Nd7>e5"]
+    },
+    {
+      "es": "Completa el centro.",
+      "en": "It completes the centre."
+    },
+    {
+      "es": "Más modesto que en g7, pero muy sólido.",
+      "en": "More modest than on g7, but very solid."
+    },
+    {
+      "es": "Prepara el enroque.",
+      "en": "It prepares castling."
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Las blancas tienen más espacio y desarrollo fácil.",
+      "en": "White has more space and easy development."
+    },
+    {
+      "es": "Controla d5 y da a la dama la casilla c7.",
+      "en": "It controls d5 and gives the queen the c7-square.",
+      "see": ["c6>d5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "g6",
+      "es": "Cambia de idea y pasa a una India de Rey.",
+      "en": "It changes course and becomes a King's Indian."
+    },
+    {
+      "at": 5,
+      "move": "Bf5",
+      "es": "Saca el alfil antes de {e5} y controla e4.",
+      "en": "It brings out the bishop before {e5} and controls e4.",
+      "see": ["Bf5>e4"]
+    }
+  ],
+  "idea": {
+    "es": "Prima modesta de la India de Rey: el alfil va a e7 en lugar de g7. Muy sólida, aunque con poco espacio.",
+    "en": "A modest cousin of the King's Indian: the bishop goes to e7 instead of g7. Very solid, though short of space."
+  },
+  "plans": {
+    "white": {
+      "es": "Mantener el centro, jugar {Re1} o {Be3} y ganar espacio con {d5}.",
+      "en": "Keep the centre, play {Re1} or {Be3} and gain space with {d5}."
+    },
+    "black": {
+      "es": "Sostener el [e5], preparar {a6} y {b5}, y cambiar piezas para respirar.",
+      "en": "Hold the [e5], prepare {a6} and {b5}, and trade pieces to get some air."
+    }
+  },
+  "structure": {
+    "line": "d4 Nf6 c4 d6 Nc3 e5 Nf3 Nbd7 e4 Be7",
+    "es": "Peones en c4, d4 y e4 contra d6 y e5. Las blancas eligen entre mantener la tensión, cambiar o cerrar con {d5}.",
+    "en": "Pawns on c4, d4 and e4 against d6 and e5. White chooses between keeping the tension, trading or closing with {d5}."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 d6 Nc3 Nbd7 Nf3 e5 e4 Be7 Be2 O-O O-O c6",
+      "from": 5,
+      "by": "black",
+      "es": "{Nbd7}, {e5}, {Be7} y {c6}: el esquema completo.",
+      "en": "{Nbd7}, {e5}, {Be7} and {c6}: the whole set-up."
+    },
+    {
+      "line": "d4 Nf6 c4 d6 Nc3 Nbd7 Nf3 c6 e4 e5 Be2",
+      "from": 4,
+      "by": "white",
+      "es": "{Nc3}, {Nf3} y {e4}: centro y desarrollo natural.",
+      "en": "{Nc3}, {Nf3} and {e4}: centre and natural development."
+    },
+    {
+      "line": "d4 Nf6 c4 d6 Nf3 Bf5 g3 h6 Bg2 c6 O-O",
+      "from": 4,
+      "by": "white",
+      "es": "{g3}, {Bg2} y enroque: un alfil que controla e4 a distancia.",
+      "en": "{g3}, {Bg2} and castling: a bishop that controls e4 from afar."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 c4 d6 Nc3 e5 Nf3 Nbd7 e4 Be7 Be2 O-O O-O exd4 Nxd4 Nxe4 Nxe4",
+      "error": 16,
+      "es": "{Nxe4} cuenta con recuperar la pieza, pero la torre aún no está en la columna e. Antes hacía falta {Re8}.",
+      "en": "{Nxe4} counts on winning the piece back, but the rook is not yet on the e-file. {Re8} was needed first."
+    },
+    {
+      "line": "d4 Nf6 c4 d6 Nc3 g6 e4 Bg7 Bd3 O-O Be3 Ng4",
+      "error": 11,
+      "es": "{Be3} sin {h3}: el caballo salta a g4 y cambia el alfil.",
+      "en": "{Be3} without {h3}: the knight jumps to g4 and trades the bishop."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 d6 Nc3 g6 e4 Bg7 f4 O-O e5 dxe5",
+    "error": 11,
+    "es": "Avanzar antes de desarrollar. Tras {dxe5} el centro blanco queda roto y sin piezas que lo sostengan.",
+    "en": "Advancing before developing. After {dxe5} White's centre is broken, with no pieces to hold it."
+  },
+  "endgame": {
+    "es": "Las negras buscan cambiar piezas: con menos espacio, cada cambio alivia. El [Be7] pasivo es el precio si el centro se cierra.",
+    "en": "Black seeks trades: with less space, each one helps. The passive [Be7] is the price if the centre closes."
+  }
+}

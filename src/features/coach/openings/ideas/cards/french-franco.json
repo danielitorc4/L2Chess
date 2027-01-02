@@ -1,0 +1,74 @@
+{
+  "id": "french-franco",
+  "side": "black",
+  "name": {
+    "es": "Francesa, defensa Franco-Siciliana",
+    "en": "French, Franco-Sicilian Defense"
+  },
+  "family": "french",
+  "main": "e4 e6 d4 c5 d5 exd5 exd5 d6 Nc3 Nf6 Nf3 Be7",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Ataca el [d4] como en la Siciliana. Permite {d5}, que gana espacio.",
+      "en": "It attacks the [d4] as in the Sicilian. It allows {d5}, which gains space.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Gana espacio. Con {Nf3} se pasaría a una Siciliana.",
+      "en": "It gains space. {Nf3} would turn it into a Sicilian.",
+      "see": ["d5>e6"]
+    },
+    {
+      "es": "Cambia para abrir la columna e.",
+      "en": "It trades to open the e-file."
+    },
+    {
+      "es": "Recupera: el [d5] molesta al desarrollo negro.",
+      "en": "It recaptures: the [d5] cramps Black's development."
+    },
+    {
+      "es": "Frena el [d5] y da salida a los alfiles.",
+      "en": "It stops the [d5] and lets the bishops out."
+    },
+    {
+      "es": "Desarrolla y defiende el [d5].",
+      "en": "It develops and defends the [d5].",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "Ataca el [d5].",
+      "en": "It attacks the [d5].",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "Desarrollo natural.",
+      "en": "Natural development."
+    },
+    {
+      "es": "Prepara el enroque. Las blancas tienen más espacio.",
+      "en": "It prepares castling. White has more space."
+    }
+  ],
+  "others": [],
+  "idea": {
+    "es": "Un híbrido: con {Nf3} es una Siciliana y con {d5}, una especie de Benoni con la columna e abierta.",
+    "en": "A hybrid: with {Nf3} it is a Sicilian and with {d5}, a kind of Benoni with an open e-file."
+  },
+  "plans": {
+    "white": {
+      "es": "Ganar espacio con {d5}, o pasar a la Siciliana abierta con {Nf3}.",
+      "en": "Gain space with {d5}, or switch to the open Sicilian with {Nf3}."
+    },
+    "black": {
+      "es": "Desarrollar con {d6}, {Nf6} y {Be7}, y usar la columna e.",
+      "en": "Develop with {d6}, {Nf6} and {Be7}, and use the e-file."
+    }
+  },
+  "mistake": {
+    "line": "e4 e6 d4 c5 Nf3 Nc6 d5",
+    "error": 6,
+    "es": "{Nc6} olvida cambiar antes en d4. {d5} echa al caballo y las blancas ganan mucho espacio.",
+    "en": "{Nc6} forgets to trade on d4 first. {d5} kicks the knight and White gains a lot of space."
+  }
+}

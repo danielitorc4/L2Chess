@@ -1,0 +1,98 @@
+{
+  "id": "winawer",
+  "side": "black",
+  "name": {
+    "es": "Francesa, variante Winawer",
+    "en": "French, Winawer Variation"
+  },
+  "book": "french",
+  "family": "french",
+  "main": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 O-O Bd3",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Clava el [Nc3], que defendía el [e4].",
+      "en": "It pins the [Nc3], which defended the [e4].",
+      "see": ["Bb4>c3>e1"]
+    },
+    {
+      "es": "Gana espacio y resuelve el ataque al peón.",
+      "en": "It gains space and removes the pawn from danger."
+    },
+    {
+      "es": "Ataca la base de la cadena.",
+      "en": "It attacks the base of the chain.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Pregunta al alfil.",
+      "en": "It asks the bishop.",
+      "see": ["a3>b4"]
+    },
+    {
+      "es": "Cambia para doblar los peones blancos.",
+      "en": "It trades to double White's pawns."
+    },
+    {
+      "es": "Recupera: dos alfiles a cambio de peones débiles.",
+      "en": "It recaptures: two bishops in return for weak pawns."
+    },
+    {
+      "es": "El caballo va a e7 para no taparse con el [e5].",
+      "en": "The knight goes to e7, since the [e5] controls f6.",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "Aprovecha que falta el alfil de casillas oscuras y ataca el [g7].",
+      "en": "It exploits the missing dark-squared bishop and attacks the [g7].",
+      "see": ["Qg4>g7"]
+    },
+    {
+      "es": "Defiende el [g7] con el rey, aunque entra en zona de ataque.",
+      "en": "It defends the [g7] with the king, though it walks into the firing line.",
+      "see": ["Kg8>g7"]
+    },
+    {
+      "es": "Mira a h7 y prepara el asalto.",
+      "en": "It looks at h7 and prepares the assault.",
+      "see": ["Bd3>h7"]
+    }
+  ],
+  "others": [
+    {
+      "at": 7,
+      "move": "Ne7",
+      "es": "Retrasa {c5} y conserva opciones.",
+      "en": "It delays {c5} and keeps options open."
+    }
+  ],
+  "idea": {
+    "es": "La Francesa más aguda: las negras dan su mejor alfil para estropear los peones blancos. Las blancas atacan en el flanco de rey.",
+    "en": "The sharpest French: Black gives up the best bishop to spoil White's pawns. White attacks on the kingside."
+  },
+  "plans": {
+    "white": {
+      "es": "Usar las casillas oscuras y atacar con {Qg4}, {Bd3} y el peón h.",
+      "en": "Use the dark squares and attack with {Qg4}, {Bd3} and the h-pawn."
+    },
+    "black": {
+      "es": "Atacar el centro y los peones doblados con {c5}, {Qa5} o {Qc7}.",
+      "en": "Attack the centre and the doubled pawns with {c5}, {Qa5} or {Qc7}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7",
+      "from": 7,
+      "by": "black",
+      "es": "{c5}, {Bxc3+} y {Ne7}: estructura dañada y desarrollo.",
+      "en": "{c5}, {Bxc3+} and {Ne7}: a damaged structure and development."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e6 d4 d5 Nc3 Bb4 Bd3 Nf6 e5",
+    "error": 8,
+    "es": "{Nf6} choca con {e5}: el caballo vuelve a casa y {Qg4} ataca g7 enseguida.",
+    "en": "{Nf6} runs into {e5}: the knight goes home and {Qg4} hits g7 at once."
+  }
+}

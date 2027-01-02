@@ -1,0 +1,107 @@
+{
+  "id": "dragon",
+  "side": "black",
+  "name": {
+    "es": "Siciliana, variante del Dragón",
+    "en": "Sicilian, Dragon Variation"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O d5",
+  "start": 9,
+  "ideas": [
+    {
+      "es": "El alfil irá a g7, la gran diagonal que da nombre a la variante.",
+      "en": "The bishop will go to g7, on the long diagonal that makes this variation."
+    },
+    {
+      "es": "Defiende el [Nd4] y prepara {Qd2}.",
+      "en": "It defends the [Nd4] and prepares {Qd2}.",
+      "see": ["Be3>d4"]
+    },
+    {
+      "es": "Ocupa la gran diagonal: cuando se mueva el [Nf6], atacará el [Nd4].",
+      "en": "It takes the long diagonal: once the [Nf6] moves, it will attack the [Nd4].",
+      "see": ["Bg7>f6>d4"]
+    },
+    {
+      "es": "Defiende el [e4] e impide {Ng4}, que molestaría al [Be3].",
+      "en": "It defends the [e4] and stops {Ng4}, which would bother the [Be3].",
+      "see": ["f3>e4", "f3>g4"]
+    },
+    {
+      "es": "El rey se va, aunque las blancas irán justo a por él.",
+      "en": "The king goes away, though White will come right after it."
+    },
+    {
+      "es": "Prepara el enroque largo y {Bh6}.",
+      "en": "It prepares queenside castling and {Bh6}.",
+      "see": ["Be3>h6"]
+    },
+    {
+      "es": "Ataca el [Nd4] y prepara {d5} o {Bd7}.",
+      "en": "It attacks the [Nd4] and prepares {d5} or {Bd7}.",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Enroques opuestos: cada lado irá a por el rey contrario.",
+      "en": "Castling on opposite sides: each side goes after the other king."
+    },
+    {
+      "es": "Golpe en el centro antes de que las blancas lleguen al rey.",
+      "en": "A strike in the centre before White reaches the king."
+    }
+  ],
+  "others": [
+    {
+      "at": 10,
+      "move": "Be2",
+      "es": "Más tranquilo: las blancas enrocan corto.",
+      "en": "Quieter: White castles kingside."
+    },
+    {
+      "at": 16,
+      "move": "Bc4",
+      "es": "Impide {d5} y prepara el ataque Yugoslavo más agudo.",
+      "en": "It prevents {d5} and prepares the sharpest Yugoslav Attack.",
+      "see": ["Bc4>d5"]
+    }
+  ],
+  "idea": {
+    "es": "El [Bg7] presiona la gran diagonal. Con enroques opuestos, la partida es una carrera y cada tiempo cuenta.",
+    "en": "The [Bg7] presses along the long diagonal. With castling on opposite sides the game is a race, and every tempo counts."
+  },
+  "plans": {
+    "white": {
+      "es": "Enrocar largo, cambiar el [Bg7] con {Bh6} y abrir la columna h.",
+      "en": "Castle queenside, trade the [Bg7] with {Bh6} and open the h-file."
+    },
+    "black": {
+      "es": "Contraatacar por la columna c, o romper el centro con {d5}.",
+      "en": "Counterattack on the c-file, or break open the centre with {d5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2",
+      "from": 10,
+      "by": "white",
+      "es": "{Be3}, {f3} y {Qd2}: el ataque Yugoslavo.",
+      "en": "{Be3}, {f3} and {Qd2}: the Yugoslav Attack."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Ng4 Bb5+",
+      "error": 12,
+      "es": "{Ng4} quiere cambiar el [Be3], pero {Bb5+} aprovecha que el caballo se ha ido: cualquier defensa pierde material.",
+      "en": "{Ng4} wants to trade the [Be3], but {Bb5+} exploits the knight's absence: every defence loses material."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Re8 O-O-O",
+    "error": 16,
+    "es": "Una jugada lenta en plena carrera. Hace falta {Nc6} para preparar {d5}.",
+    "en": "A slow move in the middle of a race. {Nc6} is needed to prepare {d5}."
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "albin",
+  "side": "black",
+  "name": {
+    "es": "Contragambito Albin",
+    "en": "Albin Countergambit"
+  },
+  "family": "queens-gambit",
+  "main": "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 g3 Nge7 Bg2 Ng6 O-O",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Responde a un gambito con otro: entrega un peón para avanzar el peón d. Cuesta algo de ventaja.",
+      "en": "It answers one gambit with another: it gives a pawn to advance the d-pawn. It costs some advantage.",
+      "see": ["e5>d4"]
+    },
+    {
+      "es": "Toma el peón.",
+      "en": "It takes the pawn."
+    },
+    {
+      "es": "El peón avanzado quita c3 al [Nb1] y estorba el desarrollo blanco.",
+      "en": "The advanced pawn takes c3 from the [Nb1] and gets in the way of White's development.",
+      "see": ["d4>c3"]
+    },
+    {
+      "es": "Desarrolla y ataca el [d4].",
+      "en": "It develops and attacks the [d4].",
+      "see": ["Nf3>d4"]
+    },
+    {
+      "es": "Defiende el [d4] y ataca el [e5].",
+      "en": "It defends the [d4] and attacks the [e5].",
+      "see": ["Nc6>d4", "Nc6>e5"]
+    },
+    {
+      "es": "El alfil irá a la gran diagonal, el mejor sitio contra el flanco de dama negro.",
+      "en": "The bishop will go to the long diagonal, the best place against Black's queenside."
+    },
+    {
+      "es": "Busca {Ng6} para recuperar el [e5].",
+      "en": "It heads for {Ng6} to win back the [e5]."
+    },
+    {
+      "es": "Presiona la gran diagonal.",
+      "en": "It presses along the long diagonal.",
+      "see": ["Bg2>f3"]
+    },
+    {
+      "es": "Ataca el [e5] por segunda vez.",
+      "en": "It attacks the [e5] a second time.",
+      "see": ["Ng6>e5"]
+    },
+    {
+      "es": "El rey, a salvo. Las negras recuperarán el peón, con algo de desventaja.",
+      "en": "The king gets safe. Black will regain the pawn, slightly worse."
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "a3",
+      "es": "Prepara {b4} y evita {Bb4+}.",
+      "en": "It prepares {b4} and avoids {Bb4+}.",
+      "see": ["a3>b4"]
+    }
+  ],
+  "idea": {
+    "es": "El [d4] es una cuña molesta. Si las blancas lo respetan y desarrollan, quedan mejor; si lo tocan con {e3}, hay trampas.",
+    "en": "The [d4] is an annoying wedge. If White respects it and develops, White is better; touching it with {e3} runs into traps."
+  },
+  "plans": {
+    "white": {
+      "es": "Desarrollar con {Nf3}, {g3} y {Bg2}, y atacar el [d4] sin prisa.",
+      "en": "Develop with {Nf3}, {g3} and {Bg2}, and attack the [d4] without hurry."
+    },
+    "black": {
+      "es": "Sostener el [d4], recuperar el [e5] con {Nge7} y {Ng6}, o enrocar largo y atacar.",
+      "en": "Hold the [d4], regain the [e5] with {Nge7} and {Ng6}, or castle queenside and attack."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 a3 Nge7 b4",
+      "from": 6,
+      "by": "white",
+      "es": "{Nf3}, {a3} y {b4}: ganar espacio para echar al [Nc6] con {b5}.",
+      "en": "{Nf3}, {a3} and {b4}: gain space to kick the [Nc6] with {b5}."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3",
+    "error": 7,
+    "es": "La trampa Lasker: si {Bxb4}, {exf2+} y el peón corona en g1 como caballo con ventaja decisiva.",
+    "en": "The Lasker Trap: if {Bxb4}, then {exf2+} and the pawn promotes on g1 to a knight with a decisive advantage."
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "ragozin",
+  "side": "black",
+  "name": {
+    "es": "Gambito de Dama, defensa Ragozin",
+    "en": "Queen's Gambit, Ragozin Defense"
+  },
+  "book": "queensGambitDeclined",
+  "family": "qgd",
+  "main": "d4 d5 c4 e6 Nf3 Nf6 Nc3 Bb4 Bg5 h6 Bxf6 Qxf6 e3 O-O Rc1 dxc4 Bxc4 c5 O-O",
+  "start": 7,
+  "ideas": [
+    {
+      "es": "Mezcla de Gambito Rehusado y Nimzoindia: sostiene el centro y clava el [Nc3].",
+      "en": "A mix of Queen's Gambit Declined and Nimzo-Indian: it holds the centre and pins the [Nc3].",
+      "see": ["Bb4>c3>e1"]
+    },
+    {
+      "es": "Responde con otra clavada.",
+      "en": "It answers with another pin.",
+      "see": ["Bg5>f6>d8"]
+    },
+    {
+      "es": "Obliga al alfil a decidir.",
+      "en": "It makes the bishop decide.",
+      "see": ["h6>g5"]
+    },
+    {
+      "es": "Cambia para no perder tiempo.",
+      "en": "It trades so as not to lose time."
+    },
+    {
+      "es": "Recupera con la dama activa.",
+      "en": "It recaptures with an active queen."
+    },
+    {
+      "es": "Sostiene el [d4] y deja salir al [Bf1].",
+      "en": "It supports the [d4] and lets the [Bf1] out.",
+      "see": ["e3>d4"]
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Defiende el [Nc3] y ocupa la columna c.",
+      "en": "It defends the [Nc3] and takes the c-file.",
+      "see": ["Rc1>c3"]
+    },
+    {
+      "es": "Cede el centro para romper con {c5}.",
+      "en": "It gives up the centre to break with {c5}."
+    },
+    {
+      "es": "Recupera desarrollando.",
+      "en": "It recaptures while developing."
+    },
+    {
+      "es": "Ataca el [d4] y libera la posición.",
+      "en": "It attacks the [d4] and frees the position.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "El rey, a salvo. Posición casi igualada.",
+      "en": "The king gets safe. A nearly level position."
+    }
+  ],
+  "others": [
+    {
+      "at": 8,
+      "move": "cxd5",
+      "es": "Fija la estructura del Cambio. Las negras recuperan con {exd5}.",
+      "en": "It fixes the Exchange structure. Black recaptures with {exd5}."
+    },
+    {
+      "at": 8,
+      "move": "Qa4+",
+      "es": "Ataca el [Bb4] y obliga a {Nc6}, que tapa el peón c.",
+      "en": "It attacks the [Bb4] and forces {Nc6}, which blocks the c-pawn.",
+      "see": ["Qa4>b4"]
+    }
+  ],
+  "also": ["d4 Nf6 c4 e6 Nc3 Bb4 Nf3 d5"],
+  "idea": {
+    "es": "Más activa que el Gambito Rehusado clásico: el [Bb4] sale antes y presiona e4 a través del [Nc3].",
+    "en": "More active than the classical Declined: the [Bb4] comes out early and fights for e4 through the [Nc3]."
+  },
+  "plans": {
+    "white": {
+      "es": "Cambiar en d5 o en f6, desarrollar con {e3} y usar la columna c.",
+      "en": "Trade on d5 or f6, develop with {e3} and use the c-file."
+    },
+    "black": {
+      "es": "Cambiar piezas, romper con {c5} y aprovechar la clavada.",
+      "en": "Trade pieces, break with {c5} and exploit the pin."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 c4 e6 Nf3 Nf6 Nc3 Bb4 Bg5 h6 Bxf6 Qxf6 e3 O-O",
+      "from": 8,
+      "by": "white",
+      "es": "{h6}, {Qxf6} y enroque: simplificar con ganancia de tiempo.",
+      "en": "{h6}, {Qxf6} and castling: simplify with gain of time."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 c4 e6 Nf3 Nf6 Nc3 Bb4 Qa4+ c6 Qxb4",
+    "error": 10,
+    "es": "Tapar el jaque y olvidar que la dama también ataca el [Bb4]. Solo sirve {Nc6}.",
+    "en": "Blocking the check and forgetting that the queen also attacks the [Bb4]. Only {Nc6} works."
+  }
+}

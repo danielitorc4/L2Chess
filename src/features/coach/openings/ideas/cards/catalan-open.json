@@ -1,0 +1,100 @@
+{
+  "id": "catalan-open",
+  "side": "black",
+  "name": {
+    "es": "Catalana abierta",
+    "en": "Open Catalan"
+  },
+  "family": "catalan",
+  "main": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 a6 O-O Nc6 e3 Bd7 Qe2 b5",
+  "start": 7,
+  "ideas": [
+    {
+      "es": "Toma el peón: recuperarlo costará tiempo a las blancas.",
+      "en": "It takes the pawn: winning it back will cost White time."
+    },
+    {
+      "es": "Desarrolla antes de recuperar y cubre d4.",
+      "en": "It develops before regaining it and covers d4.",
+      "see": ["Nf3>d4"]
+    },
+    {
+      "es": "Prepara {b5} para sostener el [c4].",
+      "en": "It prepares {b5} to hold the [c4].",
+      "see": ["a6>b5"]
+    },
+    {
+      "es": "El rey, a salvo. El [Bg2] domina la diagonal a cambio del peón.",
+      "en": "The king gets safe. The [Bg2] rules the diagonal in return for the pawn."
+    },
+    {
+      "es": "Ataca el [d4] y tapa la diagonal del [Bg2].",
+      "en": "It attacks the [d4] and blocks the [Bg2]'s diagonal.",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Defiende el [d4].",
+      "en": "It defends the [d4].",
+      "see": ["e3>d4"]
+    },
+    {
+      "es": "Refuerza el [Nc6] y apoya {b5}.",
+      "en": "It backs up the [Nc6] and {b5}.",
+      "see": ["Bd7>c6"]
+    },
+    {
+      "es": "Ataca el [c4].",
+      "en": "It attacks the [c4].",
+      "see": ["Qe2>c4"]
+    },
+    {
+      "es": "Defiende el [c4]. Las negras conservan el peón de momento.",
+      "en": "It defends the [c4]. Black keeps the pawn for now.",
+      "see": ["b5>c4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 9,
+      "move": "c5",
+      "es": "Devuelve el peón a cambio de atacar el centro.",
+      "en": "It gives the pawn back in return for attacking the centre.",
+      "see": ["c5>d4"]
+    },
+    {
+      "at": 9,
+      "move": "Be7",
+      "es": "Desarrolla sin aferrarse al peón: las blancas lo recuperan con {Qc2} o {Qa4+}.",
+      "en": "It develops without clinging to the pawn: White regains it with {Qc2} or {Qa4+}."
+    }
+  ],
+  "idea": {
+    "es": "Las negras toman en c4 y usan el tiempo que las blancas tardan en recuperarlo para liberar su juego.",
+    "en": "Black takes on c4 and uses the time White needs to regain it to free the position."
+  },
+  "plans": {
+    "white": {
+      "es": "Recuperar el peón con {Qa4+}, {Qc2} o {Ne5} y mantener la presión de la gran diagonal.",
+      "en": "Regain the pawn with {Qa4+}, {Qc2} or {Ne5} and keep the long-diagonal pressure."
+    },
+    "black": {
+      "es": "Jugar {a6} y {b5}, o {c5}, y neutralizar la gran diagonal.",
+      "en": "Play {a6} and {b5}, or {c5}, and neutralise the long diagonal."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 c5 O-O Nc6 dxc5 Qxd1 Rxd1",
+      "from": 9,
+      "by": "black",
+      "es": "{c5} y {Nc6}: un final temprano con las piezas sueltas.",
+      "en": "{c5} and {Nc6}: an early ending with free pieces."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 c5 dxc5 Qxd1+",
+    "error": 11,
+    "es": "Tomar en c5 antes de enrocar. {Qxd1+} cambia damas y el rey blanco se queda en el centro.",
+    "en": "Taking on c5 before castling. {Qxd1+} trades queens and leaves the white king in the centre."
+  }
+}

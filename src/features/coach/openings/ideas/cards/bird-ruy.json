@@ -1,0 +1,94 @@
+{
+  "id": "bird-ruy",
+  "side": "black",
+  "name": {
+    "es": "Española, defensa Bird",
+    "en": "Ruy Lopez, Bird Variation"
+  },
+  "book": "spanish",
+  "family": "ruy-lopez",
+  "main": "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4 d6 d3 Nf6",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Ofrece el cambio de caballos y ataca el [Bb5].",
+      "en": "It offers a knight trade and attacks the [Bb5].",
+      "see": ["Nd4>b5"]
+    },
+    {
+      "es": "Cambia para dañar los peones negros.",
+      "en": "It trades to damage Black's pawns."
+    },
+    {
+      "es": "El [d4] quita espacio, aunque puede quedar débil.",
+      "en": "The [d4] takes away space, though it may become weak.",
+      "see": ["d4>c3"]
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Echa al alfil y prepara {d5}.",
+      "en": "It kicks the bishop and prepares {d5}.",
+      "see": ["c6>b5"]
+    },
+    {
+      "es": "Mira a f7 y frena {d5}.",
+      "en": "It looks at f7 and holds back {d5}.",
+      "see": ["Bc4>f7", "Bc4>d5"]
+    },
+    {
+      "es": "Abre paso al [Bc8].",
+      "en": "It makes way for the [Bc8]."
+    },
+    {
+      "es": "Fija el [d4] y defiende el [e4].",
+      "en": "It fixes the [d4] and defends the [e4].",
+      "see": ["d3>e4"]
+    },
+    {
+      "es": "Desarrolla y ataca el [e4].",
+      "en": "It develops and attacks the [e4].",
+      "see": ["Nf6>e4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 9,
+      "move": "Bc5",
+      "es": "Defiende el [d4] y desarrolla.",
+      "en": "It defends the [d4] and develops.",
+      "see": ["Bc5>d4"]
+    }
+  ],
+  "idea": {
+    "es": "Un cambio temprano para alejarse de la teoría. Las negras aceptan peones doblados y algo menos de desarrollo.",
+    "en": "An early trade to sidestep theory. Black accepts doubled pawns and slightly slower development."
+  },
+  "plans": {
+    "white": {
+      "es": "Desarrollar deprisa y atacar el [d4] con {c3} o avanzar con {f4}.",
+      "en": "Develop quickly and attack the [d4] with {c3} or advance with {f4}."
+    },
+    "black": {
+      "es": "Jugar {c6} y {d5} o {d6}, y defender el [d4] con {Bc5}.",
+      "en": "Play {c6} and {d5} or {d6}, and defend the [d4] with {Bc5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O Bc5 d3 c6",
+      "from": 8,
+      "by": "white",
+      "es": "{Bc5} y {c6}: sostener el [d4] y echar al [Bb5].",
+      "en": "{Bc5} and {c6}: hold the [d4] and kick the [Bb5]."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O a6 Bc4 b5 Bxf7+ Kxf7 Qh5+",
+    "error": 12,
+    "es": "Perseguir al alfil sin mirar f7. Tras {Bxf7+} y {Qh5+}, la dama llega a d5 y ataca la [Ra8].",
+    "en": "Chasing the bishop without minding f7. After {Bxf7+} and {Qh5+}, the queen gets to d5 and attacks the [Ra8]."
+  }
+}
