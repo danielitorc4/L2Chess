@@ -121,7 +121,7 @@ export function OpeningExerciseView({
               <p>{t("Coach.Practice.ComesBack", { day: formatDay(result.due, i18n.language) })}</p>
             )}
           </div>
-          {idea && <OpeningIdea idea={idea} />}
+          {idea && after && <OpeningIdea idea={idea} fen={after} />}
           {!solved && (
             <Button variant="default" onClick={() => finish("revealed")}>
               {t("Coach.Practice.Solution")}

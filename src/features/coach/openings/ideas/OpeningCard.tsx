@@ -9,6 +9,7 @@ import { BOOKS, editionFor } from "../../books/catalog";
 import { coachLanguage } from "../../explain";
 import { MoveChip } from "../../MoveChip";
 import { type BoardPreview, boardPreviewAtom } from "../../preview";
+import { ReportText } from "../../reports/ReportButton";
 import { type Card, replay } from "./card";
 import { CardText } from "./CardText";
 import { CARDS, findCard } from "./catalog";
@@ -174,7 +175,22 @@ function CardView({
       )}
 
       {children}
-      <footer>{t("Coach.Opening.Source")}</footer>
+      <footer>
+        {t("Coach.Opening.Source")}
+        <ReportText
+          subject={{
+            kind: "card",
+            fen: nodeFen,
+            move: null,
+            language,
+            // El comentario dice qué parte falla; con el id se encuentra la ficha.
+            text: `${card.id}: ${card.idea[language]}`,
+            level: null,
+            grade: null,
+            lines: null,
+          }}
+        />
+      </footer>
     </article>
   );
 }

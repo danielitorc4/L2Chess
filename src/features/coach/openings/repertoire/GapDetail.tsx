@@ -176,7 +176,7 @@ function ProposalItem({
           <li key={item.type}>{reason(item)}</li>
         ))}
       </ul>
-      {idea && <OpeningIdea idea={idea} />}
+      {idea && <OpeningIdea idea={idea} fen={after} />}
     </li>
   );
 }

@@ -33,7 +33,7 @@ En TypeScript, los tipos se importan de `@/features/coach/contract` y los comand
 SQLite en la carpeta de datos de la app. Todo el SQL está en `src-tauri/src/coach/store/`, y se usa a través de `Store`. Los cambios de esquema se añaden a `MIGRATIONS`; los pasos ya publicados no se editan.
 
 - Las partidas siguen en las bases de En Croissant. Se enlazan con una clave propia (`GameToReview.key`), porque sus id empiezan de nuevo en cada base.
-- `explanation` guarda cada explicación. `reason_found = 0` señala las posiciones sin motivo y `doubtful = 1` los textos que Daniel ha marcado: son la materia prima para mejorar las reglas. Un motivo encontrado puede no ser el principal.
+- `explanation` guarda cada explicación. `reason_found = 0` señala las posiciones sin motivo y `doubtful = 1` los textos marcados como dudosos, que además se envían (`reportes.md`): son la materia prima para mejorar las reglas. Un motivo encontrado puede no ser el principal.
 - Cada jugada tiene una sola clase, y sale de un solo análisis: `Store::find_analysis`, que también aprovecha las líneas guardadas de otra jugada de la misma posición. Si no hay ninguno se llama al motor, y `apply_to_reviews` lleva el resultado a las partidas analizadas donde aparece, a sus fallos incluidos. En la interfaz, la clase se pide a `classifyMove`, o a `verdictClass` fuera de una partida; nunca a `grade` directamente.
 - Al cambiar reglas o frases, sube `RULES_VERSION` para que no se reutilicen los textos anteriores.
 - El nivel del usuario es un ajuste más de la interfaz; no está en la base.
