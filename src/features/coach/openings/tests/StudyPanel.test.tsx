@@ -108,7 +108,7 @@ test("the opening view shows what is played, its results and the engine's opinio
     tree.getState().currentNode().fen,
     ["e7e5", "c7c5"],
   );
-  expect(container.querySelector("h2")?.textContent).toBe("King's Pawn Game");
+  expect(container.querySelector("h2")?.textContent).toBe("Apertura de Peón de Rey");
   const rows = [...container.querySelectorAll("tbody tr")].map((row) =>
     [...row.children].map((cell) => cell.textContent),
   );

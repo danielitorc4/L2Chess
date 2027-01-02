@@ -19,6 +19,7 @@ import type { OpeningMove } from "../contract";
 import { coachLanguage } from "../explain";
 import { useMoveText } from "../MoveChip";
 import { OpeningCard } from "./ideas/OpeningCard";
+import { useOpeningName } from "./names/names";
 import classes from "./openings.module.css";
 import { type ScoredMove, useMoveScores } from "./scores";
 import {
@@ -99,6 +100,7 @@ export function OpeningPanel() {
 
 function OpeningTitle() {
   const { t } = useTranslation();
+  const openingName = useOpeningName();
   const store = useContext(TreeStateContext)!;
   const root = useStore(store, (s) => s.root);
   const position = useStore(store, (s) => s.position);
@@ -108,7 +110,7 @@ function OpeningTitle() {
     () => getOpening(root, position),
     { keepPreviousData: true },
   );
-  return <h2 className={classes.title}>{name || t("Coach.Opening.Unnamed")}</h2>;
+  return <h2 className={classes.title}>{openingName(name ?? "") || t("Coach.Opening.Unnamed")}</h2>;
 }
 
 function Filters() {
