@@ -1,0 +1,138 @@
+{
+  "id": "kings-gambit",
+  "side": "white",
+  "name": {
+    "es": "Gambito de Rey",
+    "en": "King's Gambit"
+  },
+  "main": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Ofrece un peón para desviar el [e5] y abrir la columna f. Cuesta algo de ventaja y debilita al rey.",
+      "en": "It offers a pawn to lure away the [e5] and open the f-file. It costs some advantage and weakens the king."
+    },
+    {
+      "es": "Aceptan el peón, que además estorba al [Bc1].",
+      "en": "Black accepts the pawn, which also gets in the way of the [Bc1]."
+    },
+    {
+      "es": "Desarrolla e impide el jaque {Qh4+}.",
+      "en": "It develops and stops the check {Qh4+}.",
+      "see": ["Nf3>h4"]
+    },
+    {
+      "es": "Devuelve el peón para desarrollar deprisa.",
+      "en": "It gives the pawn back to develop quickly."
+    },
+    {
+      "es": "Toma y abre la posición.",
+      "en": "It takes and opens the position."
+    },
+    {
+      "es": "Ataca el [d5] sin sacar la dama.",
+      "en": "It attacks the [d5] without bringing out the queen.",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "Defiende el [d5] y apunta a f7.",
+      "en": "It defends the [d5] and aims at f7.",
+      "see": ["Bc4>d5"]
+    },
+    {
+      "es": "Recupera el peón y defiende el [f4].",
+      "en": "It regains the pawn and defends the [f4].",
+      "see": ["Nd5>f4"]
+    },
+    {
+      "es": "El rey se va y la torre mira a la columna f.",
+      "en": "The king leaves and the rook looks down the f-file."
+    },
+    {
+      "es": "Prepara el enroque, sin aferrarse al peón.",
+      "en": "It prepares castling, without clinging to the pawn."
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "d5",
+      "es": "El contragambito Falkbeer: responde en el centro en vez de tomar.",
+      "en": "The Falkbeer Countergambit: it answers in the centre instead of taking.",
+      "see": ["d5>e4"]
+    },
+    {
+      "at": 5,
+      "move": "g5",
+      "es": "Defiende el [f4]. Las blancas suelen atacar la cadena con {h4}.",
+      "en": "It defends the [f4]. White often attacks the chain with {h4}.",
+      "see": ["g5>f4"]
+    }
+  ],
+  "idea": {
+    "es": "Un peón a cambio de la columna f, centro y ataque. Con buena defensa las negras igualan o quedan algo mejor, pero la partida es difícil para los dos.",
+    "en": "A pawn in return for the f-file, the centre and an attack. With good defence Black equalises or stands slightly better, but the game is hard for both sides."
+  },
+  "plans": {
+    "white": {
+      "es": "Desarrollar deprisa con {Nf3} y {Bc4}, enrocar y atacar f7 por la columna f.",
+      "en": "Develop quickly with {Nf3} and {Bc4}, castle and attack f7 along the f-file."
+    },
+    "black": {
+      "es": "Devolver el peón con {d5} para desarrollar, o defenderlo con {g5} y aguantar el ataque.",
+      "en": "Give the pawn back with {d5} to develop, or keep it with {g5} and weather the attack."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 f4 exf4",
+    "es": "Sin el peón f, las blancas tienen la columna f. A las negras les queda el [f4], que molesta mientras resista.",
+    "en": "Without the f-pawn, White has the f-file. Black is left with the [f4], a nuisance as long as it survives."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6",
+      "from": 5,
+      "by": "black",
+      "es": "{d5} y {Nf6}: el camino más simple, desarrollo a cambio del peón.",
+      "en": "{d5} and {Nf6}: the simplest path, development in return for the pawn."
+    },
+    {
+      "line": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5",
+      "from": 4,
+      "by": "white",
+      "es": "{h4} y {Ne5}: rompen la cadena de peones y centran el caballo.",
+      "en": "{h4} and {Ne5}: they break the pawn chain and centralise the knight."
+    },
+    {
+      "line": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O",
+      "from": 6,
+      "by": "white",
+      "es": "{exd5}, {Bc4} y enroque: las blancas también ponen el desarrollo por delante.",
+      "en": "{exd5}, {Bc4} and castling: White puts development first too."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 f4 Nc6 fxe5 Qh4+",
+      "error": 5,
+      "es": "{fxe5} gana un peón por un momento. Tras {Qh4+} caen la torre o la posición del rey.",
+      "en": "{fxe5} wins a pawn for a moment. After {Qh4+} either the rook or the king's position falls."
+    },
+    {
+      "line": "e4 e5 f4 exf4 Nf3 d5 e5 g5",
+      "error": 7,
+      "es": "Avanzar con {e5} deja a las negras defender el [f4] con {g5}, y el peón de más queda firme.",
+      "en": "Pushing {e5} lets Black defend the [f4] with {g5}, and the extra pawn stands firm."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 f4 exf4 Nf3 Bc5 d4",
+    "error": 6,
+    "es": "Sacar el alfil a c5. {d4} lo ataca, gana el centro y abre el paso hacia el [f4].",
+    "en": "Bringing the bishop to c5. {d4} attacks it, wins the centre and opens the way to the [f4]."
+  },
+  "endgame": {
+    "es": "Si el ataque se apaga, el peón de menos pesa. Con el [f4] recuperado, los finales están igualados.",
+    "en": "If the attack fades, the missing pawn counts. Once the [f4] is regained, the endings are level."
+  }
+}

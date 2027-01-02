@@ -1,0 +1,95 @@
+{
+  "id": "scheveningen",
+  "side": "black",
+  "name": {
+    "es": "Siciliana, variante Scheveningen",
+    "en": "Sicilian, Scheveningen Variation"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 Be7 O-O O-O f4 Nc6 Be3",
+  "start": 9,
+  "ideas": [
+    {
+      "es": "Con {d6} y {e6}, las negras controlan d5 y e5.",
+      "en": "With {d6} and {e6}, Black controls d5 and e5.",
+      "see": ["e6>d5", "d6>e5"]
+    },
+    {
+      "es": "Desarrollo tranquilo antes de enrocar.",
+      "en": "Quiet development before castling."
+    },
+    {
+      "es": "Prepara el enroque.",
+      "en": "It prepares castling."
+    },
+    {
+      "es": "El rey, a salvo antes de avanzar los peones.",
+      "en": "The king gets safe before the pawns advance."
+    },
+    {
+      "es": "También enrocan: el centro aguanta bien.",
+      "en": "Black castles too: the centre holds well."
+    },
+    {
+      "es": "Gana espacio y prepara {e5}.",
+      "en": "It gains space and prepares {e5}.",
+      "see": ["f4>e5"]
+    },
+    {
+      "es": "Ataca el [Nd4] y vigila e5.",
+      "en": "It attacks the [Nd4] and guards e5.",
+      "see": ["Nc6>d4", "Nc6>e5"]
+    },
+    {
+      "es": "Defiende el [Nd4].",
+      "en": "It defends the [Nd4].",
+      "see": ["Be3>d4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 10,
+      "move": "g4",
+      "es": "El ataque Keres: prepara {g5} para echar al [Nf6].",
+      "en": "The Keres Attack: it prepares {g5} to kick the [Nf6].",
+      "see": ["g4>h5"]
+    },
+    {
+      "at": 10,
+      "move": "Be3",
+      "es": "Prepara {f3} y {Qd2}, el esquema inglés.",
+      "en": "It prepares {f3} and {Qd2}, the English set-up."
+    }
+  ],
+  "also": ["e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6"],
+  "idea": {
+    "es": "Un centro pequeño con peones en d6 y e6: cede espacio, pero no tiene agujeros y guarda la ruptura {d5}.",
+    "en": "A small centre with pawns on d6 and e6: it gives up space, but has no holes and keeps the {d5} break in reserve."
+  },
+  "plans": {
+    "white": {
+      "es": "Atacar con {f4} o {g4} antes de que las negras terminen el desarrollo.",
+      "en": "Attack with {f4} or {g4} before Black completes development."
+    },
+    "black": {
+      "es": "Presionar por la columna c con {a6} y {Qc7}, y romper con {d5} o {e5}.",
+      "en": "Press on the c-file with {a6} and {Qc7}, and break with {d5} or {e5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 Be7 O-O O-O f4",
+      "from": 10,
+      "by": "white",
+      "es": "{Be2}, enroque y {f4}: el plan clásico.",
+      "en": "{Be2}, castling and {f4}: the classical plan."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 d5 exd5 Nxd5 Bb5+",
+    "error": 12,
+    "es": "Responder a {g4} abriendo el centro con el rey sin enrocar. {Bb5+} llega antes.",
+    "en": "Answering {g4} by opening the centre with the king uncastled. {Bb5+} comes first."
+  }
+}

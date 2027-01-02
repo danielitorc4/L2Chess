@@ -1,0 +1,142 @@
+{
+  "id": "philidor",
+  "side": "black",
+  "name": {
+    "es": "Defensa Philidor",
+    "en": "Philidor Defense"
+  },
+  "main": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O O-O Re8",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Defiende el [e5] con un peón. Es sólido, pero encierra al [Bf8].",
+      "en": "It defends the [e5] with a pawn. It is solid, but shuts in the [Bf8].",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Abre el centro y ataca el [e5] por segunda vez.",
+      "en": "It opens the centre and attacks the [e5] a second time.",
+      "see": ["d4>e5"]
+    },
+    {
+      "es": "Cede el centro para no quedar encerradas.",
+      "en": "Black gives up the centre so as not to get cramped."
+    },
+    {
+      "es": "Recupera el peón con el caballo en el centro.",
+      "en": "It regains the pawn with the knight in the centre."
+    },
+    {
+      "es": "Desarrolla y ataca el [e4].",
+      "en": "It develops and attacks the [e4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4].",
+      "en": "It defends the [e4].",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "Una casilla modesta, pero basta para enrocar.",
+      "en": "A modest square, but it is enough to castle."
+    },
+    {
+      "es": "Desarrollo tranquilo antes de enrocar.",
+      "en": "Quiet development before castling."
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Las dos partes están listas. Las blancas tienen más espacio.",
+      "en": "Both sides are ready. White has more space."
+    },
+    {
+      "es": "La torre mira al [e4], el blanco natural de las negras.",
+      "en": "The rook looks at the [e4], Black's natural target."
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "Bc4",
+      "es": "Apunta a f7 y espera. Las negras siguen con {Nf6} y {Be7}.",
+      "en": "It aims at f7 and waits. Black carries on with {Nf6} and {Be7}.",
+      "see": ["Bc4>f7"]
+    },
+    {
+      "at": 5,
+      "move": "Nf6",
+      "es": "Ataca el [e4] sin ceder el centro.",
+      "en": "It attacks the [e4] without giving up the centre.",
+      "see": ["Nf6>e4"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras sostienen el [e5] con {d6}. Es una defensa sólida y algo pasiva: casi siempre hay que ceder el centro tras {d4}.",
+    "en": "Black holds the [e5] with {d6}. It is a solid and slightly passive defence: Black nearly always has to give up the centre after {d4}."
+  },
+  "plans": {
+    "white": {
+      "es": "Abrir con {d4}, usar el espacio y avanzar con {f4} cuando las piezas estén listas.",
+      "en": "Open with {d4}, use the space and advance with {f4} once the pieces are ready."
+    },
+    "black": {
+      "es": "Enrocar pronto, presionar el [e4] con {Re8} y recolocar el alfil con {Bf8}.",
+      "en": "Castle early, press the [e4] with {Re8} and reroute the bishop with {Bf8}."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 Nf3 d6 d4 exd4 Nxd4",
+    "es": "Peón blanco en e4 contra peón negro en d6. Las blancas mandan en más casillas y las negras buscan {d5} para igualar.",
+    "en": "White's e4-pawn against Black's d6-pawn. White commands more squares and Black looks for {d5} to equalise."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O O-O Re8 f4 Bf8",
+      "from": 7,
+      "by": "black",
+      "es": "Enroque, {Re8} y {Bf8}: el alfil deja libre la columna para mirar al [e4].",
+      "en": "Castling, {Re8} and {Bf8}: the bishop clears the file to look at the [e4]."
+    },
+    {
+      "line": "e4 e5 Nf3 d6 Bc4 Nf6 Nc3 Be7 O-O O-O",
+      "from": 4,
+      "by": "white",
+      "es": "{Bc4}, {Nc3} y enroque: desarrollo natural sin abrir todavía el centro.",
+      "en": "{Bc4}, {Nc3} and castling: natural development without opening the centre yet."
+    },
+    {
+      "line": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3",
+      "from": 4,
+      "by": "white",
+      "es": "{d4}, {Nxd4} y {Nc3}: centro abierto y las piezas en sus mejores casillas.",
+      "en": "{d4}, {Nxd4} and {Nc3}: an open centre and the pieces on their best squares."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 Nf3 d6 Bc4 Bg4 h3 Bxf3 Qxf3 Qf6 Qb3",
+      "error": 10,
+      "es": "{Qf6} tapa el mate en f7, pero {Qb3} ataca b7 y f7 a la vez.",
+      "en": "{Qf6} stops the mate on f7, but {Qb3} attacks b7 and f7 at once."
+    },
+    {
+      "line": "e4 e5 Nf3 d6 d4 Nc6 dxe5 dxe5 Qxd8+ Nxd8 Nxe5",
+      "error": 10,
+      "es": "Al recuperar con el caballo, el [e5] se queda sin defensor. Hay que tomar con el rey.",
+      "en": "Recapturing with the knight leaves the [e5] without a defender. The king has to take."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 d6 d4 f6 Bc4",
+    "error": 6,
+    "es": "Defender con {f6}: abre la diagonal del [Bc4] hacia el rey y quita su casilla al [Ng8].",
+    "en": "Defending with {f6}: it opens the diagonal of the [Bc4] towards the king and takes away the square of the [Ng8]."
+  },
+  "endgame": {
+    "es": "Con el centro cedido, las blancas conservan más espacio. A las negras les convienen los cambios, que alivian la falta de sitio.",
+    "en": "With the centre given up, White keeps more space. Trades suit Black, because they ease the lack of room."
+  }
+}

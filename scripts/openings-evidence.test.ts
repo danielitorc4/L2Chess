@@ -24,6 +24,8 @@ const RECHECK_DEPTH = 24;
 const ENGINES = 4;
 /** Medio peón. */
 const MAX_LOSS = 50;
+/** La jugada que da nombre a la apertura sí puede costar más, como en un gambito: la ficha lo dice. */
+const MAX_OPENING_LOSS = 100;
 /** Lo que tiene que costar caer en una trampa: más que una jugada imprecisa. */
 const MIN_BLUNDER = 75;
 /** Con esta ventaja, otra jugada más rápida no quita mérito a la elegida. */
@@ -130,9 +132,13 @@ test.runIf(STOCKFISH && MASTERS)(
         const scoreOf = (position: Chess) => scores.get(keyOf(position))!;
 
         const deeper = engine();
-        const problemOf = (index: number, loss: number, played: number, error?: number) => {
-            if (index + 1 === error) return loss < MIN_BLUNDER && `only loses ${loss}`;
-            return loss > MAX_LOSS && played < WINNING && `loses ${loss}`;
+        const problemOf = (loss: number, played: number, isError: boolean, isFirst: boolean) => {
+            if (isError) return loss < MIN_BLUNDER && `only loses ${loss}`;
+            return (
+                loss > (isFirst ? MAX_OPENING_LOSS : MAX_LOSS) &&
+                played < WINNING &&
+                `loses ${loss}`
+            );
         };
         const checkMoves = async (line: string, from: number, error?: number) => {
             for (const [index, { before, after, number, san }] of replay(line).entries()) {
@@ -140,10 +146,11 @@ test.runIf(STOCKFISH && MASTERS)(
                 // Quien ya ha fallado no tiene buenas jugadas: cuentan las del otro.
                 if (error !== undefined && index >= error && (index - error) % 2 === 1) continue;
                 const played = -scoreOf(after);
-                if (!problemOf(index, scoreOf(before) - played, played, error)) continue;
+                const role = [index + 1 === error, index === from] as const;
+                if (!problemOf(scoreOf(before) - played, played, ...role)) continue;
                 const again = -(await scoreWith(deeper, after, RECHECK_DEPTH));
                 const loss = (await scoreWith(deeper, before, RECHECK_DEPTH)) - again;
-                const problem = problemOf(index, loss, again, error);
+                const problem = problemOf(loss, again, ...role);
                 if (problem) problems.push(`${line}: ${number}${san} ${problem}`);
             }
         };

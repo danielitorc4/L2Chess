@@ -1,0 +1,149 @@
+{
+  "id": "reti",
+  "side": "white",
+  "name": {
+    "es": "Apertura Réti",
+    "en": "Réti Opening"
+  },
+  "main": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Ataca el [d5] desde el lado, sin ocupar el centro con peones.",
+      "en": "It attacks the [d5] from the side, without occupying the centre with pawns.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Sostiene el [d5].",
+      "en": "It supports the [d5].",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "El alfil irá a g2, contra el [d5].",
+      "en": "The bishop will go to g2, against the [d5]."
+    },
+    {
+      "es": "Defiende el [d5] y desarrolla.",
+      "en": "It defends the [d5] and develops.",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "El alfil apunta al [d5] a través del [Nf3].",
+      "en": "The bishop aims at the [d5] through the [Nf3].",
+      "see": ["Bg2>f3>d5"]
+    },
+    {
+      "es": "Prepara el enroque.",
+      "en": "It prepares castling."
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Las negras completan lo básico antes de ganar espacio.",
+      "en": "Black completes the basics before gaining space."
+    },
+    {
+      "es": "Defiende el [c4] y prepara el segundo alfil en la gran diagonal.",
+      "en": "It defends the [c4] and prepares the second bishop for the long diagonal.",
+      "see": ["b3>c4"]
+    },
+    {
+      "es": "Gana espacio y controla d4.",
+      "en": "It gains space and controls d4.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Dos alfiles miran al centro, que las blancas aún no han ocupado.",
+      "en": "Two bishops look at the centre, which White has not occupied yet."
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "d4",
+      "es": "Gana espacio. Las blancas lo minan con {e3} o {b4}.",
+      "en": "It gains space. White undermines it with {e3} or {b4}."
+    },
+    {
+      "at": 3,
+      "move": "dxc4",
+      "es": "Toma el peón. Las blancas lo recuperan con {e3} o {Qa4+}.",
+      "en": "It takes the pawn. White regains it with {e3} or {Qa4+}."
+    },
+    {
+      "at": 3,
+      "move": "c6",
+      "es": "Sostiene el [d5] como en la Eslava.",
+      "en": "It supports the [d5] as in the Slav.",
+      "see": ["c6>d5"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas controlan el centro con piezas y con {c4} en lugar de ocuparlo. Suele transponer a la Catalana o a la Inglesa.",
+    "en": "White controls the centre with pieces and {c4} instead of occupying it. It often transposes to the Catalan or the English."
+  },
+  "plans": {
+    "white": {
+      "es": "Presionar el [d5] con {c4} y {Bg2}, y decidir después entre {d4} y {d3}.",
+      "en": "Press the [d5] with {c4} and {Bg2}, and choose later between {d4} and {d3}."
+    },
+    "black": {
+      "es": "Sostener el [d5] con {e6} o {c6}, desarrollar y ganar espacio con {c5}.",
+      "en": "Support the [d5] with {e6} or {c6}, develop and gain space with {c5}."
+    }
+  },
+  "structure": {
+    "line": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5",
+    "es": "Las negras tienen más centro; las blancas, dos alfiles que lo presionan. Si se cambia en d5, queda un peón negro con las columnas c y e abiertas.",
+    "en": "Black has more centre; White has two bishops working against it. If there is a trade on d5, Black is left with a pawn there and open lines beside it."
+  },
+  "maneuvers": [
+    {
+      "line": "Nf3 d5 c4 e6 b3 Nf6 Bb2 Be7 e3 O-O",
+      "from": 4,
+      "by": "white",
+      "es": "{b3}, {Bb2} y {e3}: otra forma de desarrollar sin definir el centro.",
+      "en": "{b3}, {Bb2} and {e3}: another way to develop without committing the centre."
+    },
+    {
+      "line": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O",
+      "from": 3,
+      "by": "black",
+      "es": "{Nf6}, {Be7} y enroque: la respuesta clásica.",
+      "en": "{Nf6}, {Be7} and castling: the classical answer."
+    },
+    {
+      "line": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O",
+      "from": 4,
+      "by": "white",
+      "es": "{g3}, {Bg2} y enroque: el esquema básico de la Réti.",
+      "en": "{g3}, {Bg2} and castling: the basic Réti set-up."
+    }
+  ],
+  "traps": [
+    {
+      "line": "Nf3 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Nc3",
+      "error": 8,
+      "es": "Aferrarse al peón: tras {axb5} y {Nc3} el [b5] cae y las blancas quedan mejor.",
+      "en": "Clinging to the pawn: after {axb5} and {Nc3} the [b5] falls and White is better."
+    },
+    {
+      "line": "Nf3 d5 c4 c6 d4 e6 Nc3 f5 Bf4",
+      "error": 8,
+      "es": "{f5} impide {e4}, pero encierra al [Bc8] y deja débiles las casillas oscuras: {Bf4} se instala en ellas.",
+      "en": "{f5} stops {e4}, but shuts in the [Bc8] and leaves the dark squares weak: {Bf4} settles on them."
+    }
+  ],
+  "mistake": {
+    "line": "Nf3 d5 c4 c6 d4 e6 Nc3 Bd6 e4",
+    "error": 8,
+    "es": "Con el [Bd6], {e4} prepara una horquilla en e5 y las negras pierden tiempo.",
+    "en": "With the [Bd6], {e4} prepares a fork on e5 and Black loses time."
+  },
+  "endgame": {
+    "es": "El [Bg2] presiona el flanco de dama negro también en los finales. El [b7] suele ser su objetivo.",
+    "en": "The [Bg2] presses the black queenside in the endings too. The [b7] is often its target."
+  }
+}

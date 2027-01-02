@@ -1,0 +1,150 @@
+{
+  "id": "owen",
+  "side": "black",
+  "name": {
+    "es": "Defensa Owen",
+    "en": "Owen Defense"
+  },
+  "main": "e4 b6 d4 Bb7 Bd3 e6 Nf3 c5 c3 Nf6 Qe2 Be7 e5",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "Lleva el alfil a b7, contra el [e4]. Cede el centro, y eso se paga con menos espacio.",
+      "en": "It sends the bishop to b7, against the [e4]. It gives up the centre, and the price is less space."
+    },
+    {
+      "es": "Ocupan todo el centro.",
+      "en": "White takes the whole centre."
+    },
+    {
+      "es": "Ataca el [e4].",
+      "en": "It attacks the [e4].",
+      "see": ["Bb7>e4"]
+    },
+    {
+      "es": "Defiende el [e4] y prepara el enroque.",
+      "en": "It defends the [e4] and prepares castling.",
+      "see": ["Bd3>e4"]
+    },
+    {
+      "es": "Deja salir al [Bf8] y controla d5.",
+      "en": "It lets the [Bf8] out and controls d5.",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "Desarrolla y controla e5.",
+      "en": "It develops and controls e5.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Ataca el [d4]: sin esta ruptura las negras se quedan sin sitio.",
+      "en": "It attacks the [d4]: without this break Black runs out of room.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Sostiene el [d4].",
+      "en": "It supports the [d4].",
+      "see": ["c3>d4"]
+    },
+    {
+      "es": "Ataca el [e4] por segunda vez.",
+      "en": "It attacks the [e4] a second time.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4] otra vez y apoya {e5}.",
+      "en": "It defends the [e4] again and supports {e5}.",
+      "see": ["Qe2>e4"]
+    },
+    {
+      "es": "Desarrolla y prepara el enroque.",
+      "en": "It develops and prepares castling."
+    },
+    {
+      "es": "Gana espacio y ataca el [Nf6]. Las blancas están algo mejor.",
+      "en": "It gains space and attacks the [Nf6]. White is a little better.",
+      "see": ["e5>f6"]
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "Nc3",
+      "es": "Defiende el [e4], pero permite la clavada {Bb4}.",
+      "en": "It defends the [e4], but allows the pin {Bb4}.",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "at": 2,
+      "move": "Nf3",
+      "es": "Desarrolla sin ocupar todo el centro.",
+      "en": "It develops without taking the whole centre."
+    }
+  ],
+  "idea": {
+    "es": "Las negras atacan el [e4] con el [Bb7] y retrasan la lucha por el centro. Es jugable, pero las blancas tienen más espacio.",
+    "en": "Black attacks the [e4] with the [Bb7] and puts off the fight for the centre. It is playable, but White has more space."
+  },
+  "plans": {
+    "white": {
+      "es": "Sostener el centro con {Bd3} y {c3}, enrocar y avanzar con {e5}.",
+      "en": "Support the centre with {Bd3} and {c3}, castle and advance with {e5}."
+    },
+    "black": {
+      "es": "Presionar el [e4] con {Bb7} y {Nf6}, y romper con {c5}.",
+      "en": "Press the [e4] with {Bb7} and {Nf6}, and break with {c5}."
+    }
+  },
+  "structure": {
+    "line": "e4 b6 d4 Bb7 Bd3 e6 Nf3 c5",
+    "es": "Peones blancos en d4 y e4 contra c5 y e6. Si el centro avanza con {e5}, las negras juegan en la diagonal abierta.",
+    "en": "White pawns on d4 and e4 against c5 and e6. If the centre advances with {e5}, Black plays on the open diagonal."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 b6 d4 Bb7 Bd3 e6 Nf3 c5",
+      "from": 5,
+      "by": "black",
+      "es": "{e6} y {c5}: abrir la diagonal al alfil y atacar el centro.",
+      "en": "{e6} and {c5}: open the bishop's diagonal and attack the centre."
+    },
+    {
+      "line": "e4 b6 d4 Bb7 Bd3 e6 Nf3",
+      "from": 4,
+      "by": "white",
+      "es": "{Bd3} y {Nf3}: defender el [e4] antes de nada.",
+      "en": "{Bd3} and {Nf3}: defend the [e4] first of all."
+    },
+    {
+      "line": "e4 b6 d4 Bb7 Nc3 e6 Nf3 Bb4",
+      "from": 4,
+      "by": "white",
+      "es": "{e6} y {Bb4}: clavar el [Nc3] para atacar el [e4].",
+      "en": "{e6} and {Bb4}: pin the [Nc3] to attack the [e4]."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 b6 Nf3 Bb7 Bc4 Bxe4 Bxf7+ Kxf7 Ng5+",
+      "error": 6,
+      "es": "El peón estaba envenenado: {Bxf7+} y {Ng5+} recuperan la pieza y dejan al rey expuesto.",
+      "en": "The pawn was poisoned: {Bxf7+} and {Ng5+} regain the piece and leave the king exposed."
+    },
+    {
+      "line": "e4 b6 d4 Bb7 Bd3 f5 exf5 Bxg2 Qh5+",
+      "error": 6,
+      "es": "{f5} ataca el centro y prepara {Bxg2}, pero abre el rey: {Qh5+} es muy fuerte.",
+      "en": "{f5} hits the centre and prepares {Bxg2}, but it opens the king: {Qh5+} is very strong."
+    }
+  ],
+  "mistake": {
+    "line": "e4 b6 Nf3 Bb7 d4 Bxe4",
+    "error": 5,
+    "es": "Ocupar el centro olvidando que el [Bb7] ya ataca el [e4].",
+    "en": "Taking the centre and forgetting that the [Bb7] already attacks the [e4]."
+  },
+  "endgame": {
+    "es": "Los finales son cómodos para las blancas si conservan el espacio. El [Bb7] es la baza negra cuando el centro se abre.",
+    "en": "The endings are comfortable for White if the space is kept. The [Bb7] is Black's trump when the centre opens."
+  }
+}

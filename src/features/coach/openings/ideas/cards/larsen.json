@@ -1,0 +1,157 @@
+{
+  "id": "larsen",
+  "side": "white",
+  "name": {
+    "es": "Ataque Nimzo-Larsen",
+    "en": "Nimzo-Larsen Attack"
+  },
+  "main": "b3 e5 Bb2 Nc6 e3 Nf6 Bb5 Bd6 Na3 Na5 Be2 a6 c4 O-O",
+  "start": 0,
+  "ideas": [
+    {
+      "es": "El alfil irá a b2 para mirar al centro desde lejos. Renuncia a la ventaja de salida a cambio de posiciones poco conocidas.",
+      "en": "The bishop will go to b2 to watch the centre from afar. It gives up the first-move advantage for less familiar positions."
+    },
+    {
+      "es": "Ocupan el centro, justo donde mirará el alfil.",
+      "en": "Black takes the centre, right where the bishop will look."
+    },
+    {
+      "es": "Ataca el [e5].",
+      "en": "It attacks the [e5].",
+      "see": ["Bb2>e5"]
+    },
+    {
+      "es": "Defiende el [e5].",
+      "en": "It defends the [e5].",
+      "see": ["Nc6>e5"]
+    },
+    {
+      "es": "Abre la diagonal del [Bf1] y prepara {Bb5}.",
+      "en": "It opens the diagonal of the [Bf1] and prepares {Bb5}."
+    },
+    {
+      "es": "Desarrolla y apoya {d5}.",
+      "en": "It develops and supports {d5}.",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "Amenaza cambiar el [Nc6], que defiende el [e5].",
+      "en": "It threatens to trade the [Nc6], which defends the [e5].",
+      "see": ["Bb5>c6", "Nc6>e5"]
+    },
+    {
+      "es": "Una casilla rara, pero defiende el [e5] otra vez.",
+      "en": "An odd square, but it defends the [e5] again.",
+      "see": ["Bd6>e5"]
+    },
+    {
+      "es": "Prepara {Nc4} para atacar el [Bd6] y el [e5].",
+      "en": "It prepares {Nc4} to attack the [Bd6] and the [e5].",
+      "see": ["Na3>c4"]
+    },
+    {
+      "es": "Controla c4 y evita {Bxc6}.",
+      "en": "It controls c4 and avoids {Bxc6}.",
+      "see": ["Na5>c4"]
+    },
+    {
+      "es": "Vuelve: en c6 ya no queda nada que cambiar.",
+      "en": "It goes back: there is nothing left to trade on c6."
+    },
+    {
+      "es": "Quita la casilla b5 al [Na3].",
+      "en": "It takes the b5-square away from the [Na3].",
+      "see": ["a6>b5"]
+    },
+    {
+      "es": "Gana espacio y deja sin casillas cómodas al [Na5].",
+      "en": "It gains space and leaves the [Na5] without comfortable squares."
+    },
+    {
+      "es": "Posición igualada y poco habitual: decidirán los planes, no la teoría.",
+      "en": "A level and unusual position: plans will decide, not theory."
+    }
+  ],
+  "others": [
+    {
+      "at": 1,
+      "move": "d5",
+      "es": "También natural. Las blancas siguen con {Bb2} y controlan e5.",
+      "en": "Also natural. White goes on with {Bb2} and controls e5.",
+      "see": ["d5>e4"]
+    },
+    {
+      "at": 5,
+      "move": "d5",
+      "es": "Ocupa todo el centro. Las blancas responden {Bb5}.",
+      "en": "It takes the whole centre. White answers {Bb5}."
+    }
+  ],
+  "idea": {
+    "es": "El [Bb2] presiona el [e5] y el centro negro. No busca ventaja inmediata, sino una partida nueva desde la primera jugada.",
+    "en": "The [Bb2] presses the [e5] and the black centre. It does not seek an immediate edge, but a fresh game from move one."
+  },
+  "plans": {
+    "white": {
+      "es": "Presionar e5 con {Bb2}, {Bb5} y a veces {f4}.",
+      "en": "Press e5 with {Bb2}, {Bb5} and sometimes {f4}."
+    },
+    "black": {
+      "es": "Ocupar el centro con {e5} y {d5}, y defenderlo con piezas.",
+      "en": "Take the centre with {e5} and {d5}, and defend it with pieces."
+    }
+  },
+  "structure": {
+    "line": "b3 e5 Bb2 Nc6 e3",
+    "es": "Las negras tienen el centro y las blancas lo miran de lejos. Si el [e5] avanza, la diagonal del [Bb2] se abre.",
+    "en": "Black has the centre and White watches it from afar. If the [e5] advances, the diagonal of the [Bb2] opens."
+  },
+  "maneuvers": [
+    {
+      "line": "b3 Nc6 Bb2 e5 e3",
+      "from": 1,
+      "by": "black",
+      "es": "{Bb2} y {e3}: preparan la clavada con {Bb5}.",
+      "en": "{Bb2} and {e3}: they prepare {Bb5}."
+    },
+    {
+      "line": "b3 e5 Bb2 Nc6 c4 Nf6",
+      "from": 2,
+      "by": "white",
+      "es": "{Nc6} y {Nf6}: desarrollo natural alrededor del [e5].",
+      "en": "{Nc6} and {Nf6}: natural development around the [e5]."
+    },
+    {
+      "line": "b3 Nf6 Bb2 g6 Nf3 Bg7",
+      "from": 1,
+      "by": "black",
+      "es": "{Nf6}, {g6} y {Bg7}: las negras oponen su propio alfil en la gran diagonal.",
+      "en": "{Nf6}, {g6} and {Bg7}: Black opposes with a bishop of its own on the long diagonal."
+    }
+  ],
+  "traps": [
+    {
+      "line": "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd7 Bxc6 Bxc6 Bxe5",
+      "error": 8,
+      "es": "{Bd7} rompe la clavada, pero deja caer el [e5] tras {Bxc6}.",
+      "en": "{Bd7} breaks the pin, but drops the [e5] after {Bxc6}."
+    },
+    {
+      "line": "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 exf4 Bxg7",
+      "error": 10,
+      "es": "Tomar en f4 abre la diagonal: {Bxg7} ataca la [Rh8].",
+      "en": "Taking on f4 opens the diagonal: {Bxg7} attacks the [Rh8]."
+    }
+  ],
+  "mistake": {
+    "line": "b3 d5 Bb2 e5 Bxe5",
+    "error": 4,
+    "es": "Olvidar el [Bb2]: el [e5] se pierde sin más.",
+    "en": "Forgetting the [Bb2]: the [e5] is simply lost."
+  },
+  "endgame": {
+    "es": "El [Bb2] suele ser la mejor pieza blanca también en los finales, si el centro está abierto.",
+    "en": "The [Bb2] is often White's best piece in the endings too, if the centre is open."
+  }
+}
