@@ -96,6 +96,9 @@ async searchOpeningName(query: string) : Promise<Result<OutOpening[], string>> {
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * Todas: con los nombres traducidos, la búsqueda se hace en la interfaz.
+ */
 async listOpenings() : Promise<OutOpening[]> {
     return await TAURI_INVOKE("list_openings");
 },
