@@ -8,6 +8,7 @@ import {
   IconDatabase,
   IconFiles,
   IconListDetails,
+  IconListTree,
   IconSettings,
   IconTarget,
   IconUser,
@@ -45,6 +46,7 @@ const linksdata = [
   { icon: IconChess, label: "Board", url: "/" },
   { icon: IconListDetails, label: "Games", url: "/games" },
   { icon: IconTarget, label: "Mistakes", url: "/mistakes" },
+  { icon: IconListTree, label: "Repertoire", url: "/repertoire" },
   { icon: IconUser, label: "User", url: "/accounts" },
   { icon: IconFiles, label: "Files", url: "/files" },
   {

@@ -84,7 +84,8 @@ function Today() {
     );
   }
   if (!data) return <Loader size="sm" />;
-  const { exercises, nextDue, waiting } = data;
+  const { nextDue, waiting } = data;
+  const exercises = [...data.exercises, ...data.openings];
   const reviews = exercises.filter(({ card }) => card !== null).length;
   const started = exercises.length > 0 || nextDue !== null || waiting > 0;
   return (

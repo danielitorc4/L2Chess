@@ -24,7 +24,7 @@ Claude Code carga cada una sola al leer un archivo de su zona. Si no la ves, o v
 | `explicar.md`            | Crate `coach`, contrato de Explicar, comandos y `coach.db`         |
 | `partidas.md`            | Importar y analizar partidas, final de la partida, hilos y memoria |
 | `errores.md`             | Tendencias, notas de estilo, ejercicios y repasos                  |
-| `aperturas.md`           | Vista Apertura                                                     |
+| `aperturas.md`           | Vista Apertura, repertorio y huecos                                |
 | `fichas.md`              | Fichas de aperturas: formato, controles y de dónde salen           |
 | `biblioteca.md`          | Catálogo de libros                                                 |
 | `perfiles.md`            | Perfil en uso: qué depende de él y qué es común                    |
@@ -38,7 +38,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 Propio:
 
 - `src-tauri/src/coach/`: reglas (`rules/`), motor, redactor y verificador (`text/`), base de datos (`store/`).
-- `src/features/coach/`: en la raíz, el panel Explicar, la página Partidas y los paneles de inicio. Aparte, `games/` (importar y analizar), `trends/` y `mistakes/` (sección Errores), `books/` (Biblioteca), `profiles/` (perfil en uso: las cuentas del usuario se piden ahí, no a `sessionsAtom`), `openings/` (vista Apertura y, en `ideas/`, las fichas) y `updates/` (botón «Actualizar»).
+- `src/features/coach/`: en la raíz, el panel Explicar, la página Partidas y los paneles de inicio. Aparte, `games/` (importar y analizar), `trends/` y `mistakes/` (sección Errores), `books/` (Biblioteca), `profiles/` (perfil en uso: las cuentas del usuario se piden ahí, no a `sessionsAtom`), `openings/` (vista Apertura; en `ideas/`, las fichas, y en `repertoire/`, la página Repertorio) y `updates/` (botón «Actualizar»).
 
 De En Croissant:
 

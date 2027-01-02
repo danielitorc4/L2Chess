@@ -27,7 +27,7 @@ import classes from "./MistakesPage.module.css";
 import { formatDay } from "./schedule";
 
 /** No es una pestaña abierta: solo separa lo que se pide aquí de lo de las demás. */
-const TAB: Tab = {
+export const TAB: Tab = {
   name: "",
   value: "coach-mistakes",
   type: "analysis",
@@ -35,7 +35,7 @@ const TAB: Tab = {
 };
 
 /** Para ver que era correcta antes de pasar a la siguiente. */
-const AUTO_NEXT_DELAY = 1000;
+export const AUTO_NEXT_DELAY = 1000;
 
 /** El primer resultado, que es el que cuenta, y el día en que vuelve, si vuelve. */
 export type Result = { correct: boolean; due: string | null };

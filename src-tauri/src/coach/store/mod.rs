@@ -27,7 +27,7 @@ const REVIEW_VERSION: u32 = 3;
 
 /// Cada paso lleva la base de una versión a la siguiente. Los publicados no se
 /// editan: los cambios de esquema se añaden al final.
-const MIGRATIONS: [&str; 6] = [
+const MIGRATIONS: [&str; 7] = [
     include_str!("schema.sql"),
     "ALTER TABLE game_review ADD COLUMN review_version INTEGER NOT NULL DEFAULT 1;",
     include_str!("study.sql"),
@@ -38,10 +38,16 @@ const MIGRATIONS: [&str; 6] = [
     "CREATE TABLE explorer_cache (
        query TEXT PRIMARY KEY, moves TEXT NOT NULL, fetched_at TEXT NOT NULL
      ) STRICT;",
+    // Una fila por cada nombre del perfil: si pierde una cuenta, no pierde lo elegido.
+    "CREATE TABLE repertoire (
+       player TEXT NOT NULL, position TEXT NOT NULL, san TEXT NOT NULL, line TEXT NOT NULL,
+       PRIMARY KEY (player, position)
+     ) STRICT;",
 ];
 
 mod opening;
 mod reading;
+mod repertoire;
 
 pub struct Store {
     connection: Mutex<Connection>,
