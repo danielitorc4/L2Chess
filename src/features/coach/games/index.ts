@@ -1,9 +1,10 @@
 import { useAtomValue } from "jotai";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import useSWR from "swr";
 import { sessionsAtom } from "@/state/atoms";
 import type { ReviewSummary } from "../contract";
 import { engineAtom } from "../explain";
+import { activeProfileAtom, useProfileKey } from "../profiles";
 import { threadsAtom, timeFactor } from "../resources";
 import { type StoredGame, storedGames } from "./library";
 import { gameWeight } from "./pace";
@@ -18,6 +19,7 @@ import {
     REVIEWS_KEY,
     reviewPending,
     syncGames,
+    updateQueue,
 } from "./queue";
 
 export {
@@ -48,15 +50,24 @@ export function useBackgroundReviews() {
     const engine = useAtomValue(engineAtom);
     const accounts = sessions.map((s) => `${s.lichess?.username}/${s.chessCom?.username}`).join();
 
+    const profile = useProfileKey();
+    const synced = useRef("");
+
     useEffect(() => {
+        // Se descargan las de todos los perfiles: al cambiar solo hay que rehacer la cola.
+        if (accounts === synced.current) {
+            updateQueue();
+            return;
+        }
+        synced.current = accounts;
         if (accounts !== "") void syncGames();
-    }, [accounts]);
+    }, [accounts, profile]);
     useEffect(() => {
         if (engine) void reviewPending();
     }, [engine]);
 }
 
-/** Las 200 últimas partidas de cada origen y las que más interesa analizar, de la más reciente a la más antigua. */
+/** Las 200 últimas partidas de cada origen del perfil en uso y las que más interesa analizar, de la más reciente a la más antigua. */
 export function useImportedGames(): {
     games: ImportedGame[];
     isLoading: boolean;
@@ -65,7 +76,10 @@ export function useImportedGames(): {
 } {
     const sessions = useAtomValue(sessionsAtom);
     const { waiting, reviewing, failed } = useAtomValue(queueAtom);
-    const { data: stored, isLoading } = useSWR([GAMES_KEY, sessions], () => storedGames(sessions));
+    const own = useAtomValue(activeProfileAtom)?.sessions ?? [];
+    const { data: stored, isLoading } = useSWR([GAMES_KEY, own, sessions], () =>
+        storedGames(own, sessions),
+    );
     const { data: reviews, error: reviewsError } = useSWR(REVIEWS_KEY, loadReviews);
 
     const games = useMemo(() => {

@@ -39,6 +39,7 @@ vi.mock("@/state/atoms", async () => {
   const { atom } = await import("jotai");
   return {
     enginesAtom: atom([{ type: "local", name: "Stockfish", version: "17", path: "/sf" }]),
+    sessionsAtom: atom([]),
     moveNotationTypeAtom: atom("letters"),
     currentPuzzleAtom: atom(0),
     currentTabAtom: atom(undefined),

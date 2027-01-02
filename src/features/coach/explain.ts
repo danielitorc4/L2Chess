@@ -9,13 +9,17 @@ import type { TreeStoreState } from "@/state/store/tree";
 import type { Engine, LocalEngine } from "@/utils/engines";
 import { unwrap } from "@/utils/unwrap";
 import type { EngineSettings, Language, Level } from "./contract";
+import { atomPerProfile } from "./profiles";
 import { memoryAtom, threadsAtom } from "./resources";
 import { refreshReviews } from "./review";
 
 /** Etiqueta PGN de las partidas contra el motor en las que se ha pedido ayuda. */
 const ASSISTED_TAG = "Assisted";
 
-export const coachLevelAtom = atomWithStorage<Level>("coach-level", "intermediate");
+export const coachLevelAtom = atomPerProfile(
+    "coach-levels",
+    atomWithStorage<Level>("coach-level", "intermediate"),
+);
 
 /** El Stockfish instalado más reciente. Las reglas están ajustadas a sus valoraciones. */
 export function findStockfish(engines: Engine[]): LocalEngine | undefined {

@@ -29,6 +29,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 | `src/features/coach/mistakes/`                     | **Propio.** Sección Errores: la práctica de hoy y la fecha de cada repaso        |
 | `src/features/coach/books/`                        | **Propio.** Biblioteca: catálogo de libros, filtros y seguimiento                |
 | `src/features/coach/openings/`                     | **Propio.** Vista Apertura: qué se juega en la posición y qué opina el motor     |
+| `src/features/coach/profiles/`                     | **Propio.** Perfil en uso: qué cuentas y partidas se enseñan                     |
 | `src/features/coach/updates/`                      | **Propio.** Botón «Actualizar» de la barra lateral                               |
 | `src-tauri/src/main.rs`                            | Registro de comandos y eventos de Tauri, estado global                           |
 | `src-tauri/src/engine/`, `chess.rs`                | Procesos UCI, análisis en directo y de partidas                                  |
@@ -102,6 +103,16 @@ Todo sale de `src/features/coach/games/index.ts`. Al abrir la app se descargan l
 - Las notas de cada partida (apertura, momento decisivo, tipo de error, fase y reloj) se deducen del análisis guardado en `notes.ts`; no se guardan aparte. `gameNotes` da los datos y `noteTexts`, las frases. Los fallos con menos del 10 % del reloj se cuentan aparte.
 - Las repetidas se reconocen por `gameKey`. Si cambia su formato, los análisis guardados dejan de encontrarse.
 - En las partidas por días, Chess.com anota en `%clk` el tiempo gastado, no el restante: se descarta.
+
+## Perfiles
+
+Un perfil son las cuentas que En Croissant agrupa bajo el mismo nombre de jugador. Se elige en la barra lateral o en Usuario, y todo sale de `src/features/coach/profiles`.
+
+- Dependen del perfil en uso las partidas, su cola de análisis, los ejercicios y repasos, las tendencias, el inicio, el nivel de Explicar y «Mi nivel» de las aperturas. Lo demás es común. Lo que necesite las cuentas del usuario pide `activeProfileAtom`; `sessionsAtom` solo sirve para descargar y para la sesión de Lichess.
+- `coach.db` no guarda perfiles. De quién es un análisis se deduce de su clave, que empieza por `blancas|negras|`, y del bando analizado: mover una cuenta a otro perfil se lleva sus análisis y repasos.
+- Las partidas de un PGN que no son de ninguna cuenta salen en todos los perfiles.
+- El repaso va por posición: si dos perfiles fallan en la misma, comparten su fecha.
+- Los ajustes por perfil se crean con `atomPerProfile`, que los guarda por cuenta. Una página que conserve datos entre cargas lleva `key={useProfileKey()}`.
 
 ## Final de la partida
 
@@ -192,7 +203,8 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src/bindings/generated.ts`                                                  | Generado: incluye los comandos de `coach`                                                                                                                             |
 | `src/App.tsx`                                                                | Arranque de la importación y el análisis en segundo plano, y tono de los botones. Sin telemetría no se carga PostHog. La búsqueda de versiones pasa a `coach/updates` |
 | `src/state/atoms.ts`                                                         | Telemetría apagada por defecto: sus datos irían a En Croissant. Piezas Cburnett, tablero pizarra y coordenadas por defecto                                            |
-| `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`  | Barra lateral con rótulos, las secciones Partidas, Errores y Biblioteca, y el botón «Actualizar»                                                                      |
+| `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`  | Barra lateral con rótulos, el perfil en uso, las secciones Partidas, Errores y Biblioteca, y el botón «Actualizar»                                                    |
+| `src/components/common/AccountCards.tsx`, `home/Databases.tsx`               | Elegir el perfil en uso en Usuario                                                                                                                                    |
 | `src/components/TopBar.tsx`                                                  | Punto azul en los menús cuando hay una versión nueva                                                                                                                  |
 | `src/components/tabs/BoardsPage.tsx`, `boards/BoardAnalysis.tsx`             | Paneles Explicar y Apertura junto al tablero, y herramientas solo en modo experto                                                                                     |
 | `src/components/tabs/NewTabHome.tsx`, `NewTabHome.module.css`                | Últimas partidas y repaso pendiente en la página de inicio, a todo el ancho                                                                                           |

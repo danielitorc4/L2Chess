@@ -8,6 +8,7 @@ import "../coach.tokens.css";
 import type { Exercise, StudyQueue } from "../contract";
 import { engineAtom } from "../explain";
 import { useImportedGames } from "../games";
+import { useProfileKey } from "../profiles";
 import { TrendsPanel } from "../trends/TrendsPanel";
 import classes from "./MistakesPage.module.css";
 import { Practice } from "./Practice";
@@ -15,6 +16,10 @@ import { formatDay } from "./schedule";
 import { useStudyQueue } from "./useStudyQueue";
 
 export function MistakesPage() {
+  return <ProfileMistakes key={useProfileKey()} />;
+}
+
+function ProfileMistakes() {
   const { t } = useTranslation();
   const { games, isLoading } = useImportedGames();
   const { data, error, mutate } = useStudyQueue(games, isLoading);

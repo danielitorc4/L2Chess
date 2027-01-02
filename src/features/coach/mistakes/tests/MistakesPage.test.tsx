@@ -186,7 +186,7 @@ test("an engine failure is not counted", async () => {
 
 test("the queue knows how much each game weighs", async () => {
   await open({});
-  expect(studyQueue.mock.calls[0][1]).toEqual({ games: { game: 0.1 }, other: 0.5 });
+  expect(studyQueue.mock.calls[0][1]).toEqual({ games: { game: 0.1 }, other: 0.5, players: [] });
 });
 
 test("says when the next review is", async () => {

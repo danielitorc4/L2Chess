@@ -1,5 +1,7 @@
 //! La cola de repaso y los errores que pasan a ejercicio.
 
+use std::collections::HashSet;
+
 use rusqlite::{params, OptionalExtension};
 
 use super::{from_name, Store};
@@ -15,6 +17,10 @@ const NEW_PER_DAY: u32 = 10;
 /// de la prisa que de lo que se sabe. Solo pasan los errores graves y los
 /// repetidos que pesen bastante: uno grave en tres minutos basta, en uno no. Lo ya
 /// practicado sigue aunque se repita el análisis.
+///
+/// De quién es una partida se lee en su clave, `blancas|negras|fecha`. Las de
+/// `games` que no nombran a nadie conocido son de un PGN, y el bando lo eligió el
+/// usuario; si el rival es del perfil, el análisis es de otro.
 const EXERCISES: &str = "
     SELECT grade, win_chance_best, win_chance_played, lines, position, game_key, ply,
            fen, move, phase, times, card, due
@@ -27,7 +33,13 @@ const EXERCISES: &str = "
                                 ORDER BY reviewed_at DESC, game_key, ply) AS recency
       FROM mistake JOIN game_review ON game_review.key = game_key
       LEFT JOIN json_each(?2) AS pace ON pace.key = game_key
-      WHERE grade IN ('mistake', 'blunder')
+      WHERE grade IN ('mistake', 'blunder') AND CASE
+        WHEN EXISTS (SELECT 1 FROM json_each(?4) AS own WHERE
+                     CASE player WHEN 'white' THEN instr(game_key, own.value || '|') = 1
+                     ELSE instr(game_key, '|' || own.value || '|') > 0 END) THEN 1
+        WHEN EXISTS (SELECT 1 FROM json_each(?4) AS own WHERE
+                     instr('|' || game_key, '|' || own.value || '|') > 0) THEN 0
+        ELSE pace.key IS NOT NULL END
       WINDOW same AS (PARTITION BY position)
     )
     LEFT JOIN study_item ON kind = ?1 AND study_item.key = position
@@ -49,11 +61,13 @@ impl Store {
         let mut rows = statement.query(params![
             MISTAKE,
             serde_json::to_string(&weights.games)?,
-            weights.other
+            weights.other,
+            serde_json::to_string(&weights.players)?
         ])?;
         let (mut exercises, mut new) = (Vec::new(), Vec::new());
         let mut next_due = None;
         let mut late = false;
+        let mut keys = HashSet::new();
         while let Some(row) = rows.next()? {
             let exercise = Exercise {
                 verdict: Verdict {
@@ -71,6 +85,7 @@ impl Store {
                 times: row.get(10)?,
                 card: row.get(11)?,
             };
+            keys.insert(exercise.key.clone());
             match row.get::<_, Option<String>>(12)? {
                 None => new.push(exercise),
                 Some(due) if due.as_str() <= today => {
@@ -82,14 +97,17 @@ impl Store {
             }
         }
 
+        // Lo practicado hoy con otro perfil no gasta del límite de este.
+        let practised = connection
+            .prepare("SELECT key, scheduled FROM study_log WHERE day = ?1")?
+            .query_map([today], |r| Ok((r.get(0)?, r.get(1)?)))?
+            .collect::<Result<Vec<(String, Option<String>)>, _>>()?
+            .into_iter()
+            .filter_map(|(key, scheduled)| keys.contains(&key).then_some(scheduled))
+            .collect::<Vec<_>>();
+        let introduced = practised.iter().filter(|day| day.is_none()).count() as u32;
         // Ponerse al día no abre la puerta a nuevos hasta mañana.
-        let (introduced, caught_up): (u32, bool) = connection.query_row(
-            "SELECT count(*) FILTER (WHERE scheduled IS NULL),
-                    coalesce(max(scheduled < day), 0)
-             FROM study_log WHERE day = ?1",
-            [today],
-            |r| Ok((r.get(0)?, r.get(1)?)),
-        )?;
+        let caught_up = practised.iter().flatten().any(|day| day.as_str() < today);
         let room = if late || caught_up {
             0
         } else {
@@ -154,12 +172,13 @@ mod tests {
         GameWeights {
             games: HashMap::new(),
             other: 1.0,
+            players: vec!["ana".into()],
         }
     }
 
     /// Partida con un solo fallo: 1.g4, o 1.g4 en la jugada `number`.
     fn game(key: &str, grade: Grade, number: usize) -> GameReview {
-        let mut review = review(key);
+        let mut review = review(&format!("ana|luis|{key}"));
         review.mistakes.truncate(1);
         review.mistakes[0].verdict.grade = grade;
         review.mistakes[0].fen = START.replace("0 1", &format!("{} {number}", 2 * number));
@@ -237,25 +256,30 @@ mod tests {
     #[test]
     fn short_games_weigh_less() {
         let store = store();
-        let games = [("1 min", 0.129), ("3 min", 0.364), ("30 min", 2.0)];
+        let games = [
+            ("ana|luis|1 min", 0.129),
+            ("ana|luis|3 min", 0.364),
+            ("ana|luis|30 min", 2.0),
+        ];
         let weights = GameWeights {
             games: games.map(|(key, weight)| (key.to_owned(), weight)).into(),
             other: 0.129,
+            players: vec!["ana".into()],
         };
         let keys = || -> Vec<String> {
             let queue = store.study_queue(TODAY, &weights).unwrap();
             queue.exercises.into_iter().map(|e| e.game_key).collect()
         };
-        for (n, key) in ["1 min", "3 min", "30 min"].into_iter().enumerate() {
+        for (n, (key, _)) in games.into_iter().enumerate() {
             let mut review = other_position(n);
             review.key = key.into();
             store.save(&review).unwrap();
         }
-        assert_eq!(keys(), ["30 min", "3 min"]);
+        assert_eq!(keys(), ["ana|luis|30 min", "ana|luis|3 min"]);
         // Repetido tres veces en un minuto, ya no es casualidad.
         for n in 0..2 {
             let mut review = other_position(0);
-            review.key = format!("other {n}");
+            review.key = format!("ana|luis|other {n}");
             store.save(&review).unwrap();
         }
         assert_eq!(keys().len(), 3);
@@ -304,5 +328,55 @@ mod tests {
             .unwrap();
         let done = store.study_queue("2027-01-04", &slow()).unwrap();
         assert_eq!((done.exercises.len(), done.waiting), (0, 12));
+    }
+
+    #[test]
+    fn each_profile_has_its_own_queue_and_daily_limit() {
+        let store = store();
+        // Diez fallos de Ana y uno de Eva, que juega con negras.
+        for n in 0..11 {
+            store.save(&other_position(n)).unwrap();
+        }
+        let mut black = other_position(11);
+        black.key = "luis|eva|2027.01.01 10:00:00".into();
+        black.player = crate::Side::Black;
+        store.save(&black).unwrap();
+        let profile = |name: &str| GameWeights {
+            players: vec![name.into()],
+            ..slow()
+        };
+        let count = |weights: &GameWeights| {
+            let queue = store.study_queue(TODAY, weights).unwrap();
+            (queue.exercises.len(), queue.waiting)
+        };
+        assert_eq!(count(&profile("ana")), (10, 1));
+        assert_eq!(count(&profile("eva")), (1, 0));
+        // El rival no es el dueño del análisis, ni aunque la partida esté en su lista.
+        let mut rival = profile("luis");
+        rival.games.insert(black.key.clone(), 1.0);
+        assert_eq!(count(&rival), (0, 0));
+
+        // Practicar con Ana no gasta los nuevos de Eva.
+        for exercise in store.study_queue(TODAY, &profile("ana")).unwrap().exercises {
+            store
+                .save_answer(&answer(&exercise.key, TODAY, "2027-01-02"))
+                .unwrap();
+        }
+        assert_eq!(count(&profile("ana")), (0, 1));
+        assert_eq!(count(&profile("eva")), (1, 0));
+    }
+
+    #[test]
+    fn a_listed_game_of_unknown_players_counts() {
+        let store = store();
+        let mut review = other_position(0);
+        review.key = "blancas|negras|2027.01.01 10:00:00".into();
+        store.save(&review).unwrap();
+        let mut weights = slow();
+        let count =
+            |weights: &GameWeights| store.study_queue(TODAY, weights).unwrap().exercises.len();
+        assert_eq!(count(&weights), 0);
+        weights.games.insert(review.key.clone(), 1.0);
+        assert_eq!(count(&weights), 1);
     }
 }

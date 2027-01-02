@@ -20,6 +20,7 @@ vi.mock("@tauri-apps/plugin-fs", () => ({
 }));
 vi.mock("@/utils/directories", () => ({ getDatabasesDir: async () => "db" }));
 vi.mock("@/utils/db", () => ({ query_games: async () => ({ data: mocks.stored }) }));
+vi.mock("@/state/atoms", async () => ({ sessionsAtom: (await import("jotai")).atom([]) }));
 vi.mock("@/bindings", () => ({
     commands: { convertPgn: mocks.convertPgn },
     events: { progressEvent: { emit: mocks.emit } },
@@ -136,10 +137,31 @@ test("pasting the same game twice adds it once", async () => {
 test("a game in an account and in an imported PGN is listed once", async () => {
     // Las dos bases, la de la cuenta y la de PGN, devuelven la misma partida.
     mocks.stored = [inDatabase, { ...inDatabase, time: "11:00:00" }];
-    const games = await storedGames([lichess]);
+    const games = await storedGames([lichess], [lichess]);
     expect(games.map(({ source, game }) => [source, game.time])).toEqual([
         ["lichess", "11:00:00"],
         ["lichess", "10:00:00"],
+    ]);
+});
+
+test("imported games of another profile are left out, and those of nobody are not", async () => {
+    const eva = { player: "Perfil", chessCom: { username: "Eva" } } as Session;
+    const other = (white: string, black: string, hour: number) => ({
+        ...inDatabase,
+        white,
+        black,
+        time: `${hour}:00:00`,
+    });
+    mocks.stored = [
+        other("EVA", "Luis", 13),
+        other("Perfil", "Luis", 12),
+        other("Eva", "Ana", 11),
+        other("Marta", "Luis", 10),
+    ];
+    const games = await storedGames([lichess], [lichess, eva]);
+    expect(games.map(({ game, player }) => [game.white, player])).toEqual([
+        ["Eva", "black"],
+        ["Marta", null],
     ]);
 });
 
@@ -150,7 +172,7 @@ test("slow games are found behind many bullet games", async () => {
         time: at(i).toISOString().slice(11, 19),
         time_control: i === 300 ? "600+0" : "60+0",
     }));
-    const games = await storedGames([lichess]);
+    const games = await storedGames([lichess], [lichess]);
     expect(games).toHaveLength(201);
     expect(games.at(-1)?.game.time_control).toBe("600+0");
 });

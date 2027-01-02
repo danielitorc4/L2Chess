@@ -5,6 +5,7 @@ import { getDatabasesDir } from "@/utils/directories";
 import { query_games } from "@/utils/db";
 import type { Session } from "@/utils/session";
 import type { Side } from "../contract";
+import { playerNames } from "../profiles";
 import { downloadChessComGames, downloadLichessGames } from "./download";
 import { reviewInterest } from "./pace";
 import { type DownloadedGame, gameKey, readGames, sideOf, startTime } from "./pgn";
@@ -139,13 +140,20 @@ async function lastGameDate(target: Library): Promise<number | null> {
     return startTime(game.date, game.time);
 }
 
-/** Las últimas partidas de cada origen y las que más interesa analizar, de la más reciente a la más antigua. */
-export async function storedGames(sessions: Session[]): Promise<StoredGame[]> {
-    const own = accounts(sessions);
-    const names = [
-        ...own.map(({ username }) => username),
-        ...sessions.flatMap(({ player }) => (player ? [player] : [])),
-    ];
+/**
+ * Las últimas partidas de cada origen de un perfil y las que más interesa analizar,
+ * de la más reciente a la más antigua. De las importadas de un PGN se quitan las de
+ * los demás perfiles; las que no son de ninguno salen en todos.
+ */
+export async function storedGames(profile: Session[], all: Session[]): Promise<StoredGame[]> {
+    const own = accounts(profile);
+    const names = playerNames(profile);
+    const others = playerNames(all).filter((name) => !names.includes(name));
+    const isForeign = ({ white, black }: NormalizedGame) => {
+        const players = [white.toLowerCase(), black.toLowerCase()];
+        const plays = (candidates: string[]) => players.some((name) => candidates.includes(name));
+        return plays(others) && !plays(names);
+    };
     const libraries = await Promise.all([
         ...own.map(({ source, username }) => library(source, username)),
         library("pgn", "PGN"),
@@ -153,7 +161,7 @@ export async function storedGames(sessions: Session[]): Promise<StoredGame[]> {
     const lists = await Promise.all(
         libraries.map(async (target) => {
             const { source } = target;
-            const games = await latest(target, SEARCH_SIZE);
+            const games = (await latest(target, SEARCH_SIZE)).filter((game) => !isForeign(game));
             const useful = games
                 .toSorted((a, b) => reviewInterest(b) - reviewInterest(a))
                 .slice(0, LIST_SIZE);
