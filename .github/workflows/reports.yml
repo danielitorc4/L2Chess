@@ -69,3 +69,12 @@ jobs:
           if [ -n "$READ_TOKEN" ]; then
             printf %s "$READ_TOKEN" | npx wrangler secret put READ_TOKEN
           fi
+
+          # Un reporte de prueba llega a la base, y se borra al comprobarlo.
+          url=https://l2chess-reports.l2chess.workers.dev
+          id=00000000-0000-4000-8000-000000000000
+          report=$(jq -nc --arg id "$id" '{id: $id, kind: "idea", fen: "test", move: null, language: "es", text: "test", comment: "", appVersion: "test", level: null, grade: null, lines: null}')
+          # La dirección tarda unos minutos en funcionar la primera vez.
+          curl -sSf --retry 20 --retry-delay 10 --retry-all-errors -o /dev/null -w 'Report: %{http_code}\n' -d "$report" "$url"
+          npx wrangler d1 execute REPORTS --remote --json --command "DELETE FROM report WHERE id = '$id' RETURNING id" | jq -e '.[0].results | length == 1'
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$url")" = 401
