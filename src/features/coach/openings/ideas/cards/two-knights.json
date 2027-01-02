@@ -6,6 +6,7 @@
     "en": "Two Knights Defense"
   },
   "book": "italian",
+  "family": "italian",
   "main": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 a4",
   "start": 5,
   "ideas": [

@@ -6,6 +6,7 @@
     "en": "Sicilian, Rossolimo Attack"
   },
   "book": "sicilian",
+  "family": "sicilian",
   "main": "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 e5 Bxc6 dxc6 d3",
   "start": 4,
   "ideas": [

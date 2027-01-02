@@ -6,6 +6,7 @@
     "en": "Berlin Defense"
   },
   "book": "spanish",
+  "family": "ruy-lopez",
   "main": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1 Nxe5 Rxe5 O-O d4",
   "start": 5,
   "ideas": [
