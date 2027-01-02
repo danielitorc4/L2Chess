@@ -3,7 +3,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { SWRConfig } from "swr";
 import { beforeEach, expect, onTestFinished, test, vi } from "vitest";
-import type { Attempt, Exercise, StudyQueue } from "../../contract";
+import type { Attempt, Exercise, OpeningExercise, StudyQueue } from "../../contract";
 import { MistakesPage } from "../MistakesPage";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -103,7 +103,7 @@ beforeEach(() => {
 async function open(queue: Partial<StudyQueue>) {
   studyQueue.mockResolvedValue({
     status: "ok",
-    data: { exercises: [], waiting: 0, nextDue: null, ...queue },
+    data: { exercises: [], openings: [], waiting: 0, nextDue: null, ...queue },
   });
   const container = document.createElement("div");
   document.body.append(container);
@@ -187,6 +187,44 @@ test("an engine failure is not counted", async () => {
 test("the queue knows how much each game weighs", async () => {
   await open({});
   expect(studyQueue.mock.calls[0][1]).toEqual({ games: { game: 0.1 }, other: 0.5, players: [] });
+});
+
+const sicilian: OpeningExercise = {
+  key: "sicilian|Nf3",
+  san: "Nf3",
+  line: ["e4", "c5"],
+  card: null,
+};
+
+test("an answer of the repertoire has to be the chosen one", async () => {
+  const { container, click, play } = await open({ openings: [sicilian] });
+  expect(container.textContent).toContain('Coach.Practice.Today {"count":1}');
+  await click("Coach.Practice.Start");
+  expect(container.textContent).toContain("1.e4 c5");
+  expect(container.textContent).not.toContain("2.♘f3");
+
+  await play("b1", "c3");
+  expect(container.textContent).toContain('Coach.Practice.OpeningWrong {"move":"2.♘c3"}');
+  await play("g1", "f3");
+  expect(container.textContent).toContain('Coach.Practice.OpeningRight {"move":"2.♘f3"}');
+  // No hace falta el motor, y solo cuenta la primera respuesta.
+  expect(checkExerciseMove).not.toHaveBeenCalled();
+  expect(answerExercise).toHaveBeenCalledTimes(1);
+  expect(answerExercise.mock.calls[0][0]).toMatchObject({
+    kind: "opening",
+    key: "sicilian|Nf3",
+    correct: false,
+  });
+});
+
+test("mistakes go before the repertoire", async () => {
+  const { click, play } = await open({ exercises: [exercise("a")], openings: [sicilian] });
+  await click("Coach.Practice.Start");
+  await play("e2", "e4");
+  expect(answerExercise.mock.calls[0][0]).toMatchObject({ kind: "mistake", key: "a" });
+  await click("Coach.Puzzles.Next");
+  await play("g1", "f3");
+  expect(answerExercise.mock.calls[1][0]).toMatchObject({ kind: "opening", correct: true });
 });
 
 test("says when the next review is", async () => {

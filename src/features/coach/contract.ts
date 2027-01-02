@@ -372,6 +372,19 @@ moment: boolean;
 lines: EngineLine[]; facts: Fact[] }
 
 /**
+ * Una respuesta del repertorio para repasar: hay que recordarla.
+ */
+export type OpeningExercise = { 
+/**
+ * La posición y la jugada: si se elige otra, empieza de cero.
+ */
+key: string; san: string; line: string[]; 
+/**
+ * Como en `Exercise`.
+ */
+card: string | null }
+
+/**
  * Qué se ha jugado en una posición, según el explorador de Lichess.
  */
 export type OpeningMove = { san: string; 
@@ -393,6 +406,23 @@ export type Reading = {
 book: string; status: ReadingStatus | null; notes: string }
 
 export type ReadingStatus = "pending" | "reading" | "read"
+
+/**
+ * La respuesta que el usuario ha elegido para una posición de apertura.
+ */
+export type RepertoireMove = { 
+/**
+ * La posición, sin los contadores de jugadas.
+ */
+position: string; 
+/**
+ * En notación inglesa, como `line`.
+ */
+san: string; 
+/**
+ * Las jugadas que llevan a la posición desde la inicial.
+ */
+line: string[] }
 
 /**
  * Lo que hace falta para la lista de partidas.
@@ -457,7 +487,7 @@ fetchedAt: string }
 /**
  * Resultado de un ejercicio. Los días son locales, en formato `AAAA-MM-DD`.
  */
-export type StudyAnswer = { key: string; today: string; 
+export type StudyAnswer = { kind: StudyKind; key: string; today: string; 
 /**
  * Resuelto a la primera y sin ver la solución.
  */
@@ -467,11 +497,20 @@ correct: boolean; card: string;
  */
 due: string }
 
+/**
+ * De dónde sale un ejercicio.
+ */
+export type StudyKind = "mistake" | "opening"
+
 export type StudyQueue = { 
 /**
- * Lo que toca hoy, en orden.
+ * Los fallos que tocan hoy, en orden.
  */
 exercises: Exercise[]; 
+/**
+ * Las respuestas del repertorio que tocan hoy, en orden.
+ */
+openings: OpeningExercise[]; 
 /**
  * Ejercicios nuevos que no entran hoy.
  */

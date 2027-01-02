@@ -200,7 +200,10 @@ fn main() {
             coach_commands::reading::save_reading,
             coach_commands::opening::stored_opening,
             coach_commands::opening::save_opening,
-            coach_commands::opening::evaluate_moves
+            coach_commands::opening::evaluate_moves,
+            coach_commands::opening::repertoire,
+            coach_commands::opening::save_repertoire_move,
+            coach_commands::opening::remove_repertoire_move
         ))
         .events(tauri_specta::collect_events!(
             BestMovesPayload,

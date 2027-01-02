@@ -29,6 +29,11 @@ function inTurn<T>(key: string, work: () => Promise<T>): Promise<T> {
     return turn;
 }
 
+/** Como `scoreMoves`, pero lo deja si antes de empezar se pide otra posición. */
+export function scoreInTurn(engine: EngineSettings, fen: string, sans: string[]) {
+    return inTurn(positionKey(fen), () => scoreMoves(engine, fen, sans));
+}
+
 async function scoreMoves(
     engine: EngineSettings,
     fen: string,

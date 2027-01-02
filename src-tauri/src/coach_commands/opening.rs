@@ -1,4 +1,6 @@
-use coach::{Coach, CoachError, EngineLine, EngineSettings, OpeningMove, StoredOpening};
+use coach::{
+    Coach, CoachError, EngineLine, EngineSettings, OpeningMove, RepertoireMove, StoredOpening,
+};
 use tauri::State;
 
 use super::CoachStore;
@@ -35,4 +37,36 @@ pub async fn evaluate_moves(
     Coach::new(engine.into(), None)
         .evaluate_moves(&fen, &moves)
         .await
+}
+
+/// Las respuestas elegidas por un perfil. `players` son sus nombres, en minúsculas.
+#[tauri::command]
+#[specta::specta]
+pub async fn repertoire(
+    players: Vec<String>,
+    store: State<'_, CoachStore>,
+) -> Result<Vec<RepertoireMove>, CoachError> {
+    store.get()?.repertoire(&players)
+}
+
+/// Guarda la respuesta elegida para una posición.
+#[tauri::command]
+#[specta::specta]
+pub async fn save_repertoire_move(
+    players: Vec<String>,
+    chosen: RepertoireMove,
+    store: State<'_, CoachStore>,
+) -> Result<(), CoachError> {
+    store.get()?.save_repertoire_move(&players, &chosen)
+}
+
+/// Quita la respuesta elegida para una posición.
+#[tauri::command]
+#[specta::specta]
+pub async fn remove_repertoire_move(
+    players: Vec<String>,
+    position: String,
+    store: State<'_, CoachStore>,
+) -> Result<(), CoachError> {
+    store.get()?.remove_repertoire_move(&players, &position)
 }

@@ -683,18 +683,53 @@ pub struct Exercise {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub struct StudyQueue {
-    /// Lo que toca hoy, en orden.
+    /// Los fallos que tocan hoy, en orden.
     pub exercises: Vec<Exercise>,
+    /// Las respuestas del repertorio que tocan hoy, en orden.
+    pub openings: Vec<OpeningExercise>,
     /// Ejercicios nuevos que no entran hoy.
     pub waiting: u16,
     /// Día del próximo repaso después de hoy.
     pub next_due: Option<String>,
 }
 
+/// La respuesta que el usuario ha elegido para una posición de apertura.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct RepertoireMove {
+    /// La posición, sin los contadores de jugadas.
+    pub position: String,
+    /// En notación inglesa, como `line`.
+    pub san: String,
+    /// Las jugadas que llevan a la posición desde la inicial.
+    pub line: Vec<String>,
+}
+
+/// Una respuesta del repertorio para repasar: hay que recordarla.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct OpeningExercise {
+    /// La posición y la jugada: si se elige otra, empieza de cero.
+    pub key: String,
+    pub san: String,
+    pub line: Vec<String>,
+    /// Como en `Exercise`.
+    pub card: Option<String>,
+}
+
+/// De dónde sale un ejercicio.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub enum StudyKind {
+    Mistake,
+    Opening,
+}
+
 /// Resultado de un ejercicio. Los días son locales, en formato `AAAA-MM-DD`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub struct StudyAnswer {
+    pub kind: StudyKind,
     pub key: String,
     pub today: String,
     /// Resuelto a la primera y sin ver la solución.
@@ -843,6 +878,7 @@ mod tests {
         types.register::<Attempt>();
         types.register::<Reading>();
         types.register::<StoredOpening>();
+        types.register::<RepertoireMove>();
         let generated = specta_typescript::Typescript::default()
             .header("// Generado desde src-tauri/src/coach/contract.rs. No editar.\n")
             .export(&types)
