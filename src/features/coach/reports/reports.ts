@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import type { EngineLine, Grade, Language, Level } from "../contract";
 
 /** El servicio de `reports/`. */
-const REPORTS_URL = "https://l2chess-reports.example.workers.dev";
+const REPORTS_URL = "https://l2chess-reports.l2chess.workers.dev";
 
 export const MAX_COMMENT = 1000;
 

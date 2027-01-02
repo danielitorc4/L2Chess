@@ -1,4 +1,5 @@
 {
+  // Forma parte de la dirección a la que envían las apps ya instaladas: no se cambia.
   "name": "l2chess-reports",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
