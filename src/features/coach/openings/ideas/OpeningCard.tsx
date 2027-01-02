@@ -15,7 +15,7 @@ import { CARDS, findCard } from "./catalog";
 import evidence from "./evidence.json";
 import classes from "./openings.module.css";
 
-const checked: Record<string, { maneuvers: number[] } | undefined> = evidence;
+const checked: Record<string, { lines: string[]; maneuvers?: number[] } | undefined> = evidence;
 
 /** Lo que la ficha enseña en el tablero: qué línea y por qué jugada va. */
 type Shown = { id: string; ply: number };
@@ -129,9 +129,9 @@ function CardView({
               <li key={maneuver.line}>
                 <p>{text(maneuver)}</p>
                 {line(`maneuver-${i}`, maneuver.line, maneuver.from)}
-                {checked[card.id] && (
+                {checked[card.id]?.maneuvers && (
                   <small>
-                    {t("Coach.Opening.MasterGames", { count: checked[card.id]!.maneuvers[i] })}
+                    {t("Coach.Opening.MasterGames", { count: checked[card.id]?.maneuvers?.[i] })}
                   </small>
                 )}
               </li>
