@@ -3,8 +3,6 @@ on:
   push:
     branches:
       - main
-      # Solo para la primera publicación: se quita antes de integrar.
-      - claude/project-thread-r1d97t
     paths:
       - "reports/**"
       - ".github/workflows/reports.yml"
