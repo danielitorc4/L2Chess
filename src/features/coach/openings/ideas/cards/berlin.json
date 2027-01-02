@@ -1,0 +1,149 @@
+{
+  "id": "berlin",
+  "side": "black",
+  "name": {
+    "es": "Defensa Berlinesa",
+    "en": "Berlin Defense"
+  },
+  "book": "spanish",
+  "main": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1 Nxe5 Rxe5 O-O d4",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "En vez de preguntar al alfil con {a6}, contraataca el [e4]. Las negras no temen los cambios: buscan una posición sólida.",
+      "en": "Instead of asking the bishop with {a6}, it counterattacks the [e4]. Black does not fear trades and wants a solid position.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Pone al rey a salvo y deja el [e4] sin defensa a propósito: si las negras lo toman, la torre llegará a e1 con el rey negro aún en el centro.",
+      "en": "It brings the king to safety and leaves the [e4] undefended on purpose: if Black takes it, the rook reaches e1 with the black king still in the centre.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Acepta el peón, pero no para quedárselo: el caballo tendrá que volver y las blancas recuperarán el [e5].",
+      "en": "It accepts the pawn, but not to keep it: the knight will have to retreat and White will regain the [e5].",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Ataca al [Ne4] y prepara la torre detrás del [e5].",
+      "en": "It attacks the [Ne4] and puts the rook behind the [e5].",
+      "see": ["Re1>e4>e5"]
+    },
+    {
+      "es": "Retrocede con ganancia de tiempo, porque ataca al [Bb5].",
+      "en": "It retreats with tempo, because it attacks the [Bb5].",
+      "see": ["Nd6>b5"]
+    },
+    {
+      "es": "Recupera el peón y abre la columna de la torre hacia el rey.",
+      "en": "It regains the pawn and opens the rook's file towards the king.",
+      "see": ["Re1>e5>e8"]
+    },
+    {
+      "es": "Tapa la columna e antes de nada. Tomar el [Bb5] costaría la dama, porque {Nxc6} descubre un jaque.",
+      "en": "It blocks the e-file before anything else. Taking the [Bb5] would cost the queen, because {Nxc6} uncovers a check.",
+      "see": ["Re1>e5>e7"]
+    },
+    {
+      "es": "El alfil se aparta del caballo y se guarda en casa, sin estorbar a la [Re1].",
+      "en": "The bishop steps away from the knight and goes home, without getting in the way of the [Re1]."
+    },
+    {
+      "es": "Cambia piezas: con menos piezas, el retraso en el desarrollo pesa menos.",
+      "en": "It trades pieces: with fewer on the board, being behind in development matters less."
+    },
+    {
+      "es": "La torre queda activa en el centro, aunque habrá que retirarla cuando salga el alfil negro.",
+      "en": "The rook is active in the centre, although it will have to retreat when the black bishop comes out."
+    },
+    {
+      "es": "Con el rey seguro, las negras ya pueden sacar el alfil a f6 contra la [Re5].",
+      "en": "With the king safe, Black can now bring the bishop to f6 against the [Re5]."
+    },
+    {
+      "es": "Gana espacio y abre el camino al [Bc1]. Las blancas están algo mejor, pero la posición es muy sólida.",
+      "en": "It gains space and opens the way for the [Bc1]. White is slightly better, but the position is very solid."
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "d3",
+      "es": "La forma tranquila de evitar la Berlinesa: defiende el [e4] y guarda las piezas para más adelante.",
+      "en": "The quiet way to avoid the Berlin: it defends the [e4] and keeps the pieces for later.",
+      "see": ["d3>e4"]
+    },
+    {
+      "at": 8,
+      "move": "d4",
+      "es": "Lleva al famoso final sin damas: {Nd6}, {Bxc6}, {dxc6}, {dxe5} y cambio en d8.",
+      "en": "It leads to the famous queenless ending: {Nd6}, {Bxc6}, {dxc6}, {dxe5} and a trade on d8."
+    }
+  ],
+  "idea": {
+    "es": "Las negras atacan e4 en lugar de defender e5 y aceptan cambios tempranos. A cambio de un poco menos de actividad, quedan casi sin debilidades.",
+    "en": "Black attacks e4 instead of defending e5 and accepts early trades. In return for slightly less activity, Black is left almost without weaknesses."
+  },
+  "plans": {
+    "white": {
+      "es": "Usar la ventaja de desarrollo y el espacio que da {d4}, o evitar los cambios con {d3} y una partida más larga.",
+      "en": "Use the lead in development and the space given by {d4}, or avoid the trades with {d3} and a longer game."
+    },
+    "black": {
+      "es": "Cambiar piezas, enrocar pronto y llevar el alfil a f6. Después, {d5} iguala del todo.",
+      "en": "Trade pieces, castle early and bring the bishop to f6. After that, {d5} equalises completely."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1 Nxe5 Rxe5 O-O d4",
+    "es": "Columna e abierta y un [d4] blanco. Las negras suelen responder con {d5}, y queda una estructura simétrica con pocas debilidades.",
+    "en": "An open e-file and a white [d4]. Black usually answers with {d5}, leaving a symmetrical structure with few weaknesses."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1",
+      "from": 8,
+      "by": "white",
+      "es": "{Re1}, {Nxe5} y {Bf1}: las blancas recuperan el peón y guardan el alfil detrás de la torre.",
+      "en": "{Re1}, {Nxe5} and {Bf1}: White regains the pawn and tucks the bishop behind the rook."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1 Nxe5 Rxe5 O-O d4 Bf6",
+      "from": 13,
+      "by": "black",
+      "es": "{Nxe5}, {O-O} y {Bf6}: cambio, rey seguro y el alfil gana un tiempo contra la torre.",
+      "en": "{Nxe5}, {O-O} and {Bf6}: a trade, a safe king and a bishop that gains a tempo on the rook."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Bxc6 dxc6",
+      "from": 5,
+      "by": "black",
+      "es": "Contra {d3}, el alfil sale a c5 y, tras {Bxc6}, el peón d recaptura: abre la diagonal del [Bc8].",
+      "en": "Against {d3}, the bishop goes to c5 and, after {Bxc6}, the d-pawn recaptures: it opens the diagonal of the [Bc8]."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Bxc6 dxc6 Nxe5 Qd4",
+      "error": 11,
+      "es": "El [e5] parece gratis, pero {Qd4} ataca a la vez al caballo y amenaza mate en f2.",
+      "en": "The [e5] looks free, but {Qd4} attacks the knight and threatens mate on f2 at the same time."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Bc5 c3 d6 d4 Bb6 d5",
+      "error": 10,
+      "es": "Con {d6} el [Nc6] queda clavado. Las blancas avanzan {d4} y {d5}, y el caballo no puede moverse.",
+      "en": "After {d6} the [Nc6] is pinned. White pushes {d4} and {d5}, and the knight cannot move."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O a6 Bxc6 dxc6 Nxe5",
+    "error": 8,
+    "es": "Jugar {a6} cuando ya no toca. El [e5] solo lo defendía el [Nc6]: tras {Bxc6}, {Nxe5} gana un peón.",
+    "en": "Playing {a6} when it is too late. Only the [Nc6] defended the [e5]: after {Bxc6}, {Nxe5} wins a pawn."
+  },
+  "endgame": {
+    "es": "En el final sin damas, las blancas tienen mayoría de peones en el flanco de rey, y las negras, la pareja de alfiles y una posición difícil de romper.",
+    "en": "In the queenless ending White has a kingside pawn majority, while Black has the bishop pair and a position that is hard to break."
+  }
+}

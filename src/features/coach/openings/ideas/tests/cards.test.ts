@@ -17,6 +17,11 @@ test("the engine and the master games were checked with the current lines", () =
     for (const card of CARDS) expect(checked[card.id]?.lines, card.id).toEqual(cardLines(card));
 });
 
+test("every variation has a complete family card", () => {
+    const families = CARDS.filter(({ family }) => !family).map(({ id }) => id);
+    for (const { id, family } of CARDS) if (family) expect(families, id).toContain(family);
+});
+
 test("the checks reject what is not on the board", () => {
     const check = (idea: Partial<Idea>) =>
         checkIdea({ es: "", en: "", ...idea }, "e4 e5 Nf3 Nc6 Bb5").map((p) => p.split(": ")[1]);
@@ -37,4 +42,7 @@ test("a position finds its idea and its card, also by transposition", () => {
     expect(findCard(fens("e4 e5 Nf3 Nc6 Bb5 h5 a3"))?.id).toBe("ruy-lopez");
     expect(findIdea(fens("e4 e5 Nf3 Nc6 Bb5 h5 a3").pop()!)).toBeNull();
     expect(findCard(fens("e4 e5"))).toBeNull();
+    // La variante gana a su familia, y fuera de ella vuelve la familia.
+    expect(findCard(fens("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6"))?.id).toBe("najdorf");
+    expect(findCard(fens("e4 c5 Nf3 d6"))?.id).toBe("sicilian");
 });

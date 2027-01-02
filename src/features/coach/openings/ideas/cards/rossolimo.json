@@ -1,0 +1,136 @@
+{
+  "id": "rossolimo",
+  "side": "white",
+  "name": {
+    "es": "Siciliana, ataque Rossolimo",
+    "en": "Sicilian, Rossolimo Attack"
+  },
+  "book": "sicilian",
+  "main": "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 e5 Bxc6 dxc6 d3",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Evita la Siciliana abierta: amenaza cambiar el [Nc6], que vigila las casillas centrales, y acelera el enroque.",
+      "en": "It avoids the Open Sicilian: it threatens to trade the [Nc6], which guards the central squares, and speeds up castling.",
+      "see": ["Bb5>c6", "Nc6>d4"]
+    },
+    {
+      "es": "Prepara el alfil en la gran diagonal, para mandar sobre d4.",
+      "en": "It prepares the bishop for the long diagonal, to fight for d4."
+    },
+    {
+      "es": "Enroca antes de decidir si cambia en c6.",
+      "en": "It castles before deciding whether to trade on c6."
+    },
+    {
+      "es": "El alfil controla d4, la casilla que las blancas querrían para su peón.",
+      "en": "The bishop controls d4, the square White would like for the pawn.",
+      "see": ["Bg7>d4"]
+    },
+    {
+      "es": "Apoya el avance {e5}, que dejaría encerrado al [Bg7].",
+      "en": "It supports the {e5} push, which would shut in the [Bg7].",
+      "see": ["Re1>e4"]
+    },
+    {
+      "es": "Impide {e5} y gana espacio, aunque deja débil la casilla d5 y cierra la diagonal del [Bg7].",
+      "en": "It stops {e5} and gains space, but it weakens the d5-square and closes the diagonal of the [Bg7]."
+    },
+    {
+      "es": "Ahora sí: con el centro cerrado, los caballos blancos valen tanto como los alfiles.",
+      "en": "Now is the time: with the centre closed, White's knights are worth as much as the bishops."
+    },
+    {
+      "es": "Recaptura hacia fuera para abrir la diagonal del [Bc8] y quitar a las blancas la casilla d5.",
+      "en": "It recaptures away from the centre to open the diagonal of the [Bc8] and take the d5-square from White.",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "Asegura el [e4] y deja el centro fijo. El plan sigue con {a3} y {b4}, o con {Nbd2} camino de c4.",
+      "en": "It secures the [e4] and fixes the centre. The plan continues with {a3} and {b4}, or with {Nbd2} heading for c4.",
+      "see": ["d3>e4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "e6",
+      "es": "Prepara {Nge7} para recapturar en c6 con el caballo y conservar los peones sanos.",
+      "en": "It prepares {Nge7} to recapture on c6 with the knight and keep the pawns healthy.",
+      "see": ["Nc6>e7"]
+    },
+    {
+      "at": 5,
+      "move": "d6",
+      "es": "Permite que las negras defiendan el caballo con {Bd7}, pero lo deja clavado un momento.",
+      "en": "It lets Black defend the knight with {Bd7}, but leaves it pinned for a moment.",
+      "see": ["Bb5>c6>e8"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas cambian, o amenazan cambiar, el caballo que domina d4. Entregan la pareja de alfiles por peones negros doblados y un centro cerrado.",
+    "en": "White trades, or threatens to trade, the knight that rules d4. White gives up the bishop pair for doubled black pawns and a closed centre."
+  },
+  "plans": {
+    "white": {
+      "es": "Cerrar el centro, atacar el [c5] con {b4} y llevar un caballo a c4.",
+      "en": "Close the centre, hit the [c5] with {b4} and bring a knight to c4."
+    },
+    "black": {
+      "es": "Jugar {e5}, mantener el centro cerrado hasta poder usar los alfiles y buscar {f5}.",
+      "en": "Play {e5}, keep the centre closed until the bishops can be used and look for {f5}."
+    }
+  },
+  "structure": {
+    "line": "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 e5 Bxc6 dxc6 d3",
+    "es": "Peones negros en c6, c5 y e5 contra e4 y d3. El [c5] es el blanco a largo plazo; las negras tienen espacio y dos alfiles.",
+    "en": "Black pawns on c6, c5 and e5 against e4 and d3. The [c5] is the long-term target; Black has space and two bishops."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 e5 Bxc6",
+      "from": 6,
+      "by": "white",
+      "es": "Enroque, {Re1} y solo entonces {Bxc6}: el cambio llega cuando el centro ya está cerrado.",
+      "en": "Castling, {Re1} and only then {Bxc6}: the trade comes once the centre is closed."
+    },
+    {
+      "line": "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 Nf6",
+      "from": 5,
+      "by": "black",
+      "es": "{g6}, {Bg7} y {Nf6}: desarrollo rápido, sin miedo a {e5}.",
+      "en": "{g6}, {Bg7} and {Nf6}: quick development, without fear of {e5}."
+    },
+    {
+      "line": "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 dxc6 d3 Bg7 h3",
+      "from": 6,
+      "by": "white",
+      "es": "La versión directa: {Bxc6}, {d3} y {h3}, para que el [Bc8] no pueda clavar el caballo.",
+      "en": "The direct version: {Bxc6}, {d3} and {h3}, so that the [Bc8] cannot pin the knight."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 c5 Nf3 Nc6 Bb5 Nd4 Nxd4 cxd4 d3 Qa5+ c3 Qxb5",
+      "error": 9,
+      "es": "Tras los cambios el [Bb5] no tiene defensa: {Qa5+} da jaque y se lo lleva.",
+      "en": "After the trades the [Bb5] has no defender: {Qa5+} gives check and picks it up."
+    },
+    {
+      "line": "e4 c5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3 c4",
+      "error": 7,
+      "es": "El alfil se deja encerrar: {b5} y {c4} lo atrapan en b3. Tras {a6} hay que tomar en c6.",
+      "en": "The bishop gets itself locked in: {b5} and {c4} trap it on b3. After {a6}, White has to take on c6."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 Nc6 Bb5 a6 Bc4 e6",
+    "error": 7,
+    "es": "Retirar el alfil a c4 pierde dos tiempos. Con {e6} deja de mirar a f7 y {d5} llega enseguida.",
+    "en": "Retreating the bishop to c4 loses two tempi. After {e6} it no longer looks at f7 and {d5} comes at once."
+  },
+  "endgame": {
+    "es": "Con caballo contra alfil y el centro cerrado, el final favorece a las blancas: los peones c doblados son difíciles de defender.",
+    "en": "With knight against bishop and a closed centre, the ending favours White: the doubled c-pawns are hard to defend."
+  }
+}

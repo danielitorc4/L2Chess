@@ -18,7 +18,8 @@ function positions() {
     if (index) return index;
     const ideas = new Map(Object.entries(COMMON).map(([line, idea]) => [keyOf(line), idea]));
     const cards = new Map<string, Card>();
-    for (const card of CARDS) {
+    // Donde coinciden, gana la variante: empieza más tarde que su familia.
+    for (const card of CARDS.toSorted((a, b) => a.start - b.start)) {
         replay(card.main)
             .slice(card.start)
             .forEach(({ fenAfter }, i) => {

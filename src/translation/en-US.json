@@ -417,6 +417,7 @@
     "Coach.Opening.NoDatabase": "You have not chosen a game database.",
     "Coach.Opening.NoEngine": "Stockfish is needed to evaluate the moves.",
     "Coach.Opening.NoGames": "There are no games with this position.",
+    "Coach.Opening.OtherCard": "See the card: {{name}}",
     "Coach.Opening.Piece.B": "bishop on {{square}}",
     "Coach.Opening.Piece.K": "king on {{square}}",
     "Coach.Opening.Piece.N": "knight on {{square}}",

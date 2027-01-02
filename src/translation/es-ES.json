@@ -419,6 +419,7 @@
     "Coach.Opening.NoDatabase": "No has elegido ninguna base de partidas.",
     "Coach.Opening.NoEngine": "Hace falta Stockfish para valorar las jugadas.",
     "Coach.Opening.NoGames": "No hay partidas con esta posición.",
+    "Coach.Opening.OtherCard": "Ver la ficha: {{name}}",
     "Coach.Opening.Piece.B": "alfil de {{square}}",
     "Coach.Opening.Piece.K": "rey de {{square}}",
     "Coach.Opening.Piece.N": "caballo de {{square}}",

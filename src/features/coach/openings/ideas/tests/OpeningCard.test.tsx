@@ -78,3 +78,13 @@ test("shows nothing away from the known openings", async () => {
   const { container } = await render("a4");
   expect(container.querySelector("article")).toBeNull();
 });
+
+test("a variation links to the card of its family", async () => {
+  const { container, click } = await render("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6");
+  // Solo lo que cambia: la estructura está en la ficha de la Siciliana.
+  expect(container.textContent).not.toContain("Coach.Opening.Structure");
+  await click("Coach.Opening.OtherCard");
+  expect(container.textContent).toContain("Coach.Opening.Structure");
+  await click("Coach.Opening.OtherCard");
+  expect(container.textContent).not.toContain("Coach.Opening.Structure");
+});

@@ -1,0 +1,120 @@
+{
+  "id": "caro-classical",
+  "side": "black",
+  "name": {
+    "es": "Caro-Kann Clásica",
+    "en": "Caro-Kann, Classical Variation"
+  },
+  "book": "caroKann",
+  "family": "caro-kann",
+  "main": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Defiende el [e4] y desarrolla.",
+      "en": "It defends the [e4] and develops.",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "Cede el centro para que el [Bc8] pueda salir.",
+      "en": "It gives up the centre so that the [Bc8] can come out."
+    },
+    {
+      "es": "Recupera el peón con una pieza bien colocada.",
+      "en": "It regains the pawn with a well-placed piece."
+    },
+    {
+      "es": "La idea de toda la apertura: el alfil sale antes de {e6}, y además ataca al caballo.",
+      "en": "The point of the whole opening: the bishop comes out before {e6}, and it also attacks the knight.",
+      "see": ["Bf5>e4"]
+    },
+    {
+      "es": "Salva el caballo y echa al alfil.",
+      "en": "It saves the knight and chases the bishop.",
+      "see": ["Ng3>f5"]
+    },
+    {
+      "es": "Se retira conservando la diagonal.",
+      "en": "It retreats while keeping the diagonal."
+    },
+    {
+      "es": "Quiere encerrar al alfil con {h5}.",
+      "en": "It wants to trap the bishop with {h5}."
+    },
+    {
+      "es": "Le abre una salida por h7.",
+      "en": "It opens an exit on h7."
+    },
+    {
+      "es": "Desarrolla y mira a e5.",
+      "en": "It develops and looks at e5.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Impide {Ne5}, que molestaría al [Bg6].",
+      "en": "It stops {Ne5}, which would bother the [Bg6].",
+      "see": ["Nd7>e5"]
+    },
+    {
+      "es": "Gana espacio y fija el flanco de rey negro.",
+      "en": "It gains space and fixes Black's kingside.",
+      "see": ["h5>g6"]
+    },
+    {
+      "es": "El alfil sigue en su diagonal.",
+      "en": "The bishop stays on its diagonal.",
+      "see": ["Bh7>d3"]
+    },
+    {
+      "es": "Ofrece el cambio de la pieza más activa de las negras.",
+      "en": "It offers a trade for Black's most active piece.",
+      "see": ["Bd3>h7"]
+    },
+    {
+      "es": "Acepta: con menos espacio conviene cambiar piezas.",
+      "en": "It accepts: with less space, trading pieces helps."
+    },
+    {
+      "es": "La dama recaptura y quedan listos {Bd2} y el enroque largo.",
+      "en": "The queen recaptures, and {Bd2} and queenside castling are ready."
+    }
+  ],
+  "others": [
+    {
+      "at": 7,
+      "move": "Nf6",
+      "es": "Permite {Nxf6+} y acepta peones doblados a cambio de una estructura firme y columnas abiertas.",
+      "en": "It allows {Nxf6+} and accepts doubled pawns in return for a firm structure and open files.",
+      "see": ["Nf6>e4"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras cambian en e4 para desarrollar el alfil de casillas claras antes de {e6}. Quedan muy sólidas, con algo menos de espacio.",
+    "en": "Black trades on e4 to develop the light-squared bishop before {e6}. Black is very solid, with a little less space."
+  },
+  "plans": {
+    "white": {
+      "es": "Ganar espacio con {h4} y {h5}, enrocar largo y avanzar en el centro.",
+      "en": "Gain space with {h4} and {h5}, castle long and advance in the centre."
+    },
+    "black": {
+      "es": "Completar el desarrollo con {e6} y {Ngf6}, y romper con {c5}.",
+      "en": "Complete development with {e6} and {Ngf6}, and break with {c5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5",
+      "from": 8,
+      "by": "white",
+      "es": "{Ng3}, {h4} y, cuando llega el caballo, {h5}: las blancas ganan espacio persiguiendo al alfil.",
+      "en": "{Ng3}, {h4} and, once the knight is out, {h5}: White gains space by chasing the bishop."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nf6 h4 h5 Ne5",
+    "error": 14,
+    "es": "Frenar el peón con {h5} olvida la otra amenaza: {Ne5} ataca al [Bg6] y no tiene buena retirada.",
+    "en": "Stopping the pawn with {h5} forgets the other threat: {Ne5} attacks the [Bg6], which has no good retreat."
+  }
+}

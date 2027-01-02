@@ -1,0 +1,90 @@
+{
+  "id": "kan",
+  "side": "black",
+  "name": {
+    "es": "Siciliana, variante Kan",
+    "en": "Sicilian, Kan Variation"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Bc5 Nb3 Be7 O-O d6",
+  "start": 7,
+  "ideas": [
+    {
+      "es": "Cierra b5 a los caballos blancos y no enseña todavía ningún plan.",
+      "en": "It closes b5 to the white knights and does not reveal any plan yet.",
+      "see": ["a6>b5"]
+    },
+    {
+      "es": "Defiende el [e4] sin sacar el [Nb1]: así sigue siendo posible {c4}.",
+      "en": "It defends the [e4] without moving the [Nb1], so {c4} is still possible.",
+      "see": ["Bd3>e4"]
+    },
+    {
+      "es": "Pregunta al [Nd4] enseguida: o se retira o pide defensa.",
+      "en": "It questions the [Nd4] at once: it must retreat or be defended.",
+      "see": ["Bc5>d4"]
+    },
+    {
+      "es": "Echa al alfil, pero el caballo deja el centro.",
+      "en": "It chases the bishop, but the knight leaves the centre.",
+      "see": ["Nb3>c5"]
+    },
+    {
+      "es": "Ya ha conseguido lo que quería: el caballo blanco está peor en b3.",
+      "en": "It has already got what it wanted: the white knight is worse on b3."
+    },
+    {
+      "es": "El rey a salvo antes de elegir entre {c4} y {f4}.",
+      "en": "The king gets safe before choosing between {c4} and {f4}."
+    },
+    {
+      "es": "Forma el erizo: peones en a6, d6 y e6 que esperan el momento de romper.",
+      "en": "It forms the Hedgehog: pawns on a6, d6 and e6 waiting for the right moment to break.",
+      "see": ["d6>e5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 8,
+      "move": "Nc3",
+      "es": "Natural, pero deja {c4} para nunca: las negras siguen con {Qc7} o {b5}.",
+      "en": "Natural, but {c4} will never come: Black continues with {Qc7} or {b5}."
+    },
+    {
+      "at": 8,
+      "move": "c4",
+      "es": "El muro de Maróczy: quita {d5} y {b5}, a cambio de perder tiempo.",
+      "en": "The Maróczy Bind: it takes away {d5} and {b5}, at the cost of time."
+    }
+  ],
+  "idea": {
+    "es": "Las negras juegan {a6} muy pronto y dejan todo lo demás abierto. Aceptan menos espacio y esperan a contraatacar con {b5} o {d5}.",
+    "en": "Black plays {a6} very early and leaves everything else open. Black accepts less space and waits to strike back with {b5} or {d5}."
+  },
+  "plans": {
+    "white": {
+      "es": "Ganar espacio con {c4} y atacar despacio en el flanco de rey.",
+      "en": "Gain space with {c4} and attack slowly on the kingside."
+    },
+    "black": {
+      "es": "Montar el erizo y romper con {b5} o {d5} cuando las blancas se descuiden.",
+      "en": "Set up the Hedgehog and break with {b5} or {d5} when White is not careful."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Bc5 Nb3 Be7 O-O d6",
+      "from": 9,
+      "by": "black",
+      "es": "{Bc5}, {Be7} y {d6}: el alfil molesta al caballo y vuelve.",
+      "en": "{Bc5}, {Be7} and {d6}: the bishop bothers the knight and goes back."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Nc3 Nc6 Be3 Bb4 Nxc6 bxc6 Qd4",
+    "error": 12,
+    "es": "Clavar con {Bb4} antes de tiempo: {Nxc6} y {Qd4} atacan a la vez al alfil y el [g7].",
+    "en": "Pinning with {Bb4} too early: {Nxc6} and {Qd4} attack the bishop and the [g7] at the same time."
+  }
+}

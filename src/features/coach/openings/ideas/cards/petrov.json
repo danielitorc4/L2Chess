@@ -1,0 +1,150 @@
+{
+  "id": "petrov",
+  "side": "black",
+  "name": {
+    "es": "Defensa Petrov",
+    "en": "Petrov's Defense"
+  },
+  "main": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 c6",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Responde a un ataque con otro: en vez de defender el [e5], va contra el [e4].",
+      "en": "It answers an attack with another: instead of defending the [e5], it goes for the [e4].",
+      "see": ["Nf3>e5", "Nf6>e4"]
+    },
+    {
+      "es": "Acepta el reto y toma el peón. Las negras tienen que echar al caballo antes de recuperarlo.",
+      "en": "It takes up the challenge and grabs the pawn. Black has to chase the knight away before taking back."
+    },
+    {
+      "es": "Primero se echa al caballo. Tomar en e4 enseguida sería más arriesgado por {Qe2}.",
+      "en": "First the knight is chased away. Taking on e4 at once would be riskier because of {Qe2}.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Vuelve a su sitio. El caballo ha hecho tres viajes, pero el negro también tendrá que moverse.",
+      "en": "Back to its place. The knight has made three trips, but Black's will have to move too."
+    },
+    {
+      "es": "Recupera el peón: el material está igualado y la columna e, abierta.",
+      "en": "It regains the pawn: material is level and the e-file is open."
+    },
+    {
+      "es": "Ocupa el centro y prepara {Bd3} para preguntar al [Ne4].",
+      "en": "It takes the centre and prepares {Bd3} to question the [Ne4]."
+    },
+    {
+      "es": "Sostiene el [Ne4] en el centro. Las negras quieren que cueste trabajo echarlo.",
+      "en": "It supports the [Ne4] in the centre. Black wants it to be hard to dislodge.",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "Desarrolla y se opone al caballo centralizado.",
+      "en": "It develops and challenges the centralised knight.",
+      "see": ["Bd3>e4"]
+    },
+    {
+      "es": "Coloca el alfil en su mejor diagonal, hacia el rey blanco.",
+      "en": "It puts the bishop on its best diagonal, towards the white king."
+    },
+    {
+      "es": "Con la columna e abierta, el rey no debe quedarse en el centro.",
+      "en": "With the e-file open, the king must not stay in the centre."
+    },
+    {
+      "es": "Por la misma razón, enroque inmediato.",
+      "en": "Castling at once, for the same reason."
+    },
+    {
+      "es": "Ataca el [d5], que es la base del [Ne4]. Es la ruptura principal de las blancas.",
+      "en": "It attacks the [d5], the base of the [Ne4]. This is White's main break.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Refuerza el [d5] para que el caballo siga en e4.",
+      "en": "It supports the [d5] so that the knight can stay on e4.",
+      "see": ["c6>d5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "d4",
+      "es": "La otra línea principal: abre el centro y deja que las negras tomen en e4.",
+      "en": "The other main line: it opens the centre and lets Black take on e4."
+    },
+    {
+      "at": 8,
+      "move": "Nc3",
+      "es": "Cambia el caballo activo y enroca largo. Las blancas aceptan peones doblados por desarrollo.",
+      "en": "It trades the active knight and castles long. White accepts doubled pawns for development."
+    }
+  ],
+  "idea": {
+    "es": "Las negras contraatacan e4 en lugar de defender e5. El resultado suele ser una posición simétrica, con la columna e abierta y el [Ne4] en el centro.",
+    "en": "Black counterattacks e4 instead of defending e5. The result is usually a symmetrical position with an open e-file and the [Ne4] in the centre."
+  },
+  "plans": {
+    "white": {
+      "es": "Socavar el [Ne4] con {c4} y usar la jugada de ventaja para presionar por la columna e.",
+      "en": "Undermine the [Ne4] with {c4} and use the extra move to press along the e-file."
+    },
+    "black": {
+      "es": "Mantener el [Ne4] con {d5} y {c6}, o retirarlo sin perder tiempo y cambiar torres.",
+      "en": "Keep the [Ne4] with {d5} and {c6}, or retreat it without losing time and trade rooks."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6",
+    "es": "Peones en d4 y d5 con la columna e abierta. La estructura es simétrica: cuenta quién usa antes la columna y la casilla e5 o e4.",
+    "en": "Pawns on d4 and d5 with the e-file open. The structure is symmetrical: what counts is who first uses the file and the e5- or e4-square."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4",
+      "from": 4,
+      "by": "white",
+      "es": "{Nxe5}, {Nf3} y {d4}: toma, vuelve y ocupa el centro.",
+      "en": "{Nxe5}, {Nf3} and {d4}: take, return and occupy the centre."
+    },
+    {
+      "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6",
+      "from": 7,
+      "by": "black",
+      "es": "{Nxe4}, {d5} y {Bd6}: el caballo se queda en el centro, apoyado por el peón.",
+      "en": "{Nxe4}, {d5} and {Bd6}: the knight stays in the centre, backed by the pawn."
+    },
+    {
+      "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4",
+      "from": 10,
+      "by": "white",
+      "es": "{Bd3}, enroque y {c4}: las blancas preguntan al centro negro una y otra vez.",
+      "en": "{Bd3}, castling and {c4}: White questions the black centre again and again."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+",
+      "error": 8,
+      "es": "Tras {Qe2}, el caballo no puede irse sin más: {Nc6+} descubre un jaque y gana la dama.",
+      "en": "After {Qe2}, the knight cannot simply leave: {Nc6+} uncovers a check and wins the queen."
+    },
+    {
+      "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Bf5 Qe2",
+      "error": 10,
+      "es": "Defender el caballo con el alfil pierde una pieza: {Qe2} lo clava contra el rey y después llega {d3}.",
+      "en": "Defending the knight with the bishop loses a piece: {Qe2} pins it to the king, and then comes {d3}."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nf6 Nc3 Bc5 Nxe5",
+    "error": 6,
+    "es": "Desarrollar con {Bc5} se olvida del [e5]: {Nxe5} gana un peón sin problemas.",
+    "en": "Developing with {Bc5} forgets about the [e5]: {Nxe5} wins a pawn without trouble."
+  },
+  "endgame": {
+    "es": "Muchas partidas llegan a finales de torres simétricos, cerca de las tablas. La actividad por la columna e decide más que los peones.",
+    "en": "Many games reach symmetrical rook endings close to a draw. Activity along the e-file matters more than the pawns."
+  }
+}

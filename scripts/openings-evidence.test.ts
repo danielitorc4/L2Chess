@@ -1,10 +1,9 @@
 // @vitest-environment node
 import { spawn } from "node:child_process";
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
-import { Chess, makeUci } from "chessops";
+import { Chess } from "chessops";
 import { makeFen } from "chessops/fen";
-import { parsePgn } from "chessops/pgn";
 import { parseSan } from "chessops/san";
 import { expect, test } from "vitest";
 import { type Card, replay } from "../src/features/coach/openings/ideas/card";
@@ -14,12 +13,14 @@ import { cardLines, prefix } from "../src/features/coach/openings/ideas/check";
 /**
  * Los dos controles que no caben en cada prueba: el motor y las partidas de
  * maestros. Solo se ejecutan a mano, y su resultado queda en `evidence.json`:
- * `STOCKFISH=ruta MASTERS=carpeta-con-pgn pnpm test openings-evidence`
+ * `STOCKFISH=ruta MASTERS=partidas.txt pnpm test openings-evidence`
  */
 const { STOCKFISH, MASTERS } = process.env;
 const EVIDENCE = new URL("../src/features/coach/openings/ideas/evidence.json", import.meta.url)
     .pathname;
 const DEPTH = 17;
+/** Lo que no pasa se mira otra vez más a fondo, antes de darlo por malo. */
+const RECHECK_DEPTH = 24;
 const ENGINES = 4;
 /** Medio peón. */
 const MAX_LOSS = 50;
@@ -28,7 +29,8 @@ const MIN_BLUNDER = 75;
 /** Con esta ventaja, otra jugada más rápida no quita mérito a la elegida. */
 const WINNING = 300;
 const MIN_GAMES = 5;
-const MAX_PLIES = 80;
+/** Hasta qué jugada se busca la apertura en una partida. */
+const KEYED_PLIES = 30;
 
 function engine() {
     const process = spawn(STOCKFISH!);
@@ -47,12 +49,18 @@ function engine() {
     process.stdin.write("setoption name Threads value 1\nsetoption name Hash value 128\n");
     return {
         /** Centipeones para quien mueve. */
-        async score(fen: string) {
-            process.stdin.write(`position fen ${fen}\ngo depth ${DEPTH}\n`);
+        async score(fen: string, depth = DEPTH) {
+            process.stdin.write(`position fen ${fen}\ngo depth ${depth}\n`);
             return until("bestmove");
         },
         quit: () => process.kill(),
     };
+}
+
+async function scoreWith(stockfish: ReturnType<typeof engine>, position: Chess, depth?: number) {
+    if (position.isCheckmate()) return -10000;
+    if (position.isEnd()) return 0;
+    return stockfish.score(makeFen(position.toSetup()), depth);
 }
 
 /** Cada posición se analiza una vez; lo que pierde una jugada es la diferencia entre la de antes y la de después. */
@@ -70,12 +78,7 @@ async function evaluate(lines: string[]) {
             const stockfish = engine();
             for (let next = pending.pop(); next; next = pending.pop()) {
                 const [key, position] = next;
-                const score = position.isEnd()
-                    ? position.isCheckmate()
-                        ? -10000
-                        : 0
-                    : await stockfish.score(makeFen(position.toSetup()));
-                scores.set(key, score);
+                scores.set(key, await scoreWith(stockfish, position));
             }
             stockfish.quit();
         }),
@@ -83,36 +86,25 @@ async function evaluate(lines: string[]) {
     return scores;
 }
 
-/** Jugadas y posiciones de las partidas entre maestros: títulos de MI o GM, o 2400 de Elo. */
+/** Partidas entre maestros: una por línea, en SAN y ordenadas, para no repetir las jugadas comunes. */
 function masterGames() {
-    const games: { moves: string[]; keys: string[] }[] = [];
-    const seen = new Set<string>();
-    const strong = (title?: string, elo?: string) =>
-        title === "GM" || title === "IM" || Number(elo) >= 2400;
-    for (const file of readdirSync(MASTERS!)) {
-        for (const game of parsePgn(readFileSync(`${MASTERS}/${file}`, "utf8"))) {
-            const { headers } = game;
-            if (headers.has("FEN")) continue;
-            if (!strong(headers.get("WhiteTitle"), headers.get("WhiteElo"))) continue;
-            if (!strong(headers.get("BlackTitle"), headers.get("BlackElo"))) continue;
-            const position = Chess.default();
-            const moves: string[] = [];
-            const keys: string[] = [];
-            for (const { san } of game.moves.mainline()) {
-                const move = parseSan(position, san);
-                if (!move || moves.length >= MAX_PLIES) break;
-                position.play(move);
-                moves.push(makeUci(move));
-                if (moves.length <= 30) keys.push(keyOf(position));
-            }
-            const id = `${headers.get("White")}|${headers.get("Black")}|${moves.join("")}`;
-            if (moves.length < 10 || seen.has(id)) continue;
-            seen.add(id);
-            games.push({ moves, keys });
+    const games: { line: string; keys: string[] }[] = [];
+    const path: { san: string; key: string; position: Chess }[] = [];
+    for (const line of readFileSync(MASTERS!, "utf8").trim().split("\n")) {
+        const opening = line.split(" ", KEYED_PLIES);
+        const shared = opening.findIndex((san, i) => path[i]?.san !== san);
+        path.length = shared < 0 ? opening.length : shared;
+        for (const san of opening.slice(path.length)) {
+            const position = (path[path.length - 1]?.position ?? Chess.default()).clone();
+            position.play(parseSan(position, san)!);
+            path.push({ san, key: keyOf(position), position });
         }
+        games.push({ line, keys: path.map(({ key }) => key) });
     }
     return games;
 }
+
+const unsuffixed = (san: string) => san.replace(/[+#]$/, "");
 
 /** Tablero y turno: mucho más barato que escribir el FEN de cada posición. */
 function keyOf({ board, turn }: Chess): string {
@@ -137,29 +129,33 @@ test.runIf(STOCKFISH && MASTERS)(
         const scores = await evaluate(pending.flatMap(cardLines));
         const scoreOf = (position: Chess) => scores.get(keyOf(position))!;
 
-        const checkMoves = (line: string, from: number, error?: number) => {
+        const deeper = engine();
+        const problemOf = (index: number, loss: number, played: number, error?: number) => {
+            if (index + 1 === error) return loss < MIN_BLUNDER && `only loses ${loss}`;
+            return loss > MAX_LOSS && played < WINNING && `loses ${loss}`;
+        };
+        const checkMoves = async (line: string, from: number, error?: number) => {
             for (const [index, { before, after, number, san }] of replay(line).entries()) {
                 if (index < from) continue;
-                // Quien ha caído en la trampa ya no tiene buenas jugadas: cuentan las del otro.
+                // Quien ya ha fallado no tiene buenas jugadas: cuentan las del otro.
                 if (error !== undefined && index >= error && (index - error) % 2 === 1) continue;
                 const played = -scoreOf(after);
-                const loss = scoreOf(before) - played;
-                if (index + 1 === error) {
-                    if (loss < MIN_BLUNDER)
-                        problems.push(`${line}: ${number}${san} only loses ${loss}`);
-                } else if (loss > MAX_LOSS && played < WINNING) {
-                    problems.push(`${line}: ${number}${san} loses ${loss}`);
-                }
+                if (!problemOf(index, scoreOf(before) - played, played, error)) continue;
+                const again = -(await scoreWith(deeper, after, RECHECK_DEPTH));
+                const loss = (await scoreWith(deeper, before, RECHECK_DEPTH)) - again;
+                const problem = problemOf(index, loss, again, error);
+                if (problem) problems.push(`${line}: ${number}${san} ${problem}`);
             }
         };
 
         for (const card of pending) {
             const found = problems.length;
             for (const line of cardLines(card).slice(0, 1 + card.others.length))
-                checkMoves(line, card.start);
-            for (const { line } of card.maneuvers) checkMoves(line, card.start);
-            for (const { line, error } of card.traps) checkMoves(line, error - 1, error);
-            checkMoves(card.mistake.line, card.mistake.error);
+                await checkMoves(line, card.start);
+            for (const { line } of card.maneuvers ?? []) await checkMoves(line, card.start);
+            for (const { line, error } of card.traps ?? [])
+                await checkMoves(line, error - 1, error);
+            await checkMoves(card.mistake.line, card.mistake.error - 1, card.mistake.error);
 
             const own = new Set(
                 [prefix(card.main, card.start + 1), ...(card.also ?? [])].map((line) =>
@@ -167,15 +163,18 @@ test.runIf(STOCKFISH && MASTERS)(
                 ),
             );
             const ofCard = games.filter(({ keys }) => keys.some((key) => own.has(key)));
-            const maneuvers = card.maneuvers.map((maneuver) => countGames(maneuver, ofCard));
+            const maneuvers = (card.maneuvers ?? []).map((maneuver) =>
+                countGames(maneuver, ofCard),
+            );
             maneuvers.forEach((count, i) => {
                 if (count < MIN_GAMES)
-                    problems.push(`${card.id}: ${card.maneuvers[i].line} in ${count} games`);
+                    problems.push(`${card.id}: ${card.maneuvers![i].line} in ${count} games`);
             });
             console.log(card.id, ofCard.length, maneuvers);
             if (problems.length === found)
                 evidence[card.id] = { games: ofCard.length, maneuvers, lines: cardLines(card) };
         }
+        deeper.quit();
         writeFileSync(EVIDENCE, `${JSON.stringify(evidence, null, 2)}\n`);
         expect(problems).toEqual([]);
     },
@@ -183,16 +182,20 @@ test.runIf(STOCKFISH && MASTERS)(
 );
 
 /** Partidas donde ese bando hace las jugadas de la maniobra en ese orden, aunque haya otras en medio. */
-function countGames({ line, from, by }: Card["maneuvers"][number], games: { moves: string[] }[]) {
+function countGames(
+    { line, from, by }: NonNullable<Card["maneuvers"]>[number],
+    games: { line: string }[],
+) {
     const side = by === "white" ? 0 : 1;
     const wanted = replay(line)
         .slice(from)
         .filter(({ isWhite }) => isWhite === (by === "white"))
-        .map(({ uci }) => uci);
-    return games.filter(({ moves }) => {
+        .map(({ san }) => unsuffixed(san));
+    return games.filter((game) => {
+        const moves = game.line.split(" ");
         let next = 0;
         for (let i = side; i < moves.length && next < wanted.length; i += 2)
-            if (moves[i] === wanted[next]) next++;
+            if (unsuffixed(moves[i]) === wanted[next]) next++;
         return next === wanted.length;
     }).length;
 }

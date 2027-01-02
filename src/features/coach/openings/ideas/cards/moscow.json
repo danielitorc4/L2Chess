@@ -1,0 +1,148 @@
+{
+  "id": "moscow",
+  "side": "white",
+  "name": {
+    "es": "Siciliana, variante Moscú",
+    "en": "Sicilian, Moscow Variation"
+  },
+  "book": "sicilian",
+  "main": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4 Nf6 Nc3 g6 d4 cxd4 Nxd4 Bg7",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Un jaque que cambia los alfiles de casillas claras y evita toda la teoría de la Siciliana abierta.",
+      "en": "A check that trades the light-squared bishops and avoids all the theory of the Open Sicilian.",
+      "see": ["Bb5>e8"]
+    },
+    {
+      "es": "La respuesta más simple: ofrece el cambio.",
+      "en": "The simplest answer: it offers the trade."
+    },
+    {
+      "es": "Acepta. Después las blancas pondrán sus peones en casillas claras, sin alfil que estorbar.",
+      "en": "It accepts. White will then put the pawns on light squares, with no bishop to get in the way.",
+      "see": ["Bd7>b5"]
+    },
+    {
+      "es": "Recaptura con la dama y guarda la casilla c6 para el caballo.",
+      "en": "It recaptures with the queen and keeps the c6-square for the knight."
+    },
+    {
+      "es": "Con los alfiles cambiados, el [c4] no molesta a nadie y domina d5.",
+      "en": "With the bishops gone, the [c4] is in nobody's way and controls d5.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Ataca el [e4] y obliga a defenderlo.",
+      "en": "It attacks the [e4] and forces White to defend it.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4] y suma control sobre d5.",
+      "en": "It defends the [e4] and adds control of d5.",
+      "see": ["Nc3>e4", "Nc3>d5"]
+    },
+    {
+      "es": "Prepara el alfil contra el centro blanco, la única pieza menor que puede presionarlo bien.",
+      "en": "It prepares the bishop against White's centre, the one minor piece that can press it well.",
+      "see": ["g6>f5"]
+    },
+    {
+      "es": "Abre la posición con más espacio.",
+      "en": "It opens the position with more space.",
+      "see": ["d4>c5"]
+    },
+    {
+      "es": "Cambia el peón lateral por uno central.",
+      "en": "It trades a wing pawn for a central one."
+    },
+    {
+      "es": "Queda la cadena de e4 y c4, el llamado muro de Maróczy, que frena {d5}.",
+      "en": "This leaves the e4 and c4 chain, known as the Maróczy Bind, which holds back {d5}."
+    },
+    {
+      "es": "El alfil mira a d4. Las negras jugarán contra las casillas oscuras.",
+      "en": "The bishop looks at d4. Black will play on the dark squares."
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "Nd7",
+      "es": "Evita el cambio y quiere ganar la pareja de alfiles con {a6}, a cambio de un poco de retraso.",
+      "en": "It avoids the trade and wants the bishop pair with {a6}, at the cost of some development."
+    },
+    {
+      "at": 5,
+      "move": "Nc6",
+      "es": "Lleva a una especie de Rossolimo: las blancas enrocan y preparan {d4}.",
+      "en": "It leads to a kind of Rossolimo: White castles and prepares {d4}."
+    }
+  ],
+  "idea": {
+    "es": "El jaque en b5 cambia el alfil malo de las blancas y facilita un centro con peones en e4 y c4. Es una forma sencilla de jugar con ventaja de espacio.",
+    "en": "The check on b5 trades White's bad bishop and makes a centre with pawns on e4 and c4 easy to build. It is a simple way to play with more space."
+  },
+  "plans": {
+    "white": {
+      "es": "Mantener los peones en e4 y c4, evitar cambios y preparar {Nd5}.",
+      "en": "Keep the pawns on e4 and c4, avoid trades and prepare {Nd5}."
+    },
+    "black": {
+      "es": "Cambiar piezas para aliviar la falta de espacio y buscar {b5} o {f5}.",
+      "en": "Trade pieces to ease the lack of space and look for {b5} or {f5}."
+    }
+  },
+  "structure": {
+    "line": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4 Nf6 Nc3 g6 d4 cxd4 Nxd4 Bg7",
+    "es": "Muro de Maróczy: peones en e4 y c4 contra d6 y e7. Las blancas tienen más espacio; las negras viven de {b5} y de las casillas oscuras.",
+    "en": "Maróczy Bind: pawns on e4 and c4 against d6 and e7. White has more space; Black lives off {b5} and the dark squares."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O",
+      "from": 4,
+      "by": "white",
+      "es": "{Bb5+}, {Bxd7+} y enroque: tres jugadas y las blancas están listas.",
+      "en": "{Bb5+}, {Bxd7+} and castling: three moves and White is ready."
+    },
+    {
+      "line": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4 Nf6 Nc3",
+      "from": 6,
+      "by": "white",
+      "es": "{Bxd7+}, {c4} y {Nc3}: el orden exacto para dominar d5.",
+      "en": "{Bxd7+}, {c4} and {Nc3}: the exact order to rule d5."
+    },
+    {
+      "line": "e4 c5 Nf3 d6 Bb5+ Nd7 O-O a6 Bd3 Ngf6",
+      "from": 5,
+      "by": "black",
+      "es": "{Nd7}, {a6} y {Ngf6}: las negras conservan el alfil y piden a las blancas que se decidan.",
+      "en": "{Nd7}, {a6} and {Ngf6}: Black keeps the bishop and asks White to decide."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 c5 Nf3 d6 Bb5+ Nc6 d4 Bd7 d5 Ne5 Bxd7+",
+      "error": 8,
+      "es": "{Bd7} llega tarde: {d5} ataca al caballo, y las blancas ganan espacio y tiempo.",
+      "en": "{Bd7} comes too late: {d5} hits the knight, and White gains space and time."
+    },
+    {
+      "line": "e4 c5 Nf3 d6 Bb5+ Nd7 O-O a6 Re1 axb5",
+      "error": 9,
+      "es": "{Re1} se olvida del alfil: las negras lo toman y las blancas no tienen nada a cambio.",
+      "en": "{Re1} forgets about the bishop: Black takes it and White has nothing in return."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 d6 Bb5+ Nd7 d4 Nf6 Nc3 cxd4 Qxd4 g6 Bg5",
+    "error": 12,
+    "es": "Preparar el alfil con {g6} demasiado pronto: {Bg5} presiona el [Nf6], y {e5} llegará con el rey negro todavía en el centro.",
+    "en": "Preparing the bishop with {g6} too early: {Bg5} presses the [Nf6], and {e5} will come with the black king still in the centre."
+  },
+  "endgame": {
+    "es": "Sin los alfiles de casillas claras, el [Bg7] negro puede ser mejor que un caballo blanco pasivo. Las blancas confían en el espacio.",
+    "en": "With the light-squared bishops gone, the black [Bg7] can be better than a passive white knight. White relies on space."
+  }
+}

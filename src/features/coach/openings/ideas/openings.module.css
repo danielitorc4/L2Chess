@@ -46,6 +46,19 @@
   padding-top: 12px;
   border-top: 1px solid var(--l2-line);
 }
+.card summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.card details {
+  padding-top: 12px;
+  border-top: 1px solid var(--l2-line);
+}
+.card details > div {
+  display: grid;
+  gap: 8px;
+  padding-top: 8px;
+}
 .card :is(ul, dl) {
   display: grid;
   gap: 12px;

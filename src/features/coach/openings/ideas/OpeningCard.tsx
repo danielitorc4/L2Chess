@@ -11,7 +11,7 @@ import { MoveChip } from "../../MoveChip";
 import { type BoardPreview, boardPreviewAtom } from "../../preview";
 import { type Card, replay } from "./card";
 import { CardText } from "./CardText";
-import { findCard } from "./catalog";
+import { CARDS, findCard } from "./catalog";
 import evidence from "./evidence.json";
 import classes from "./openings.module.css";
 
@@ -23,10 +23,35 @@ type Shown = { id: string; ply: number };
 /** Ficha de la apertura. `fens` va de la raíz a la posición actual; sin ficha no enseña nada. */
 export function OpeningCard({ fens }: { fens: string[] }) {
   const card = findCard(fens);
-  return card && <CardView key={card.id} card={card} nodeFen={fens[fens.length - 1]} />;
+  return card && <CardWithFamily key={card.id} card={card} nodeFen={fens[fens.length - 1]} />;
 }
 
-function CardView({ card, nodeFen }: { card: Card; nodeFen: string }) {
+/** Una variante solo cuenta lo que cambia; lo demás está en la ficha de su familia. */
+function CardWithFamily({ card, nodeFen }: { card: Card; nodeFen: string }) {
+  const { t, i18n } = useTranslation();
+  const [showFamily, setShowFamily] = useState(false);
+  const family = CARDS.find(({ id }) => id === card.family);
+  const [current, other] = showFamily && family ? [family, card] : [card, family];
+  return (
+    <CardView key={current.id} card={current} nodeFen={nodeFen}>
+      {other && (
+        <Button size="compact-sm" variant="light" onClick={() => setShowFamily(!showFamily)}>
+          {t("Coach.Opening.OtherCard", { name: other.name[coachLanguage(i18n.language)] })}
+        </Button>
+      )}
+    </CardView>
+  );
+}
+
+function CardView({
+  card,
+  nodeFen,
+  children,
+}: {
+  card: Card;
+  nodeFen: string;
+  children: ReactNode;
+}) {
   const { t, i18n } = useTranslation();
   const language = coachLanguage(i18n.language);
   const [preview, setPreview] = useAtom(boardPreviewAtom);
@@ -60,6 +85,7 @@ function CardView({ card, nodeFen }: { card: Card; nodeFen: string }) {
     </CardLine>
   );
   const text = (content: Card["idea"]) => <CardText text={content} language={language} />;
+  const { structure, maneuvers, traps } = card;
   const books = BOOKS.filter(({ opening }) => opening !== undefined && opening === card.book);
 
   return (
@@ -78,75 +104,88 @@ function CardView({ card, nodeFen }: { card: Card; nodeFen: string }) {
         </dl>
       </section>
 
-      <section>
-        <h3>{t("Coach.Opening.Structure")}</h3>
-        <p>{text(card.structure)}</p>
-        <div className={classes.line}>
-          <Button
-            size="compact-sm"
-            variant="light"
-            onClick={() =>
-              show("structure", { ref: { line: 0, ply: 0 }, fen: pawnsOnly(card.structure.line) })
-            }
-          >
-            {t("Coach.Opening.ShowStructure")}
-          </Button>
-          {shown?.id === "structure" && back}
-        </div>
-      </section>
+      {structure && (
+        <Folded title={t("Coach.Opening.Structure")}>
+          <p>{text(structure)}</p>
+          <div className={classes.line}>
+            <Button
+              size="compact-sm"
+              variant="light"
+              onClick={() =>
+                show("structure", { ref: { line: 0, ply: 0 }, fen: pawnsOnly(structure.line) })
+              }
+            >
+              {t("Coach.Opening.ShowStructure")}
+            </Button>
+            {shown?.id === "structure" && back}
+          </div>
+        </Folded>
+      )}
 
-      <section>
-        <h3>{t("Coach.Opening.Maneuvers")}</h3>
-        <ul>
-          {card.maneuvers.map((maneuver, i) => (
-            <li key={maneuver.line}>
-              <p>{text(maneuver)}</p>
-              {line(`maneuver-${i}`, maneuver.line, maneuver.from)}
-              {checked[card.id] && (
-                <small>
-                  {t("Coach.Opening.MasterGames", { count: checked[card.id]!.maneuvers[i] })}
-                </small>
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
+      {maneuvers && (
+        <Folded title={t("Coach.Opening.Maneuvers")}>
+          <ul>
+            {maneuvers.map((maneuver, i) => (
+              <li key={maneuver.line}>
+                <p>{text(maneuver)}</p>
+                {line(`maneuver-${i}`, maneuver.line, maneuver.from)}
+                {checked[card.id] && (
+                  <small>
+                    {t("Coach.Opening.MasterGames", { count: checked[card.id]!.maneuvers[i] })}
+                  </small>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Folded>
+      )}
 
-      <section>
-        <h3>{t("Coach.Opening.Traps")}</h3>
-        <ul>
-          {card.traps.map((trap, i) => (
-            <li key={trap.line}>
-              <p>{text(trap)}</p>
-              {line(`trap-${i}`, trap.line, card.start)}
-            </li>
-          ))}
-        </ul>
-      </section>
+      {traps && (
+        <Folded title={t("Coach.Opening.Traps")}>
+          <ul>
+            {traps.map((trap, i) => (
+              <li key={trap.line}>
+                <p>{text(trap)}</p>
+                {line(`trap-${i}`, trap.line, card.start)}
+              </li>
+            ))}
+          </ul>
+        </Folded>
+      )}
 
-      <section>
-        <h3>{t("Coach.Opening.Mistake")}</h3>
+      <Folded title={t("Coach.Opening.Mistake")}>
         <p>{text(card.mistake)}</p>
         {line("mistake", card.mistake.line, card.start)}
-      </section>
+      </Folded>
 
-      <section>
-        <h3>{t("Coach.Opening.Endgame")}</h3>
-        <p>{text(card.endgame)}</p>
-      </section>
+      {card.endgame && (
+        <Folded title={t("Coach.Opening.Endgame")}>
+          <p>{text(card.endgame)}</p>
+        </Folded>
+      )}
 
       {books.length > 0 && (
-        <section>
-          <h3>{t("Coach.Opening.Books")}</h3>
+        <Folded title={t("Coach.Opening.Books")}>
           <p>
             {books.map((book) => editionFor(book, language).title).join(" · ")}.{" "}
             <Link to="/library">{t("Coach.Opening.Library")}</Link>
           </p>
-        </section>
+        </Folded>
       )}
 
+      {children}
       <footer>{t("Coach.Opening.Source")}</footer>
     </article>
+  );
+}
+
+/** A la vista quedan la idea y los planes; lo demás se abre al pulsarlo. */
+function Folded({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details>
+      <summary>{title}</summary>
+      <div>{children}</div>
+    </details>
   );
 }
 

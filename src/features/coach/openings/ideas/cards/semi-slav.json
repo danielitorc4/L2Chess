@@ -1,0 +1,94 @@
+{
+  "id": "semi-slav",
+  "side": "black",
+  "name": {
+    "es": "Defensa Semieslava",
+    "en": "Semi-Slav Defense"
+  },
+  "book": "slav",
+  "family": "slav",
+  "main": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7",
+  "start": 7,
+  "ideas": [
+    {
+      "es": "Forma un triángulo muy sólido y amenaza tomar en c4 para conservar el peón con {b5}. El precio: encierra al [Bc8].",
+      "en": "It forms a very solid triangle and threatens to take on c4 and keep the pawn with {b5}. The price: it shuts in the [Bc8].",
+      "see": ["d5>c4", "e6>d5"]
+    },
+    {
+      "es": "Defiende el [c4] y evita complicaciones. También encierra al [Bc1].",
+      "en": "It defends the [c4] and avoids complications. It also shuts in the [Bc1].",
+      "see": ["Bf1>c4"]
+    },
+    {
+      "es": "Apoya las rupturas {c5} y {e5}.",
+      "en": "It supports the {c5} and {e5} breaks.",
+      "see": ["Nd7>c5", "Nd7>e5"]
+    },
+    {
+      "es": "Desarrolla y prepara {e4}.",
+      "en": "It develops and prepares {e4}.",
+      "see": ["Bd3>e4"]
+    },
+    {
+      "es": "Espera a que el alfil se mueva para tomar: así las blancas pierden un tiempo.",
+      "en": "It waits for the bishop to move before taking, so White loses a tempo."
+    },
+    {
+      "es": "Recupera el peón.",
+      "en": "It regains the pawn."
+    },
+    {
+      "es": "La idea de la variante Merano: gana espacio atacando al alfil.",
+      "en": "The point of the Meran Variation: it gains space by attacking the bishop.",
+      "see": ["b5>c4"]
+    },
+    {
+      "es": "Vuelve a la diagonal para apoyar {e4}.",
+      "en": "It goes back to the diagonal to support {e4}.",
+      "see": ["Bd3>e4"]
+    },
+    {
+      "es": "El [Bb7] ya tiene su sitio: cuando llegue {c5}, dominará la gran diagonal.",
+      "en": "The [Bb7] has found its place: once {c5} comes, it will rule the long diagonal."
+    }
+  ],
+  "others": [
+    {
+      "at": 8,
+      "move": "Bg5",
+      "es": "La línea más aguda: las negras pueden ir a la Botvinnik con {dxc4}, o jugar {h6} o {Nbd7}.",
+      "en": "The sharpest line: Black can enter the Botvinnik with {dxc4}, or play {h6} or {Nbd7}.",
+      "see": ["Bg5>f6"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras sostienen d5 con dos peones y renuncian de momento al [Bc8]. Después lo liberan con {dxc4}, {b5} y {c5}.",
+    "en": "Black holds d5 with two pawns and gives up on the [Bc8] for now. Later it is freed with {dxc4}, {b5} and {c5}."
+  },
+  "plans": {
+    "white": {
+      "es": "Conseguir {e4} en buenas condiciones, antes de que las negras jueguen {c5}.",
+      "en": "Get {e4} in under good conditions, before Black plays {c5}."
+    },
+    "black": {
+      "es": "Tomar en c4 en el momento justo, ganar espacio y romper con {c5}.",
+      "en": "Take on c4 at the right moment, gain space and break with {c5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7",
+      "from": 11,
+      "by": "black",
+      "es": "{dxc4}, {b5} y {Bb7}: el plan Merano completo.",
+      "en": "{dxc4}, {b5} and {Bb7}: the full Meran plan."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 dxc4 e4 b5 e5 h6 exf6 hxg5",
+    "error": 15,
+    "es": "Tomar el caballo enseguida: tras {hxg5} las blancas han perdido su mejor alfil y las negras conservan sus peones. Antes hay que jugar {Bh4}.",
+    "en": "Taking the knight at once: after {hxg5} White has lost the best bishop and Black keeps the pawns. {Bh4} has to come first."
+  }
+}

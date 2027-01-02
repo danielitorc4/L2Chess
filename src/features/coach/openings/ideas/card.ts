@@ -30,6 +30,8 @@ export type Card = {
     id: string;
     side: Color;
     name: Text;
+    /** Ficha de su familia. Una variante solo lleva lo que cambia respecto a ella. */
+    family?: string;
     book?: Opening;
     main: string;
     /** Jugadas de `main` anteriores a la apertura; su idea está en `common.json`. */
@@ -42,13 +44,13 @@ export type Card = {
     others: (Idea & { at: number; move: string })[];
     idea: Text;
     plans: Record<Color, Text>;
-    structure: Text & { line: string };
+    structure?: Text & { line: string };
     /** Las jugadas de `by` posteriores a `from` son la maniobra. */
-    maneuvers: (Text & { line: string; from: number; by: Color })[];
+    maneuvers?: (Text & { line: string; from: number; by: Color })[];
     /** `error` es el número de la jugada que pierde, contando desde 1. */
-    traps: (Text & { line: string; error: number })[];
+    traps?: (Text & { line: string; error: number })[];
     mistake: Text & { line: string; error: number };
-    endgame: Text;
+    endgame?: Text;
 };
 
 export type CardMove = LineMove & { move: Move; uci: string; before: Chess; after: Chess };

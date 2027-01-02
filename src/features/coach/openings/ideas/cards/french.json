@@ -143,10 +143,10 @@
     }
   ],
   "mistake": {
-    "line": "e4 e6 d4 d5 Nc3 Nf6 e5 Ne4 Nxe4 dxe4",
-    "error": 8,
-    "es": "Saltar a e4 en lugar de volver a d7. Tras el cambio, el peón que queda en e4 está aislado, y las blancas lo rodean con calma.",
-    "en": "Jumping to e4 instead of going back to d7. After the exchange, the pawn left on e4 is isolated, and White calmly surrounds it."
+    "line": "e4 e6 d4 d5 Nc3 c5 exd5 exd5 dxc5",
+    "error": 6,
+    "es": "Jugar {c5} contra {Nc3} como si fuera la variante del Avance. Tras {exd5} y {dxc5} las negras quedan con un peón menos y el [d5] aislado. Contra {Nc3} se juega {Nf6} o {Bb4}.",
+    "en": "Playing {c5} against {Nc3} as if it were the Advance Variation. After {exd5} and {dxc5} Black is a pawn down with an isolated [d5]. Against {Nc3}, play {Nf6} or {Bb4}."
   },
   "endgame": {
     "es": "Si se cambian muchas piezas y queda el alfil malo contra un caballo blanco, las negras sufren. Si logran cambiar ese alfil o romper el centro, el final es bueno para ellas.",

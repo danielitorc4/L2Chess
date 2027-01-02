@@ -1,0 +1,130 @@
+{
+  "id": "two-knights",
+  "side": "black",
+  "name": {
+    "es": "Defensa de los Dos Caballos",
+    "en": "Two Knights Defense"
+  },
+  "book": "italian",
+  "main": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 a4",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Ataca el [e4] en vez de copiar al alfil blanco. Permite {Ng5}, y las negras aceptan ese combate a cambio de juego activo.",
+      "en": "It attacks the [e4] instead of mirroring the white bishop. It allows {Ng5}, and Black accepts that fight in return for active play.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4] y el [Bc4] con un peón. Las blancas prefieren una partida lenta y guardan {c3} y {d4} para después.",
+      "en": "It defends the [e4] and the [Bc4] with a pawn. White prefers a slow game and keeps {c3} and {d4} for later.",
+      "see": ["d3>e4", "d3>c4"]
+    },
+    {
+      "es": "Casilla modesta y segura: quita fuerza a {Ng5} y prepara el enroque.",
+      "en": "A modest, safe square: it takes the sting out of {Ng5} and prepares castling."
+    },
+    {
+      "es": "El rey se va del centro antes de que se abra.",
+      "en": "The king leaves the centre before it opens up."
+    },
+    {
+      "es": "Lo mismo para las negras, que ya no temen nada contra f7.",
+      "en": "The same for Black, who no longer fears anything against f7."
+    },
+    {
+      "es": "Refuerza el [e4] y deja libre la casilla f1 para el caballo de dama.",
+      "en": "It supports the [e4] and frees the f1-square for the queen's knight.",
+      "see": ["Re1>e4"]
+    },
+    {
+      "es": "Sostiene el [e5] y abre la diagonal del [Bc8].",
+      "en": "It supports the [e5] and opens the diagonal of the [Bc8].",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Gana espacio y da al alfil una retirada en a2 si las negras juegan {Na5}.",
+      "en": "It gains space and gives the bishop a retreat on a2 if Black plays {Na5}."
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "Ng5",
+      "es": "Ataca f7 dos veces y obliga a responder {d5}. Es la prueba de fuego de esta defensa.",
+      "en": "It attacks f7 twice and forces {d5}. This is the critical test of the defence.",
+      "see": ["Ng5>f7", "Bc4>f7"]
+    },
+    {
+      "at": 6,
+      "move": "d4",
+      "es": "Abre el centro para aprovechar el desarrollo. Tras {exd4}, las blancas siguen con {e5} o con el enroque.",
+      "en": "It opens the centre to use the lead in development. After {exd4}, White continues with {e5} or by castling."
+    }
+  ],
+  "idea": {
+    "es": "Las negras desarrollan el caballo atacando e4 y retan a las blancas a decidirse: partida tranquila con {d3} o lucha abierta con {Ng5}.",
+    "en": "Black develops the knight attacking e4 and dares White to decide: a quiet game with {d3} or an open fight with {Ng5}."
+  },
+  "plans": {
+    "white": {
+      "es": "Con {d3}, preparar {c3} y {d4} sin prisa. Con {Ng5}, quedarse el peón y aguantar la iniciativa.",
+      "en": "With {d3}, prepare {c3} and {d4} without hurry. With {Ng5}, keep the pawn and withstand the initiative."
+    },
+    "black": {
+      "es": "Enrocar pronto y buscar {d5} o {Na5}. En las líneas de {Ng5}, entregar un peón por desarrollo rápido.",
+      "en": "Castle early and look for {d5} or {Na5}. In the {Ng5} lines, give up a pawn for quick development."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6",
+    "es": "Peones en e4 y d3 contra e5 y d6. El centro está quieto y el que consiga avanzar su peón d en buen momento toma la iniciativa.",
+    "en": "Pawns on e4 and d3 against e5 and d6. The centre is calm, and whoever pushes the d-pawn at the right moment takes the initiative."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1",
+      "from": 6,
+      "by": "white",
+      "es": "{d3}, enroque y {Re1}: las blancas aseguran el centro antes de hacer planes.",
+      "en": "{d3}, castling and {Re1}: White secures the centre before making plans."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O",
+      "from": 5,
+      "by": "black",
+      "es": "{Nf6}, {Be7} y enroque: el rey se va antes de que nadie mire a f7.",
+      "en": "{Nf6}, {Be7} and castling: the king leaves before anyone looks at f7."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6",
+      "from": 7,
+      "by": "black",
+      "es": "Contra {Ng5}: {d5}, {Na5} para echar al alfil y {c6}. Las negras dan un peón y ganan tiempos.",
+      "en": "Against {Ng5}: {d5}, {Na5} to chase the bishop and {c6}. Black gives a pawn and gains tempi."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3",
+      "error": 10,
+      "es": "El ataque Fegatello. Tomar en d5 permite {Nxf7}, y el rey acaba en e6 defendiendo su caballo.",
+      "en": "The Fried Liver Attack. Taking on d5 allows {Nxf7}, and the king ends up on e6 defending its knight."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Nxe4 Bxf7+ Ke7 d4",
+      "error": 8,
+      "es": "Cambiar golpe por golpe no funciona: {Bxf7+} quita el enroque y {d4} abre líneas contra el rey.",
+      "en": "Trading blow for blow does not work: {Bxf7+} takes away castling and {d4} opens lines against the king."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Ba4 h6 Nf3 e4",
+    "error": 15,
+    "es": "Ya con un peón de más, retirar el alfil a a4 lo deja fuera de juego. {h6} y {e4} ganan tiempo contra el caballo.",
+    "en": "A pawn up, retreating the bishop to a4 leaves it out of play. {h6} and {e4} gain time against the knight."
+  },
+  "endgame": {
+    "es": "Los finales tranquilos son simétricos. En las líneas del peón sacrificado, las blancas llegan con un peón de más si sobreviven al ataque.",
+    "en": "The quiet endings are symmetrical. In the pawn sacrifice lines, White arrives a pawn up if the attack is survived."
+  }
+}

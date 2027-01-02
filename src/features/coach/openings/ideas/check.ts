@@ -72,9 +72,9 @@ export function cardLines(card: Card): string[] {
     return [
         card.main,
         ...card.others.map(({ at, move }) => `${prefix(card.main, at)} ${move}`),
-        card.structure.line,
-        ...card.maneuvers.map(({ line }) => line),
-        ...card.traps.map(({ line }) => line),
+        ...(card.structure ? [card.structure.line] : []),
+        ...(card.maneuvers ?? []).map(({ line }) => line),
+        ...(card.traps ?? []).map(({ line }) => line),
         card.mistake.line,
     ];
 }
@@ -86,8 +86,10 @@ export function checkCard(card: Card): string[] {
     const positions = all.map(({ after }) => after);
     const problems: string[] = [];
     if (card.ideas.length !== main.length - card.start) problems.push("one idea per move");
-    if (card.maneuvers.length !== 3 || card.traps.length !== 2)
-        problems.push("three maneuvers and two traps");
+    // Una variante puede dejarse apartados: los da la ficha de su familia.
+    const complete =
+        card.structure && card.endgame && card.maneuvers?.length === 3 && card.traps?.length === 2;
+    if (!card.family && !complete) problems.push("incomplete without a family");
     card.ideas.forEach((idea, i) =>
         problems.push(...checkIdea(idea, prefix(card.main, card.start + i + 1), all)),
     );
@@ -110,8 +112,8 @@ export function checkCard(card: Card): string[] {
         card.structure,
         card.endgame,
     ])
-        problems.push(...checkText(text, positions, all));
-    for (const text of [...card.maneuvers, ...card.traps, card.mistake]) {
+        if (text) problems.push(...checkText(text, positions, all));
+    for (const text of [...(card.maneuvers ?? []), ...(card.traps ?? []), card.mistake]) {
         const moves = replay(text.line);
         const seen = moves.flatMap(({ before, after }) => [before, after]);
         problems.push(...checkText(text, seen, moves).map((p) => `${text.line}: ${p}`));
