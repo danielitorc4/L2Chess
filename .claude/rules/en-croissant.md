@@ -38,7 +38,7 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 - `src/translation/es-ES.json`, `en-US.json`, `i18next.config.ts`: textos propios, solo en los dos idiomas
 - `src/routeTree.gen.ts`: generado; incluye las rutas `/games`, `/mistakes` y `/library`
 
-Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.claude/rules/`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml`, `src/routes/games.tsx`, `src/routes/mistakes.tsx`, `src/routes/library.tsx`, `public/board/slate.svg` y `src-tauri/tauri.windows.conf.json`. También `docs/releases/`, `scripts/next-windows-version.ps1`, `scripts/publish-windows-release.ps1`, `scripts/openings-evidence.test.ts` y `scripts/docs.test.ts`. `tauri.windows.conf.json` da a L2Chess nombre y carpeta de datos propios y dirige el actualizador a este repositorio; el de En Croissant lo instalaría encima.
+Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.claude/rules/`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml`, `src/routes/games.tsx`, `src/routes/mistakes.tsx`, `src/routes/library.tsx`, `public/board/slate.svg` y `src-tauri/tauri.windows.conf.json`. También `scripts/publish-windows-release.ps1`, `scripts/openings-evidence.test.ts` y `scripts/docs.test.ts`. `tauri.windows.conf.json` da a L2Chess nombre y carpeta de datos propios y dirige el actualizador a este repositorio; el de En Croissant lo instalaría encima.
 
 ## Incorporar mejoras de En Croissant
 

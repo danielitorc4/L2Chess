@@ -15,3 +15,4 @@ paths:
 - La app consulta `latest.json` de la última versión al abrirse y cada hora. Si hay una nueva, aparecen el botón «Actualizar» y un punto azul en el menú Ayuda y en «Buscar actualizaciones».
 - Las versiones van firmadas con el secreto `TAURI_PRIVATE_KEY` del repositorio. La clave pública está en `tauri.windows.conf.json`. Si se cambian, las apps ya instaladas rechazan las versiones nuevas y hay que reinstalar a mano.
 - No uses `release.yml`: es el de En Croissant.
+- También son nuestros `docs/releases/` y `scripts/next-windows-version.ps1`, que da el número de cada publicación.
