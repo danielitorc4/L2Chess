@@ -1,0 +1,64 @@
+name: Reports
+on:
+  push:
+    branches:
+      - main
+      # Solo para la primera publicación: se quita antes de integrar.
+      - claude/project-thread-r1d97t
+    paths:
+      - "reports/**"
+      - ".github/workflows/reports.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: reports
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: reports
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          READ_TOKEN: ${{ secrets.REPORTS_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Missing repository secret CLOUDFLARE_API_TOKEN"
+            exit 1
+          fi
+          api=https://api.cloudflare.com/client/v4
+          account=$(curl -sS "$api/accounts" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | jq -r '.result[0].id // empty')
+          if [ -z "$account" ]; then
+            echo "::error::The token is not valid or cannot see the account"
+            exit 1
+          fi
+          echo "::add-mask::$account"
+          export CLOUDFLARE_ACCOUNT_ID=$account
+
+          # El id de la base no se escribe en el repositorio: se busca por su nombre.
+          find_database() { npx wrangler d1 list --json | jq -r '.[] | select(.name == "l2chess-reports") | .uuid'; }
+          id=$(find_database)
+          if [ -z "$id" ]; then
+            npx wrangler d1 create l2chess-reports > /dev/null
+            id=$(find_database)
+          fi
+          sed -i "s/\"database_name\": \"l2chess-reports\"/&, \"database_id\": \"$id\"/" wrangler.jsonc
+
+          npm run deploy
+          if [ -n "$READ_TOKEN" ]; then
+            printf %s "$READ_TOKEN" | npx wrangler secret put READ_TOKEN
+          fi
