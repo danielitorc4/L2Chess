@@ -197,7 +197,10 @@ fn main() {
             coach_commands::study::answer_exercise,
             coach_commands::study::check_exercise_move,
             coach_commands::reading::readings,
-            coach_commands::reading::save_reading
+            coach_commands::reading::save_reading,
+            coach_commands::opening::stored_opening,
+            coach_commands::opening::save_opening,
+            coach_commands::opening::evaluate_moves
         ))
         .events(tauri_specta::collect_events!(
             BestMovesPayload,

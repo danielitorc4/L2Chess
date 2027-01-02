@@ -8,8 +8,8 @@ import { useTranslation } from "react-i18next";
 import { Mosaic } from "react-mosaic-component";
 import { match } from "ts-pattern";
 import { commands } from "@/bindings";
-import { ExplainPanel } from "@/features/coach/ExplainPanel";
 import { useBoardLayout, type ViewId } from "@/features/coach/layout";
+import { StudyPanel } from "@/features/coach/openings/StudyPanel";
 import { activeTabAtom, isCompactLayoutAtom, showTabBarAtom, tabsAtom } from "@/state/atoms";
 import { keyMapAtom } from "@/state/keybinds";
 import { createDebouncedSessionStorage } from "@/state/store/debouncedStorage";
@@ -335,7 +335,7 @@ function TabSwitch({ tab }: { tab: Tab }) {
 
   const layout = useBoardLayout(tab);
   const renderTile = (id: ViewId) =>
-    id === "explain" ? <ExplainPanel tab={tab} /> : staticTiles[id];
+    id === "explain" ? <StudyPanel tab={tab} /> : staticTiles[id];
 
   return (
     <Box ref={containerRef} w="100%" h="100%">

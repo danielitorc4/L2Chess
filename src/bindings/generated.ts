@@ -596,6 +596,39 @@ async saveReading(reading: Reading) : Promise<Result<null, string>> {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
 }
+},
+/**
+ * Estadísticas guardadas de una consulta al explorador, o nulo.
+ */
+async storedOpening(query: string) : Promise<Result<StoredOpening | null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("stored_opening", { query }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Guarda las estadísticas de una consulta al explorador.
+ */
+async saveOpening(query: string, moves: OpeningMove[]) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("save_opening", { query, moves }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Valora las jugadas pedidas y las mejores de la posición, de mejor a peor.
+ */
+async evaluateMoves(engine: EngineSettings, fen: string, moves: string[]) : Promise<Result<EngineLine[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("evaluate_moves", { engine, fen, moves }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
 }
 }
 
@@ -997,6 +1030,14 @@ lines: EngineLine[]; facts: Fact[] }
 export type MoveAnalysis = { best: BestMoves[]; novelty: boolean; is_sacrifice: boolean }
 export type NormalizedGame = { id: number; fen: string; event: string; site: string; date?: string | null; time?: string | null; round?: string | null; white: string; white_elo?: number | null; black: string; black_elo?: number | null; result: Outcome; ply_count?: number | null; moves: string; time_control?: string | null; other?: Partial<{ [key in string]: string }> | null }
 export type OpeningBookConfig = { path: string; maxPly?: bigint }
+/**
+ * Qué se ha jugado en una posición, según el explorador de Lichess.
+ */
+export type OpeningMove = { san: string; 
+/**
+ * Partidas que ganaron las blancas.
+ */
+white: number; draws: number; black: number }
 export type OutOpening = { name: string; fen: string }
 export type Outcome = "1-0" | "0-1" | "1/2-1/2" | "*"
 export type PieceAt = { side: Side; role: Role; square: Square }
@@ -1086,6 +1127,14 @@ reasonFound: boolean;
  * Daniel ha marcado el texto como dudoso.
  */
 doubtful: boolean }
+/**
+ * Una consulta al explorador ya descargada.
+ */
+export type StoredOpening = { moves: OpeningMove[]; 
+/**
+ * Fecha de la descarga, en ISO 8601 y UTC.
+ */
+fetchedAt: string }
 /**
  * Resultado de un ejercicio. Los días son locales, en formato `AAAA-MM-DD`.
  */

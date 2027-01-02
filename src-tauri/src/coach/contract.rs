@@ -710,6 +710,26 @@ pub struct Attempt {
     pub verdict: Verdict,
 }
 
+/// Qué se ha jugado en una posición, según el explorador de Lichess.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct OpeningMove {
+    pub san: String,
+    /// Partidas que ganaron las blancas.
+    pub white: u32,
+    pub draws: u32,
+    pub black: u32,
+}
+
+/// Una consulta al explorador ya descargada.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct StoredOpening {
+    pub moves: Vec<OpeningMove>,
+    /// Fecha de la descarga, en ISO 8601 y UTC.
+    pub fetched_at: String,
+}
+
 /// Lo que el usuario anota de un libro de la Biblioteca. El catálogo no está en
 /// la base: viene con la interfaz.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
@@ -819,6 +839,7 @@ mod tests {
         types.register::<StudyAnswer>();
         types.register::<Attempt>();
         types.register::<Reading>();
+        types.register::<StoredOpening>();
         let generated = specta_typescript::Typescript::default()
             .header("// Generado desde src-tauri/src/coach/contract.rs. No editar.\n")
             .export(&types)

@@ -27,15 +27,20 @@ const REVIEW_VERSION: u32 = 3;
 
 /// Cada paso lleva la base de una versión a la siguiente. Los publicados no se
 /// editan: los cambios de esquema se añaden al final.
-const MIGRATIONS: [&str; 5] = [
+const MIGRATIONS: [&str; 6] = [
     include_str!("schema.sql"),
     "ALTER TABLE game_review ADD COLUMN review_version INTEGER NOT NULL DEFAULT 1;",
     include_str!("study.sql"),
     "CREATE TABLE reading (book TEXT PRIMARY KEY, status TEXT, notes TEXT NOT NULL) STRICT;",
     // La `GameToReview` analizada, en JSON.
     "ALTER TABLE game_review ADD COLUMN game TEXT;",
+    // `query` junta la fuente, los filtros y la posición; `moves` va en JSON.
+    "CREATE TABLE explorer_cache (
+       query TEXT PRIMARY KEY, moves TEXT NOT NULL, fetched_at TEXT NOT NULL
+     ) STRICT;",
 ];
 
+mod opening;
 mod reading;
 
 pub struct Store {
