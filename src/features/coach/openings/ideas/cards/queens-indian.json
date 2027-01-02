@@ -1,0 +1,144 @@
+{
+  "id": "queens-indian",
+  "side": "black",
+  "name": {
+    "es": "Defensa India de Dama",
+    "en": "Queen's Indian Defense"
+  },
+  "main": "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Sin {Nc3} no se puede jugar la Nimzoindia, así que las negras preparan el alfil para luchar por e4 desde lejos.",
+      "en": "Without {Nc3} there is no Nimzo-Indian, so Black prepares the bishop to fight for e4 from afar."
+    },
+    {
+      "es": "Responde en la misma diagonal: el alfil irá a g2.",
+      "en": "It answers on the same diagonal: the bishop will go to g2."
+    },
+    {
+      "es": "En vez de ir a b7, ataca el [c4] y obliga a defenderlo.",
+      "en": "Instead of going to b7, it attacks the [c4] and makes White defend it.",
+      "see": ["Ba6>c4"]
+    },
+    {
+      "es": "Defiende el [c4], pero debilita las casillas oscuras.",
+      "en": "It defends the [c4], but weakens the dark squares.",
+      "see": ["b3>c4"]
+    },
+    {
+      "es": "Un jaque para atraer al alfil a d2, donde estorba.",
+      "en": "A check to lure the bishop to d2, where it is in the way.",
+      "see": ["Bb4>e1"]
+    },
+    {
+      "es": "Tapa el jaque y ofrece el cambio.",
+      "en": "It blocks the check and offers a trade.",
+      "see": ["Bd2>b4"]
+    },
+    {
+      "es": "Se retira: el [Bd2] está peor colocado que en c1.",
+      "en": "It retreats: the [Bd2] is worse placed than at home."
+    },
+    {
+      "es": "Ocupa la gran diagonal.",
+      "en": "It takes the long diagonal."
+    },
+    {
+      "es": "Apoya {d5}.",
+      "en": "It supports {d5}.",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "El alfil sale de d2 y deja sitio al [Nb1].",
+      "en": "The bishop leaves d2 and makes room for the [Nb1]."
+    },
+    {
+      "es": "Ataca el [c4] otra vez y ocupa el centro.",
+      "en": "It attacks the [c4] again and takes the centre.",
+      "see": ["d5>c4", "Ba6>c4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "a3",
+      "es": "La variante Petrosian: impide {Bb4} para poder jugar {Nc3} tranquilo.",
+      "en": "The Petrosian Variation: it stops {Bb4} so that {Nc3} can be played in peace.",
+      "see": ["a3>b4"]
+    },
+    {
+      "at": 7,
+      "move": "Bb7",
+      "es": "La clásica: el alfil se enfrenta al de g2 y controla e4.",
+      "en": "The classical line: the bishop opposes the one on g2 and controls e4.",
+      "see": ["Bb7>e4"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras luchan por e4 con piezas en lugar de peones. Es una defensa flexible y muy sólida contra {Nf3}.",
+    "en": "Black fights for e4 with pieces instead of pawns. It is a flexible and very solid defence against {Nf3}."
+  },
+  "plans": {
+    "white": {
+      "es": "Conseguir {e4} o ganar espacio con {d5}, sobre todo si el [Bc8] ya no defiende el centro.",
+      "en": "Get {e4} in or gain space with {d5}, especially once the [Bc8] no longer covers the centre."
+    },
+    "black": {
+      "es": "Controlar e4, cambiar una o dos piezas y romper con {d5} o {c5}.",
+      "en": "Control e4, trade one or two pieces and break with {d5} or {c5}."
+    }
+  },
+  "structure": {
+    "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5",
+    "es": "Peones en c4 y d4 contra c6, d5 y e6. Las negras piensan en {c5}; las blancas, en {e4}.",
+    "en": "Pawns on c4 and d4 against c6, d5 and e6. Black is thinking of {c5}; White of {e4}."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7",
+      "from": 7,
+      "by": "black",
+      "es": "{Ba6}, {Bb4+} y {Be7}: las negras gastan tiempos para desordenar las piezas blancas.",
+      "en": "{Ba6}, {Bb4+} and {Be7}: Black spends tempi to disrupt White's pieces."
+    },
+    {
+      "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O",
+      "from": 6,
+      "by": "white",
+      "es": "{g3}, {Bg2} y enroque: el alfil se opone al negro y el rey queda seguro.",
+      "en": "{g3}, {Bg2} and castling: the bishop opposes Black's and the king is safe."
+    },
+    {
+      "line": "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5 cxd5",
+      "from": 6,
+      "by": "white",
+      "es": "{a3}, {Nc3} y {cxd5}: el plan de Petrosian para dominar el centro.",
+      "en": "{a3}, {Nc3} and {cxd5}: Petrosian's plan to rule the centre."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb7 a3 Be7 d5 exd5 cxd5 Nxd5 Nxd5 Bxd5 Qxd5",
+      "error": 14,
+      "es": "El [d5] parece indefenso, pero la dama lo cubre: tras los cambios, las negras pierden una pieza.",
+      "en": "The [d5] looks undefended, but the queen covers it: after the trades, Black loses a piece."
+    },
+    {
+      "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Bb4+ Nbd2 Ne4 O-O Nxd2 Bxd2 Bxd2 Ng5 Bxg2",
+      "error": 17,
+      "es": "{Ng5} amenaza mate y abre la gran diagonal, pero las negras toman primero y se quedan con una pieza de más.",
+      "en": "{Ng5} threatens mate and opens the long diagonal, but Black takes first and stays a piece up."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Nc3 Ne4 Nxe4 Bxe4 Ng5 Bxg2",
+    "error": 17,
+    "es": "Abrir la diagonal con {Ng5} cuando el caballo no tiene apoyo: {Bxg2} deja dos piezas blancas atacadas.",
+    "en": "Opening the diagonal with {Ng5} when the knight has no support: {Bxg2} leaves two white pieces under attack."
+  },
+  "endgame": {
+    "es": "Con pocas piezas, la posición negra es cómoda: no tiene peones débiles y el alfil de casillas claras suele ser bueno.",
+    "en": "With few pieces left, Black is comfortable: there are no weak pawns and the light-squared bishop is usually good."
+  }
+}

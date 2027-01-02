@@ -1,0 +1,94 @@
+{
+  "id": "caro-exchange",
+  "side": "white",
+  "name": {
+    "es": "Caro-Kann, variante del Cambio",
+    "en": "Caro-Kann, Exchange Variation"
+  },
+  "book": "caroKann",
+  "family": "caro-kann",
+  "main": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Cambia y deja una estructura clara: las blancas jugarán en el flanco de rey, y las negras, en el de dama.",
+      "en": "It trades and leaves a clear structure: White will play on the kingside and Black on the queenside."
+    },
+    {
+      "es": "Recaptura hacia el centro y abre la columna c.",
+      "en": "It recaptures towards the centre and opens the c-file."
+    },
+    {
+      "es": "Controla f5 para que el [Bc8] no salga cómodo.",
+      "en": "It controls f5 so that the [Bc8] cannot come out comfortably.",
+      "see": ["Bd3>f5"]
+    },
+    {
+      "es": "Desarrolla y ataca el [d4].",
+      "en": "It develops and attacks the [d4].",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Defiende el [d4] y quita b4 al caballo.",
+      "en": "It defends the [d4] and takes b4 away from the knight.",
+      "see": ["c3>d4", "c3>b4"]
+    },
+    {
+      "es": "Desarrolla y controla e4.",
+      "en": "It develops and controls e4.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "El alfil sale antes de {Nd2}, a una diagonal activa.",
+      "en": "The bishop comes out before {Nd2}, to an active diagonal.",
+      "see": ["Bf4>e5"]
+    },
+    {
+      "es": "Saca el alfil malo antes de jugar {e6}.",
+      "en": "It brings out the bad bishop before playing {e6}."
+    },
+    {
+      "es": "Castiga la salida del alfil: el [b7] se ha quedado solo.",
+      "en": "It punishes the bishop's departure: the [b7] has been left alone.",
+      "see": ["Qb3>b7"]
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "c4",
+      "es": "El ataque Panov: busca piezas activas a cambio de un peón d aislado.",
+      "en": "The Panov Attack: it seeks active pieces in return for an isolated d-pawn.",
+      "see": ["c4>d5"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas cambian en d5 y desarrollan sin riesgo. Es una partida de planes claros, no de teoría.",
+    "en": "White trades on d5 and develops without risk. It is a game of clear plans, not theory."
+  },
+  "plans": {
+    "white": {
+      "es": "Controlar e5, colocar allí un caballo y atacar en el flanco de rey.",
+      "en": "Control e5, put a knight there and attack on the kingside."
+    },
+    "black": {
+      "es": "Avanzar los peones a y b en el ataque de minorías para debilitar el [c3].",
+      "en": "Advance the a- and b-pawns in the minority attack to weaken the [c3]."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nf6 c3",
+      "from": 4,
+      "by": "white",
+      "es": "{exd5}, {Bd3} y {c3}: un centro sólido y el [Bc8] sin buena casilla.",
+      "en": "{exd5}, {Bd3} and {c3}: a solid centre and no good square for the [Bc8]."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c6 d4 d5 exd5 cxd5 Nf3 Nf6 Nc3 Bg4 h3 Bh5 g4 Bg6 Ne5",
+    "error": 12,
+    "es": "Retirar el alfil a h5: {g4} y {Ne5} lo persiguen y las blancas ganan espacio con tiempo. Era mejor cambiar en f3.",
+    "en": "Retreating the bishop to h5: {g4} and {Ne5} hunt it down and White gains space with tempo. Trading on f3 was better."
+  }
+}

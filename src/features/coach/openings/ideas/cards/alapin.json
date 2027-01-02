@@ -1,0 +1,102 @@
+{
+  "id": "alapin",
+  "side": "white",
+  "name": {
+    "es": "Siciliana, variante Alapin",
+    "en": "Sicilian, Alapin Variation"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Prepara {d4} para recapturar con un peón y quedarse con dos en el centro.",
+      "en": "It prepares {d4} so as to recapture with a pawn and keep two in the centre.",
+      "see": ["c3>d4"]
+    },
+    {
+      "es": "Ataca el [e4] justo cuando el [Nb1] no puede salir a c3.",
+      "en": "It attacks the [e4] just when the [Nb1] cannot come to c3.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Gana espacio y echa al caballo.",
+      "en": "It gains space and chases the knight.",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "Casilla central: ningún caballo blanco puede molestarlo desde c3.",
+      "en": "A central square: no white knight can bother it from c3."
+    },
+    {
+      "es": "Construye el centro que buscaba {c3}.",
+      "en": "It builds the centre that {c3} was aiming for."
+    },
+    {
+      "es": "Abre el centro antes de ir a por él.",
+      "en": "It opens the centre before going after it."
+    },
+    {
+      "es": "Desarrolla sin prisa por recuperar: el [d4] no se escapa.",
+      "en": "It develops without hurrying to take back: the [d4] will not run away.",
+      "see": ["Nf3>d4"]
+    },
+    {
+      "es": "Presiona el centro con otra pieza.",
+      "en": "It presses the centre with another piece.",
+      "see": ["Nc6>e5", "Nc6>d4"]
+    },
+    {
+      "es": "Recupera el peón y forma la pareja central.",
+      "en": "It regains the pawn and forms the central pair."
+    },
+    {
+      "es": "Ataca la cadena por su punta.",
+      "en": "It attacks the head of the chain.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Desarrolla atacando al [Nd5].",
+      "en": "It develops while attacking the [Nd5].",
+      "see": ["Bc4>d5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "d5",
+      "es": "La otra gran respuesta: tras {exd5} la dama recaptura, porque el [c3] quita esa casilla al caballo.",
+      "en": "The other main reply: after {exd5} the queen recaptures, because the [c3] takes that square from the knight."
+    }
+  ],
+  "idea": {
+    "es": "Las blancas evitan la teoría de la Siciliana abierta y preparan un centro con dos peones. Las negras deben atacarlo enseguida, con {Nf6} o {d5}.",
+    "en": "White avoids the theory of the Open Sicilian and prepares a centre with two pawns. Black must hit it at once, with {Nf6} or {d5}."
+  },
+  "plans": {
+    "white": {
+      "es": "Mantener el centro, desarrollar deprisa y usar la casilla c3 cuando quede libre.",
+      "en": "Keep the centre, develop quickly and use the c3-square once it is free."
+    },
+    "black": {
+      "es": "Atacar el centro con {d6} y las piezas, o aislar el [d4] blanco y bloquearlo.",
+      "en": "Attack the centre with {d6} and the pieces, or isolate White's [d4] and blockade it."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4",
+      "from": 3,
+      "by": "black",
+      "es": "{Nf6}, {Nd5} y {cxd4}: las negras provocan el avance y luego atacan la cadena.",
+      "en": "{Nf6}, {Nd5} and {cxd4}: Black provokes the advance and then attacks the chain."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 c3 Nc6 d4 cxd4 cxd4 d6 d5",
+    "error": 8,
+    "es": "Desarrollar sin discutir el centro. {d5} echa al caballo, y las blancas tienen espacio y desarrollo.",
+    "en": "Developing without challenging the centre. {d5} chases the knight, and White has space and development."
+  }
+}

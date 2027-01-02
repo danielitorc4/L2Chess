@@ -1,0 +1,88 @@
+{
+  "id": "taimanov",
+  "side": "black",
+  "name": {
+    "es": "Siciliana, variante Taimanov",
+    "en": "Sicilian, Taimanov Variation"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O",
+  "start": 7,
+  "ideas": [
+    {
+      "es": "Presiona el [Nd4] y no decide todavía dónde irán el alfil de rey y el peón d.",
+      "en": "It presses the [Nd4] and does not yet decide where the king's bishop and the d-pawn will go.",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Desarrolla y mira a b5 y d5.",
+      "en": "It develops and looks at b5 and d5."
+    },
+    {
+      "es": "Controla e5, para que {e5} y {f4} cuesten más, y ocupa la columna semiabierta.",
+      "en": "It controls e5, so that {e5} and {f4} are harder to play, and takes the half-open file.",
+      "see": ["Qc7>e5"]
+    },
+    {
+      "es": "Defiende el [Nd4] y prepara el enroque largo.",
+      "en": "It defends the [Nd4] and prepares queenside castling.",
+      "see": ["Be3>d4"]
+    },
+    {
+      "es": "Impide {Nb5} y prepara {b5}.",
+      "en": "It stops {Nb5} and prepares {b5}.",
+      "see": ["a6>b5"]
+    },
+    {
+      "es": "Deja libre la casilla d1 para la torre. Suele seguir el plan inglés con {f3} y {g4}.",
+      "en": "It clears d1 for the rook. The English plan with {f3} and {g4} often follows."
+    },
+    {
+      "es": "Ataca el [e4] y deja paso a {Bb4}.",
+      "en": "It attacks the [e4] and makes way for {Bb4}.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Enroques opuestos: a partir de aquí cuenta quién llega antes al rey.",
+      "en": "Opposite-side castling is coming: from here on, what counts is who reaches the king first."
+    }
+  ],
+  "others": [
+    {
+      "at": 8,
+      "move": "Nb5",
+      "es": "Mira a d6. Las negras responden {d6}, y el caballo volverá cuando jueguen {a6}.",
+      "en": "It looks at d6. Black replies {d6}, and the knight will go back after {a6}."
+    }
+  ],
+  "idea": {
+    "es": "Una Siciliana flexible: las negras desarrollan el flanco de dama y guardan la opción de {Bb4}, {Bc5} o {d6}.",
+    "en": "A flexible Sicilian: Black develops the queenside and keeps the options of {Bb4}, {Bc5} or {d6}."
+  },
+  "plans": {
+    "white": {
+      "es": "Enrocar largo y avanzar con {f3} y {g4}, o jugar tranquilo con {Be2}.",
+      "en": "Castle long and advance with {f3} and {g4}, or play quietly with {Be2}."
+    },
+    "black": {
+      "es": "Clavar con {Bb4}, llevar el caballo a e5 y abrir el flanco de dama con {b5}.",
+      "en": "Pin with {Bb4}, bring the knight to e5 and open the queenside with {b5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2",
+      "from": 8,
+      "by": "white",
+      "es": "{Nc3}, {Be3} y {Qd2}: todo listo para enrocar largo.",
+      "en": "{Nc3}, {Be3} and {Qd2}: everything is ready to castle long."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Nxd4 Qxd4 Nf6 e5",
+    "error": 12,
+    "es": "Cambiar en d4 pone la dama en el centro, y {Nf6} llega demasiado pronto: {e5} echa al caballo a su casa.",
+    "en": "Trading on d4 puts the queen in the centre, and {Nf6} comes too early: {e5} sends the knight back home."
+  }
+}

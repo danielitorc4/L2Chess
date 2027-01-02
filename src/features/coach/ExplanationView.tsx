@@ -1,4 +1,5 @@
 import { Switch } from "@mantine/core";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import classes from "./coach.module.css";
 import type { CoachScore, StoredExplanation } from "./contract";
@@ -87,6 +88,7 @@ export function ExplanationView({
   moveClass,
   lines,
   mode,
+  idea,
   active,
   onShow,
   onDoubtful,
@@ -97,6 +99,8 @@ export function ExplanationView({
   /** `explanation.lines`, ya reproducidas. */
   lines: LineMove[][];
   mode: CoachMode;
+  /** La idea de la jugada, si es de una apertura con ficha. */
+  idea?: ReactNode;
   active: LineRef | null;
   onShow: ShowPosition;
   onDoubtful: (doubtful: boolean) => void;
@@ -154,6 +158,8 @@ export function ExplanationView({
         </div>
       </header>
       <WinChance best={verdict.winChanceBest} played={verdict.winChancePlayed} />
+
+      {idea}
 
       {reasonFound ? (
         <p className={classes.text}>

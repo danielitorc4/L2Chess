@@ -124,6 +124,19 @@ test("the opening view shows what is played, its results and the engine's opinio
   expect(tree.getState().currentNode().san).toBe("c5");
 });
 
+test("the opening view ends with the card of the opening", async () => {
+  evaluateMoves.mockResolvedValue({ status: "ok", data: [] });
+  const { tree, container } = await render("analysis");
+  const option = container.querySelector<HTMLInputElement>('input[value="opening"]')!;
+  await act(async () => option.click());
+  expect(container.querySelector("article")).toBeNull();
+
+  await act(async () => {
+    for (const san of ["e5", "Nf3", "Nc6", "Bb5"]) tree.getState().makeMove({ payload: san });
+  });
+  expect(container.querySelector("article")?.textContent).toContain("Coach.Opening.Plans");
+});
+
 test("there is no opening view while playing", async () => {
   const { container } = await render("play");
   expect(container.textContent).toContain("explain panel");

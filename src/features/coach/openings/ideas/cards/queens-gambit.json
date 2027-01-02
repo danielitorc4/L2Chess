@@ -1,0 +1,157 @@
+{
+  "id": "queens-gambit",
+  "side": "white",
+  "name": {
+    "es": "Gambito de Dama",
+    "en": "Queen's Gambit"
+  },
+  "book": "queensGambitDeclined",
+  "main": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Ataca el [d5] con un peón lateral. Si las negras lo toman en c4, pierden su apoyo en el centro y las blancas pueden jugar {e4} o {e3} y recuperarlo.",
+      "en": "It attacks the [d5] with a wing pawn. If Black takes on c4, the central foothold is gone and White can play {e4} or {e3} and win it back.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Rehúsa el gambito: sostiene el [d5] con otro peón. El precio es que el [Bc8] queda encerrado.",
+      "en": "It declines the gambit: it supports the [d5] with another pawn. The price is that the [Bc8] is shut in.",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "Suma otra pieza contra d5 y prepara {e4}.",
+      "en": "It adds another piece against d5 and prepares {e4}.",
+      "see": ["Nc3>d5", "Nc3>e4"]
+    },
+    {
+      "es": "Defiende el [d5] y controla e4, las dos casillas en disputa.",
+      "en": "It defends the [d5] and controls e4, the two disputed squares.",
+      "see": ["Nf6>d5", "Nf6>e4"]
+    },
+    {
+      "es": "La variante del Cambio: fija la estructura. Las blancas tendrán más peones en el centro y las negras, en el flanco de dama.",
+      "en": "The Exchange Variation: it fixes the structure. White will have more central pawns and Black more on the queenside."
+    },
+    {
+      "es": "Recaptura con el peón para mantener un [d5] y liberar por fin la diagonal del [Bc8].",
+      "en": "It recaptures with the pawn to keep a [d5] and finally free the diagonal of the [Bc8]."
+    },
+    {
+      "es": "Clava el [Nf6], que defiende el [d5], y así aumenta la presión sobre ese punto.",
+      "en": "It pins the [Nf6], which defends the [d5], and so increases the pressure on that point.",
+      "see": ["Bg5>f6>d8", "Nf6>d5"]
+    },
+    {
+      "es": "Deshace la clavada y prepara el enroque.",
+      "en": "It breaks the pin and prepares castling.",
+      "see": ["Be7>f6"]
+    },
+    {
+      "es": "Sostiene el [d4] y abre paso al [Bf1], que irá a d3. El otro alfil ya está fuera, así que no queda encerrado.",
+      "en": "It supports the [d4] and opens the way for the [Bf1], heading for d3. The other bishop is already out, so it is not shut in.",
+      "see": ["e3>d4"]
+    },
+    {
+      "es": "Rey a salvo. Ahora la torre puede ir a e8 y ocupar la columna semiabierta.",
+      "en": "King safe. Now the rook can go to e8 and take the half-open file."
+    },
+    {
+      "es": "Ocupa la diagonal que apunta a h7, junto al rey negro.",
+      "en": "It takes the diagonal that aims at h7, next to the black king.",
+      "see": ["Bd3>h7"]
+    },
+    {
+      "es": "Apoya al [Nf6] y deja el peón c libre para avanzar a c6, donde reforzará d5.",
+      "en": "It backs up the [Nf6] and leaves the c-pawn free to go to c6, where it will reinforce d5.",
+      "see": ["Nd7>f6"]
+    },
+    {
+      "es": "Refuerza la presión sobre h7 y deja abiertas las dos opciones: atacar al rey o avanzar los peones del flanco de dama.",
+      "en": "It adds to the pressure on h7 and keeps both options open: attack the king or advance the queenside pawns.",
+      "see": ["Bd3>h7"]
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "dxc4",
+      "es": "El Gambito Aceptado. Las negras no intentan conservar el peón: lo devuelven y usan el tiempo para atacar el centro con {c5}.",
+      "en": "The Queen's Gambit Accepted. Black does not try to keep the pawn: it is given back, and the time is used to attack the centre with {c5}.",
+      "see": ["c4>d3"]
+    },
+    {
+      "at": 4,
+      "move": "Nf3",
+      "es": "Más flexible que {Nc3}: las blancas esperan antes de decidir si cambian en d5 y evitan algunas clavadas con {Bb4}.",
+      "en": "More flexible than {Nc3}: White waits before deciding whether to exchange on d5 and avoids some {Bb4} pins.",
+      "see": ["Nf3>e5"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas ofrecen el peón c para desviar el [d5] y dominar el centro. No es un gambito de verdad: si las negras lo aceptan, casi siempre se recupera.",
+    "en": "White offers the c-pawn to deflect the [d5] and dominate the centre. It is not a true gambit: if Black accepts, the pawn is almost always regained."
+  },
+  "plans": {
+    "white": {
+      "es": "Tras el cambio en d5, avanzar el peón b hasta b5 para debilitar c6, o preparar {e4} y atacar en el flanco de rey.",
+      "en": "After the exchange on d5, push the b-pawn to b5 to weaken c6, or prepare {e4} and attack on the kingside."
+    },
+    "black": {
+      "es": "Liberar el [Bc8], ocupar e4 con un caballo y buscar juego en la columna e o con la ruptura {c5}.",
+      "en": "Free the [Bc8], place a knight in the e4-square and seek play on the e-file or with the {c5} break."
+    }
+  },
+  "structure": {
+    "line": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6",
+    "es": "La estructura Carlsbad: las blancas tienen un peón de más en el centro y las negras, en el flanco de dama. De ahí nace el ataque de minorías: dos peones avanzan contra tres para crear una debilidad en c6.",
+    "en": "The Carlsbad structure: White has an extra pawn in the centre and Black an extra one on the queenside. This gives rise to the minority attack: two pawns advance against three to create a weakness on c6."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 O-O Qc2 Nbd7",
+      "from": 8,
+      "by": "white",
+      "es": "La colocación modelo: {Bg5} antes de {e3} para no encerrar el alfil, y luego {Bd3} y {Qc2} mirando a h7.",
+      "en": "The model setup: {Bg5} before {e3} so as not to shut in the bishop, then {Bd3} and {Qc2} facing h7."
+    },
+    {
+      "line": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nge2 Re8 O-O Nf8",
+      "from": 13,
+      "by": "black",
+      "es": "El caballo va a f8 pasando por d7: defiende h7 y desde allí puede salir a g6 o e6.",
+      "en": "The knight goes to f8 via d7: it defends h7 and can come out to g6 or e6 from there."
+    },
+    {
+      "line": "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O",
+      "from": 6,
+      "by": "white",
+      "es": "Al estilo catalán: el [Bg2] presiona d5 desde lejos y el rey queda muy seguro.",
+      "en": "Catalan style: the [Bg2] presses d5 from afar and the king is very safe."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+",
+      "error": 11,
+      "es": "La trampa del Elefante: el [Nf6] parece clavado y {Nxd5} gana un peón, pero las negras capturan igualmente y {Bb4+} recupera la dama con una pieza de más.",
+      "en": "The Elephant Trap: the [Nf6] seems pinned and {Nxd5} wins a pawn, but Black recaptures anyway and {Bb4+} regains the queen with an extra piece."
+    },
+    {
+      "line": "d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3",
+      "error": 8,
+      "es": "Empeñarse en conservar el peón cuesta caro: tras {c6} y los cambios en b5, {Qf3} ataca la [Ra8] y gana una pieza.",
+      "en": "Trying to hang on to the pawn is costly: after {c6} and the exchanges on b5, {Qf3} attacks the [Ra8] and wins a piece."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 c4 Nf6 cxd5 Nxd5 e4",
+    "error": 4,
+    "es": "Defender d5 con {Nf6}. Tras el cambio, las blancas ganan un tiempo con {e4} y se quedan con todo el centro.",
+    "en": "Defending d5 with {Nf6}. After the exchange, White gains a tempo with {e4} and takes over the whole centre."
+  },
+  "endgame": {
+    "es": "El ataque de minorías suele dejar a las negras con una debilidad en c6. Los finales de torres giran en torno a atacarla y defenderla.",
+    "en": "The minority attack tends to leave Black with a weakness on c6. Rook endings revolve around attacking and defending it."
+  }
+}

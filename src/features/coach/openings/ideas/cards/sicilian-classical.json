@@ -1,0 +1,90 @@
+{
+  "id": "sicilian-classical",
+  "side": "black",
+  "name": {
+    "es": "Siciliana Clásica",
+    "en": "Sicilian, Classical Variation"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 a6 O-O-O Bd7",
+  "start": 9,
+  "ideas": [
+    {
+      "es": "Desarrollo natural: ataca el [Nd4] y no gasta un tiempo en {a6}.",
+      "en": "Natural development: it attacks the [Nd4] and does not spend a tempo on {a6}.",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "El ataque Richter-Rauzer: amenaza doblar los peones negros con {Bxf6}.",
+      "en": "The Richter-Rauzer Attack: it threatens to double Black's pawns with {Bxf6}.",
+      "see": ["Bg5>f6"]
+    },
+    {
+      "es": "Permite recapturar en f6 con la dama o con el peón, y abre paso al [Bf8].",
+      "en": "It allows Black to recapture on f6 with the queen or the pawn, and makes way for the [Bf8]."
+    },
+    {
+      "es": "Prepara el enroque largo y suma fuerza en la columna d.",
+      "en": "It prepares queenside castling and adds weight on the d-file."
+    },
+    {
+      "es": "Quita b5 a los caballos y prepara {b5}.",
+      "en": "It takes b5 away from the knights and prepares {b5}.",
+      "see": ["a6>b5"]
+    },
+    {
+      "es": "Pone la torre frente al [d6], el punto débil de las negras.",
+      "en": "It puts the rook opposite the [d6], Black's weak point."
+    },
+    {
+      "es": "Apoya el [Nc6] y deja libre la casilla c8 para la torre.",
+      "en": "It supports the [Nc6] and clears c8 for the rook.",
+      "see": ["Bd7>c6"]
+    }
+  ],
+  "others": [
+    {
+      "at": 10,
+      "move": "Bc4",
+      "es": "El ataque Sozin: apunta a f7 y e6, y suele seguir con {Be3} y {Qe2}.",
+      "en": "The Sozin Attack: it aims at f7 and e6, and usually continues with {Be3} and {Qe2}.",
+      "see": ["Bc4>f7"]
+    },
+    {
+      "at": 10,
+      "move": "Be2",
+      "es": "La línea tranquila: enroque corto y partida posicional.",
+      "en": "The quiet line: kingside castling and a positional game."
+    }
+  ],
+  "idea": {
+    "es": "Las negras desarrollan los dos caballos y discuten d4 enseguida. Las blancas suelen responder con {Bg5} y enroque largo.",
+    "en": "Black develops both knights and fights for d4 at once. White usually answers with {Bg5} and queenside castling."
+  },
+  "plans": {
+    "white": {
+      "es": "Enrocar largo, presionar el [d6] y avanzar {f4}.",
+      "en": "Castle long, press the [d6] and push {f4}."
+    },
+    "black": {
+      "es": "Atacar con {b5} y la columna c. Si los peones f se doblan, el rey puede quedarse en el centro tras un muro sólido.",
+      "en": "Attack with {b5} and the c-file. If the f-pawns get doubled, the king can stay in the centre behind a solid wall."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 a6 O-O-O",
+      "from": 10,
+      "by": "white",
+      "es": "{Bg5}, {Qd2} y enroque largo: todas las piezas miran a d6.",
+      "en": "{Bg5}, {Qd2} and castling long: every piece looks at d6."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bc4 Qb6 Nxc6 bxc6 O-O Nxe4 Nxe4 d5 Re1",
+    "error": 16,
+    "es": "Comerse el [e4] con el rey en el centro: tras {d5} las negras recuperan la pieza, pero la columna e queda abierta contra su rey.",
+    "en": "Grabbing the [e4] with the king in the centre: after {d5} Black regains the piece, but the e-file is open against the king."
+  }
+}

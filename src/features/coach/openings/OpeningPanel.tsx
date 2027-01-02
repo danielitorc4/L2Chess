@@ -12,11 +12,13 @@ import { referenceDbAtom } from "@/state/atoms";
 import { getOpening, getVariationLine } from "@/utils/chess";
 import { getDatabases } from "@/utils/db";
 import { formatScore } from "@/utils/score";
+import { getNodeAtPath } from "@/utils/treeReducer";
 import coach from "../coach.module.css";
 import "../coach.tokens.css";
 import type { OpeningMove } from "../contract";
 import { coachLanguage } from "../explain";
 import { useMoveText } from "../MoveChip";
+import { OpeningCard } from "./ideas/OpeningCard";
 import classes from "./openings.module.css";
 import { type ScoredMove, useMoveScores } from "./scores";
 import {
@@ -42,6 +44,12 @@ export function OpeningPanel() {
   const { t } = useTranslation();
   const store = useContext(TreeStateContext)!;
   const current = useStore(store, (s) => s.currentNode().fen);
+  const root = useStore(store, (s) => s.root);
+  const position = useStore(store, (s) => s.position);
+  const fens = useMemo(
+    () => position.map((_, i) => getNodeAtPath(root, position.slice(0, i + 1)).fen),
+    [root, position],
+  );
   const [fen] = useDebouncedValue(current, PAUSE_MS);
   const makeMove = useStore(store, (s) => s.makeMove);
   const { data: stats, isLoading, error } = useOpeningStats(fen);
@@ -83,6 +91,7 @@ export function OpeningPanel() {
             {t("Coach.Opening.NoEngine")} <Link to="/engines">{t("Coach.NoEngine.Install")}</Link>
           </p>
         )}
+        <OpeningCard fens={fens} />
       </div>
     </section>
   );

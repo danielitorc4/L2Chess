@@ -1,0 +1,138 @@
+{
+  "id": "nimzo-indian",
+  "side": "black",
+  "name": {
+    "es": "Defensa Nimzoindia",
+    "en": "Nimzo-Indian Defense"
+  },
+  "book": "nimzoIndian",
+  "main": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Prepara {e4}, el avance que daría a las blancas todo el centro. Las negras tienen que responder a eso.",
+      "en": "It prepares {e4}, the push that would give White the whole centre. Black has to answer that.",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "Clava el [Nc3], que apoyaba {e4}. Las negras controlan e4 con piezas en vez de con peones, y están dispuestas a cambiar el alfil por el caballo.",
+      "en": "It pins the [Nc3], which was supporting {e4}. Black controls e4 with pieces instead of pawns, and is willing to trade the bishop for the knight.",
+      "see": ["Bb4>c3>e1", "Nc3>e4", "Nf6>e4"]
+    },
+    {
+      "es": "La Rubinstein: desarrolla el alfil de rey antes que nada y acepta encerrar el [Bc1] por un tiempo.",
+      "en": "The Rubinstein: it develops the king's bishop first of all and accepts shutting in the [Bc1] for a while.",
+      "see": ["e3>d4"]
+    },
+    {
+      "es": "Rey a salvo, y las negras aún no dicen si jugarán {d5}, {c5} o {b6}.",
+      "en": "King safe, and Black does not yet say whether {d5}, {c5} or {b6} is coming."
+    },
+    {
+      "es": "Ataca h7 y vigila e4, la casilla en disputa.",
+      "en": "It attacks h7 and watches e4, the disputed square.",
+      "see": ["Bd3>h7", "Bd3>e4"]
+    },
+    {
+      "es": "Se hace fuerte en e4 con un peón y ataca el [c4].",
+      "en": "It stakes a claim to e4 with a pawn and attacks the [c4].",
+      "see": ["d5>e4", "d5>c4"]
+    },
+    {
+      "es": "Desarrolla y controla e5, por si el centro se abre.",
+      "en": "It develops and controls e5, in case the centre opens.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Suma presión sobre el [d4]: las negras quieren que las blancas resuelvan la tensión con algún peón débil.",
+      "en": "It adds pressure on the [d4]: Black wants White to resolve the tension at the cost of a weak pawn.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Deshace la clavada con el enroque. Todo está en tensión, y cualquier cambio cambiará la estructura.",
+      "en": "Castling undoes the pin. Everything is under tension, and any exchange will change the structure.",
+      "see": ["Bb4>c3"]
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "Qc2",
+      "es": "La Clásica: si las negras cambian en c3, la dama recaptura y no quedan peones doblados. El precio es un tiempo.",
+      "en": "The Classical: if Black trades on c3, the queen recaptures and there are no doubled pawns. The price is a tempo.",
+      "see": ["Qc2>c3", "Qc2>e4"]
+    },
+    {
+      "at": 6,
+      "move": "Nf3",
+      "es": "Desarrollo sencillo que mantiene todo abierto. Se puede seguir con {Bg5} o con {g3}.",
+      "en": "Simple development that keeps everything open. It can be followed by {Bg5} or {g3}."
+    }
+  ],
+  "idea": {
+    "es": "Las negras impiden {e4} con piezas. Si hace falta, entregan el [Bb4] por el [Nc3]: ceden la pareja de alfiles y a cambio dejan peones doblados en la columna c.",
+    "en": "Black prevents {e4} with pieces. If need be, the [Bb4] is given up for the [Nc3]: Black concedes the bishop pair and leaves doubled c-pawns in return."
+  },
+  "plans": {
+    "white": {
+      "es": "Conseguir {e4}, abrir la posición para los dos alfiles y usar el centro para atacar al rey.",
+      "en": "Achieve {e4}, open the position for the two bishops and use the centre to attack the king."
+    },
+    "black": {
+      "es": "Controlar e4, fijar los peones doblados y atacar el que queda en c4, o abrir el juego con {d5} y {c5}.",
+      "en": "Control e4, fix the doubled pawns and attack the one left on c4, or open the game with {d5} and {c5}."
+    }
+  },
+  "structure": {
+    "line": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 a3 Bxc3+ bxc3 dxc4 Bxc4 c5",
+    "es": "Los peones de c3, d4 y e3 contra c5 y e6. Las blancas tienen los dos alfiles y quieren {e4}; las negras atacan d4 y la casilla c4.",
+    "en": "Pawns on c3, d4 and e3 against c5 and e6. White has the two bishops and wants {e4}; Black attacks d4 and the c4-square."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 a3 Bxc3+",
+      "from": 7,
+      "by": "black",
+      "es": "Enroque, {d5} y solo entonces {Bxc3+}, cuando {a3} ya ha gastado un tiempo.",
+      "en": "Castling, {d5} and only then {Bxc3+}, once {a3} has already spent a tempo."
+    },
+    {
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 a3 Bxc3+ bxc3 dxc4 Bxc4 c5",
+      "from": 11,
+      "by": "black",
+      "es": "Tras el cambio, {dxc4} y {c5}: las negras golpean el centro antes de que los dos alfiles se despierten.",
+      "en": "After the exchange, {dxc4} and {c5}: Black strikes at the centre before the two bishops wake up."
+    },
+    {
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3",
+      "from": 6,
+      "by": "white",
+      "es": "{Qc2}, {a3} y {Qxc3}: las blancas consiguen la pareja de alfiles sin estropear sus peones.",
+      "en": "{Qc2}, {a3} and {Qxc3}: White gets the bishop pair without damaging the pawns."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 a3 Ba5 b4 Bb6 c5",
+      "error": 8,
+      "es": "Retirar el alfil a a5 lo pierde: {b4} y {c5} lo encierran. A {a3} se responde con {Bxc3+}, que es lo que las negras buscaban.",
+      "en": "Retreating the bishop to a5 loses it: {b4} and {c5} shut it in. The answer to {a3} is {Bxc3+}, which is what Black wanted anyway."
+    },
+    {
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 e4 Nxe4 Qg4 Nxc3 Qxg7 Ne4+",
+      "error": 11,
+      "es": "La dama captura en g7 y ataca la torre, pero {Ne4+} da jaque a la descubierta con el [Bb4] y las negras ganan material.",
+      "en": "The queen takes on g7 and hits the rook, but {Ne4+} gives a discovered check from the [Bb4] and Black wins material."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 e6 Nc3 Bb4 a3 Be7 e4",
+    "error": 8,
+    "es": "Volver atrás con el alfil tras {a3}. Las blancas consiguen {e4} gratis, justo lo que la Nimzoindia quiere impedir.",
+    "en": "Going back with the bishop after {a3}. White gets {e4} for free, exactly what the Nimzo-Indian wants to prevent."
+  },
+  "endgame": {
+    "es": "Con peones doblados en la columna c, el final suele gustar a las negras si la posición está cerrada. Si está abierta, los dos alfiles blancos pesan más.",
+    "en": "With doubled c-pawns, Black usually likes the ending if the position is closed. If it is open, White's two bishops weigh more."
+  }
+}

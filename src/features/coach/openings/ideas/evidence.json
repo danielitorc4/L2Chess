@@ -1,0 +1,577 @@
+{
+  "alapin": {
+    "games": 2497,
+    "maneuvers": [948],
+    "lines": [
+      "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4",
+      "e4 c5 c3 d5",
+      "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4",
+      "e4 c5 c3 Nc6 d4 cxd4 cxd4 d6 d5"
+    ]
+  },
+  "berlin": {
+    "games": 3311,
+    "maneuvers": [506, 317, 408],
+    "lines": [
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1 Nxe5 Rxe5 O-O d4",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 d3",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1 Nxe5 Rxe5 O-O d4",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1 Nxe5 Rxe5 O-O d4 Bf6",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Bxc6 dxc6",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Bxc6 dxc6 Nxe5 Qd4",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Bc5 c3 d6 d4 Bb6 d5",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O a6 Bxc6 dxc6 Nxe5"
+    ]
+  },
+  "caro-exchange": {
+    "games": 1381,
+    "maneuvers": [559],
+    "lines": [
+      "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3",
+      "e4 c6 d4 d5 exd5 cxd5 c4",
+      "e4 c6 d4 d5 exd5 cxd5 Bd3 Nf6 c3",
+      "e4 c6 d4 d5 exd5 cxd5 Nf3 Nf6 Nc3 Bg4 h3 Bh5 g4 Bg6 Ne5"
+    ]
+  },
+  "caro-kann": {
+    "games": 9231,
+    "maneuvers": [2014, 1963, 320],
+    "lines": [
+      "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O Ne7",
+      "e4 c6 d4 d5 Nc3",
+      "e4 c6 d4 d5 exd5",
+      "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7",
+      "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5",
+      "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7",
+      "e4 c6 d4 d5 e5 Bf5 h4 h5 Bd3 Bxd3 Qxd3",
+      "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6 Nd6#",
+      "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 e6 h5 Bf5 Nxf5",
+      "e4 c6 d4 d5 e5 e6 Nf3"
+    ]
+  },
+  "catalan": {
+    "games": 5771,
+    "maneuvers": [1450, 2646, 1476],
+    "lines": [
+      "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 a4",
+      "d4 Nf6 c4 e6 g3 Bb4+",
+      "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4",
+      "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 Qxc4 b5 Qc2 Bb7",
+      "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O",
+      "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6",
+      "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4",
+      "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 b5 a4 c6 axb5 cxb5 Ng5",
+      "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 c5 O-O Nc6 Ne5 Nxd4 e3",
+      "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 a4 a6"
+    ]
+  },
+  "colle-zukertort": {
+    "games": 870,
+    "maneuvers": [383, 306, 554],
+    "lines": [
+      "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2",
+      "d4 d5 Nf3 Nf6 e3 Bf5",
+      "d4 d5 Nf3 Nf6 e3 c5",
+      "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O",
+      "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2",
+      "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 O-O Nc6 b3 Bd6 Bb2 O-O",
+      "d4 d5 Nf3 Nf6 e3 e6 Bd3 b6 O-O Bb7",
+      "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 e5 dxe5 Nxe5 Nxe5",
+      "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Qa5+ c3 cxd4 exd4 Ne4 O-O Nxc3 Qc2",
+      "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Ne5 Nd7 Bxh7+ Kxh7"
+    ]
+  },
+  "dutch": {
+    "games": 1807,
+    "maneuvers": [989, 547, 517],
+    "lines": [
+      "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3",
+      "d4 f5 g3 Nf6 Bg2 e6",
+      "d4 f5 Bg5",
+      "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6",
+      "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7",
+      "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6",
+      "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O",
+      "d4 f5 Bg5 h6 Bh4 g5 Bg3 f4 e3",
+      "d4 f5 e4 fxe4 Nc3 Nf6 Bg5 d5 Bxf6 exf6 Qh5+",
+      "d4 f5 e4 d6 exf5 Bxf5"
+    ]
+  },
+  "english": {
+    "games": 17740,
+    "maneuvers": [2876, 1485, 1123],
+    "lines": [
+      "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3 Nc6 O-O Be7",
+      "c4 Nf6",
+      "c4 c5",
+      "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3 Nc6 O-O Be7 d3 O-O",
+      "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5",
+      "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5",
+      "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4",
+      "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nc6 Bxd5",
+      "c4 e5 Nc3 Nf6 Nf3 e4 Ng5 h6 Ngxe4",
+      "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3 Bd6 O-O"
+    ]
+  },
+  "french-advance": {
+    "games": 1110,
+    "maneuvers": [161],
+    "lines": [
+      "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3",
+      "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7",
+      "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Nge7 Bd3 cxd4 cxd4 Nf5",
+      "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 Bb5 Nxe5",
+      "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be3 Qxb2"
+    ]
+  },
+  "french-classical": {
+    "games": 2234,
+    "maneuvers": [1284],
+    "lines": [
+      "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O Nf3 c5",
+      "e4 e6 d4 d5 Nc3 Nf6 e5",
+      "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4",
+      "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5",
+      "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 c5 Nb5"
+    ]
+  },
+  "french-tarrasch": {
+    "games": 3632,
+    "maneuvers": [500],
+    "lines": [
+      "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3",
+      "e4 e6 d4 d5 Nd2 Nf6",
+      "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3",
+      "e4 e6 d4 d5 Nd2 c5 exd5 cxd4 Bb5+ Bd7 dxe6"
+    ]
+  },
+  "grunfeld": {
+    "games": 3989,
+    "maneuvers": [1574, 583, 504],
+    "lines": [
+      "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O",
+      "d4 Nf6 c4 g6 Nc3 d5 Nf3",
+      "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3",
+      "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 cxd4 cxd4",
+      "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5",
+      "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O",
+      "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3",
+      "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Bf4 O-O e3 c5 dxc5 Qa5 cxd5 Nxd5 Qxd5 Bxc3+",
+      "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 Be6 Qb5+ Nc6 Qxb7 Nxd4 Nxd4",
+      "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 b6 Qf3"
+    ]
+  },
+  "kings-indian": {
+    "games": 6012,
+    "maneuvers": [3466, 464, 2113],
+    "lines": [
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 h3",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 Na6 O-O e5",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 dxc5 Qa5 cxd6 Nxe4",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Nd4 Nxd4 exd4 Qxd4 Nxe4 Qxe4",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Nb8"
+    ]
+  },
+  "london": {
+    "games": 3451,
+    "maneuvers": [770, 184, 458],
+    "lines": [
+      "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 e6 c3 Bd6 Bg3 O-O Bd3",
+      "d4 d5 Nf3 Nf6 Bf4 e6",
+      "d4 d5 Nf3 Nf6 Bf4 Bf5",
+      "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 e6 c3",
+      "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 e6 c3",
+      "d4 Nf6 Nf3 e6 Bf4 c5 e3 Qb6",
+      "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 Nh5",
+      "d4 Nf6 Bf4 d6 e3 e5 dxe5 dxe5 Qxd8+ Kxd8 Bxe5",
+      "d4 d5 Bf4 c5 c3 Nc6 e3 Qb6 Qb3 c4 Qc2 Bf5 Qxf5 Qxb2 Qxd5 Qxa1 Qb5",
+      "d4 d5 Bf4 c5 e3 Qb6 c3 Qxb2"
+    ]
+  },
+  "najdorf": {
+    "games": 42959,
+    "maneuvers": [1588, 688, 681],
+    "lines": [
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 h5",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e5 Nf5",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 O-O b5 Bb3 b4 Na4 Nxe4 Re1",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 b5 Bxf6 gxf6"
+    ]
+  },
+  "nimzo-indian": {
+    "games": 9807,
+    "maneuvers": [1076, 312, 1671],
+    "lines": [
+      "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O",
+      "d4 Nf6 c4 e6 Nc3 Bb4 Qc2",
+      "d4 Nf6 c4 e6 Nc3 Bb4 Nf3",
+      "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 a3 Bxc3+ bxc3 dxc4 Bxc4 c5",
+      "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 a3 Bxc3+",
+      "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 a3 Bxc3+ bxc3 dxc4 Bxc4 c5",
+      "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3",
+      "d4 Nf6 c4 e6 Nc3 Bb4 a3 Ba5 b4 Bb6 c5",
+      "d4 Nf6 c4 e6 Nc3 Bb4 e4 Nxe4 Qg4 Nxc3 Qxg7 Ne4+",
+      "d4 Nf6 c4 e6 Nc3 Bb4 a3 Be7 e4"
+    ]
+  },
+  "petrov": {
+    "games": 2919,
+    "maneuvers": [1282, 800, 971],
+    "lines": [
+      "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 c6",
+      "e4 e5 Nf3 Nf6 d4",
+      "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3",
+      "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6",
+      "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4",
+      "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6",
+      "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4",
+      "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+",
+      "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Bf5 Qe2",
+      "e4 e5 Nf3 Nf6 Nc3 Bc5 Nxe5"
+    ]
+  },
+  "pirc": {
+    "games": 3387,
+    "maneuvers": [1549, 774, 835],
+    "lines": [
+      "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6",
+      "e4 d6 d4 Nf6 Nc3 g6 f4",
+      "e4 d6 d4 Nf6 Nc3 g6 Be3",
+      "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6 a4 Nbd7 h3 e5 dxe5 dxe5",
+      "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O",
+      "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 b5",
+      "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2",
+      "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 c5 dxc5 Qa5 cxd6 Nxe4",
+      "e4 d6 d4 Nf6 Nc3 g6 Bg5 Bg7 e5 dxe5 dxe5 Qxd1+ Rxd1 Ng4 Nd5",
+      "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 a6 e5"
+    ]
+  },
+  "qgd": {
+    "games": 6590,
+    "maneuvers": [2480, 906, 385],
+    "lines": [
+      "d4 d5 c4 e6 Nf3 Nf6 Nc3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5",
+      "d4 d5 c4 e6 Nf3 Nf6 g3",
+      "d4 d5 c4 e6 Nf3 Nf6 Nc3 c6",
+      "d4 d5 c4 e6 Nf3 Nf6 Nc3 Bb4",
+      "d4 d5 c4 e6 Nf3 Nf6 Nc3 Be7 Bf4 O-O e3",
+      "d4 d5 c4 e6 Nf3 Nf6 Nc3 Be7 Bf4 O-O",
+      "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3",
+      "d4 d5 c4 e6 Nf3 Nf6 Nc3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5",
+      "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+",
+      "d4 d5 c4 e6 Nc3 c6 Nf3 Bd6 e4",
+      "d4 d5 c4 e6 Nc3 dxc4 e4 Nc6 Nf3"
+    ]
+  },
+  "queens-gambit": {
+    "games": 18744,
+    "maneuvers": [657, 500, 2649],
+    "lines": [
+      "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2",
+      "d4 d5 c4 dxc4",
+      "d4 d5 c4 e6 Nf3",
+      "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6",
+      "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 O-O Qc2 Nbd7",
+      "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nge2 Re8 O-O Nf8",
+      "d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O",
+      "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+",
+      "d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3",
+      "d4 d5 c4 Nf6 cxd5 Nxd5 e4"
+    ]
+  },
+  "queens-indian": {
+    "games": 5718,
+    "maneuvers": [768, 3453, 654],
+    "lines": [
+      "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5",
+      "d4 Nf6 c4 e6 Nf3 b6 a3",
+      "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7",
+      "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5",
+      "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7",
+      "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O",
+      "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5 cxd5",
+      "d4 Nf6 c4 e6 Nf3 b6 Nc3 Bb7 a3 Be7 d5 exd5 cxd5 Nxd5 Nxd5 Bxd5 Qxd5",
+      "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Bb4+ Nbd2 Ne4 O-O Nxd2 Bxd2 Bxd2 Ng5 Bxg2",
+      "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Nc3 Ne4 Nxe4 Bxe4 Ng5 Bxg2"
+    ]
+  },
+  "rossolimo": {
+    "games": 3059,
+    "maneuvers": [447, 889, 569],
+    "lines": [
+      "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 e5 Bxc6 dxc6 d3",
+      "e4 c5 Nf3 Nc6 Bb5 e6",
+      "e4 c5 Nf3 Nc6 Bb5 d6",
+      "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 e5 Bxc6 dxc6 d3",
+      "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 e5 Bxc6",
+      "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 Nf6",
+      "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 dxc6 d3 Bg7 h3",
+      "e4 c5 Nf3 Nc6 Bb5 Nd4 Nxd4 cxd4 d3 Qa5+ c3 Qxb5",
+      "e4 c5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3 c4",
+      "e4 c5 Nf3 Nc6 Bb5 a6 Bc4 e6"
+    ]
+  },
+  "ruy-lopez": {
+    "games": 14011,
+    "maneuvers": [1811, 2105, 1033],
+    "lines": [
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O d3 d6 c3 Na5 Bc2 c5 Nbd2 Nc6 Nf1 Re8 Ng3",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4 c5 Qd5 Be6 Qc6+ Bd7 Qd5 c4",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Ne7 Nxe5 c6 Bc4 Qa5+",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 Nxe5 Qd4"
+    ]
+  },
+  "scandinavian": {
+    "games": 1618,
+    "maneuvers": [520, 809, 444],
+    "lines": [
+      "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6",
+      "e4 d5 exd5 Nf6",
+      "e4 d5 exd5 Qxd5 Nc3 Qd6",
+      "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6",
+      "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6",
+      "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3",
+      "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6",
+      "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3 Qxd4 Qxb7",
+      "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bg4 h3 Bh5 g4 Bg6 Ne5 c6 h4",
+      "e4 d5 exd5 Qxd5 Nc3 Qe5+ Be2 Bg4 d4"
+    ]
+  },
+  "scotch": {
+    "games": 1773,
+    "maneuvers": [455, 299, 201],
+    "lines": [
+      "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4",
+      "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5",
+      "e4 e5 Nf3 Nc6 d4 exd4 Bc4",
+      "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6",
+      "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2",
+      "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6",
+      "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 Bd3 d5 exd5 cxd5",
+      "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nge7 Nc3 g6 Bg5 Bg7 Nd5",
+      "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 Nb5 Bxe3 fxe3 Qh4+ g3 Qxe4",
+      "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Ne4 Nd2"
+    ]
+  },
+  "semi-slav": {
+    "games": 3779,
+    "maneuvers": [1338],
+    "lines": [
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 dxc4 e4 b5 e5 h6 exf6 hxg5"
+    ]
+  },
+  "sicilian-classical": {
+    "games": 3649,
+    "maneuvers": [1890],
+    "lines": [
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 a6 O-O-O Bd7",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bc4",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Be2",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 a6 O-O-O",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bc4 Qb6 Nxc6 bxc6 O-O Nxe4 Nxe4 d5 Re1"
+    ]
+  },
+  "sicilian-closed": {
+    "games": 2929,
+    "maneuvers": [1087],
+    "lines": [
+      "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4",
+      "e4 c5 Nc3 e6",
+      "e4 c5 Nc3 Nc6 Bb5",
+      "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7",
+      "e4 c5 Nc3 Nc6 Nf3 g6 d4 cxd4 Nxd4 Bg7 Be3 e6 Ndb5"
+    ]
+  },
+  "sicilian": {
+    "games": 42959,
+    "maneuvers": [27772, 14412, 5906],
+    "lines": [
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3",
+      "e4 c5 Nf3 Nc6",
+      "e4 c5 Nf3 e6",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6",
+      "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 e6 Ndb5",
+      "e4 c5 Nf3 e6 d4 Nc6 d5",
+      "e4 c5 d4 Nc6 d5"
+    ]
+  },
+  "slav": {
+    "games": 10039,
+    "maneuvers": [1297, 2729, 649],
+    "lines": [
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6",
+      "d4 d5 c4 c6 cxd5",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5",
+      "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6",
+      "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4",
+      "d4 d5 c4 c6 Nc3 Nf6 e3 Bf5 cxd5 cxd5 Qb3 Qb6 Nxd5",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e3 b5 a4 a6 axb5 cxb5 Nxb5",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 cxd5 cxd5 Qb3"
+    ]
+  },
+  "taimanov": {
+    "games": 3220,
+    "maneuvers": [779],
+    "lines": [
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nb5",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Nxd4 Qxd4 Nf6 e5"
+    ]
+  },
+  "veresov-jobava": {
+    "games": 937,
+    "maneuvers": [429, 230, 213],
+    "lines": [
+      "d4 d5 Nc3 Nf6 Bf4 e6 e3 Bd6 Nf3 O-O Bd3",
+      "d4 d5 Nc3 Nf6 Bg5",
+      "d4 d5 Nc3 Nf6 Bf4 c5",
+      "d4 d5 Nc3 Nf6 Bf4 e6 e3 Bd6 Nf3 O-O Bd3",
+      "d4 d5 Nc3 Nf6 Bf4 e6 e3 Bd6 Nf3",
+      "d4 d5 Nc3 Nf6 Bf4 c5 e3 cxd4 exd4",
+      "d4 d5 Nc3 Nf6 Bf4 a6 e3 e6",
+      "d4 d5 Nc3 Nf6 Bf4 g6 e3 Bg7 h4 O-O h5 Nxh5 Rxh5",
+      "d4 d5 Nc3 Nf6 Bf4 c5 e3 cxd4 exd4 Nc6 Nb5",
+      "d4 d5 Nc3 Nf6 Bf4 Nbd7 Nb5"
+    ]
+  },
+  "vienna": {
+    "games": 590,
+    "maneuvers": [44, 62, 68],
+    "lines": [
+      "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O Bd3",
+      "e4 e5 Nc3 Nf6 Bc4",
+      "e4 e5 Nc3 Nc6",
+      "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O",
+      "e4 e5 Nc3 Nf6 Bc4 Nc6 d3 Bb4 Nf3",
+      "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4",
+      "e4 e5 Nc3 Nf6 Bc4 Nc6 d3 Bb4",
+      "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 Nf3 d6 Nd5",
+      "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Bc4 Nxc3 dxc3 Qh4+ g3 Qxc4",
+      "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3"
+    ]
+  },
+  "caro-classical": {
+    "games": 1590,
+    "maneuvers": [441],
+    "lines": [
+      "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3",
+      "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6",
+      "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5",
+      "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nf6 h4 h5 Ne5"
+    ]
+  },
+  "italian": {
+    "games": 4360,
+    "maneuvers": [71, 203, 244],
+    "lines": [
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a5 h3",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 b4",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a5 Nbd2 Be6 Bb5 Bd7 Nf1",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 a6 O-O Ba7 Re1 d6",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 a4 Be6",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3",
+      "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 h6 b4 Bd6 d4"
+    ]
+  },
+  "kan": {
+    "games": 2658,
+    "maneuvers": [291],
+    "lines": [
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Bc5 Nb3 Be7 O-O d6",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Nc3",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 c4",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Bc5 Nb3 Be7 O-O d6",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Nc3 Nc6 Be3 Bb4 Nxc6 bxc6 Qd4"
+    ]
+  },
+  "moscow": {
+    "games": 2644,
+    "maneuvers": [1274, 706, 291],
+    "lines": [
+      "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4 Nf6 Nc3 g6 d4 cxd4 Nxd4 Bg7",
+      "e4 c5 Nf3 d6 Bb5+ Nd7",
+      "e4 c5 Nf3 d6 Bb5+ Nc6",
+      "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4 Nf6 Nc3 g6 d4 cxd4 Nxd4 Bg7",
+      "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O",
+      "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4 Nf6 Nc3",
+      "e4 c5 Nf3 d6 Bb5+ Nd7 O-O a6 Bd3 Ngf6",
+      "e4 c5 Nf3 d6 Bb5+ Nc6 d4 Bd7 d5 Ne5 Bxd7+",
+      "e4 c5 Nf3 d6 Bb5+ Nd7 O-O a6 Re1 axb5",
+      "e4 c5 Nf3 d6 Bb5+ Nd7 d4 Nf6 Nc3 cxd4 Qxd4 g6 Bg5"
+    ]
+  },
+  "nimzo-classical": {
+    "games": 2972,
+    "maneuvers": [1029],
+    "lines": [
+      "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6 Bg5 Bb7",
+      "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5",
+      "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 c5",
+      "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6",
+      "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Ba5 b4 Bb6 c5"
+    ]
+  },
+  "two-knights": {
+    "games": 1820,
+    "maneuvers": [1071, 649, 203],
+    "lines": [
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 a4",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 d4",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Nxe4 Bxf7+ Ke7 d4",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Ba4 h6 Nf3 e4"
+    ]
+  },
+  "french": {
+    "games": 11496,
+    "maneuvers": [2118, 1847, 962],
+    "lines": [
+      "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3",
+      "e4 e6 d4 d5 e5",
+      "e4 e6 d4 d5 Nc3 Bb4",
+      "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6",
+      "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6",
+      "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6",
+      "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 a6 Qd2",
+      "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4 Bb5+",
+      "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 Nf3 c5 dxc5 Nc6 Bf4 Bxc5 Bd3 O-O Bxh7+ Kxh7 Ng5+",
+      "e4 e6 d4 d5 Nc3 c5 exd5 exd5 dxc5"
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "ruy-lopez",
+  "side": "white",
+  "name": {
+    "es": "Apertura Española (Ruy Lopez)",
+    "en": "Ruy Lopez"
+  },
+  "book": "spanish",
+  "main": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Presiona al [Nc6], que es quien defiende el [e5]. Todavía no se gana el peón, porque tras {Bxc6} y {Nxe5} las negras lo recuperan con la dama, pero la amenaza queda en el aire y condiciona sus próximas jugadas.",
+      "en": "It puts pressure on the [Nc6], the piece that defends the [e5]. The pawn is not won yet, because after {Bxc6} and {Nxe5} Black regains it with the queen, but the threat lingers and shapes Black's next moves.",
+      "see": ["Bb5>c6", "Nc6>e5", "Nf3>e5"]
+    },
+    {
+      "es": "Pregunta al alfil: o se cambia, o se retira y deja que las negras lo expulsen con {b5} cuando les convenga. Aprovecha que capturar en c6 y luego en e5 aún no gana un peón.",
+      "en": "It puts the question to the bishop: trade, or retreat and let Black kick it with {b5} whenever it suits. It relies on the fact that taking on c6 and then on e5 does not win a pawn yet.",
+      "see": ["a6>b5"]
+    },
+    {
+      "es": "Mantiene la presión sobre el [Nc6]. Ceder el alfil ya daría a las negras la pareja de alfiles a cambio de unos peones doblados.",
+      "en": "It keeps the pressure on the [Nc6]. Giving up the bishop now would hand Black the bishop pair in return for doubled pawns.",
+      "see": ["Ba4>c6"]
+    },
+    {
+      "es": "Ataca el [e4] y desarrolla. Las blancas tienen que decidir si lo defienden o confían en recuperarlo.",
+      "en": "It attacks the [e4] while developing. White must decide whether to defend it or trust in winning it back.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Deja el [e4] sin defender a propósito: si las negras lo toman, la columna e se abre con su rey todavía en el centro y las blancas recuperan el peón con {Re1} o {d4}.",
+      "en": "It leaves the [e4] undefended on purpose: if Black takes it, the e-file opens with the king still in the centre and White regains the pawn with {Re1} or {d4}.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Tapa la columna e antes de que se abra y prepara el enroque. Ahora sí amenaza tomar en e4 con calma.",
+      "en": "It blocks the e-file before it opens and prepares castling. Now Black really does threaten to take on e4.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4]. Con el peón seguro, {Bxc6} seguido de {Nxe5} pasa a ser una amenaza de verdad.",
+      "en": "It defends the [e4]. With that pawn safe, {Bxc6} followed by {Nxe5} becomes a real threat.",
+      "see": ["Re1>e4", "Ba4>c6"]
+    },
+    {
+      "es": "Expulsa al alfil justo cuando la amenaza sobre e5 ya era real, y gana espacio en el flanco de dama.",
+      "en": "It kicks the bishop just when the threat to e5 had become real, and gains queenside space.",
+      "see": ["b5>a4"]
+    },
+    {
+      "es": "El alfil cambia de objetivo: ahora apunta a f7, el punto más débil junto al rey negro.",
+      "en": "The bishop changes target: it now aims at f7, the weakest point near the black king.",
+      "see": ["Bb3>f7"]
+    },
+    {
+      "es": "Sostiene el [e5] con un peón, de modo que el [Nc6] queda libre para moverse, y abre la diagonal del [Bc8].",
+      "en": "It supports the [e5] with a pawn, so the [Nc6] is free to move, and it opens the diagonal of the [Bc8].",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Tiene dos fines: preparar {d4} para levantar un centro de peones y dar al [Bb3] la casilla c2 por si llega {Na5}.",
+      "en": "It has two aims: preparing {d4} to build a pawn centre, and giving the [Bb3] the c2-square in case of {Na5}.",
+      "see": ["c3>d4"]
+    },
+    {
+      "es": "Pone el rey a salvo antes de que las blancas abran el centro con {d4}.",
+      "en": "It gets the king safe before White opens the centre with {d4}."
+    },
+    {
+      "es": "Impide {Bg4}. Esa clavada molestaría al [Nf3], que es quien sostiene d4, así que las blancas gastan un tiempo antes de avanzar el peón de dama.",
+      "en": "It stops {Bg4}. That pin would trouble the [Nf3], which supports d4, so White spends a move before pushing the d-pawn.",
+      "see": ["h3>g4", "Nf3>d4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "Nf6",
+      "es": "La Berlinesa. En lugar de preguntar al alfil, contraataca el [e4]. Suele llevar a un final sin damas en el que las negras no pueden enrocar, pero resisten muy bien.",
+      "en": "The Berlin. Instead of questioning the bishop, it counterattacks the [e4]. It often leads to a queenless middlegame where Black cannot castle but is very hard to beat.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "at": 6,
+      "move": "Bxc6",
+      "es": "La variante del Cambio. Entrega el alfil para doblar los peones negros: si las piezas se cambian, las blancas tendrán una mayoría sana en el flanco de rey.",
+      "en": "The Exchange Variation. It gives up the bishop to double Black's pawns: if the pieces come off, White will have a healthy kingside majority."
+    }
+  ],
+  "idea": {
+    "es": "Las blancas presionan al defensor del [e5] y, sin prisa, preparan {c3} y {d4} para dominar el centro. No buscan ganar un peón enseguida, sino obligar a las negras a cuidar e5 durante toda la partida.",
+    "en": "White presses the defender of the [e5] and patiently prepares {c3} and {d4} to take over the centre. The aim is not a quick pawn, but making Black look after e5 for the whole game."
+  },
+  "plans": {
+    "white": {
+      "es": "Jugar {c3} y {d4}, llevar el caballo de dama a f5 o g3 pasando por d2 y f1, y atacar en el flanco de rey con el centro cerrado o en tensión.",
+      "en": "Play {c3} and {d4}, bring the queen's knight to f5 or g3 via d2 and f1, and attack on the kingside while the centre is closed or under tension."
+    },
+    "black": {
+      "es": "Sostener el [e5], ganar espacio en el flanco de dama con {Na5} y {c5}, y buscar la ruptura {d5}, que libera todas las piezas.",
+      "en": "Hold the [e5], gain queenside space with {Na5} and {c5}, and look for the {d5} break, which frees every piece."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4",
+    "es": "Los peones de c3, d4 y e4 se enfrentan a los de c5, d6 y e5. Si las blancas cierran con {d5}, ganan espacio y atacan en el flanco de rey; si mantienen la tensión, las negras deben vigilar e5 en cada jugada.",
+    "en": "Pawns on c3, d4 and e4 face pawns on c5, d6 and e5. If White closes with {d5}, they gain space and attack on the kingside; if the tension stays, Black must watch e5 on every move."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O d3 d6 c3 Na5 Bc2 c5 Nbd2 Nc6 Nf1 Re8 Ng3",
+      "from": 20,
+      "by": "white",
+      "es": "El caballo de dama viaja de b1 a g3 pasando por d2 y f1. Desde allí mira a f5, junto al rey negro.",
+      "en": "The queen's knight travels from b1 to g3 via d2 and f1. From there it eyes f5, next to the black king."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5",
+      "from": 17,
+      "by": "black",
+      "es": "{Na5} echa al [Bb3] y despeja el camino a {c5}, que gana espacio y disputa d4.",
+      "en": "{Na5} chases the [Bb3] and clears the way for {c5}, which gains space and contests d4."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8",
+      "from": 17,
+      "by": "black",
+      "es": "El alfil va a b7 para mirar e4, la torre ocupa e8 y el otro alfil vuelve a f8, donde no estorba y protege al rey.",
+      "en": "The bishop goes to b7 to eye e4, the rook takes e8 and the other bishop drops back to f8, out of the way and guarding the king."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4 c5 Qd5 Be6 Qc6+ Bd7 Qd5 c4",
+      "error": 15,
+      "es": "El arca de Noé: {Qxd4} recupera el peón, pero las negras avanzan con ganancia de tiempo y {c4} encierra al [Bb3] entre sus peones.",
+      "en": "The Noah's Ark trap: {Qxd4} regains the pawn, but Black advances with tempo and {c4} shuts in the [Bb3] among the pawns."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Ne7 Nxe5 c6 Bc4 Qa5+",
+      "error": 9,
+      "es": "La trampa de Mortimer: {Ne7} parece regalar el peón, pero tras {Nxe5} y {c6} el alfil está atacado, y {Qa5+} da jaque y captura después el [Ne5].",
+      "en": "The Mortimer trap: {Ne7} seems to give away the pawn, but after {Nxe5} and {c6} the bishop is attacked, and {Qa5+} gives check and picks up the [Ne5]."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 Nxe5 Qd4",
+    "error": 9,
+    "es": "Creer que {Bxc6} y {Nxe5} ganan un peón desde el principio. {Qd4} ataca a la vez el [Ne5] y el [e4], y las negras lo recuperan con buen juego.",
+    "en": "Believing that {Bxc6} and {Nxe5} win a pawn from the start. {Qd4} hits the [Ne5] and the [e4] at once, and Black regains it with a good game."
+  },
+  "endgame": {
+    "es": "En la variante del Cambio, las blancas juegan con cuatro peones contra tres en el flanco de rey, y las negras confían en su pareja de alfiles. En la Berlinesa se llega pronto a un final sin damas con el rey negro en el centro.",
+    "en": "In the Exchange Variation, White plays four pawns against three on the kingside while Black relies on the bishop pair. In the Berlin, a queenless ending with the black king in the centre comes early."
+  }
+}

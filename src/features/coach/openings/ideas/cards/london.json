@@ -1,0 +1,147 @@
+{
+  "id": "london",
+  "side": "white",
+  "name": {
+    "es": "Sistema Londres",
+    "en": "London System"
+  },
+  "book": "london",
+  "main": "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 e6 c3 Bd6 Bg3 O-O Bd3",
+  "start": 4,
+  "also": ["d4 d5 Bf4", "d4 Nf6 Bf4", "d4 Nf6 Nf3 e6 Bf4", "d4 Nf6 Nf3 g6 Bf4"],
+  "ideas": [
+    {
+      "es": "Saca el alfil antes de jugar {e3}, para que no quede encerrado detrás de sus peones. Desde f4 controla e5.",
+      "en": "It brings the bishop out before {e3}, so it is not shut in behind its own pawns. From f4 it controls e5.",
+      "see": ["Bf4>e5"]
+    },
+    {
+      "es": "La respuesta más activa: ataca el [d4] y prepara {Qb6}, que apunta a b2, el peón que el alfil ha dejado solo.",
+      "en": "The most active reply: it attacks the [d4] and prepares {Qb6}, which aims at b2, the pawn the bishop has left alone.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Sostiene el [d4] y abre paso al [Bf1]. El [Bf4] ya está fuera, que era lo importante.",
+      "en": "It supports the [d4] and opens the way for the [Bf1]. The [Bf4] is already out, which was the point.",
+      "see": ["e3>d4"]
+    },
+    {
+      "es": "Aumenta la presión sobre el [d4] y disputa e5.",
+      "en": "It increases the pressure on the [d4] and contests e5.",
+      "see": ["Nc6>d4", "Nc6>e5"]
+    },
+    {
+      "es": "El caballo va a d2 y no a c3 para dejar sitio a {c3}, y desde allí puede apoyar {Ne5}.",
+      "en": "The knight goes to d2 rather than c3 to leave room for {c3}, and from there it can back up {Ne5}."
+    },
+    {
+      "es": "Refuerza el [d5] y prepara {Bd6}, que discute la diagonal al alfil blanco.",
+      "en": "It reinforces the [d5] and prepares {Bd6}, challenging the white bishop's diagonal.",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "Completa el triángulo de peones de b2, c3 y d4, muy difícil de romper. Además tapa la diagonal que lleva a la dama y al rey.",
+      "en": "It completes the pawn triangle on b2, c3 and d4, very hard to break. It also blocks the diagonal leading to the king.",
+      "see": ["c3>d4"]
+    },
+    {
+      "es": "Ofrece el cambio de alfiles: el de f4 es la mejor pieza blanca del sistema.",
+      "en": "It offers a bishop trade: the one on f4 is White's best piece in this system.",
+      "see": ["Bd6>f4"]
+    },
+    {
+      "es": "Mantiene la tensión. Si las negras cambian en g3, las blancas recapturan con el peón h y abren la columna para su torre.",
+      "en": "It keeps the tension. If Black exchanges on g3, White recaptures with the h-pawn and opens the file for the rook.",
+      "see": ["h2>g3"]
+    },
+    {
+      "es": "Pone el rey a salvo, aunque es justo hacia donde las blancas dirigen sus piezas.",
+      "en": "It gets the king safe, although that is exactly where White's pieces are heading."
+    },
+    {
+      "es": "Apunta a h7. Con {Ne5} y el avance del peón f, las blancas tendrán un ataque fácil de llevar.",
+      "en": "It aims at h7. With {Ne5} and the advance of the f-pawn, White gets an attack that is easy to handle.",
+      "see": ["Bd3>h7"]
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "e6",
+      "es": "Más tranquila que {c5}: prepara {Bd6} para cambiar cuanto antes el [Bf4].",
+      "en": "Quieter than {c5}: it prepares {Bd6} to trade the [Bf4] as soon as possible."
+    },
+    {
+      "at": 5,
+      "move": "Bf5",
+      "es": "Copia la idea: también saca su alfil antes de cerrar con {e6}.",
+      "en": "It copies the idea: it too brings out the bishop before closing with {e6}."
+    }
+  ],
+  "idea": {
+    "es": "Las blancas montan siempre la misma formación: [Bf4], peones en c3, d4 y e3, y caballo hacia e5. Se aprende rápido y evita mucha teoría, a cambio de dar menos problemas al principio.",
+    "en": "White always builds the same formation: [Bf4], pawns on c3, d4 and e3, and a knight heading for e5. It is quick to learn and avoids a lot of theory, at the cost of posing fewer early problems."
+  },
+  "plans": {
+    "white": {
+      "es": "Llevar un caballo a e5, apoyarlo con el peón f y atacar en el flanco de rey con {Bd3} y la dama.",
+      "en": "Bring a knight to e5, support it with the f-pawn and attack on the kingside with {Bd3} and the queen."
+    },
+    "black": {
+      "es": "Atacar d4 y b2 con {c5} y {Qb6}, cambiar el [Bf4] con {Bd6} y buscar la ruptura {e5}.",
+      "en": "Hit d4 and b2 with {c5} and {Qb6}, trade the [Bf4] with {Bd6} and look for the {e5} break."
+    }
+  },
+  "structure": {
+    "line": "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 e6 c3",
+    "es": "El triángulo de c3, d4 y e3 frente a los peones de c5, d5 y e6. Es una estructura firme: las blancas dominan e5 y las negras tienen algo más de espacio en el flanco de dama.",
+    "en": "The c3, d4 and e3 triangle against pawns on c5, d5 and e6. It is a solid structure: White dominates e5 and Black has slightly more queenside space."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 e6 c3",
+      "from": 5,
+      "by": "white",
+      "es": "El triángulo: {e3}, {Nbd2} y {c3}. Con el alfil ya en f4, nada queda encerrado y el [d4] no se mueve.",
+      "en": "The triangle: {e3}, {Nbd2} and {c3}. With the bishop already on f4, nothing is shut in and the [d4] stays put."
+    },
+    {
+      "line": "d4 Nf6 Nf3 e6 Bf4 c5 e3 Qb6",
+      "from": 3,
+      "by": "black",
+      "es": "{e6}, {c5} y {Qb6}: las negras atacan a la vez el [d4] y el [b2], que se quedó solo al salir el alfil.",
+      "en": "{e6}, {c5} and {Qb6}: Black hits both the [d4] and the [b2], left alone when the bishop came out."
+    },
+    {
+      "line": "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 Nh5",
+      "from": 5,
+      "by": "black",
+      "es": "{Nh5} va a cazar el [Bf4], la pieza más útil del sistema. Por eso muchas veces se le prepara una salida con {h3}.",
+      "en": "{Nh5} goes hunting the [Bf4], the most useful piece in the system. That is why White often prepares a retreat for it with {h3}."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 Bf4 d6 e3 e5 dxe5 dxe5 Qxd8+ Kxd8 Bxe5",
+      "error": 6,
+      "es": "{e5} quiere ganar espacio y molestar al alfil, pero el peón no está defendido de verdad: se cambian las damas y {Bxe5} lo captura.",
+      "en": "{e5} wants to gain space and bother the bishop, but the pawn is not really defended: the queens come off and {Bxe5} takes it."
+    },
+    {
+      "line": "d4 d5 Bf4 c5 c3 Nc6 e3 Qb6 Qb3 c4 Qc2 Bf5 Qxf5 Qxb2 Qxd5 Qxa1 Qb5",
+      "error": 12,
+      "es": "{Bf5} parece ganar tiempo porque, si {Qxf5}, la dama negra entra en b2 y captura la torre. Falla: las blancas toman d5 con amenazas y la dama queda encerrada en el rincón.",
+      "en": "{Bf5} seems to gain time because, if {Qxf5}, the black queen invades on b2 and takes the rook. It fails: White takes on d5 with threats and the queen is stuck in the corner."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 Bf4 c5 e3 Qb6 c3 Qxb2",
+    "error": 7,
+    "es": "Olvidar el [b2]. El alfil ya no lo defiende, así que ante {Qb6} hay que responder con {Nc3} o con la dama.",
+    "en": "Forgetting the [b2]. The bishop no longer defends it, so {Qb6} must be answered with {Nc3} or with the queen."
+  },
+  "endgame": {
+    "es": "Si se cambian los alfiles de casillas oscuras, queda una estructura simétrica y muy equilibrada, donde cuenta quién ocupa antes e5 o la columna c.",
+    "en": "If the dark-squared bishops are traded, a symmetrical and very balanced structure remains, where what counts is who first takes e5 or the c-file."
+  }
+}

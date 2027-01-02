@@ -1,0 +1,132 @@
+{
+  "id": "sicilian",
+  "side": "black",
+  "name": {
+    "es": "Defensa Siciliana",
+    "en": "Sicilian Defense"
+  },
+  "book": "sicilian",
+  "main": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "Lucha por d4 desde un lado: si las blancas avanzan {d4}, las negras cambiarán un peón lateral por uno central.",
+      "en": "It fights for d4 from the side: if White pushes {d4}, Black will trade a wing pawn for a central one.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Desarrolla y prepara {d4}.",
+      "en": "It develops and prepares {d4}.",
+      "see": ["Nf3>d4"]
+    },
+    {
+      "es": "Prepara {Nf6} sin temer {e5}, y abre la diagonal del [Bc8].",
+      "en": "It prepares {Nf6} without fearing {e5}, and opens the diagonal of the [Bc8].",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Abre la posición cuando las blancas van por delante en desarrollo.",
+      "en": "It opens the position while White is ahead in development.",
+      "see": ["d4>c5"]
+    },
+    {
+      "es": "El cambio que da sentido a la Siciliana: las negras quedan con dos peones centrales contra uno y la columna c abierta.",
+      "en": "The trade that gives the Sicilian its point: Black has two central pawns against one and an open c-file."
+    },
+    {
+      "es": "El caballo queda muy activo en el centro.",
+      "en": "The knight is very active in the centre."
+    },
+    {
+      "es": "Ataca el [e4] y obliga al [Nb1] a salir antes de que las blancas jueguen {c4}.",
+      "en": "It attacks the [e4] and forces the [Nb1] out before White can play {c4}.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4]. Aquí las negras eligen: {a6} es la Najdorf, {Nc6} la Clásica, {g6} el Dragón y {e6} la Scheveningen.",
+      "en": "It defends the [e4]. Here Black chooses: {a6} is the Najdorf, {Nc6} the Classical, {g6} the Dragon and {e6} the Scheveningen.",
+      "see": ["Nc3>e4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 3,
+      "move": "Nc6",
+      "es": "Presiona d4 y deja elegir después. Permite el Rossolimo con {Bb5}.",
+      "en": "It presses d4 and leaves the choice for later. It allows the Rossolimo with {Bb5}.",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "at": 3,
+      "move": "e6",
+      "es": "El camino a la Taimanov y la Kan: las negras guardan flexible el [Bf8].",
+      "en": "The way to the Taimanov and the Kan: Black keeps the [Bf8] flexible."
+    }
+  ],
+  "idea": {
+    "es": "Las negras evitan la simetría y cambian su peón c por el d blanco. Ceden desarrollo a cambio de un centro más sólido a largo plazo y juego por la columna c.",
+    "en": "Black avoids symmetry and trades the c-pawn for White's d-pawn. Black gives up development in return for a sounder centre in the long run and play on the c-file."
+  },
+  "plans": {
+    "white": {
+      "es": "Usar la ventaja de desarrollo antes de que se note la mayoría central negra: {f4} o {f3} y {g4}, a menudo con enroque largo.",
+      "en": "Use the lead in development before Black's central majority tells: {f4} or {f3} and {g4}, often with queenside castling."
+    },
+    "black": {
+      "es": "Presionar por la columna c, avanzar en el flanco de dama con {a6} y {b5}, y buscar la ruptura {d5}.",
+      "en": "Press along the c-file, advance on the queenside with {a6} and {b5}, and look for the {d5} break."
+    }
+  },
+  "structure": {
+    "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3",
+    "es": "Las negras tienen peones en d6 y e7; las blancas, el [e4] y la columna d semiabierta. La ruptura {d5} suele igualar; frenarla es la tarea blanca.",
+    "en": "Black has pawns on d6 and e7; White has the [e4] and the half-open d-file. The {d5} break usually equalises; stopping it is White's job."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4",
+      "from": 2,
+      "by": "white",
+      "es": "{Nf3}, {d4} y {Nxd4}: la Siciliana abierta, con el caballo en el centro.",
+      "en": "{Nf3}, {d4} and {Nxd4}: the Open Sicilian, with the knight in the centre."
+    },
+    {
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6",
+      "from": 5,
+      "by": "black",
+      "es": "{cxd4}, {Nf6} y {a6}: cambio, ataque a e4 y control de b5 antes de avanzar en el flanco de dama.",
+      "en": "{cxd4}, {Nf6} and {a6}: a trade, an attack on e4 and control of b5 before advancing on the queenside."
+    },
+    {
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6",
+      "from": 5,
+      "by": "black",
+      "es": "{cxd4}, {Nf6} y {g6}: el Dragón, con el alfil apuntando a todo el flanco de dama.",
+      "en": "{cxd4}, {Nf6} and {g6}: the Dragon, with the bishop aiming at the whole queenside."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 e6 Ndb5",
+      "error": 12,
+      "es": "{e6} con el alfil ya en g7 deja un agujero en d6: {Ndb5} entra allí y el rey pierde el enroque.",
+      "en": "{e6} with the bishop already on g7 leaves a hole on d6: {Ndb5} heads there and the king loses the right to castle."
+    },
+    {
+      "line": "e4 c5 Nf3 e6 d4 Nc6 d5",
+      "error": 6,
+      "es": "Tras {d4} hay que tomar. Si no, {d5} echa al [Nc6] y las blancas se quedan todo el centro.",
+      "en": "After {d4} Black has to take. Otherwise {d5} chases the [Nc6] and White keeps the whole centre."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 d4 Nc6 d5",
+    "error": 4,
+    "es": "No tomar en d4: {d5} ataca al caballo y gana mucho espacio. Contra {d4}, la respuesta es siempre {cxd4}.",
+    "en": "Not taking on d4: {d5} hits the knight and gains a lot of space. Against {d4}, the answer is always {cxd4}."
+  },
+  "endgame": {
+    "es": "Si se cambian las damas, la estructura suele favorecer a las negras: más peones en el centro y la columna c. Por eso las blancas atacan pronto.",
+    "en": "If the queens come off, the structure usually favours Black: more central pawns and the c-file. That is why White attacks early."
+  }
+}

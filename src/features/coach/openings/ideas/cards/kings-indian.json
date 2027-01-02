@@ -1,0 +1,147 @@
+{
+  "id": "kings-indian",
+  "side": "black",
+  "name": {
+    "es": "Defensa India de Rey",
+    "en": "King's Indian Defense"
+  },
+  "book": "kingsIndian",
+  "main": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "El alfil mira al [d4] por la diagonal larga, detrás del [Nf6]. A diferencia de la Grünfeld, las negras no juegan {d5}: dejan que las blancas ocupen el centro.",
+      "en": "The bishop eyes the [d4] along the long diagonal, behind the [Nf6]. Unlike in the Grünfeld, Black does not play {d5}: White is allowed to take the centre.",
+      "see": ["Bg7>f6>d4"]
+    },
+    {
+      "es": "Las blancas aceptan: tres peones en el centro y mucho espacio.",
+      "en": "White accepts: three central pawns and plenty of space.",
+      "see": ["e4>d5"]
+    },
+    {
+      "es": "Frena {e5} y prepara el golpe propio en e5 o c5.",
+      "en": "It holds back {e5} and prepares Black's own strike on e5 or c5.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "La Clásica: desarrolla y refuerza d4 y e5.",
+      "en": "The Classical: it develops and reinforces d4 and e5.",
+      "see": ["Nf3>d4", "Nf3>e5"]
+    },
+    {
+      "es": "Rey a salvo antes de abrir la lucha por el centro.",
+      "en": "King safe before opening the fight for the centre."
+    },
+    {
+      "es": "Prepara el enroque sin comprometer nada. El alfil no llega a d3 porque allí estorbaría la defensa del [d4].",
+      "en": "It prepares castling without committing anything. On d3 the bishop would get in the way of defending the [d4].",
+      "see": ["Qd1>d4"]
+    },
+    {
+      "es": "El golpe. Parece que pierde un peón, pero si las blancas cambian en e5 y capturan, {Nxe4} lo recupera gracias al [Bg7].",
+      "en": "The strike. It seems to lose a pawn, but if White exchanges on e5 and captures, {Nxe4} wins it back thanks to the [Bg7].",
+      "see": ["e5>d4"]
+    },
+    {
+      "es": "Ignora la provocación y mantiene la tensión.",
+      "en": "It ignores the provocation and keeps the tension."
+    },
+    {
+      "es": "Aumenta la presión sobre el [d4] para obligar a las blancas a definirse.",
+      "en": "It increases the pressure on the [d4] to force White to commit.",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Cierra el centro y gana espacio. Desde ahora cada bando jugará en un lado: las blancas en el de dama, las negras contra el rey.",
+      "en": "It closes the centre and gains space. From now on each side plays on its own wing: White on the queenside, Black against the king.",
+      "see": ["d5>c6"]
+    },
+    {
+      "es": "El caballo va hacia el flanco de rey, donde apoyará el avance a f5. El centro cerrado permite perder ese tiempo.",
+      "en": "The knight heads for the kingside, where it will support the advance to f5. The closed centre makes that loss of time affordable.",
+      "see": ["Ne7>f5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 8,
+      "move": "Be2",
+      "es": "Deja el caballo para después y permite {Bg5} o {f4}, según lo que hagan las negras.",
+      "en": "It leaves the knight for later and allows {Bg5} or {f4}, depending on what Black does."
+    },
+    {
+      "at": 8,
+      "move": "h3",
+      "es": "Impide {Bg4} y {Ng4}, y prepara {Be3} y {g4} para frenar el ataque negro antes de que nazca.",
+      "en": "It stops {Bg4} and {Ng4}, and prepares {Be3} and {g4} to hold up Black's attack before it is born.",
+      "see": ["h3>g4"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras ceden el centro y luego lo cierran con {e5}. El resultado es una carrera: las blancas avanzan en el flanco de dama y las negras atacan al rey con {f5}.",
+    "en": "Black concedes the centre and then closes it with {e5}. The result is a race: White advances on the queenside and Black attacks the king with {f5}."
+  },
+  "plans": {
+    "white": {
+      "es": "Romper con {c5}, abrir la columna c y entrar por el flanco de dama antes de que llegue el ataque.",
+      "en": "Break with {c5}, open the c-file and get in on the queenside before the attack arrives."
+    },
+    "black": {
+      "es": "Mover el [Nf6] para liberar {f5}, avanzar los peones f y g, y llevar todas las piezas contra el rey.",
+      "en": "Move the [Nf6] to free {f5}, push the f- and g-pawns, and bring every piece against the king."
+    }
+  },
+  "structure": {
+    "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7",
+    "es": "Dos cadenas cerradas: c4, d5 y e4 contra d6 y e5. Las blancas atacan la base en d6 con {c5}; las negras, la base en e4 con {f5}.",
+    "en": "Two locked chains: c4, d5 and e4 against d6 and e5. White attacks the base on d6 with {c5}; Black attacks the base on e4 with {f5}."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5",
+      "from": 7,
+      "by": "black",
+      "es": "{d6}, enroque y {e5}: el orden de siempre. Sin el rey seguro, abrir el centro sería arriesgado.",
+      "en": "{d6}, castling and {e5}: the usual order. Without a safe king, opening the centre would be risky."
+    },
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 Na6 O-O e5",
+      "from": 9,
+      "by": "black",
+      "es": "{Na6} prepara {e5} por otro camino: el caballo irá a c5, desde donde presiona el [e4].",
+      "en": "{Na6} prepares {e5} by another route: the knight will go to c5, from where it presses the [e4]."
+    },
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O",
+      "from": 8,
+      "by": "white",
+      "es": "El desarrollo más natural: {Nf3}, {Be2} y enroque, con el centro firme antes de decidir si se cierra.",
+      "en": "The most natural development: {Nf3}, {Be2} and castling, with a firm centre before deciding whether to close it."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 dxc5 Qa5 cxd6 Nxe4",
+      "error": 15,
+      "es": "{cxd6} gana un peón, pero la [Qa5] y el [Bg7] coinciden en c3: {Nxe4} abre la diagonal y las blancas quedan peor.",
+      "en": "{cxd6} wins a pawn, but the [Qa5] and the [Bg7] converge on c3: {Nxe4} opens the diagonal and White is worse."
+    },
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Nd4 Nxd4 exd4 Qxd4 Nxe4 Qxe4",
+      "error": 20,
+      "es": "Tras {Nd4}, las negras esperan recuperar el peón con {Nxe4} descubriendo el [Bg7] contra la dama. Falla: {Qxe4} captura y la dama se escapa.",
+      "en": "After {Nd4}, Black hopes to regain the pawn with {Nxe4}, uncovering the [Bg7] against the queen. It fails: {Qxe4} captures and the queen gets away."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Nb8",
+    "error": 16,
+    "es": "Devolver el caballo a b8. En e7 ayuda al ataque; en b8 estorba a la torre y hace perder dos jugadas en una carrera.",
+    "en": "Sending the knight back to b8. On e7 it helps the attack; on b8 it gets in the rook's way and loses two moves in a race."
+  },
+  "endgame": {
+    "es": "El [Bg7] suele ser el problema negro: queda encerrado detrás del [e5]. En los finales las blancas tienen más espacio, así que las negras prefieren decidir con piezas.",
+    "en": "The [Bg7] is usually Black's problem: it is shut in behind the [e5]. In endings White has more space, so Black prefers to decide matters with pieces on."
+  }
+}
