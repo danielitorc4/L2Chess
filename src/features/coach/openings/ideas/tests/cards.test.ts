@@ -15,6 +15,7 @@ test("every card passes the board checks", () => {
 test("the engine and the master games were checked with the current lines", () => {
     const checked: Record<string, { lines: string[] }> = evidence;
     for (const card of CARDS) expect(checked[card.id]?.lines, card.id).toEqual(cardLines(card));
+    expect(checked.common.lines).toEqual(Object.keys(COMMON));
 });
 
 test("every variation has a complete family card", () => {

@@ -7,7 +7,7 @@ import { makeFen } from "chessops/fen";
 import { parseSan } from "chessops/san";
 import { expect, test } from "vitest";
 import { type Card, replay } from "../src/features/coach/openings/ideas/card";
-import { CARDS } from "../src/features/coach/openings/ideas/catalog";
+import { CARDS, COMMON } from "../src/features/coach/openings/ideas/catalog";
 import { cardLines, prefix } from "../src/features/coach/openings/ideas/check";
 
 /**
@@ -124,11 +124,13 @@ test.runIf(STOCKFISH && MASTERS)(
         const pending = CARDS.filter(
             (card) => JSON.stringify(evidence[card.id]?.lines) !== JSON.stringify(cardLines(card)),
         );
-        if (pending.length === 0) return;
+        const common = Object.keys(COMMON);
+        const pendingCommon = common.filter((line) => !evidence.common?.lines.includes(line));
+        if (pending.length + pendingCommon.length === 0) return;
         const games = masterGames();
         console.log(`${games.length} master games`);
         const problems: string[] = [];
-        const scores = await evaluate(pending.flatMap(cardLines));
+        const scores = await evaluate([...pending.flatMap(cardLines), ...pendingCommon]);
         const scoreOf = (position: Chess) => scores.get(keyOf(position))!;
 
         const deeper = engine();
@@ -140,13 +142,13 @@ test.runIf(STOCKFISH && MASTERS)(
                 `loses ${loss}`
             );
         };
-        const checkMoves = async (line: string, from: number, error?: number) => {
+        const checkMoves = async (line: string, from: number, error?: number, naming = from) => {
             for (const [index, { before, after, number, san }] of replay(line).entries()) {
                 if (index < from) continue;
                 // Quien ya ha fallado no tiene buenas jugadas: cuentan las del otro.
                 if (error !== undefined && index >= error && (index - error) % 2 === 1) continue;
                 const played = -scoreOf(after);
-                const role = [index + 1 === error, index === from] as const;
+                const role = [index + 1 === error, index === naming] as const;
                 if (!problemOf(scoreOf(before) - played, played, ...role)) continue;
                 const again = -(await scoreWith(deeper, after, RECHECK_DEPTH));
                 const loss = (await scoreWith(deeper, before, RECHECK_DEPTH)) - again;
@@ -154,6 +156,10 @@ test.runIf(STOCKFISH && MASTERS)(
                 if (problem) problems.push(`${line}: ${number}${san} ${problem}`);
             }
         };
+
+        for (const line of pendingCommon)
+            await checkMoves(line, line.split(" ").length - 1, undefined, -1);
+        if (problems.length === 0) evidence.common = { lines: common };
 
         for (const card of pending) {
             const found = problems.length;
