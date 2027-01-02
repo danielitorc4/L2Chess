@@ -2,7 +2,7 @@
 
 App de escritorio para estudiar ajedrez, para uso personal en Windows. Es un fork de En Croissant (Tauri 2, React, Rust; GPL-3.0). Lo propio es el botón Explicar y el estudio construido a su alrededor.
 
-El plan de diseño manda: https://claude.ai/code/artifact/146443b1-5599-4258-af49-d03a393be438. No se empieza una fase sin aceptar la anterior. Fase actual: **2**, ejercicios con los errores propios, tendencias y Biblioteca. Daniel ha pedido avanzar con ella aunque la 1 sigue sin aceptar.
+El plan de diseño manda: https://claude.ai/code/artifact/146443b1-5599-4258-af49-d03a393be438. No se empieza una fase sin aceptar la anterior. Fase actual: **3**, aperturas. Daniel ha pedido avanzar con ella aunque la 1 y la 2 siguen sin aceptar.
 
 ## Reglas
 
@@ -28,6 +28,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 | `src/features/coach/trends/`                       | **Propio.** Tendencias, notas de estilo y práctica por patrón, en Errores        |
 | `src/features/coach/mistakes/`                     | **Propio.** Sección Errores: la práctica de hoy y la fecha de cada repaso        |
 | `src/features/coach/books/`                        | **Propio.** Biblioteca: catálogo de libros, filtros y seguimiento                |
+| `src/features/coach/openings/`                     | **Propio.** Vista Apertura: qué se juega en la posición y qué opina el motor     |
 | `src/features/coach/updates/`                      | **Propio.** Botón «Actualizar» de la barra lateral                               |
 | `src-tauri/src/main.rs`                            | Registro de comandos y eventos de Tauri, estado global                           |
 | `src-tauri/src/engine/`, `chess.rs`                | Procesos UCI, análisis en directo y de partidas                                  |
@@ -76,6 +77,9 @@ Están en `src-tauri/src/coach_commands/`. `engine` es el motor con sus hilos y 
 | `answer_exercise(answer)`                      | Apunta el resultado y cuándo vuelve                                          |
 | `readings()`                                   | Estado y notas de los libros que tienen algo anotado                         |
 | `save_reading(reading)`                        | Guarda el estado y las notas de un libro; vacíos, lo quita                   |
+| `stored_opening(query)`                        | Estadísticas de Lichess guardadas de una consulta, o nulo                    |
+| `save_opening(query, moves)`                   | Guarda las estadísticas de una consulta                                      |
+| `evaluate_moves(engine, fen, moves)`           | Valora las jugadas pedidas y las mejores de la posición                      |
 
 ## Datos: `coach.db`
 
@@ -147,6 +151,16 @@ El catálogo es `src/features/coach/books/catalog.ts`: viene con la app y solo t
 - Los temas (`Topic`) sirven para sugerir lecturas según los fallos; `opening`, para enlazar con las fichas de aperturas de la fase 3.
 - El aviso de antigüedad cuenta desde la edición más antigua: una traducción reciente no pone al día la teoría.
 
+## Aperturas
+
+En las pestañas de análisis, `StudyPanel.tsx` reparte el sitio de Explicar en dos vistas: «Explicar» y «Apertura». Jugando o con ejercicios no aparece.
+
+- `stats.ts` decide de dónde salen las partidas: lo guardado hace menos de 30 días, Lichess, lo guardado más antiguo y, por último, la base local con los mismos filtros. Lichess exige sesión iniciada. Si no se enseña lo que se pidió, la vista lo dice.
+- Lo descargado va a la tabla `explorer_cache`, por fuente, filtros y posición sin contadores: el orden de las jugadas no importa. Si cambia el formato de la clave, lo guardado deja de encontrarse.
+- «Mi nivel» es la puntuación de Lichess o, sin ella, el nivel elegido en Explicar. La base local no distingue ritmos, y «maestros» son en ella los de 2400 o más.
+- La descarga y la búsqueda local son las de En Croissant (`utils/lichess/api.tsx`, `utils/db.ts`). Su pestaña Base de datos sigue en el modo experto, con las partidas y más filtros.
+- `scores.ts` lanza un solo motor a la vez y las valoraciones no se guardan. Se enseñan desde las blancas, como en el resto de la app.
+
 ## Comandos
 
 | Dónde       | Comando                   | Para qué                                                                                                                                                    |
@@ -180,7 +194,7 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 | `src/state/atoms.ts`                                                         | Telemetría apagada por defecto: sus datos irían a En Croissant. Piezas Cburnett, tablero pizarra y coordenadas por defecto                                            |
 | `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`  | Barra lateral con rótulos, las secciones Partidas, Errores y Biblioteca, y el botón «Actualizar»                                                                      |
 | `src/components/TopBar.tsx`                                                  | Punto azul en los menús cuando hay una versión nueva                                                                                                                  |
-| `src/components/tabs/BoardsPage.tsx`, `boards/BoardAnalysis.tsx`             | Panel Explicar junto al tablero y herramientas solo en modo experto                                                                                                   |
+| `src/components/tabs/BoardsPage.tsx`, `boards/BoardAnalysis.tsx`             | Paneles Explicar y Apertura junto al tablero, y herramientas solo en modo experto                                                                                     |
 | `src/components/tabs/NewTabHome.tsx`, `NewTabHome.module.css`                | Últimas partidas y repaso pendiente en la página de inicio, a todo el ancho                                                                                           |
 | `src/components/boards/Board.tsx`, `puzzles/PuzzleBoard.tsx`                 | Enseñar en el tablero las posiciones y flechas de Explicar, la clase de cada jugada y el final de la partida                                                          |
 | `src/components/boards/BoardGame.tsx`                                        | Anotar cómo acaba la partida contra el motor                                                                                                                          |
