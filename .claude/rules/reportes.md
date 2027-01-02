@@ -11,7 +11,7 @@ paths:
 El botón «Marcar como dudosa» está en Explicar, en la idea de cada jugada (también en Repertorio y en los ejercicios de apertura) y en las fichas de aperturas. Envía el texto, con un comentario si se quiere, a un servicio propio de Cloudflare.
 
 - **App**, `src/features/coach/reports/`. El cuadro dice qué se envía antes de enviarlo; si cambias `Report`, cambia también esa frase (`Coach.Doubtful.Privacy`) y `FIELDS` en `reports/worker.js`. Nunca lleva nombre, cuenta ni partida. Lo que no llega se guarda y se repite al abrir la app. La marca se queda en el equipo: las explicaciones, en `coach.db`; los textos de aperturas, en la configuración de la interfaz.
-- **Servicio**, `reports/`. Cualquiera puede enviar, porque la app no puede guardar un secreto: lo protegen la comprobación de los campos, el tamaño máximo y un límite por IP, que no se guarda. Leer exige `READ_TOKEN`. Lo publica `.github/workflows/reports.yml` al cambiar `reports/`, con dos secretos de GitHub: `CLOUDFARE_API_TOKEN` (así, sin la segunda «L»; permisos Workers Scripts y D1 para editar, Account Settings para leer) y `REPORTS_READ_TOKEN`.
+- **Servicio**, `reports/`. Cualquiera puede enviar, porque la app no puede guardar un secreto: lo protegen la comprobación de los campos, el tamaño máximo y un límite por IP, que no se guarda. Leer exige `READ_TOKEN`. Lo publica `.github/workflows/reports.yml` al cambiar `reports/`, con dos secretos de GitHub: `CLOUDFLARE_API_TOKEN` (permisos Workers Scripts y D1 para editar, Account Settings para leer) y `REPORTS_READ_TOKEN`.
 
 La app no cambia ningún texto por los reportes que recibe: el motor y las reglas siguen decidiendo. Las correcciones llegan con una versión nueva.
 

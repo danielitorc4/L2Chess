@@ -32,13 +32,12 @@ jobs:
       - run: npm ci
       - name: Deploy
         env:
-          # El secreto se guardó sin la segunda «L» y GitHub no deja cambiarle el nombre.
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           READ_TOKEN: ${{ secrets.REPORTS_READ_TOKEN }}
         run: |
           set -euo pipefail
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo "::error::Missing repository secret CLOUDFARE_API_TOKEN"
+            echo "::error::Missing repository secret CLOUDFLARE_API_TOKEN"
             exit 1
           fi
           api=https://api.cloudflare.com/client/v4
@@ -58,6 +57,13 @@ jobs:
             id=$(find_database)
           fi
           sed -i "s/\"database_name\": \"l2chess-reports\"/&, \"database_id\": \"$id\"/" wrangler.jsonc
+
+          # Una cuenta nueva no tiene subdominio y Wrangler solo lo crea preguntando.
+          subdomain=$api/accounts/$account/workers/subdomain
+          auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          if [ -z "$(curl -sS "$subdomain" -H "$auth" | jq -r '.result.subdomain // empty')" ]; then
+            curl -sS -X PUT "$subdomain" -H "$auth" --json '{"subdomain":"l2chess"}' | jq -e '.success or error(.errors | tostring)'
+          fi
 
           npm run deploy
           if [ -n "$READ_TOKEN" ]; then
