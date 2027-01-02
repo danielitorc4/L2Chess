@@ -1,0 +1,91 @@
+{
+  "id": "rubinstein-french",
+  "side": "black",
+  "name": {
+    "es": "Francesa, variante Rubinstein",
+    "en": "French, Rubinstein Variation"
+  },
+  "book": "french",
+  "family": "french",
+  "main": "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Cede el centro para desarrollar sin problemas.",
+      "en": "It gives up the centre to develop without trouble."
+    },
+    {
+      "es": "Recupera con el caballo centrado.",
+      "en": "It recaptures with a centralised knight."
+    },
+    {
+      "es": "Prepara {Ngf6} para recuperar con el otro caballo.",
+      "en": "It prepares {Ngf6}, to recapture with the other knight."
+    },
+    {
+      "es": "Desarrollo natural.",
+      "en": "Natural development."
+    },
+    {
+      "es": "Ataca el [Ne4].",
+      "en": "It attacks the [Ne4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Cambia antes de perder tiempo.",
+      "en": "It trades before losing time."
+    },
+    {
+      "es": "Recupera con la pieza que esperaba en d7.",
+      "en": "It recaptures with the piece that was waiting."
+    },
+    {
+      "es": "El alfil mira a h7.",
+      "en": "The bishop looks at h7.",
+      "see": ["Bd3>h7"]
+    },
+    {
+      "es": "Ataca el [d4], el único peón central.",
+      "en": "It attacks the [d4], the only central pawn.",
+      "see": ["c5>d4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 7,
+      "move": "Bd7",
+      "es": "Prepara {Bc6} para activar el alfil malo.",
+      "en": "It prepares {Bc6} to activate the bad bishop."
+    }
+  ],
+  "also": ["e4 e6 d4 d5 Nd2 dxe4"],
+  "idea": {
+    "es": "La Francesa más sólida: sin cadena ni [Bc8] encerrado para siempre, a cambio de algo menos de espacio.",
+    "en": "The most solid French: no chain and no permanently locked-in [Bc8], in return for slightly less space."
+  },
+  "plans": {
+    "white": {
+      "es": "Usar el espacio, enrocar y atacar con {Ne5} y {Qe2}.",
+      "en": "Use the space, castle and attack with {Ne5} and {Qe2}."
+    },
+    "black": {
+      "es": "Cambiar piezas, romper con {c5} y sacar el [Bc8] por b7 o d7.",
+      "en": "Trade pieces, break with {c5} and bring out the [Bc8] via b7 or d7."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6",
+      "from": 7,
+      "by": "black",
+      "es": "{Nd7}, {Ngf6} y {Nxf6}: cambios sin pérdida de tiempo.",
+      "en": "{Nd7}, {Ngf6} and {Nxf6}: trades without loss of time."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e6 d4 d5 Nc3 dxe4 f3 Bb4",
+    "error": 7,
+    "es": "Querer un gambito con {f3}. {Bb4} clava el [Nc3], y si {fxe4}, {Qh4+} es muy molesto.",
+    "en": "Going for a gambit with {f3}. {Bb4} pins the [Nc3], and if {fxe4}, then {Qh4+} is very annoying."
+  }
+}

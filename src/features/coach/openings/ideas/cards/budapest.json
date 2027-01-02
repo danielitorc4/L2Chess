@@ -1,0 +1,156 @@
+{
+  "id": "budapest",
+  "side": "black",
+  "name": {
+    "es": "Gambito Budapest",
+    "en": "Budapest Gambit"
+  },
+  "main": "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 e3 Ngxe5 Nxe5 Nxe5 Be2",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Ofrece un peón para desarrollar deprisa. Cuesta algo de ventaja, pero plantea problemas desde el principio.",
+      "en": "It offers a pawn to develop quickly. It costs some advantage, but poses problems from the start.",
+      "see": ["e5>d4"]
+    },
+    {
+      "es": "Aceptan y echan al [Nf6].",
+      "en": "White accepts and kicks the [Nf6].",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "Ataca el [e5] para recuperarlo.",
+      "en": "It attacks the [e5] to win it back.",
+      "see": ["Ng4>e5"]
+    },
+    {
+      "es": "Defiende el [e5] desarrollando.",
+      "en": "It defends the [e5] while developing.",
+      "see": ["Bf4>e5"]
+    },
+    {
+      "es": "Ataca el [e5] otra vez.",
+      "en": "It attacks the [e5] again.",
+      "see": ["Nc6>e5"]
+    },
+    {
+      "es": "Defiende el [e5].",
+      "en": "It defends the [e5].",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Un jaque que desarrolla y deja libre e7 para la dama.",
+      "en": "A check that develops and leaves e7 free for the queen.",
+      "see": ["Bb4>e1"]
+    },
+    {
+      "es": "Tapa sin dañar los peones.",
+      "en": "It blocks without damaging the pawns."
+    },
+    {
+      "es": "Tercer ataque al [e5].",
+      "en": "A third attack on the [e5].",
+      "see": ["Qe7>e5"]
+    },
+    {
+      "es": "Devuelve el peón y deja salir al [Bf1].",
+      "en": "It gives the pawn back and lets the [Bf1] out."
+    },
+    {
+      "es": "Recupera el peón.",
+      "en": "It regains the pawn."
+    },
+    {
+      "es": "Cambia para reducir la actividad negra.",
+      "en": "It trades to reduce Black's activity."
+    },
+    {
+      "es": "El caballo queda fuerte en el centro.",
+      "en": "The knight stands well in the centre."
+    },
+    {
+      "es": "Prepara el enroque. Las blancas están algo mejor por la pareja de alfiles y la casilla d5.",
+      "en": "It prepares castling. White is slightly better thanks to the bishop pair and the d5-square."
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "Nf3",
+      "es": "Devuelve el peón tras {Bc5} y {e3}.",
+      "en": "It gives the pawn back after {Bc5} and {e3}."
+    },
+    {
+      "at": 6,
+      "move": "e3",
+      "es": "Deja caer el [e5] y desarrolla.",
+      "en": "It lets the [e5] go and develops."
+    }
+  ],
+  "idea": {
+    "es": "Las negras recuperan casi siempre el peón y desarrollan con facilidad. A cambio, las blancas quedan algo mejor si conocen el plan.",
+    "en": "Black nearly always regains the pawn and develops easily. In return, White ends up slightly better if the plan is known."
+  },
+  "plans": {
+    "white": {
+      "es": "Devolver el peón, desarrollar con {e3} y {Be2}, y ocupar d5.",
+      "en": "Give the pawn back, develop with {e3} and {Be2}, and occupy d5."
+    },
+    "black": {
+      "es": "Recuperar el [e5] con {Ng4}, {Nc6} y {Qe7}, y usar la actividad de las piezas.",
+      "en": "Regain the [e5] with {Ng4}, {Nc6} and {Qe7}, and use the activity of the pieces."
+    }
+  },
+  "structure": {
+    "line": "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 e3 Ngxe5 Nxe5 Nxe5",
+    "es": "Las blancas tienen mayoría en el flanco de dama; las negras, un puesto en e5 para las piezas. La casilla d5 es para las blancas.",
+    "en": "White has a queenside majority; Black has the e5 outpost for the pieces. The d5-square belongs to White."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+",
+      "from": 5,
+      "by": "black",
+      "es": "{Ng4}, {Nc6} y {Bb4+}: todas las piezas contra el [e5].",
+      "en": "{Ng4}, {Nc6} and {Bb4+}: every piece against the [e5]."
+    },
+    {
+      "line": "d4 Nf6 c4 e5 dxe5 Ng4 Nf3 Bc5 e3",
+      "from": 6,
+      "by": "white",
+      "es": "{Nf3} y {e3}: cubren f2 y devuelven el peón.",
+      "en": "{Nf3} and {e3}: they cover f2 and give the pawn back."
+    },
+    {
+      "line": "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 e3 Ngxe5 Nxe5 Nxe5 Be2 O-O O-O",
+      "from": 12,
+      "by": "white",
+      "es": "{e3}, {Be2} y enroque: desarrollo sin aferrarse al peón.",
+      "en": "{e3}, {Be2} and castling: development without clinging to the pawn."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5 axb4 Nd3#",
+      "error": 15,
+      "es": "{a3} ataca el alfil, pero tomarlo es mate: el [e2] está clavado por la [Qe7].",
+      "en": "{a3} attacks the bishop, but taking it is mate: the [e2] is pinned by the [Qe7]."
+    },
+    {
+      "line": "d4 Nf6 c4 e5 dxe5 Ng4 f4 Bc5",
+      "error": 7,
+      "es": "Defender el peón con {f4} debilita al rey: {Bc5} ataca f2.",
+      "en": "Keeping the pawn with {f4} weakens the king: {Bc5} attacks f2."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 e5 dxe5 Ng4 Nf3 d6 Bg5",
+    "error": 8,
+    "es": "{d6} ofrece el peón sin compensación. {Bg5} gana un tiempo con la dama; lo correcto es {Bc5}.",
+    "en": "{d6} offers the pawn for nothing. {Bg5} gains time on the queen; {Bc5} is right."
+  },
+  "endgame": {
+    "es": "Si las blancas conservan la pareja de alfiles, los finales les favorecen un poco. Un caballo firme en e5 lo equilibra.",
+    "en": "If White keeps the bishop pair, the endings slightly favour White. A firm knight on the e5-square balances it."
+  }
+}

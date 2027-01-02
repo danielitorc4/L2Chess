@@ -1,0 +1,151 @@
+{
+  "id": "slav",
+  "side": "black",
+  "name": {
+    "es": "Defensa Eslava",
+    "en": "Slav Defense"
+  },
+  "book": "slav",
+  "main": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "Sostiene el [d5] con un peón sin encerrar el [Bc8], al contrario que {e6}. El precio es ocupar la casilla natural del caballo.",
+      "en": "It supports the [d5] with a pawn without shutting in the [Bc8], unlike {e6}. The price is taking the knight's natural square.",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "Desarrolla y controla e5. Las blancas esperan antes de decidir qué hacen con el [c4].",
+      "en": "It develops and controls e5. White waits before deciding what to do with the [c4].",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Defiende el [d5] otra vez y controla e4.",
+      "en": "It defends the [d5] again and controls e4.",
+      "see": ["Nf6>d5", "Nf6>e4"]
+    },
+    {
+      "es": "Aumenta la presión sobre d5. Ahora sacar el alfil enseguida a f5 sería un error, porque b7 quedaría débil.",
+      "en": "It increases the pressure on d5. Bringing the bishop to f5 at once would now be a mistake, because b7 would be weak.",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "Toma el peón para poder desarrollar el alfil. Además, {b5} lo conservaría.",
+      "en": "It takes the pawn so that the bishop can be developed. Besides, {b5} would hold on to it."
+    },
+    {
+      "es": "Impide {b5}, así que el [c4] volverá a las blancas. A cambio, b4 queda débil para siempre.",
+      "en": "It stops {b5}, so the [c4] will return to White. In return, b4 is weak for good.",
+      "see": ["a4>b5"]
+    },
+    {
+      "es": "La meta de la Eslava: el alfil sale antes de {e6} y controla e4.",
+      "en": "The goal of the Slav: the bishop comes out before {e6} and controls e4.",
+      "see": ["Bf5>e4"]
+    },
+    {
+      "es": "Abre paso al alfil que recuperará el [c4]. Es más tranquila que {Ne5}.",
+      "en": "It opens the way for the bishop that will regain the [c4]. It is quieter than {Ne5}.",
+      "see": ["Bf1>c4"]
+    },
+    {
+      "es": "Con el alfil fuera, ya se puede cerrar la cadena y liberar el [Bf8].",
+      "en": "With the bishop out, the chain can now be closed and the [Bf8] freed.",
+      "see": ["Bf8>b4"]
+    },
+    {
+      "es": "Recupera el peón. Las blancas tienen más centro; las negras, piezas bien colocadas.",
+      "en": "It regains the pawn. White has more of the centre; Black has well-placed pieces."
+    },
+    {
+      "es": "Aprovecha la casilla que dejó débil {a4} y clava el [Nc3], que quiere apoyar {e4}.",
+      "en": "It uses the square weakened by {a4} and pins the [Nc3], which wants to support {e4}.",
+      "see": ["Bb4>c3>e1", "Nc3>e4"]
+    },
+    {
+      "es": "El rey sale de la diagonal del [Bb4] y el [Nc3] vuelve a ser libre. Ahora se preparan {Qe2} y {e4}, el avance por el que se va a luchar.",
+      "en": "The king leaves the diagonal of the [Bb4] and the [Nc3] is free again. {Qe2} and {e4} come next, the push the fight will be about."
+    }
+  ],
+  "others": [
+    {
+      "at": 7,
+      "move": "e6",
+      "es": "La Semieslava: renuncia a sacar el [Bc8] a cambio de un centro muy sólido, y amenaza tomar en c4 y sostener el peón con {b5}.",
+      "en": "The Semi-Slav: it gives up on bringing out the [Bc8] in return for a very solid centre, and threatens to take on c4 and hold the pawn with {b5}.",
+      "see": ["d5>c4"]
+    },
+    {
+      "at": 4,
+      "move": "cxd5",
+      "es": "La variante del Cambio: estructura simétrica y partida tranquila, aunque las blancas salen con una jugada de ventaja.",
+      "en": "The Exchange: a symmetrical structure and a quiet game, although White is a move ahead."
+    }
+  ],
+  "idea": {
+    "es": "Las negras defienden d5 con {c6} para mantener abierta la diagonal del [Bc8]. Después suelen tomar en c4, sacar el alfil a f5 y jugar {e6}.",
+    "en": "Black defends d5 with {c6} to keep the diagonal of the [Bc8] open. Then Black usually takes on c4, brings the bishop to f5 and plays {e6}."
+  },
+  "plans": {
+    "white": {
+      "es": "Recuperar el [c4], preparar {e4} y usar la mayoría central.",
+      "en": "Regain the [c4], prepare {e4} and use the central majority."
+    },
+    "black": {
+      "es": "Frenar {e4} con el [Bf5] y el [Bb4], usar la casilla b4 y liberarse con {c5} o {e5}.",
+      "en": "Hold back {e4} with the [Bf5] and the [Bb4], use the b4-square and break free with {c5} or {e5}."
+    }
+  },
+  "structure": {
+    "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4",
+    "es": "Peones en d4 y e3 contra c6 y e6, sin ningún peón negro en el centro. Las blancas quieren {e4}; las negras, {c5}. La casilla b4 es de las negras.",
+    "en": "Pawns on d4 and e3 against c6 and e6, with no black pawn left in the centre. White wants {e4}; Black wants {c5}. The b4-square belongs to Black."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5",
+      "from": 5,
+      "by": "black",
+      "es": "{Nf6}, {dxc4} y {Bf5}: el alfil sale con el peón ya capturado, y b7 no sufre.",
+      "en": "{Nf6}, {dxc4} and {Bf5}: the bishop comes out with the pawn already captured, and b7 is not under fire."
+    },
+    {
+      "line": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6",
+      "from": 5,
+      "by": "black",
+      "es": "Si las blancas juegan pronto {e3}, el alfil puede salir directamente a f5 y cerrarse la cadena con {e6}.",
+      "en": "If White plays an early {e3}, the bishop can come straight to f5 and the chain can be closed with {e6}."
+    },
+    {
+      "line": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4",
+      "from": 6,
+      "by": "white",
+      "es": "{Nh4} persigue al [Bf5]: las blancas quieren cambiarlo para quedarse con la pareja de alfiles.",
+      "en": "{Nh4} hunts the [Bf5]: White wants to trade it to keep the bishop pair."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 d5 c4 c6 Nc3 Nf6 e3 Bf5 cxd5 cxd5 Qb3 Qb6 Nxd5",
+      "error": 12,
+      "es": "{Qb6} parece defender b7 y ofrecer el cambio, pero {Nxd5} gana un peón: si {Qxb3}, el caballo captura en f6 con jaque antes de recuperar la dama.",
+      "en": "{Qb6} seems to defend b7 and offer a trade, but {Nxd5} wins a pawn: if {Qxb3}, the knight takes on f6 with check before regaining the queen."
+    },
+    {
+      "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e3 b5 a4 a6 axb5 cxb5 Nxb5",
+      "error": 12,
+      "es": "{a6} no defiende el [b5]: tras los cambios, el peón a está clavado contra la [Ra8] y {Nxb5} es gratis.",
+      "en": "{a6} does not defend the [b5]: after the exchanges, the a-pawn is pinned to the [Ra8] and {Nxb5} is free."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 cxd5 cxd5 Qb3",
+    "error": 8,
+    "es": "Sacar el alfil a f5 demasiado pronto. {cxd5} y {Qb3} atacan b7 y d5 a la vez, y el alfil ya no está para ayudar.",
+    "en": "Bringing the bishop to f5 too early. {cxd5} and {Qb3} hit b7 and d5 at once, and the bishop is no longer there to help."
+  },
+  "endgame": {
+    "es": "La estructura negra es muy sana, y los finales suelen ser cómodos. Como el peón a blanco ya avanzó, la casilla b4 es un buen punto de apoyo.",
+    "en": "Black's structure is very healthy, and the endings are usually comfortable. Since White's a-pawn has already advanced, the b4-square is a good foothold."
+  }
+}

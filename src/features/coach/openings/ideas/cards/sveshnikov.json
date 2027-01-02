@@ -1,0 +1,108 @@
+{
+  "id": "sveshnikov",
+  "side": "black",
+  "name": {
+    "es": "Siciliana, variante Sveshnikov",
+    "en": "Sicilian, Sveshnikov Variation"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3",
+  "start": 9,
+  "ideas": [
+    {
+      "es": "Echa al [Nd4] y gana espacio, a cambio de dejar débil la casilla d5.",
+      "en": "It kicks the [Nd4] and gains space, in return for a weak d5-square.",
+      "see": ["e5>d4"]
+    },
+    {
+      "es": "Amenaza entrar en d6.",
+      "en": "It threatens to jump into d6.",
+      "see": ["Nb5>d6"]
+    },
+    {
+      "es": "Tapa d6 y sostiene el [e5].",
+      "en": "It covers d6 and supports the [e5].",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Clava el [Nf6], que controla d5.",
+      "en": "It pins the [Nf6], which controls d5.",
+      "see": ["Bg5>f6>d8"]
+    },
+    {
+      "es": "Obliga al [Nb5] a irse a un lado.",
+      "en": "It forces the [Nb5] to the edge.",
+      "see": ["a6>b5"]
+    },
+    {
+      "es": "Única retirada, y el caballo queda lejos del juego.",
+      "en": "The only retreat, and the knight is out of play."
+    },
+    {
+      "es": "Gana espacio y amenaza {b4}, con ataque a los dos caballos.",
+      "en": "It gains space and threatens {b4}, hitting both knights.",
+      "see": ["b5>c4"]
+    },
+    {
+      "es": "Ocupa la casilla débil.",
+      "en": "It occupies the weak square.",
+      "see": ["Nd5>f6"]
+    },
+    {
+      "es": "Rompe la clavada.",
+      "en": "It breaks the pin.",
+      "see": ["Be7>f6"]
+    },
+    {
+      "es": "Elimina a un defensor de d5.",
+      "en": "It removes a defender of d5.",
+      "see": ["Nd5>f6"]
+    },
+    {
+      "es": "Recupera con los dos alfiles a cambio de la casilla d5.",
+      "en": "It recaptures, with the bishop pair in return for the d5-square."
+    },
+    {
+      "es": "Da al [Na3] un camino de vuelta por c2.",
+      "en": "It gives the [Na3] a way back through c2."
+    }
+  ],
+  "others": [
+    {
+      "at": 16,
+      "move": "Bxf6",
+      "es": "Cambia antes de {Nd5} y dobla los peones tras {gxf6}.",
+      "en": "It trades before {Nd5} and doubles the pawns after {gxf6}."
+    }
+  ],
+  "idea": {
+    "es": "Las negras aceptan un agujero en d5 y un punto débil en d6 a cambio de actividad, espacio y la pareja de alfiles.",
+    "en": "Black accepts a hole on d5 and a weak d6-pawn in return for activity, space and the bishop pair."
+  },
+  "plans": {
+    "white": {
+      "es": "Dominar d5 con piezas y traer de vuelta el [Na3] con {c3} y {Nc2}.",
+      "en": "Dominate d5 with pieces and bring the [Na3] back with {c3} and {Nc2}."
+    },
+    "black": {
+      "es": "Enrocar, activar los alfiles y romper con {f5}.",
+      "en": "Castle, activate the bishops and break with {f5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 O-O Nc2",
+      "from": 20,
+      "by": "white",
+      "es": "{c3} y {Nc2}: el caballo perdido vuelve hacia d5.",
+      "en": "{c3} and {Nc2}: the stray knight heads back towards d5."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 Be7 Bxf6 gxf6 Nd5",
+    "error": 14,
+    "es": "{Be7} no evita el cambio en f6: hay que tomar con el peón para no perder el [d6], y {Nd5} domina.",
+    "en": "{Be7} does not stop the trade on f6: the pawn has to take so as not to lose the [d6], and {Nd5} dominates."
+  }
+}

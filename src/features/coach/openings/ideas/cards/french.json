@@ -1,0 +1,155 @@
+{
+  "id": "french",
+  "side": "black",
+  "name": {
+    "es": "Defensa Francesa",
+    "en": "French Defense"
+  },
+  "book": "french",
+  "main": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "Prepara {d5} con apoyo: si las blancas cambian, las negras recapturan con un peón. El precio es que el [Bc8] queda encerrado.",
+      "en": "It prepares {d5} with support: if White exchanges, Black recaptures with a pawn. The price is that the [Bc8] is shut in.",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "Ocupa todo el centro, ya que las negras lo permiten.",
+      "en": "It occupies the whole centre, since Black allows it.",
+      "see": ["d4>e5"]
+    },
+    {
+      "es": "Ataca el [e4] y obliga a elegir: avanzar, cambiar o defender. Cada opción lleva a una partida distinta.",
+      "en": "It attacks the [e4] and forces a choice: advance, exchange or defend. Each option leads to a different game.",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "Defiende el [e4] y mantiene la tensión. Invita a {Bb4}, que clavaría el caballo.",
+      "en": "It defends the [e4] and keeps the tension. It invites {Bb4}, which would pin the knight.",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "La Clásica: suma otro ataque contra e4 y pide a las blancas que avancen el peón.",
+      "en": "The Classical: it adds another attack on e4 and asks White to push the pawn.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Gana espacio y expulsa al [Nf6]. La cadena de peones apunta al flanco de rey, y por allí atacarán las blancas.",
+      "en": "It gains space and chases the [Nf6]. The pawn chain points at the kingside, and that is where White will attack.",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "Se retira a d7, desde donde apoya {c5}, el golpe contra la base de la cadena.",
+      "en": "It retreats to d7, from where it supports {c5}, the blow against the base of the chain.",
+      "see": ["Nd7>c5"]
+    },
+    {
+      "es": "Sostiene el [e5] para que no caiga cuando desaparezca el [d4].",
+      "en": "It supports the [e5] so that it does not fall once the [d4] is gone.",
+      "see": ["f4>e5"]
+    },
+    {
+      "es": "La jugada clave de la Francesa: se ataca la cadena por su base, el [d4], no por su punta.",
+      "en": "The key move of the French: the chain is attacked at its base, the [d4], not at its head.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Defiende el [d4], que va a recibir muchos ataques, y refuerza el [e5].",
+      "en": "It defends the [d4], which is about to come under heavy fire, and backs up the [e5].",
+      "see": ["Nf3>d4", "Nf3>e5"]
+    },
+    {
+      "es": "Suma otra pieza contra el [d4]. Después puede venir {Qb6}.",
+      "en": "It adds another piece against the [d4]. {Qb6} may come next.",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Refuerza el [d4] y prepara {Qd2} con enroque largo. Si las negras cambian en d4, el caballo ocupará el centro.",
+      "en": "It reinforces the [d4] and prepares {Qd2} with queenside castling. If Black exchanges on d4, the knight will take the centre.",
+      "see": ["Be3>d4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "e5",
+      "es": "La variante del Avance: fija el centro enseguida. Las negras atacan el [d4] con {c5}, {Nc6} y {Qb6}.",
+      "en": "The Advance Variation: it fixes the centre at once. Black attacks the [d4] with {c5}, {Nc6} and {Qb6}.",
+      "see": ["e5>f6"]
+    },
+    {
+      "at": 5,
+      "move": "Bb4",
+      "es": "La Winawer: clava el [Nc3] y amenaza de verdad el [e4]. Suele acabar en {Bxc3+}, que dobla los peones blancos a cambio del alfil bueno.",
+      "en": "The Winawer: it pins the [Nc3] and truly threatens the [e4]. It often ends in {Bxc3+}, doubling White's pawns in return for the good bishop.",
+      "see": ["Bb4>c3>e1", "Nc3>e4"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras aceptan una posición cerrada y con menos espacio, a cambio de una estructura muy resistente y un blanco claro: el [d4]. El gran problema es qué hacer con el [Bc8].",
+    "en": "Black accepts a closed position with less space in return for a very resilient structure and a clear target: the [d4]. The big question is what to do with the [Bc8]."
+  },
+  "plans": {
+    "white": {
+      "es": "Mantener el [d4] y el [e5], y usar el espacio para atacar en el flanco de rey.",
+      "en": "Hold the [d4] and the [e5], and use the space to attack on the kingside."
+    },
+    "black": {
+      "es": "Atacar la cadena con {c5} y {f6}, presionar el [d4] y cambiar o activar el alfil malo con {b6} y {Ba6}.",
+      "en": "Attack the chain with {c5} and {f6}, press the [d4] and trade or activate the bad bishop with {b6} and {Ba6}."
+    }
+  },
+  "structure": {
+    "line": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6",
+    "es": "Dos cadenas enfrentadas: d4, e5 y f4 contra d5 y e6. Cada bando ataca hacia donde apuntan sus peones: las blancas en el flanco de rey, las negras en el de dama.",
+    "en": "Two opposing chains: d4, e5 and f4 against d5 and e6. Each side attacks where its pawns point: White on the kingside, Black on the queenside."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6",
+      "from": 7,
+      "by": "black",
+      "es": "El orden esencial: caballo a d7, {c5} y {Nc6}. Todo apunta al [d4].",
+      "en": "The essential order: knight to d7, {c5} and {Nc6}. Everything points at the [d4]."
+    },
+    {
+      "line": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6",
+      "from": 5,
+      "by": "black",
+      "es": "Contra el Avance, {c5}, {Nc6} y {Qb6} atacan a la vez el [d4] y el [b2].",
+      "en": "Against the Advance, {c5}, {Nc6} and {Qb6} hit the [d4] and the [b2] at the same time."
+    },
+    {
+      "line": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 a6 Qd2",
+      "from": 10,
+      "by": "white",
+      "es": "{Nf3}, {Be3} y {Qd2} sostienen el [d4] con todas las piezas y dejan listo el enroque largo.",
+      "en": "{Nf3}, {Be3} and {Qd2} support the [d4] with every piece and get queenside castling ready."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4 Bb5+",
+      "error": 14,
+      "es": "El [d4] parece indefenso, pero tras los cambios {Bb5+} descubre a la dama blanca contra la negra. Antes hay que jugar {Bd7}.",
+      "en": "The [d4] looks undefended, but after the exchanges {Bb5+} uncovers the white queen against the black one. {Bd7} must come first."
+    },
+    {
+      "line": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 Nf3 c5 dxc5 Nc6 Bf4 Bxc5 Bd3 O-O Bxh7+ Kxh7 Ng5+",
+      "error": 16,
+      "es": "Enrocar parece prudente, pero sin un [Nf6] el sacrificio {Bxh7+} funciona: {Ng5+} trae al caballo y detrás llega la dama.",
+      "en": "Castling looks prudent, but without a [Nf6] the {Bxh7+} sacrifice works: {Ng5+} brings the knight and the queen follows."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e6 d4 d5 Nc3 c5 exd5 exd5 dxc5",
+    "error": 6,
+    "es": "Jugar {c5} contra {Nc3} como si fuera la variante del Avance. Tras {exd5} y {dxc5} las negras quedan con un peón menos y el [d5] aislado. Contra {Nc3} se juega {Nf6} o {Bb4}.",
+    "en": "Playing {c5} against {Nc3} as if it were the Advance Variation. After {exd5} and {dxc5} Black is a pawn down with an isolated [d5]. Against {Nc3}, play {Nf6} or {Bb4}."
+  },
+  "endgame": {
+    "es": "Si se cambian muchas piezas y queda el alfil malo contra un caballo blanco, las negras sufren. Si logran cambiar ese alfil o romper el centro, el final es bueno para ellas.",
+    "en": "If many pieces are traded and the bad bishop is left against a white knight, Black suffers. If Black trades that bishop or breaks up the centre, the ending is good for Black."
+  }
+}

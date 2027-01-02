@@ -1,0 +1,146 @@
+{
+  "id": "alekhine",
+  "side": "black",
+  "name": {
+    "es": "Defensa Alekhine",
+    "en": "Alekhine Defense"
+  },
+  "main": "e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 c6 Be2 Bf5 O-O Nd7",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "Ataca el [e4] para provocar su avance.",
+      "en": "It attacks the [e4] to provoke its advance.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Gana espacio y ataca el [Nf6].",
+      "en": "It gains space and attacks the [Nf6].",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "Casilla central; si {c4} lo echa, las blancas habrán avanzado otro peón.",
+      "en": "A central square; if {c4} kicks it, White will have advanced another pawn."
+    },
+    {
+      "es": "Apoya el [e5] y ocupa el centro.",
+      "en": "It supports the [e5] and takes the centre.",
+      "see": ["d4>e5"]
+    },
+    {
+      "es": "Ataca el [e5]: empieza el asalto al centro.",
+      "en": "It attacks the [e5]: the assault on the centre begins.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Defiende el [e5] con una pieza.",
+      "en": "It defends the [e5] with a piece.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Cambia para quitar espacio a las blancas.",
+      "en": "It trades to take away White's space."
+    },
+    {
+      "es": "Recupera con el caballo en un puesto fuerte.",
+      "en": "It recaptures with the knight on a strong post."
+    },
+    {
+      "es": "Refuerza el [Nd5] y da una casilla c7 a la dama.",
+      "en": "It backs up the [Nd5] and gives the queen the c7-square.",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "Prepara el enroque y {Bf3}.",
+      "en": "It prepares castling and {Bf3}."
+    },
+    {
+      "es": "El alfil sale antes de {e6}, sin quedar encerrado.",
+      "en": "The bishop comes out before {e6}, without getting shut in."
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Ataca el [Ne5] para cambiarlo.",
+      "en": "It attacks the [Ne5] in order to trade it.",
+      "see": ["Nd7>e5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "c4",
+      "es": "Echa al caballo a b6 y ocupa más centro.",
+      "en": "It chases the knight to b6 and takes more of the centre.",
+      "see": ["c4>d5"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras invitan a los peones blancos a avanzar para atacarlos después. El centro es grande, pero hay que defenderlo.",
+    "en": "Black invites the white pawns forward in order to attack them later. The centre is big, but it has to be defended."
+  },
+  "plans": {
+    "white": {
+      "es": "Mantener el espacio con {d4} y {Nf3}, sin avanzar más peones de los que se pueden defender.",
+      "en": "Keep the space with {d4} and {Nf3}, without pushing more pawns than can be defended."
+    },
+    "black": {
+      "es": "Atacar el [e5] con {d6}, sacar el [Bc8] y cambiar piezas para respirar.",
+      "en": "Attack the [e5] with {d6}, bring out the [Bc8] and trade pieces to get some air."
+    }
+  },
+  "structure": {
+    "line": "e4 Nf6 e5 Nd5 d4 d6",
+    "es": "La punta blanca de e5 da espacio. Si desaparece, las negras igualan; si se mantiene, les falta sitio.",
+    "en": "White's spearhead on e5 gives space. If it disappears, Black equalises; if it stays, Black lacks room."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 Nf6 e5 Nd5 Nf3 d6 d4 dxe5 Nxe5 c6",
+      "from": 3,
+      "by": "black",
+      "es": "{d6}, {dxe5} y {c6}: cambiar en el centro y quedar sólidas.",
+      "en": "{d6}, {dxe5} and {c6}: trade in the centre and stay solid."
+    },
+    {
+      "line": "e4 Nf6 e5 Nd5 d4 Nb6 c4 d6 exd6",
+      "from": 4,
+      "by": "white",
+      "es": "{d4}, {c4} y {exd6}: la variante del Cambio, con más espacio.",
+      "en": "{d4}, {c4} and {exd6}: the Exchange, with more space."
+    },
+    {
+      "line": "e4 Nf6 e5 Nd5 d4 c6 Nf3 d6 Be2 Bg4 O-O",
+      "from": 4,
+      "by": "white",
+      "es": "{Nf3}, {Be2} y enroque: desarrollo sin forzar nada.",
+      "en": "{Nf3}, {Be2} and castling: development without forcing matters."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 Nf6 Nc3 e5 Nf3 Bc5 Nxe5",
+      "error": 6,
+      "es": "Con {Bc5} el [e5] queda sin defensa y {Nxe5} gana un peón.",
+      "en": "With {Bc5} the [e5] is left undefended and {Nxe5} wins a pawn."
+    },
+    {
+      "line": "e4 Nf6 Nc3 e5 f4 Nc6 fxe5 Nxe5 d4",
+      "error": 6,
+      "es": "{Nc6} permite {fxe5} y {d4}: las blancas ganan el centro atacando el caballo.",
+      "en": "{Nc6} allows {fxe5} and {d4}: White wins the centre while attacking the knight."
+    }
+  ],
+  "mistake": {
+    "line": "e4 Nf6 Nf3 Nxe4",
+    "error": 3,
+    "es": "Desarrollar sin ver que el [e4] está atacado. {Nxe4} gana un peón.",
+    "en": "Developing without noticing that the [e4] is attacked. {Nxe4} wins a pawn."
+  },
+  "endgame": {
+    "es": "Un peón blanco en e5 puede ser fuerte o débil: con pocas piezas suele costar defenderlo.",
+    "en": "White's e5-pawn can be strong or weak: with few pieces left it is often hard to hold."
+  }
+}

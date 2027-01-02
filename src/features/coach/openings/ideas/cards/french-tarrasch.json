@@ -1,0 +1,102 @@
+{
+  "id": "french-tarrasch",
+  "side": "white",
+  "name": {
+    "es": "Francesa, variante Tarrasch",
+    "en": "French, Tarrasch Variation"
+  },
+  "book": "french",
+  "family": "french",
+  "main": "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Defiende el [e4] sin dejarse clavar por {Bb4}, al contrario que desde c3. A cambio, el caballo tapa al [Bc1].",
+      "en": "It defends the [e4] without being pinned by {Bb4}, unlike from c3. In return, the knight blocks the [Bc1].",
+      "see": ["Nd2>e4"]
+    },
+    {
+      "es": "Sin un caballo blanco contra d5, las negras pueden atacar el centro enseguida.",
+      "en": "With no white knight bearing on d5, Black can strike at the centre at once.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Abre el centro antes de que se cierre.",
+      "en": "It opens the centre before it can close."
+    },
+    {
+      "es": "Evita el peón aislado que dejaría {exd5}. La dama está tranquila: el [Nd2] no llega a c3.",
+      "en": "It avoids the isolated pawn that {exd5} would leave. The queen is at ease: the [Nd2] cannot reach c3."
+    },
+    {
+      "es": "Desarrolla y apunta a d4.",
+      "en": "It develops and looks at d4.",
+      "see": ["Nf3>d4"]
+    },
+    {
+      "es": "Toma el peón y obliga a gastar tiempo para recuperarlo.",
+      "en": "It takes the pawn and makes White spend time regaining it."
+    },
+    {
+      "es": "Gana un tiempo con la dama.",
+      "en": "It gains a tempo on the queen.",
+      "see": ["Bc4>d5"]
+    },
+    {
+      "es": "Se queda cerca para defender el [d4].",
+      "en": "It stays close to defend the [d4].",
+      "see": ["Qd6>d4"]
+    },
+    {
+      "es": "Enroca antes de recuperar el peón.",
+      "en": "It castles before regaining the pawn."
+    },
+    {
+      "es": "Desarrolla y prepara el enroque.",
+      "en": "It develops and prepares castling."
+    },
+    {
+      "es": "El caballo va a recuperar el [d4].",
+      "en": "The knight is about to regain the [d4].",
+      "see": ["Nb3>d4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "Nf6",
+      "es": "Invita a {e5}: tras {Nfd7}, las negras atacan la cadena con {c5}.",
+      "en": "It invites {e5}: after {Nfd7}, Black attacks the chain with {c5}.",
+      "see": ["Nf6>e4"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas defienden e4 desde d2 para evitar la clavada. Es más sólido que {Nc3} y deja a las negras atacar el centro con {c5}.",
+    "en": "White defends e4 from d2 to avoid the pin. It is more solid than {Nc3} and lets Black hit the centre with {c5}."
+  },
+  "plans": {
+    "white": {
+      "es": "Desarrollo rápido y una pequeña ventaja de espacio, sin debilidades.",
+      "en": "Quick development and a small space advantage, with no weaknesses."
+    },
+    "black": {
+      "es": "Elegir entre piezas activas con {c5} o una lucha cerrada con {Nf6}.",
+      "en": "Choose between active pieces with {c5} and a closed fight with {Nf6}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3",
+      "from": 4,
+      "by": "white",
+      "es": "{Nd2}, {e5}, {Bd3} y {c3}: la cadena cerrada, con d4 bien defendido.",
+      "en": "{Nd2}, {e5}, {Bd3} and {c3}: the closed chain, with d4 well defended."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e6 d4 d5 Nd2 c5 exd5 cxd4 Bb5+ Bd7 dxe6",
+    "error": 8,
+    "es": "Tomar en d4 antes que en d5: {Bb5+} gana un tiempo y {dxe6} estropea los peones negros.",
+    "en": "Taking on d4 before d5: {Bb5+} gains a tempo and {dxe6} spoils Black's pawns."
+  }
+}

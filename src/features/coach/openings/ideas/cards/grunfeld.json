@@ -1,0 +1,161 @@
+{
+  "id": "grunfeld",
+  "side": "black",
+  "name": {
+    "es": "Defensa Grünfeld",
+    "en": "Grünfeld Defense"
+  },
+  "book": "grunfeld",
+  "main": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Impide {e4} por la fuerza. Las negras ofrecen el centro a cambio de un blanco al que atacar.",
+      "en": "It stops {e4} by force. Black offers the centre in return for a target to attack.",
+      "see": ["d5>e4", "d5>c4"]
+    },
+    {
+      "es": "Acepta: el caballo negro tendrá que recapturar y quedará expuesto a {e4}.",
+      "en": "White accepts: the black knight will have to recapture and will be exposed to {e4}."
+    },
+    {
+      "es": "Recupera el peón. Ahora {e4} ganará un tiempo, pero las negras lo tienen previsto.",
+      "en": "It regains the pawn. Now {e4} will gain a tempo, but Black has planned for it.",
+      "see": ["Nd5>c3"]
+    },
+    {
+      "es": "Ocupa el centro y ataca el [Nd5].",
+      "en": "It occupies the centre and attacks the [Nd5].",
+      "see": ["e4>d5"]
+    },
+    {
+      "es": "En lugar de retirarse, cambia. Las blancas tendrán un centro imponente que nunca podrá descansar.",
+      "en": "Instead of retreating, it trades. White will have an imposing centre that can never rest."
+    },
+    {
+      "es": "Recaptura hacia el centro y refuerza el [d4]. El [c3] queda algo débil en la columna semiabierta.",
+      "en": "It recaptures towards the centre and reinforces the [d4]. The [c3] is slightly weak on the half-open file.",
+      "see": ["c3>d4"]
+    },
+    {
+      "es": "El alfil cae directamente sobre el [d4]: es la pieza más importante de la Grünfeld.",
+      "en": "The bishop bears straight down on the [d4]: it is the most important piece in the Grünfeld.",
+      "see": ["Bg7>d4"]
+    },
+    {
+      "es": "Activa el alfil contra f7 y deja e2 para el caballo, donde no lo clavará {Bg4}.",
+      "en": "It activates the bishop against f7 and leaves e2 for the knight, where {Bg4} will not pin it to much effect.",
+      "see": ["Bc4>f7"]
+    },
+    {
+      "es": "Segundo golpe contra el [d4]. Todo el plan negro consiste en eso.",
+      "en": "A second blow against the [d4]. That is what Black's whole plan is about.",
+      "see": ["c5>d4", "Bg7>d4"]
+    },
+    {
+      "es": "Defiende el [d4] sin permitir una clavada en f3, y deja libre el peón f.",
+      "en": "It defends the [d4] without allowing a pin on f3, and leaves the f-pawn free.",
+      "see": ["Ne2>d4"]
+    },
+    {
+      "es": "Tercer atacante contra el [d4].",
+      "en": "A third attacker against the [d4].",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "Tercer defensor. El equilibrio es exacto, y cualquier descuido rompe el centro.",
+      "en": "A third defender. The balance is exact, and any slip breaks the centre.",
+      "see": ["Be3>d4"]
+    },
+    {
+      "es": "Pone el rey a salvo y mantiene la tensión: todas las piezas siguen mirando al [d4].",
+      "en": "It gets the king safe and keeps the tension: every piece is still looking at the [d4]."
+    },
+    {
+      "es": "Las blancas también enrocan. Ahora las negras suelen seguir con {Bg4} para ganar otro ataque contra d4.",
+      "en": "White castles too. Now Black usually continues with {Bg4} to bring one more attacker to bear on d4.",
+      "see": ["c3>d4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "Nf3",
+      "es": "Desarrolla sin cambiar en d5. Si las negras capturan en c4, {e4} o {Qa4+} recuperan el peón con buen centro.",
+      "en": "It develops without exchanging on d5. If Black captures on c4, {e4} or {Qa4+} regain the pawn with a good centre."
+    },
+    {
+      "at": 12,
+      "move": "Nf3",
+      "es": "La otra colocación principal: más natural, pero admite la clavada {Bg4}. Suele seguir {Rb1} o {Be3}.",
+      "en": "The other main setup: more natural, but it allows the {Bg4} pin. {Rb1} or {Be3} usually follows.",
+      "see": ["Nf3>d4"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras regalan el centro para atacarlo. Si los peones de d4 y e4 aguantan, las blancas están mejor; si caen o se bloquean, las negras ganan.",
+    "en": "Black gives away the centre in order to attack it. If the pawns on d4 and e4 hold, White is better; if they fall or get blocked, Black wins out."
+  },
+  "plans": {
+    "white": {
+      "es": "Sostener el [d4], avanzar {d5} para crear un peón pasado o atacar al rey con el peón h.",
+      "en": "Hold the [d4], push {d5} to create a passed pawn, or attack the king with the h-pawn."
+    },
+    "black": {
+      "es": "Presionar d4 con {c5}, {Nc6}, {Bg4} y el [Bg7], y después usar la mayoría del flanco de dama.",
+      "en": "Press d4 with {c5}, {Nc6}, {Bg4} and the [Bg7], and later use the queenside majority."
+    }
+  },
+  "structure": {
+    "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 cxd4 cxd4",
+    "es": "Los peones blancos de d4 y e4 contra ninguno negro en el centro. A cambio, las negras tienen dos peones contra uno en el flanco de dama.",
+    "en": "White's pawns on d4 and e4 face no black pawn in the centre. In return, Black has two pawns against one on the queenside."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5",
+      "from": 9,
+      "by": "black",
+      "es": "{Nxc3}, {Bg7} y {c5}: cambiar, apuntar y golpear. Es el esqueleto de la apertura.",
+      "en": "{Nxc3}, {Bg7} and {c5}: trade, aim and strike. It is the skeleton of the opening."
+    },
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O",
+      "from": 13,
+      "by": "black",
+      "es": "{c5}, {Nc6} y enroque: se acumula presión sobre el [d4] sin prisa por cambiar.",
+      "en": "{c5}, {Nc6} and castling: pressure builds on the [d4] with no hurry to exchange."
+    },
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3",
+      "from": 12,
+      "by": "white",
+      "es": "{Bc4}, {Ne2} y {Be3}: cada pieza defiende el centro sin dejarse clavar.",
+      "en": "{Bc4}, {Ne2} and {Be3}: each piece defends the centre without allowing a pin."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Bf4 O-O e3 c5 dxc5 Qa5 cxd5 Nxd5 Qxd5 Bxc3+",
+      "error": 17,
+      "es": "Tras {Nxd5}, tomar con la dama pierde: {Bxc3+} da jaque y ataca también la [Ra1].",
+      "en": "After {Nxd5}, taking with the queen loses: {Bxc3+} gives check and also hits the [Ra1]."
+    },
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 Be6 Qb5+ Nc6 Qxb7 Nxd4 Nxd4",
+      "error": 16,
+      "es": "Con la dama blanca dentro, {Nxd4} parece explotar la diagonal del [Bg7], pero las blancas recapturan con su caballo y ganan una pieza limpia.",
+      "en": "With the white queen deep inside, {Nxd4} seems to exploit the diagonal of the [Bg7], but White recaptures with the knight and simply wins a piece."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 b6 Qf3",
+    "error": 14,
+    "es": "Jugar despacio y no llegar a {c5}. Sin presión sobre el [d4], las blancas disfrutan del centro gratis. Aquí, además, {Qf3} ataca f7 y a8.",
+    "en": "Playing slowly and not getting in {c5}. Without pressure on the [d4], White enjoys the centre for free. Here, moreover, {Qf3} hits f7 and a8."
+  },
+  "endgame": {
+    "es": "Los finales son la recompensa de las negras: dos peones contra uno en el flanco de dama. Las blancas confían en un peón pasado en la columna d.",
+    "en": "Endings are Black's reward: two pawns against one on the queenside. White relies on a passed d-pawn."
+  }
+}

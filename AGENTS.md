@@ -25,6 +25,7 @@ Claude Code carga cada una sola al leer un archivo de su zona. Si no la ves, o v
 | `partidas.md`            | Importar y analizar partidas, final de la partida, hilos y memoria |
 | `errores.md`             | Tendencias, notas de estilo, ejercicios y repasos                  |
 | `aperturas.md`           | Vista Apertura                                                     |
+| `fichas.md`              | Fichas de aperturas: formato, controles y de dónde salen           |
 | `biblioteca.md`          | Catálogo de libros                                                 |
 | `en-croissant.md`        | Archivos ajenos ya modificados y fusión mensual con En Croissant   |
 | `versiones.md`           | Publicación, firma y botón «Actualizar»                            |
@@ -36,7 +37,7 @@ No hace falta leer todo: son unas 47.000 líneas ajenas. Busca aquí primero.
 Propio:
 
 - `src-tauri/src/coach/`: reglas (`rules/`), motor, redactor y verificador (`text/`), base de datos (`store/`).
-- `src/features/coach/`: en la raíz, el panel Explicar, la página Partidas y los paneles de inicio. Aparte, `games/` (importar y analizar), `trends/` y `mistakes/` (sección Errores), `books/` (Biblioteca), `openings/` (vista Apertura) y `updates/` (botón «Actualizar»).
+- `src/features/coach/`: en la raíz, el panel Explicar, la página Partidas y los paneles de inicio. Aparte, `games/` (importar y analizar), `trends/` y `mistakes/` (sección Errores), `books/` (Biblioteca), `openings/` (vista Apertura y, en `ideas/`, las fichas) y `updates/` (botón «Actualizar»).
 
 De En Croissant:
 

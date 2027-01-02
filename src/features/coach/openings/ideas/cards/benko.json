@@ -1,0 +1,148 @@
+{
+  "id": "benko",
+  "side": "black",
+  "name": {
+    "es": "Gambito Benko",
+    "en": "Benko Gambit"
+  },
+  "main": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 e4 Bxf1 Kxf1 d6 g3 Bg7",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Entrega un peón para abrir las columnas a y b.",
+      "en": "It gives up a pawn to open the a- and b-files.",
+      "see": ["b5>c4"]
+    },
+    {
+      "es": "Aceptan: rechazar también es posible con {Nf3}.",
+      "en": "White accepts: declining with {Nf3} is possible too."
+    },
+    {
+      "es": "Insiste en abrir la columna a.",
+      "en": "It insists on opening the a-file.",
+      "see": ["a6>b5"]
+    },
+    {
+      "es": "Toman el segundo peón.",
+      "en": "White takes the second pawn."
+    },
+    {
+      "es": "Primero el alfil a g7; el [a6] no se va a escapar.",
+      "en": "First the bishop to g7; the [a6] will not run away."
+    },
+    {
+      "es": "Desarrolla y prepara {e4}.",
+      "en": "It develops and prepares {e4}.",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "Recupera un peón e impide enrocar con comodidad tras {e4}.",
+      "en": "It wins back a pawn and makes castling awkward after {e4}."
+    },
+    {
+      "es": "Ocupa el centro, aunque el rey tendrá que moverse.",
+      "en": "It takes the centre, although the king will have to move."
+    },
+    {
+      "es": "Cambia el alfil para que el rey pierda el enroque.",
+      "en": "It trades the bishop so that the king loses castling."
+    },
+    {
+      "es": "El rey irá a g2 a mano.",
+      "en": "The king will walk to g2."
+    },
+    {
+      "es": "Sostiene el [c5] y frena {e5}.",
+      "en": "It supports the [c5] and holds back {e5}.",
+      "see": ["d6>c5", "d6>e5"]
+    },
+    {
+      "es": "Prepara {Kg2}.",
+      "en": "It prepares {Kg2}."
+    },
+    {
+      "es": "El alfil domina la gran diagonal. Con las torres en a y b, la presión compensa el peón.",
+      "en": "The bishop rules the long diagonal. With rooks on the a- and b-files, the activity makes up for the pawn."
+    }
+  ],
+  "others": [
+    {
+      "at": 8,
+      "move": "Nc3",
+      "es": "Devuelve el peón a cambio de desarrollo.",
+      "en": "It returns the pawn for development."
+    },
+    {
+      "at": 6,
+      "move": "Nf3",
+      "es": "Rechaza el gambito y mantiene el centro.",
+      "en": "It declines the gambit and keeps the centre."
+    }
+  ],
+  "idea": {
+    "es": "Las negras dan un peón del flanco de dama y obtienen una presión duradera en las columnas a y b. No buscan un ataque rápido.",
+    "en": "Black gives up a queenside pawn and gets lasting pressure on the a- and b-files. It is not about a quick attack."
+  },
+  "plans": {
+    "white": {
+      "es": "Completar el desarrollo, poner al rey en seguridad y devolver el peón si alivia la presión.",
+      "en": "Complete development, bring the king to safety and return the pawn if that eases the pressure."
+    },
+    "black": {
+      "es": "{Bg7}, enrocar y poner las torres en a8 y b8 contra los peones a y b.",
+      "en": "{Bg7}, castle and put the rooks on a8 and b8 against the a- and b-pawns."
+    }
+  },
+  "structure": {
+    "line": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 e4",
+    "es": "Las blancas tienen un peón de más en el flanco de dama, pero a2 y b2 quedan frente a las columnas abiertas.",
+    "en": "White has an extra queenside pawn, but a2 and b2 face the open files."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6",
+      "from": 7,
+      "by": "black",
+      "es": "{a6}, {g6} y {Bxa6}: abrir la columna y desarrollar sin perder tiempo.",
+      "en": "{a6}, {g6} and {Bxa6}: open the file and develop without losing time."
+    },
+    {
+      "line": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 e4 Bxf1 Kxf1 d6 g3 Bg7 Kg2",
+      "from": 12,
+      "by": "white",
+      "es": "{Kxf1}, {g3} y {Kg2}: el enroque a mano.",
+      "en": "{Kxf1}, {g3} and {Kg2}: castling by hand."
+    },
+    {
+      "line": "d4 Nf6 c4 c5 d5 b5 Nd2 g6 b3 Bg7",
+      "from": 6,
+      "by": "white",
+      "es": "{g6} y {Bg7}: si las blancas no aceptan, el mismo desarrollo sin peón de menos.",
+      "en": "{g6} and {Bg7}: if White does not accept, the same development without a pawn down."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 Nc3 axb5 e4 b4 Nb5 Nxe4 Qe2",
+      "error": 14,
+      "es": "Tomar el [e4] parece gratis, pero {Qe2} ataca el caballo, y si se va, {Nd6#}.",
+      "en": "Taking the [e4] looks free, but {Qe2} hits the knight, and if it leaves, {Nd6#}."
+    },
+    {
+      "line": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 e4 Nxe4",
+      "error": 11,
+      "es": "{e4} llega pronto: nadie defiende el peón y {Nxe4} lo gana. Primero {Nc3}.",
+      "en": "{e4} comes too early: nobody defends the pawn and {Nxe4} wins it. First {Nc3}."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 c5 d5 b5 Nc3 b4",
+    "error": 7,
+    "es": "Defender el [c4] con {Nc3} permite {b4}: el caballo se va y las negras ganan espacio gratis.",
+    "en": "Meeting the strike on the [c4] with {Nc3} allows {b4}: the knight has to go and Black gains space for free."
+  },
+  "endgame": {
+    "es": "Es un gambito que también funciona en los finales: las torres negras siguen activas contra a2 y b2 aunque se cambien las damas.",
+    "en": "This gambit works in the endings as well: Black's rooks stay active against a2 and b2 even when queens come off."
+  }
+}

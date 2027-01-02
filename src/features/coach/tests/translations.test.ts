@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import en from "@/translation/en-US.json";
 import es from "@/translation/es-ES.json";
+// oxlint-disable-next-line import/default -- «?raw» lo resuelve Vite.
 import contract from "../contract?raw";
 
 const english: Record<string, string> = en.translation;

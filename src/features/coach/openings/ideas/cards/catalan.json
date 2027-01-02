@@ -1,0 +1,147 @@
+{
+  "id": "catalan",
+  "side": "white",
+  "name": {
+    "es": "Apertura Catalana",
+    "en": "Catalan Opening"
+  },
+  "book": "catalan",
+  "main": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 a4",
+  "start": 4,
+  "also": ["d4 d5 c4 e6 Nf3 Nf6 g3"],
+  "ideas": [
+    {
+      "es": "Prepara el alfil en la diagonal larga. Desde allí presionará d5 y b7 durante toda la partida.",
+      "en": "It prepares to put the bishop on the long diagonal. From there it will press d5 and b7 all game long.",
+      "see": ["g3>f4"]
+    },
+    {
+      "es": "Ocupa el centro y ataca el [c4], que el alfil de rey ya no va a defender.",
+      "en": "It takes the centre and attacks the [c4], which the king's bishop is no longer going to defend.",
+      "see": ["d5>c4"]
+    },
+    {
+      "es": "El alfil mira al [d5] y, detrás, a b7: por eso a las negras les cuesta sacar el [Bc8].",
+      "en": "The bishop eyes the [d5] and, behind it, b7: that is why Black struggles to bring out the [Bc8].",
+      "see": ["Bg2>d5>b7"]
+    },
+    {
+      "es": "Sólida y flexible: primero el enroque, y luego decidirán si toman en c4 o sostienen d5.",
+      "en": "Solid and flexible: castle first, and then decide whether to take on c4 or hold d5."
+    },
+    {
+      "es": "Controla e5 y apoya el [d4]. El [c4] sigue ofrecido: recuperarlo no suele ser difícil.",
+      "en": "It controls e5 and supports the [d4]. The [c4] is still on offer: winning it back is not usually hard.",
+      "see": ["Nf3>e5", "Nf3>d4"]
+    },
+    {
+      "es": "Pone el rey a salvo antes de abrir el juego.",
+      "en": "It gets the king safe before opening the game."
+    },
+    {
+      "es": "Las blancas también enrocan y dejan la torre lista para ir a d1.",
+      "en": "White castles too, and gets the rook ready to go to d1."
+    },
+    {
+      "es": "La variante Abierta: toma el peón para ganar tiempo. El precio es que la diagonal del [Bg2] queda despejada hasta b7.",
+      "en": "The Open variation: it takes the pawn to gain time. The price is that the diagonal of the [Bg2] is cleared all the way to b7.",
+      "see": ["Bg2>f3>b7"]
+    },
+    {
+      "es": "Ataca el [c4] para recuperarlo y se aparta de la columna d, que será para la torre.",
+      "en": "It attacks the [c4] to win it back and steps off the d-file, which is meant for the rook.",
+      "see": ["Qc2>c4"]
+    },
+    {
+      "es": "Prepara {b5}, que defendería el peón y abriría sitio al [Bc8] en b7.",
+      "en": "It prepares {b5}, which would defend the pawn and make room for the [Bc8] on b7.",
+      "see": ["a6>b5"]
+    },
+    {
+      "es": "Impide {b5}. Las blancas recuperarán el peón con calma y conservarán la presión en la diagonal.",
+      "en": "It stops {b5}. White will calmly regain the pawn and keep the pressure on the diagonal.",
+      "see": ["a4>b5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "Bb4+",
+      "es": "Da jaque para cambiar alfiles o forzar una pieza a d2, donde estorba. Después se juega {d5} o {d6}.",
+      "en": "It gives check to trade bishops or force a piece to d2, where it gets in the way. Then comes {d5} or {d6}.",
+      "see": ["Bb4>e1"]
+    },
+    {
+      "at": 7,
+      "move": "dxc4",
+      "es": "Toma enseguida, antes de enrocar, para jugar {Nc6}, {c5} o {a6} con más tiempo.",
+      "en": "It takes at once, before castling, to get in {Nc6}, {c5} or {a6} with more time."
+    }
+  ],
+  "idea": {
+    "es": "Las blancas juntan el Gambito de Dama con un [Bg2]. No buscan un ataque rápido, sino una presión larga sobre el flanco de dama que se nota incluso sin damas.",
+    "en": "White combines the Queen's Gambit with a [Bg2]. The aim is not a quick attack but lasting pressure on the queenside that is felt even without queens."
+  },
+  "plans": {
+    "white": {
+      "es": "Recuperar el [c4] con {Qc2} o {Ne5}, ocupar las columnas c y d, y avanzar {e4}.",
+      "en": "Regain the [c4] with {Qc2} or {Ne5}, take the c- and d-files, and push {e4}."
+    },
+    "black": {
+      "es": "Resolver el problema del [Bc8] con {b5} y {Bb7}, y liberarse con {c5}.",
+      "en": "Solve the problem of the [Bc8] with {b5} and {Bb7}, and break free with {c5}."
+    }
+  },
+  "structure": {
+    "line": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 Qxc4 b5 Qc2 Bb7",
+    "es": "Tras el cambio en c4 no queda ningún peón negro en d5. Las blancas tienen el [d4] y la diagonal larga; las negras necesitan jugar {c5} para no quedar pasivas.",
+    "en": "After the exchange on c4 there is no black pawn left on d5. White has the [d4] and the long diagonal; Black needs to play {c5} to avoid passivity."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O",
+      "from": 5,
+      "by": "white",
+      "es": "El montaje catalán completo: {Bg2}, {Nf3} y enroque. Solo después se decide qué hacer con el [c4].",
+      "en": "The full Catalan setup: {Bg2}, {Nf3} and castling. Only then do you decide what to do about the [c4]."
+    },
+    {
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6",
+      "from": 8,
+      "by": "white",
+      "es": "{Nf3}, enroque y {Qc2}: la dama recupera el peón y la torre ya tiene libre d1.",
+      "en": "{Nf3}, castling and {Qc2}: the queen regains the pawn and the rook already has d1 available."
+    },
+    {
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4",
+      "from": 7,
+      "by": "black",
+      "es": "Las negras completan el flanco de rey y solo entonces capturan en c4, cuando su rey ya está seguro.",
+      "en": "Black completes the kingside and only then captures on c4, when the king is already safe."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 b5 a4 c6 axb5 cxb5 Ng5",
+      "error": 16,
+      "es": "Defender el peón con {c6} pierde material: {Ng5} ataca h7 con la dama y, a la vez, descubre el [Bg2] contra la [Ra8].",
+      "en": "Defending the pawn with {c6} loses material: {Ng5} hits h7 together with the queen and, at the same time, uncovers the [Bg2] against the [Ra8]."
+    },
+    {
+      "line": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 c5 O-O Nc6 Ne5 Nxd4 e3",
+      "error": 14,
+      "es": "{Nxd4} gana un peón a la vista, pero {e3} ataca el caballo, que no encuentra una buena casilla.",
+      "en": "{Nxd4} wins a pawn at first sight, but {e3} attacks the knight, which finds no good square."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 b5 a4 a6",
+    "error": 12,
+    "es": "Empeñarse en conservar el [c4]. {b5} y {a6} se caen con {a4}, porque la [Ra8] y b7 quedan en la diagonal del [Bg2].",
+    "en": "Insisting on keeping the [c4]. {b5} and {a6} collapse after {a4}, because the [Ra8] and b7 lie on the diagonal of the [Bg2]."
+  },
+  "endgame": {
+    "es": "Es una de las aperturas donde cambiar damas no alivia a las negras: el [Bg2] sigue presionando b7, y la ventaja blanca es pequeña pero dura mucho.",
+    "en": "This is one of the openings where trading queens does not relieve Black: the [Bg2] keeps pressing b7, and White's edge is small but long-lasting."
+  }
+}

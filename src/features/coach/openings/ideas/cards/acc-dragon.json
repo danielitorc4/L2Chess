@@ -1,0 +1,102 @@
+{
+  "id": "acc-dragon",
+  "side": "black",
+  "name": {
+    "es": "Siciliana, Dragón Acelerado",
+    "en": "Sicilian, Accelerated Dragon"
+  },
+  "book": "sicilian",
+  "family": "sicilian",
+  "main": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Nf6 Nc3 d6 Be2 Nxd4 Qxd4 Bg7 Be3 O-O",
+  "start": 7,
+  "ideas": [
+    {
+      "es": "Prepara {Bg7} sin gastar tiempo en {d6}: así {d5} puede salir de una vez.",
+      "en": "It prepares {Bg7} without spending time on {d6}: {d5} may come in one go."
+    },
+    {
+      "es": "El muro Maroczy: impide {d5}.",
+      "en": "The Maroczy Bind: it stops {d5}.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Ataca el [e4].",
+      "en": "It attacks the [e4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4] y controla d5.",
+      "en": "It defends the [e4] and controls d5.",
+      "see": ["Nc3>e4", "Nc3>d5"]
+    },
+    {
+      "es": "Posición sólida; {d5} tendrá que esperar.",
+      "en": "A solid position; {d5} will have to wait."
+    },
+    {
+      "es": "Prepara el enroque y cuida g4.",
+      "en": "It prepares castling and looks after g4.",
+      "see": ["Be2>g4"]
+    },
+    {
+      "es": "Con menos espacio conviene cambiar piezas.",
+      "en": "With less space it pays to trade pieces."
+    },
+    {
+      "es": "Recupera con la dama en el centro.",
+      "en": "It recaptures with the queen in the centre."
+    },
+    {
+      "es": "El alfil mira a la [Qd4]: si salta el [Nf6], la ataca.",
+      "en": "The bishop faces the [Qd4]: if the [Nf6] jumps, it attacks the queen.",
+      "see": ["Bg7>f6>d4"]
+    },
+    {
+      "es": "Sostiene a la dama y prepara {Qd2}.",
+      "en": "It backs up the queen and prepares {Qd2}.",
+      "see": ["Be3>d4"]
+    },
+    {
+      "es": "El rey, a salvo. Las blancas tienen más espacio.",
+      "en": "The king gets safe. White has more space."
+    }
+  ],
+  "others": [
+    {
+      "at": 8,
+      "move": "Nc3",
+      "es": "Sin {c4}, las negras pueden romper con {d5}.",
+      "en": "Without {c4}, Black can break with {d5}."
+    }
+  ],
+  "also": ["e4 c5 Nf3 g6 d4 cxd4 Nxd4 Nc6"],
+  "idea": {
+    "es": "Como el Dragón, pero sin {d6}: las negras esperan jugar {d5} de una vez. La respuesta más molesta es {c4}.",
+    "en": "Like the Dragon, but without {d6}: Black hopes to play {d5} in one go. The most annoying reply is {c4}."
+  },
+  "plans": {
+    "white": {
+      "es": "Mantener el muro con {c4} y {e4}, y usar el espacio sin prisa.",
+      "en": "Keep the bind with {c4} and {e4}, and use the space without hurry."
+    },
+    "black": {
+      "es": "Cambiar piezas, presionar con el [Bg7] y buscar las rupturas {b5} o {f5}.",
+      "en": "Trade pieces, press with the [Bg7] and look for the {b5} or {f5} breaks."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Nf6 Nc3 d6 Be2",
+      "from": 8,
+      "by": "white",
+      "es": "{c4}, {Nc3} y {Be2}: el muro y un desarrollo cómodo.",
+      "en": "{c4}, {Nc3} and {Be2}: the bind and easy development."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 e6 Ndb5",
+    "error": 12,
+    "es": "{e6} deja un agujero en d6, y {Ndb5} lo aprovecha: el caballo entra con jaque.",
+    "en": "{e6} leaves a hole on d6, and {Ndb5} exploits it: the knight gets in with check."
+  }
+}

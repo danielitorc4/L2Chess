@@ -1,0 +1,138 @@
+{
+  "id": "veresov-jobava",
+  "side": "white",
+  "name": {
+    "es": "Peón de dama con 2.Cc3 (Chigorin, Veresov y Jobava)",
+    "en": "Queen's Pawn with 2.Nc3 (Chigorin, Veresov and Jobava)"
+  },
+  "main": "d4 d5 Nc3 Nf6 Bf4 e6 e3 Bd6 Nf3 O-O Bd3",
+  "start": 2,
+  "also": ["d4 Nf6 Nc3"],
+  "ideas": [
+    {
+      "es": "Busca {e4} directamente. El precio es que el [c2] queda tapado y no podrá ayudar en el centro: el juego será de piezas.",
+      "en": "It goes straight for {e4}. The price is that the [c2] is blocked and cannot help in the centre: this will be a piece game.",
+      "see": ["Nc3>e4", "Nc3>d5"]
+    },
+    {
+      "es": "Frena {e4} con otra pieza más y desarrolla.",
+      "en": "It holds back {e4} with one more piece and develops.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "El ataque Jobava: como en el Londres, pero con el [Nc3], que añade la amenaza {Nb5} contra c7.",
+      "en": "The Jobava: like the London, but with the [Nc3], which adds the threat of {Nb5} against c7.",
+      "see": ["Bf4>c7"]
+    },
+    {
+      "es": "Prepara {Bd6} para cambiar el [Bf4] y quitarle fuerza a {Nb5}.",
+      "en": "It prepares {Bd6} to trade the [Bf4] and take the sting out of {Nb5}."
+    },
+    {
+      "es": "Sostiene el [d4] y el [Bf4], y abre paso al otro alfil.",
+      "en": "It supports the [d4] and the [Bf4], and opens the way for the other bishop.",
+      "see": ["e3>d4", "e3>f4"]
+    },
+    {
+      "es": "Ofrece el cambio: el [Bf4] es la pieza que da vida al ataque blanco.",
+      "en": "It offers a trade: the [Bf4] is the piece that brings White's attack to life.",
+      "see": ["Bd6>f4"]
+    },
+    {
+      "es": "Defiende el [d4], controla e5 y mantiene la tensión: si las negras cambian, el peón e abrirá la columna.",
+      "en": "It defends the [d4], controls e5 and keeps the tension: if Black exchanges, the e-pawn will open the file.",
+      "see": ["Nf3>e5", "Nf3>d4"]
+    },
+    {
+      "es": "Rey a salvo, aunque las blancas aún pueden enrocar largo y lanzar los peones del otro lado.",
+      "en": "King safe, although White can still castle long and throw the kingside pawns forward."
+    },
+    {
+      "es": "Apunta a h7 y apoya {e4}.",
+      "en": "It aims at h7 and supports {e4}.",
+      "see": ["Bd3>h7", "Bd3>e4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "Bg5",
+      "es": "El ataque Veresov: si cambia en f6, debilita el control de e4. Recuerda a una Trompowsky con el [Nc3].",
+      "en": "The Veresov: if White trades on f6, control of e4 is weakened. It resembles a Trompowsky with the [Nc3].",
+      "see": ["Bg5>f6"]
+    },
+    {
+      "at": 5,
+      "move": "c5",
+      "es": "Ataca el [d4] enseguida, ya que el peón c blanco no puede ayudar. Las blancas responden con {e3} o con {e4}.",
+      "en": "It attacks the [d4] at once, since White's c-pawn cannot help. White replies with {e3} or {e4}.",
+      "see": ["c5>d4"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas renuncian a {c4} y ponen las piezas a mirar hacia c7, e4 y el rey negro. Es menos sólido que el Londres, pero mucho más agresivo y poco estudiado.",
+    "en": "White gives up {c4} and points the pieces at c7, e4 and the black king. It is less solid than the London, but far more aggressive and less studied."
+  },
+  "plans": {
+    "white": {
+      "es": "Amenazar {Nb5}, preparar {e4} y, si las negras enrocan corto, avanzar los peones g y h con enroque largo.",
+      "en": "Threaten {Nb5}, prepare {e4} and, if Black castles short, push the g- and h-pawns with queenside castling."
+    },
+    "black": {
+      "es": "Golpear con {c5}, controlar e4 y frenar {Nb5} con {a6} cuando haga falta.",
+      "en": "Strike with {c5}, control e4 and stop {Nb5} with {a6} when needed."
+    }
+  },
+  "structure": {
+    "line": "d4 d5 Nc3 Nf6 Bf4 e6 e3 Bd6 Nf3 O-O Bd3",
+    "es": "Peones en d4 y e3 contra d5 y e6, sin cambios. Como el peón c está tapado, la única ruptura blanca es {e4}; la negra es {c5}.",
+    "en": "Pawns on d4 and e3 against d5 and e6, with no exchanges. Since the c-pawn is blocked, White's only break is {e4}; Black's is {c5}."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 Nc3 Nf6 Bf4 e6 e3 Bd6 Nf3",
+      "from": 4,
+      "by": "white",
+      "es": "Primero el alfil a f4, luego {e3} y {Nf3}: todo queda defendido y el alfil está fuera de la cadena.",
+      "en": "First the bishop to f4, then {e3} and {Nf3}: everything is defended and the bishop is outside the chain."
+    },
+    {
+      "line": "d4 d5 Nc3 Nf6 Bf4 c5 e3 cxd4 exd4",
+      "from": 3,
+      "by": "black",
+      "es": "{Nf6}, {c5} y el cambio en d4 abren la columna c, donde el [Nc3] tapa el peón.",
+      "en": "{Nf6}, {c5} and the exchange on d4 open the c-file, where the [Nc3] blocks the pawn."
+    },
+    {
+      "line": "d4 d5 Nc3 Nf6 Bf4 a6 e3 e6",
+      "from": 3,
+      "by": "black",
+      "es": "{a6} gasta una jugada, pero elimina {Nb5} para siempre y prepara {c5}.",
+      "en": "{a6} spends a move, but rules out {Nb5} for good and prepares {c5}."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 d5 Nc3 Nf6 Bf4 g6 e3 Bg7 h4 O-O h5 Nxh5 Rxh5",
+      "error": 12,
+      "es": "Capturar en h5 parece seguro. {Rxh5} sacrifica la torre: tras {gxh5}, la dama entra por h5 con un ataque muy fuerte.",
+      "en": "Taking on h5 looks safe. {Rxh5} sacrifices the exchange: after {gxh5}, the queen comes in on h5 with a very strong attack."
+    },
+    {
+      "line": "d4 d5 Nc3 Nf6 Bf4 c5 e3 cxd4 exd4 Nc6 Nb5",
+      "error": 10,
+      "es": "{Nc6} es la jugada que pide el cuerpo, pero permite {Nb5}: c7 no tiene buena defensa. Hacía falta {a6}.",
+      "en": "{Nc6} is the move your hand wants to play, but it allows {Nb5}: c7 has no good defence. {a6} was needed."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 Nc3 Nf6 Bf4 Nbd7 Nb5",
+    "error": 6,
+    "es": "Desarrollar el caballo a d7 sin mirar c7. {Nb5} ataca junto con el [Bf4], y las negras tienen que devolver tiempo o material.",
+    "en": "Developing the knight to d7 without looking at c7. {Nb5} attacks it together with the [Bf4], and Black must give back time or material."
+  },
+  "endgame": {
+    "es": "No hay un final típico: casi todo se decide en el medio juego. Si se cambian las piezas activas, el peón c sin mover deja a las blancas algo pasivas.",
+    "en": "There is no typical ending: almost everything is decided in the middlegame. If the active pieces are traded, the unmoved c-pawn leaves White a little passive."
+  }
+}

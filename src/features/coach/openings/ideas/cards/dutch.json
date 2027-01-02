@@ -1,0 +1,150 @@
+{
+  "id": "dutch",
+  "side": "black",
+  "name": {
+    "es": "Defensa Holandesa",
+    "en": "Dutch Defense"
+  },
+  "book": "dutch",
+  "main": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "Controla e4 con un peón lateral y busca pelea desde el principio. El precio: la diagonal que llega al [Ke8] queda abierta.",
+      "en": "It controls e4 with a flank pawn and looks for a fight from the start. The price: the diagonal leading to the [Ke8] is open.",
+      "see": ["f5>e4"]
+    },
+    {
+      "es": "La mejor colocación: el alfil irá a g2, desde donde discutirá e4 y cubrirá al rey.",
+      "en": "The best setup: the bishop will go to g2, from where it will contest e4 and cover the king."
+    },
+    {
+      "es": "Suma otra pieza al control de e4 y prepara el enroque.",
+      "en": "It adds another piece to the control of e4 and prepares castling.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Mira a e4 y, más allá, al flanco de dama negro.",
+      "en": "It eyes e4 and, beyond it, Black's queenside.",
+      "see": ["Bg2>e4", "Bg2>b7"]
+    },
+    {
+      "es": "La Leningrado: el alfil irá a g7, como en la India de Rey, para apoyar después {e5}.",
+      "en": "The Leningrad: the bishop will go to g7, as in the King's Indian, to support {e5} later."
+    },
+    {
+      "es": "Controla e5, la ruptura que buscan las negras.",
+      "en": "It controls e5, the break Black is looking for.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "El alfil mira al [d4] a través del [Nf6] y cubre al rey.",
+      "en": "The bishop eyes the [d4] through the [Nf6] and covers the king.",
+      "see": ["Bg7>f6>d4"]
+    },
+    {
+      "es": "Rey a salvo antes de abrir nada.",
+      "en": "King safe before opening anything."
+    },
+    {
+      "es": "También las negras enrocan, y la [Rf8] apoya ya el [f5].",
+      "en": "Black castles too, and the [Rf8] already supports the [f5]."
+    },
+    {
+      "es": "Gana espacio en el centro y controla d5.",
+      "en": "It gains central space and controls d5.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Prepara {e5}, la ruptura que da sentido a toda la colocación.",
+      "en": "It prepares {e5}, the break that gives the whole setup its point.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Apoya {e4} y {d5}. Quien rompa antes en el centro llevará la iniciativa.",
+      "en": "It supports {e4} and {d5}. Whoever breaks first in the centre will have the initiative.",
+      "see": ["Nc3>e4", "Nc3>d5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "e6",
+      "es": "Abre el camino a dos sistemas: el Stonewall, con {d5}, o el Clásico, con {Be7} y {d6}.",
+      "en": "It opens the way to two systems: the Stonewall, with {d5}, or the Classical, with {Be7} and {d6}."
+    },
+    {
+      "at": 2,
+      "move": "Bg5",
+      "es": "Molesta a {Nf6} antes de que se juegue: las blancas querrían cambiar y dejar peones doblados.",
+      "en": "It bothers {Nf6} before it is even played: White would like to trade and leave doubled pawns.",
+      "see": ["Bg5>f6"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras no buscan igualar, sino una partida distinta: controlan e4 con el [f5] y preparan un ataque en el flanco de rey. A cambio, su propio rey queda algo más expuesto.",
+    "en": "Black does not aim for equality but for a different kind of game: the [f5] controls e4 and an attack on the kingside is prepared. In return, Black's own king is a bit more exposed."
+  },
+  "plans": {
+    "white": {
+      "es": "Romper con {e4} o {d5}, abrir el centro y aprovechar las casillas débiles que dejó el avance del peón f.",
+      "en": "Break with {e4} or {d5}, open the centre and use the weak squares left by the advance of the f-pawn."
+    },
+    "black": {
+      "es": "Conseguir {e5}, avanzar los peones del flanco de rey y llevar la dama hacia h5.",
+      "en": "Achieve {e5}, push the kingside pawns and bring the queen towards h5."
+    }
+  },
+  "structure": {
+    "line": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6",
+    "es": "Peones negros en d6, f5 y g6 contra c4 y d4. La lucha es por e4 y e5: si las negras avanzan allí, atacan; si no lo logran, e6 queda débil.",
+    "en": "Black pawns on d6, f5 and g6 against c4 and d4. The fight is over e4 and e5: if Black advances there, Black attacks; if not, e6 is weak."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7",
+      "from": 3,
+      "by": "black",
+      "es": "{Nf6}, {g6} y {Bg7}: el montaje de la Leningrado, con el alfil listo para apoyar {e5}.",
+      "en": "{Nf6}, {g6} and {Bg7}: the Leningrad setup, with the bishop ready to support {e5}."
+    },
+    {
+      "line": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6",
+      "from": 5,
+      "by": "black",
+      "es": "{g6}, {Bg7}, enroque y {d6}: todo preparado para el avance {e5}.",
+      "en": "{g6}, {Bg7}, castling and {d6}: everything ready for the {e5} push."
+    },
+    {
+      "line": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O",
+      "from": 2,
+      "by": "white",
+      "es": "{g3}, {Bg2}, {Nf3} y enroque: la forma más segura de frenar el juego negro en e4.",
+      "en": "{g3}, {Bg2}, {Nf3} and castling: the safest way to hold up Black's play on e4."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 f5 Bg5 h6 Bh4 g5 Bg3 f4 e3",
+      "error": 8,
+      "es": "{f4} parece cazar el [Bg3], pero {e3} abre la diagonal de la dama: si las negras capturan en g3, {Qh5#} es mate.",
+      "en": "{f4} seems to trap the [Bg3], but {e3} opens the queen's diagonal: if Black takes on g3, {Qh5#} is mate."
+    },
+    {
+      "line": "d4 f5 e4 fxe4 Nc3 Nf6 Bg5 d5 Bxf6 exf6 Qh5+",
+      "error": 8,
+      "es": "En el gambito Staunton, defender el peón con {d5} falla: tras {Bxf6} y {Qh5+}, las blancas recuperan en d5 y quedan mejor.",
+      "en": "In the Staunton Gambit, defending the pawn with {d5} fails: after {Bxf6} and {Qh5+}, White regains it on d5 and is better."
+    }
+  ],
+  "mistake": {
+    "line": "d4 f5 e4 d6 exf5 Bxf5",
+    "error": 4,
+    "es": "No aceptar el gambito {e4}. El peón se puede tomar; si se deja, las blancas cambian en f5 y el centro negro desaparece.",
+    "en": "Not accepting the {e4} gambit. The pawn can be taken; if it is left alone, White exchanges on f5 and Black's centre disappears."
+  },
+  "endgame": {
+    "es": "Cuantas más piezas se cambian, más se nota la debilidad de e6 y e5. Las negras prefieren resolver la partida antes, con damas en el tablero.",
+    "en": "The more pieces are traded, the more the weakness of e6 and e5 shows. Black prefers to settle the game earlier, with queens on the board."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "kings-gambit-declined",
+  "side": "black",
+  "name": {
+    "es": "Gambito de Rey rehusado",
+    "en": "King's Gambit Declined"
+  },
+  "family": "kings-gambit",
+  "main": "e4 e5 f4 Bc5 Nf3 d6 c3 Nf6 d4 exd4 cxd4 Bb6",
+  "start": 3,
+  "ideas": [
+    {
+      "es": "No toma: el alfil ocupa la diagonal que {f4} ha abierto e impide el enroque.",
+      "en": "It does not take: the bishop uses the diagonal that {f4} opened and prevents castling.",
+      "see": ["Bc5>f2>g1"]
+    },
+    {
+      "es": "Ahora sí amenaza {Nxe5}. En la jugada anterior, tomar en e5 perdía por un jaque en h4.",
+      "en": "Now {Nxe5} is a real threat. A move earlier, taking on e5 lost to a check on h4.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Defiende el [e5].",
+      "en": "It defends the [e5].",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Prepara {d4}, que gana tiempo contra el [Bc5].",
+      "en": "It prepares {d4}, gaining time on the [Bc5]."
+    },
+    {
+      "es": "Ataca el [e4].",
+      "en": "It attacks the [e4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Ocupa el centro y ataca el [Bc5].",
+      "en": "It takes the centre and attacks the [Bc5].",
+      "see": ["d4>c5"]
+    },
+    {
+      "es": "Cambia antes de retirarse.",
+      "en": "It trades before retreating."
+    },
+    {
+      "es": "Recupera con un centro grande.",
+      "en": "It recaptures with a big centre.",
+      "see": ["d4>c5"]
+    },
+    {
+      "es": "El alfil sigue mirando al [d4].",
+      "en": "The bishop keeps looking at the [d4].",
+      "see": ["Bb6>d4"]
+    }
+  ],
+  "others": [],
+  "idea": {
+    "es": "Las negras rehúsan el peón y dejan el [f4] como una debilidad: el rey blanco tardará en enrocar.",
+    "en": "Black declines the pawn and treats the [f4] as a weakness: the white king will take time to castle."
+  },
+  "plans": {
+    "white": {
+      "es": "Montar el centro con {c3} y {d4}, y resolver cómo enrocar.",
+      "en": "Build the centre with {c3} and {d4}, and sort out castling."
+    },
+    "black": {
+      "es": "Mantener el alfil en su diagonal, desarrollar y atacar el centro blanco.",
+      "en": "Keep the bishop on its diagonal, develop and attack White's centre."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 f4 Bc5 Nf3 d6 Bc4 Nf6",
+      "from": 6,
+      "by": "white",
+      "es": "{Bc4} y {Nf6}: desarrollo natural, con la diagonal del alfil aún cerrando el enroque.",
+      "en": "{Bc4} and {Nf6}: natural development, with the bishop's diagonal still preventing castling."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 f4 Bc5 fxe5 Qh4+",
+    "error": 5,
+    "es": "Tomar en e5 demasiado pronto. {Qh4+} gana: si {g3}, {Qxe4+} se lleva la torre.",
+    "en": "Taking on e5 too soon. {Qh4+} wins: if {g3}, {Qxe4+} picks up the rook."
+  }
+}

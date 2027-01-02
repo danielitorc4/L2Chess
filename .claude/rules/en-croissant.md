@@ -15,6 +15,8 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 
 - `README.md`: presentación propia, con la autoría original
 - `.oxfmtrc.json`: no formatear `contract.ts`, que es generado
+- `.oxlintrc.json`: reglas de estilo que no aportan en las pruebas de `coach`
+- `.github/workflows/test.yml`: versiones de las acciones que ya usan Node 24
 - `src-tauri/Cargo.toml`, `Cargo.lock`: workspace con el crate `coach`, y la app depende de él
 - `src-tauri/src/main.rs`: registro de los comandos de `coach` y apertura de `coach.db`
 - `src/bindings/generated.ts`: generado; incluye los comandos de `coach`
@@ -35,7 +37,7 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 - `src/translation/es-ES.json`, `en-US.json`, `i18next.config.ts`: textos propios, solo en los dos idiomas
 - `src/routeTree.gen.ts`: generado; incluye las rutas `/games`, `/mistakes` y `/library`
 
-Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.claude/rules/`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml`, `src/routes/games.tsx`, `src/routes/mistakes.tsx`, `src/routes/library.tsx`, `public/board/slate.svg` y `src-tauri/tauri.windows.conf.json`. También `scripts/publish-windows-release.ps1` y `scripts/docs.test.ts`. `tauri.windows.conf.json` da a L2Chess nombre y carpeta de datos propios y dirige el actualizador a este repositorio; el de En Croissant lo instalaría encima.
+Añadidos fuera de las carpetas propias: `AGENTS.md`, `CLAUDE.md`, `.claude/rules/`, `.github/workflows/coach.yml`, `.github/workflows/windows.yml`, `src/routes/games.tsx`, `src/routes/mistakes.tsx`, `src/routes/library.tsx`, `public/board/slate.svg` y `src-tauri/tauri.windows.conf.json`. También `scripts/publish-windows-release.ps1`, `scripts/openings-evidence.test.ts` y `scripts/docs.test.ts`. `tauri.windows.conf.json` da a L2Chess nombre y carpeta de datos propios y dirige el actualizador a este repositorio; el de En Croissant lo instalaría encima.
 
 ## Incorporar mejoras de En Croissant
 

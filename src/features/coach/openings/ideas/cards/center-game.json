@@ -1,0 +1,147 @@
+{
+  "id": "center-game",
+  "side": "white",
+  "name": {
+    "es": "Partida del Centro",
+    "en": "Center Game"
+  },
+  "main": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 O-O O-O-O Re8",
+  "start": 2,
+  "ideas": [
+    {
+      "es": "Ataca el [e5] y abre líneas. El precio: la dama saldrá demasiado pronto.",
+      "en": "It attacks the [e5] and opens lines. The price: the queen will come out too early.",
+      "see": ["d4>e5"]
+    },
+    {
+      "es": "Toman: sostener el centro sería más pasivo.",
+      "en": "Black takes: holding the centre would be more passive."
+    },
+    {
+      "es": "Recupera el peón, con la dama en el centro.",
+      "en": "It regains the pawn, with the queen in the centre."
+    },
+    {
+      "es": "Desarrolla atacando la dama: las negras ganan un tiempo.",
+      "en": "It develops by attacking the queen: Black gains a tempo.",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "La dama se aparta, deja libre la columna d y prepara el enroque largo.",
+      "en": "The queen steps aside, clears the d-file and prepares queenside castling."
+    },
+    {
+      "es": "Desarrolla y ataca el [e4].",
+      "en": "It develops and attacks the [e4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4].",
+      "en": "It defends the [e4].",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "Clava el [Nc3] contra el rey y debilita la defensa del [e4].",
+      "en": "It pins the [Nc3] against the king and weakens the defence of the [e4].",
+      "see": ["Bb4>c3>e1"]
+    },
+    {
+      "es": "Rompe la clavada y deja paso al enroque.",
+      "en": "It breaks the pin and makes way for castling.",
+      "see": ["Bd2>c3"]
+    },
+    {
+      "es": "El rey, a salvo antes de que se abra la columna e.",
+      "en": "The king gets safe before the e-file opens."
+    },
+    {
+      "es": "Enroque largo: la torre ocupa enseguida la columna d.",
+      "en": "Queenside castling: the rook takes the d-file at once."
+    },
+    {
+      "es": "La torre presiona el [e4], con la [Qe3] detrás.",
+      "en": "The rook presses the [e4], with the [Qe3] behind it.",
+      "see": ["Re8>e4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 4,
+      "move": "Nf3",
+      "es": "Recupera el peón más tarde. Tras {Nc6} se llega a la Escocesa.",
+      "en": "It regains the pawn later. {Nc6} then leads to the Scotch."
+    },
+    {
+      "at": 4,
+      "move": "c3",
+      "es": "El gambito Danés: entrega peones para desarrollar más deprisa.",
+      "en": "The Danish Gambit: it gives up pawns to develop faster."
+    }
+  ],
+  "idea": {
+    "es": "Las blancas abren el centro en la segunda jugada. Se juega con facilidad, pero la dama sale pronto y las negras ganan un tiempo con {Nc6}.",
+    "en": "White opens the centre on move two. It is easy to play, but the queen comes out early and Black gains a tempo with {Nc6}."
+  },
+  "plans": {
+    "white": {
+      "es": "Enrocar largo con {Nc3} y {Bd2}, y atacar en el flanco de rey.",
+      "en": "Castle queenside with {Nc3} and {Bd2}, and attack on the kingside."
+    },
+    "black": {
+      "es": "Desarrollar ganando tiempos con {Nc6} y {Nf6}, clavar con {Bb4} y presionar el [e4].",
+      "en": "Develop with gain of time through {Nc6} and {Nf6}, pin with {Bb4} and press the [e4]."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 d4 exd4 Qxd4",
+    "es": "El [e4] no tiene enfrente un peón central. Da espacio, pero es el blanco de todas las piezas negras.",
+    "en": "The [e4] faces no central pawn. It gives space, but every black piece takes aim at it."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 O-O O-O-O",
+      "from": 6,
+      "by": "white",
+      "es": "{Nc3}, {Bd2} y enroque largo en cinco jugadas.",
+      "en": "{Nc3}, {Bd2} and queenside castling within five moves."
+    },
+    {
+      "line": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4",
+      "from": 5,
+      "by": "black",
+      "es": "{Nc6}, {Nf6} y {Bb4}: tres piezas fuera, y una gana tiempo con la dama.",
+      "en": "{Nc6}, {Nf6} and {Bb4}: three pieces out, and one gains time on the queen."
+    },
+    {
+      "line": "e4 e5 d4 exd4 Nf3 Nc6 Nxd4",
+      "from": 4,
+      "by": "white",
+      "es": "{Nf3} y {Nxd4}: recuperar con el caballo evita exponer la dama.",
+      "en": "{Nf3} and {Nxd4}: taking back with the knight avoids exposing the queen."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 d4 exd4 Nf3 Nc6 Nxd4 Nxd4 Qxd4 c5 Qe5+",
+      "error": 10,
+      "es": "{c5} ataca la dama, pero {Qe5+} escapa con jaque y deja débil el [d7].",
+      "en": "{c5} attacks the queen, but {Qe5+} escapes with check and leaves the [d7] weak."
+    },
+    {
+      "line": "e4 e5 d4 exd4 Nf3 Nc6 Nxd4 Nf6 Nc3 Nxd4 Qxd4",
+      "error": 10,
+      "es": "Cambiar en d4 lleva la dama al centro, y ya no queda un caballo que la moleste.",
+      "en": "Trading on d4 brings the queen to the centre, and there is no knight left to bother it."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 d4 exd4 Nf3 Nc6 Ng5 Be7",
+    "error": 7,
+    "es": "{Ng5} busca f7 sin apoyo. {Be7} ataca el caballo con la dama y las negras siguen con un peón de más.",
+    "en": "{Ng5} goes for f7 without support. {Be7} attacks the knight with the queen and Black stays a pawn up."
+  },
+  "endgame": {
+    "es": "Con las damas cambiadas, la posición queda igualada. La mayoría blanca en el flanco de rey cuenta si cae pronto el [e4] o no.",
+    "en": "With queens off, the position is level. White's kingside majority matters only as long as the [e4] holds."
+  }
+}

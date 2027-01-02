@@ -1,0 +1,114 @@
+{
+  "id": "knight-attack",
+  "side": "white",
+  "name": {
+    "es": "Dos Caballos, 4.Cg5",
+    "en": "Two Knights, Knight Attack"
+  },
+  "book": "italian",
+  "family": "italian",
+  "main": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Bd3 Nd5 Nf3 Bd6 O-O",
+  "start": 6,
+  "ideas": [
+    {
+      "es": "Ataca f7 con dos piezas. Mueve la misma pieza dos veces, pero gana un peón.",
+      "en": "It attacks f7 with two pieces. It moves the same piece twice, but wins a pawn.",
+      "see": ["Ng5>f7"]
+    },
+    {
+      "es": "Cierra la diagonal del [Bc4]: la única defensa natural.",
+      "en": "It shuts the diagonal of the [Bc4]: the only natural defence.",
+      "see": ["d5>c4"]
+    },
+    {
+      "es": "Toma y vuelve a abrir la amenaza.",
+      "en": "It takes and renews the threat.",
+      "see": ["d5>c6"]
+    },
+    {
+      "es": "Ataca el [Bc4] en vez de recuperar en d5, que sería peligroso.",
+      "en": "It attacks the [Bc4] instead of recapturing on d5, which would be dangerous.",
+      "see": ["Na5>c4"]
+    },
+    {
+      "es": "Un jaque para no perder tiempo.",
+      "en": "A check so as not to lose time.",
+      "see": ["Bb5>e8"]
+    },
+    {
+      "es": "Entrega otro peón para desarrollar.",
+      "en": "It offers another pawn for development.",
+      "see": ["c6>b5"]
+    },
+    {
+      "es": "Lo aceptan.",
+      "en": "White accepts."
+    },
+    {
+      "es": "Recupera atacando el [Bb5].",
+      "en": "It recaptures while attacking the [Bb5].",
+      "see": ["c6>b5"]
+    },
+    {
+      "es": "Cuida e4 y permite que vuelva el [Ng5].",
+      "en": "It looks after e4 and lets the [Ng5] come back.",
+      "see": ["Bd3>e4"]
+    },
+    {
+      "es": "Centra el caballo y deja el [Ng5] atacado por la dama.",
+      "en": "It centralises the knight and leaves the [Ng5] attacked by the queen.",
+      "see": ["Qd8>g5"]
+    },
+    {
+      "es": "Vuelve atacando el [e5].",
+      "en": "It goes back attacking the [e5].",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Defiende el [e5] y mira al flanco de rey.",
+      "en": "It defends the [e5] and looks at the kingside.",
+      "see": ["Bd6>e5"]
+    },
+    {
+      "es": "El rey, a salvo. Un peón de más contra el desarrollo negro.",
+      "en": "The king gets safe. An extra pawn against Black's development."
+    }
+  ],
+  "others": [
+    {
+      "at": 14,
+      "move": "Be2",
+      "es": "La retirada clásica. Las negras siguen con {h6} y {e4}.",
+      "en": "The classical retreat. Black goes on with {h6} and {e4}."
+    }
+  ],
+  "idea": {
+    "es": "Las blancas ganan un peón atacando f7. Las negras obtienen desarrollo y ataque: es una de las luchas más antiguas del ajedrez.",
+    "en": "White wins a pawn by attacking f7. Black gets development and an attack: one of the oldest battles in chess."
+  },
+  "plans": {
+    "white": {
+      "es": "Conservar el peón, retirar el [Ng5] a tiempo y completar el desarrollo.",
+      "en": "Keep the pawn, retreat the [Ng5] in time and complete development."
+    },
+    "black": {
+      "es": "Jugar {Na5} y {c6}, ganar tiempos con {h6} y usar la ventaja de desarrollo.",
+      "en": "Play {Na5} and {c6}, gain time with {h6} and use the lead in development."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6",
+      "from": 9,
+      "by": "black",
+      "es": "{Na5}, {c6} y {bxc6}: peón por desarrollo.",
+      "en": "{Na5}, {c6} and {bxc6}: a pawn for development."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+",
+    "error": 10,
+    "es": "Recuperar en d5 permite el ataque Fegatello: {Nxf7} saca al rey al centro. Lo correcto es {Na5}.",
+    "en": "Recapturing on d5 allows the Fried Liver: {Nxf7} drags the king to the centre. {Na5} is right."
+  }
+}

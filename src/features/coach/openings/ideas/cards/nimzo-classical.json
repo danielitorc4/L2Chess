@@ -1,0 +1,95 @@
+{
+  "id": "nimzo-classical",
+  "side": "white",
+  "name": {
+    "es": "Nimzoindia Clásica, 4.Dc2",
+    "en": "Nimzo-Indian, Classical 4.Qc2"
+  },
+  "book": "nimzoIndian",
+  "family": "nimzo-indian",
+  "main": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6 Bg5 Bb7",
+  "start": 6,
+  "ideas": [
+    {
+      "es": "Evita los peones doblados: si las negras toman en c3, recaptura la dama. También mira a e4.",
+      "en": "It avoids doubled pawns: if Black takes on c3, the queen recaptures. It also looks at e4.",
+      "see": ["Qc2>e4", "Qc2>c3"]
+    },
+    {
+      "es": "Enroca y espera a ver qué plan eligen las blancas.",
+      "en": "It castles and waits to see which plan White chooses."
+    },
+    {
+      "es": "Pide una decisión al [Bb4].",
+      "en": "It asks the [Bb4] to decide.",
+      "see": ["a3>b4"]
+    },
+    {
+      "es": "Cambia para ganar tiempo: la dama blanca tendrá que moverse otra vez.",
+      "en": "It trades to gain time: the white queen will have to move again."
+    },
+    {
+      "es": "Las blancas consiguen la pareja de alfiles con los peones intactos.",
+      "en": "White gets the bishop pair with an intact pawn structure."
+    },
+    {
+      "es": "Prepara el alfil hacia e4, la casilla clave.",
+      "en": "It prepares the bishop to fight for e4, the key square."
+    },
+    {
+      "es": "Clava el caballo que vigila e4.",
+      "en": "It pins the knight that guards e4.",
+      "see": ["Bg5>f6>d8", "Nf6>e4"]
+    },
+    {
+      "es": "Ocupa la gran diagonal.",
+      "en": "It takes the long diagonal.",
+      "see": ["Bb7>e4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 7,
+      "move": "d5",
+      "es": "Ocupa el centro enseguida, antes de que las blancas consigan {e4}.",
+      "en": "It takes the centre at once, before White gets in {e4}.",
+      "see": ["d5>e4"]
+    },
+    {
+      "at": 7,
+      "move": "c5",
+      "es": "Ataca el [d4] cuando la dama ha dejado de defenderlo.",
+      "en": "It attacks the [d4] now that the queen no longer defends it.",
+      "see": ["c5>d4"]
+    }
+  ],
+  "idea": {
+    "es": "Las blancas quieren la pareja de alfiles sin estropear sus peones. El precio es tiempo: la dama se mueve dos veces.",
+    "en": "White wants the bishop pair without spoiling the pawns. The price is time: the queen moves twice."
+  },
+  "plans": {
+    "white": {
+      "es": "Completar el desarrollo, preparar {f3} y {e4}, y abrir la partida para los alfiles.",
+      "en": "Complete development, prepare {f3} and {e4}, and open the game for the bishops."
+    },
+    "black": {
+      "es": "Aprovechar la ventaja de desarrollo y controlar e4 con {b6} y {Bb7}.",
+      "en": "Use the lead in development and control e4 with {b6} and {Bb7}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6",
+      "from": 7,
+      "by": "black",
+      "es": "Enroque, {Bxc3+} y {b6}: las negras cambian y van a por e4.",
+      "en": "Castling, {Bxc3+} and {b6}: Black trades and goes for e4."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Ba5 b4 Bb6 c5",
+    "error": 10,
+    "es": "Retirar el alfil a a5 lo pierde: {b4} y {c5} lo encierran. Hay que cambiar en c3.",
+    "en": "Retreating the bishop to a5 loses it: {b4} and {c5} trap it. Black has to trade on c3."
+  }
+}

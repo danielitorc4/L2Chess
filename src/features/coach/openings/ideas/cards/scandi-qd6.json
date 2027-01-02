@@ -1,0 +1,91 @@
+{
+  "id": "scandi-qd6",
+  "side": "black",
+  "name": {
+    "es": "Escandinava, dama en d6",
+    "en": "Scandinavian, Qd6 Variation"
+  },
+  "family": "scandinavian",
+  "main": "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 g3 Bg4 Bg2 e6",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "La dama se queda cerca del centro y apoya {e5} o el enroque largo.",
+      "en": "The queen stays near the centre and backs {e5} or castling long.",
+      "see": ["Qd6>e5"]
+    },
+    {
+      "es": "Ocupa el centro.",
+      "en": "It takes the centre."
+    },
+    {
+      "es": "Desarrolla y vigila d5.",
+      "en": "It develops and watches d5.",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "Desarrolla y mira a e5: {Ne5} prepara {Bf4} contra la dama.",
+      "en": "It develops and looks at e5: {Ne5} prepares {Bf4} against the queen.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Da una casilla de retirada a la dama y cubre d5.",
+      "en": "It gives the queen a retreat and covers d5.",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "Prepara {Bg2} y {Bf4}, que molestará a la dama.",
+      "en": "It prepares {Bg2} and {Bf4}, which will bother the queen."
+    },
+    {
+      "es": "Saca el alfil antes de cerrar con {e6}.",
+      "en": "It brings the bishop out before closing with {e6}.",
+      "see": ["Bg4>f3"]
+    },
+    {
+      "es": "Prepara el enroque.",
+      "en": "It prepares castling."
+    },
+    {
+      "es": "Estructura sólida: peones en c6 y e6, y el alfil fuera.",
+      "en": "A solid structure: pawns on c6 and e6, with the bishop outside."
+    }
+  ],
+  "others": [
+    {
+      "at": 9,
+      "move": "a6",
+      "es": "Impide {Nb5} y prepara {b5}.",
+      "en": "It stops {Nb5} and prepares {b5}."
+    }
+  ],
+  "idea": {
+    "es": "La dama queda activa, pero expuesta a {Bf4} y {Ne5}. Es hoy una de las formas más usadas de jugar la Escandinava.",
+    "en": "The queen stays active, but exposed to {Bf4} and {Ne5}. Today it is one of the most used ways to play the Scandinavian."
+  },
+  "plans": {
+    "white": {
+      "es": "Ganar tiempos contra la dama con {g3} y {Bf4}, o con {Ne5}.",
+      "en": "Gain time on the queen with {g3} and {Bf4}, or with {Ne5}."
+    },
+    "black": {
+      "es": "Montar {c6} y {e6} con el alfil ya fuera, o preparar {b5} tras {a6}.",
+      "en": "Set up {c6} and {e6} with the bishop already out, or prepare {b5} after {a6}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 Ne5 Nbd7 Nc4 Qc7",
+      "from": 9,
+      "by": "black",
+      "es": "{Ne5} y {Nc4}: el caballo persigue a la dama.",
+      "en": "{Ne5} and {Nc4}: the knight chases the queen."
+    }
+  ],
+  "mistake": {
+    "line": "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nc6 Nb5",
+    "error": 8,
+    "es": "Desarrollar con {Nc6} olvida la dama. {Nb5} la ataca y {Bf4} llegará con más amenazas.",
+    "en": "Developing with {Nc6} forgets the queen. {Nb5} attacks it and {Bf4} will bring more threats."
+  }
+}

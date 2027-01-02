@@ -1,0 +1,91 @@
+{
+  "id": "qgd-exchange",
+  "side": "white",
+  "name": {
+    "es": "Gambito de Dama rehusado, variante del cambio",
+    "en": "Queen's Gambit Declined, Exchange Variation"
+  },
+  "family": "qgd",
+  "main": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nge2 Re8 O-O",
+  "start": 6,
+  "ideas": [
+    {
+      "es": "Fija el centro. Las blancas preparan la ofensiva de minorías: avanzar el peón b contra c6.",
+      "en": "It fixes the centre. White prepares the minority plan: pushing the b-pawn towards c6."
+    },
+    {
+      "es": "Recupera y abre la diagonal del [Bc8].",
+      "en": "It recaptures and opens the [Bc8]'s diagonal."
+    },
+    {
+      "es": "Clava el [Nf6], defensor del [d5].",
+      "en": "It pins the [Nf6], a defender of the [d5].",
+      "see": ["Bg5>f6>d8"]
+    },
+    {
+      "es": "Rompe la clavada.",
+      "en": "It breaks the pin.",
+      "see": ["Be7>f6"]
+    },
+    {
+      "es": "Sostiene el [d4] y da paso al [Bf1], con el otro alfil ya fuera.",
+      "en": "It holds the [d4] and lets the [Bf1] out, with the other bishop already outside.",
+      "see": ["e3>d4"]
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Mira a h7 y dificulta {Bf5}.",
+      "en": "It looks at h7 and makes {Bf5} harder.",
+      "see": ["Bd3>f5", "Bd3>h7"]
+    },
+    {
+      "es": "Apoya el [Nf6]; el caballo suele ir luego a f8, junto al rey.",
+      "en": "It backs up the [Nf6]; the knight often goes on to f8, next to the king.",
+      "see": ["Nd7>f6"]
+    },
+    {
+      "es": "Desarrolla sin tapar el peón f: {f3} y {e4} son un plan.",
+      "en": "It develops without blocking the f-pawn: {f3} and then {e4} is one plan."
+    },
+    {
+      "es": "La torre ocupa la columna e, abierta a medias, y mira a e4.",
+      "en": "The rook takes the half-open e-file and looks at e4.",
+      "see": ["Re8>e7"]
+    },
+    {
+      "es": "El rey, a salvo. Ahora se elige entre el flanco de dama y el centro.",
+      "en": "The king gets safe. Next comes the choice between the queenside and the centre."
+    }
+  ],
+  "others": [
+    {
+      "at": 7,
+      "move": "Nxd5",
+      "es": "Recupera con el caballo, pero {e4} ocupa todo el centro.",
+      "en": "It recaptures with the knight, but {e4} takes the whole centre."
+    }
+  ],
+  "idea": {
+    "es": "Las blancas aclaran el centro para jugar con un plan fijo: presionar c6 con el avance del peón b, o preparar {e4}.",
+    "en": "White clarifies the centre to play with a fixed plan: press c6 by advancing the b-pawn, or prepare {e4}."
+  },
+  "plans": {
+    "white": {
+      "es": "Ataque de minorías con {b4} y {b5}, o {f3} y {e4} en el centro.",
+      "en": "A minority attack with {b4} and {b5}, or {f3} and {e4} in the centre."
+    },
+    "black": {
+      "es": "Ocupar e4, buscar juego contra el rey blanco y reforzar c6.",
+      "en": "Occupy e4, look for play against the white king and strengthen c6."
+    }
+  },
+  "mistake": {
+    "line": "d4 d5 c4 e6 Nc3 Nf6 cxd5 Nxd5 e4 Nf6 Nf3",
+    "error": 10,
+    "es": "Retirar el caballo y ceder el centro. Lo mejor era {Nxc3}; ahora {Nf3} sostiene dos peones centrales sin oposición.",
+    "en": "Retreating the knight and giving up the centre. {Nxc3} was best; now {Nf3} keeps two unopposed centre pawns."
+  }
+}

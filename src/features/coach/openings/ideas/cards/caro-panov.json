@@ -1,0 +1,112 @@
+{
+  "id": "caro-panov",
+  "side": "white",
+  "name": {
+    "es": "Caro-Kann, ataque Panov",
+    "en": "Caro-Kann, Panov Attack"
+  },
+  "book": "caroKann",
+  "family": "caro-kann",
+  "main": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 Nxd5 Bd2 Nc6 Bd3",
+  "start": 6,
+  "ideas": [
+    {
+      "es": "Ataca el [d5] y lleva la partida a posiciones de Gambito de Dama con peón aislado.",
+      "en": "It attacks the [d5] and steers the game to Queen's Gambit positions with an isolated pawn.",
+      "see": ["c4>d5"]
+    },
+    {
+      "es": "Defiende el [d5].",
+      "en": "It defends the [d5].",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "Aumenta la presión.",
+      "en": "It adds pressure.",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "Sostiene el [d5] con firmeza.",
+      "en": "It supports the [d5] firmly.",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "Desarrolla y controla e5.",
+      "en": "It develops and controls e5.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Clava el [Nc3], que ataca el [d5].",
+      "en": "It pins the [Nc3], which attacks the [d5].",
+      "see": ["Bb4>c3>e1", "Nc3>d5"]
+    },
+    {
+      "es": "Fija el peón aislado propio a cambio de actividad.",
+      "en": "It settles for an isolated pawn of its own in return for activity."
+    },
+    {
+      "es": "Bloquea el [d4] y ataca el [Nc3].",
+      "en": "It blocks the [d4] and attacks the [Nc3].",
+      "see": ["Nd5>c3"]
+    },
+    {
+      "es": "Rompe la clavada.",
+      "en": "It breaks the pin.",
+      "see": ["Bd2>c3"]
+    },
+    {
+      "es": "Desarrolla y ataca el [d4].",
+      "en": "It develops and attacks the [d4].",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "es": "El alfil mira a h7, el objetivo del ataque blanco.",
+      "en": "The bishop looks at h7, the target of White's attack.",
+      "see": ["Bd3>h7"]
+    }
+  ],
+  "others": [
+    {
+      "at": 9,
+      "move": "Nc6",
+      "es": "Presiona el [d4] y prepara {Bg4}.",
+      "en": "It presses the [d4] and prepares {Bg4}.",
+      "see": ["Nc6>d4"]
+    },
+    {
+      "at": 9,
+      "move": "g6",
+      "es": "Entrega un peón por desarrollo rápido.",
+      "en": "It gives up a pawn for quick development."
+    }
+  ],
+  "idea": {
+    "es": "Partida abierta con peón aislado en d4: las blancas tienen espacio y ataque; las negras, un blanco y la casilla d5.",
+    "en": "An open game with an isolated d-pawn: White has space and an attack; Black has a target and the d5-square."
+  },
+  "plans": {
+    "white": {
+      "es": "Colocar piezas activas hacia el rey y buscar el avance {d5}.",
+      "en": "Point active pieces at the king and look for the {d5} advance."
+    },
+    "black": {
+      "es": "Bloquear en d5, cambiar piezas y atacar el [d4].",
+      "en": "Blockade on d5, trade pieces and attack the [d4]."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4",
+      "from": 7,
+      "by": "black",
+      "es": "{Nf6}, {e6} y {Bb4}: la línea principal.",
+      "en": "{Nf6}, {e6} and {Bb4}: the main line."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Bf5 Qb3",
+    "error": 10,
+    "es": "Sacar el alfil deja b7 y el [d5] sin cuidado: {Qb3} ataca los dos.",
+    "en": "Bringing out the bishop leaves b7 and the [d5] unattended: {Qb3} attacks both."
+  }
+}

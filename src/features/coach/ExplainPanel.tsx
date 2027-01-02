@@ -17,8 +17,9 @@ import { useStore } from "zustand";
 import { TreeStateContext } from "@/components/common/TreeStateContext";
 import { currentGameStateAtom, currentPlayersAtom, currentPuzzleAtom } from "@/state/atoms";
 import type { Puzzle } from "@/utils/puzzles";
+import { positionFromFen } from "@/utils/chessops";
 import type { Tab } from "@/utils/tabs";
-import { getNodeAtPath } from "@/utils/treeReducer";
+import { getNodeAtPath, type TreeNode } from "@/utils/treeReducer";
 import classes from "./coach.module.css";
 import "./coach.tokens.css";
 import type { Explanation, Level } from "./contract";
@@ -28,6 +29,9 @@ import { type CoachMode, coachModeAtom } from "./layout";
 import { factShapes, type LineMove, type LineRef, replayLine } from "./lines";
 import { useMoveText } from "./MoveChip";
 import { type BoardPreview, boardPreviewAtom } from "./preview";
+import { attackArrow, type Idea } from "./openings/ideas/card";
+import { findIdea } from "./openings/ideas/catalog";
+import { OpeningIdea } from "./openings/ideas/OpeningIdea";
 import { useReviewedPosition, verdictClass } from "./review";
 import { GradeMark } from "./GradeMark";
 
@@ -42,6 +46,15 @@ function restingShapes({ verdict }: Explanation, lines: LineMove[][]): BoardPrev
   ].flatMap(({ move, brush }) =>
     move ? [{ orig: move.squares[0], dest: move.squares[1], brush }] : [],
   );
+}
+
+/** Los ataques que nombra la idea de la apertura. */
+function ideaShapes(idea: Idea | null, fen: string): BoardPreview["shapes"] {
+  const [board] = positionFromFen(fen);
+  return (idea?.see ?? []).flatMap((attack) => {
+    const arrow = board && attackArrow(board, attack);
+    return arrow ? [{ orig: arrow[0], dest: arrow[1], brush: "green" }] : [];
+  });
 }
 
 /** Mientras el ejercicio está sin resolver, explicar una jugada daría la solución. */
@@ -79,6 +92,11 @@ export function ExplainPanel({
     tab.type === "play" && gameState === "playing" && players.white.type !== players.black.type;
   const unsolved = useUnsolvedPuzzle(tab) || locked;
   const moveClass = useReviewedPosition(tab.value)?.moveClass;
+  // Contra el bot y en un ejercicio sin resolver sería una pista.
+  const idea = useMemo(
+    () => (move && !againstBot && !unsolved ? findIdea(node.fen) : null),
+    [move, againstBot, unsolved, node.fen],
+  );
   const moveText = useMoveText(coachLanguage(i18n.language));
 
   const { explain, result, setDoubtful, error, isLoading, hasEngine } = useExplain(
@@ -102,12 +120,9 @@ export function ExplainPanel({
       : null;
 
   const rest = useCallback(() => {
-    setPreview(
-      result
-        ? { nodeFen: node.fen, position: null, shapes: restingShapes(result.explanation, lines) }
-        : null,
-    );
-  }, [result, lines, node.fen, setPreview]);
+    const shapes = result ? restingShapes(result.explanation, lines) : ideaShapes(idea, node.fen);
+    setPreview(result || shapes.length > 0 ? { nodeFen: node.fen, position: null, shapes } : null);
+  }, [result, lines, idea, node.fen, setPreview]);
 
   useEffect(() => rest(), [rest]);
   useEffect(() => () => clearPreview(null), [clearPreview]);
@@ -183,6 +198,7 @@ export function ExplainPanel({
             moveClass={moveClass ?? verdictClass(result.explanation.verdict)}
             lines={lines}
             mode={mode}
+            idea={idea && <OpeningIdea idea={idea} />}
             active={shown?.ref ?? null}
             onShow={show}
             onDoubtful={(doubtful) =>
@@ -213,6 +229,7 @@ export function ExplainPanel({
                 </p>
               </div>
             </header>
+            {idea && <OpeningIdea idea={idea} />}
             {name && (
               <Button
                 size="md"

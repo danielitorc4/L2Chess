@@ -1,0 +1,139 @@
+{
+  "id": "van-geet",
+  "side": "white",
+  "name": {
+    "es": "Apertura Van Geet",
+    "en": "Van Geet Opening"
+  },
+  "main": "Nc3 d5 e4 dxe4 Nxe4 Nd7 d4 Ngf6 Nxf6+ Nxf6 Nf3",
+  "start": 0,
+  "ideas": [
+    {
+      "es": "Desarrolla y mira a d5 y e4, pero tapa el peón c.",
+      "en": "It develops and looks at d5 and e4, but blocks the c-pawn.",
+      "see": ["Nc3>d5", "Nc3>e4"]
+    },
+    {
+      "es": "Ocupa el centro. Ahora {e4} ofrece un cambio.",
+      "en": "It takes the centre. {e4} now offers a trade."
+    },
+    {
+      "es": "Desafía el [d5].",
+      "en": "It challenges the [d5].",
+      "see": ["e4>d5"]
+    },
+    {
+      "es": "Cambia el peón del centro.",
+      "en": "It trades the centre pawn."
+    },
+    {
+      "es": "El caballo queda centralizado.",
+      "en": "The knight is centralised."
+    },
+    {
+      "es": "Prepara {Ngf6} para recuperar con el otro caballo.",
+      "en": "It prepares {Ngf6}, ready to recapture with the other knight."
+    },
+    {
+      "es": "Gana el centro que faltaba: es una posición de la Caro-Kann o la Francesa.",
+      "en": "It takes the missing centre: this is a Caro-Kann or French position."
+    },
+    {
+      "es": "Ataca el [Ne4].",
+      "en": "It attacks the [Ne4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Cambia en vez de retroceder.",
+      "en": "It trades rather than retreat."
+    },
+    {
+      "es": "Recupera con desarrollo.",
+      "en": "It recaptures while developing."
+    },
+    {
+      "es": "Desarrolla. Las blancas tienen algo más de espacio.",
+      "en": "It develops. White has slightly more space."
+    }
+  ],
+  "others": [
+    {
+      "at": 1,
+      "move": "e5",
+      "es": "Ocupa el centro. Tras {e4} o {Nf3} se llega a aperturas de peón de rey.",
+      "en": "It takes the centre. {e4} or {Nf3} leads to king's pawn openings."
+    },
+    {
+      "at": 1,
+      "move": "c5",
+      "es": "Juega como en la Siciliana, a la que se llega con {Nf3} y {d4}.",
+      "en": "It plays as in the Sicilian, reached with {Nf3} and {d4}."
+    }
+  ],
+  "idea": {
+    "es": "Una primera jugada flexible que suele transponer. Su inconveniente es que el caballo estorba al peón c.",
+    "en": "A flexible first move that often transposes. Its drawback is that the knight gets in the c-pawn's way."
+  },
+  "plans": {
+    "white": {
+      "es": "Jugar {e4} o {d4} y llevar al rival a una apertura conocida.",
+      "en": "Play {e4} or {d4} and steer into a familiar opening."
+    },
+    "black": {
+      "es": "Ocupar el centro con {d5} o {e5} y desarrollar con normalidad.",
+      "en": "Take the centre with {d5} or {e5} and develop normally."
+    }
+  },
+  "structure": {
+    "line": "Nc3 d5 e4 dxe4 Nxe4 Nd7 d4 Ngf6 Nxf6+ Nxf6 Nf3",
+    "es": "Las blancas tienen el [d4] y las negras, ningún peón en el centro, como en la Francesa Rubinstein. Las negras responderán con {c5}.",
+    "en": "White has the [d4] and Black has no centre pawn, as in the French Rubinstein. Black will answer with {c5}."
+  },
+  "maneuvers": [
+    {
+      "line": "Nc3 d5 e4 dxe4 Nxe4",
+      "from": 1,
+      "by": "black",
+      "es": "{e4} y {Nxe4}: abrir el centro con el caballo bien colocado.",
+      "en": "{e4} and {Nxe4}: open the centre with the knight well placed."
+    },
+    {
+      "line": "Nc3 c5 Nf3 Nc6 d4 cxd4 Nxd4",
+      "from": 1,
+      "by": "black",
+      "es": "{Nf3} y {d4}: pasar a una Siciliana abierta.",
+      "en": "{Nf3} and {d4}: switch to an open Sicilian."
+    },
+    {
+      "line": "Nc3 e5 Nf3 Nc6 d4 exd4",
+      "from": 1,
+      "by": "black",
+      "es": "{Nf3} y {d4}: pasar a una Escocesa.",
+      "en": "{Nf3} and {d4}: switch to a Scotch."
+    }
+  ],
+  "traps": [
+    {
+      "line": "Nc3 e5 e4 Nf6 Nf3 Bc5 Nxe5",
+      "error": 6,
+      "es": "{Bc5} abandona e5: {Nxe5} toma el peón y las negras no lo recuperan del todo bien.",
+      "en": "{Bc5} abandons e5: {Nxe5} takes the pawn and Black does not get full value back."
+    },
+    {
+      "line": "Nc3 e5 e4 Nc6 Nf3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4",
+      "error": 10,
+      "es": "Cambiar en d4 lleva a la dama al centro sin nada que la moleste.",
+      "en": "Trading on d4 brings the queen to the centre with nothing to bother it."
+    }
+  ],
+  "mistake": {
+    "line": "Nc3 d5 d4 e6 e4 c5 exd5",
+    "error": 6,
+    "es": "Abrir con {c5} antes de desarrollar. {exd5} dejará un peón negro aislado y las blancas van por delante.",
+    "en": "Opening up with {c5} before developing. {exd5} will leave Black an isolated pawn and White is ahead in development."
+  },
+  "endgame": {
+    "es": "Con el centro cambiado, las blancas suelen llegar al final con algo más de espacio y la partida igualada.",
+    "en": "With the centre traded, White usually reaches the ending with a little more space and a level game."
+  }
+}
