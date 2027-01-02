@@ -1,0 +1,125 @@
+{
+  "id": "three-knights",
+  "side": "white",
+  "name": {
+    "es": "Apertura de los Tres Caballos",
+    "en": "Three Knights Opening"
+  },
+  "main": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Defiende el [e4] antes de decidir el plan. Es más lenta que {Bb5} o {Bc4}.",
+      "en": "It defends the [e4] before choosing a plan. It is slower than {Bb5} or {Bc4}.",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "La respuesta natural: ataca el [e4] y lleva a los Cuatro Caballos.",
+      "en": "The natural reply: it attacks the [e4] and leads to the Four Knights.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Presiona el [Nc6], que defiende el [e5].",
+      "en": "It presses the [Nc6], which defends the [e5].",
+      "see": ["Bb5>c6", "Nc6>e5"]
+    },
+    {
+      "es": "Hace lo mismo con el [Nc3], que defiende el [e4].",
+      "en": "It does the same to the [Nc3], which defends the [e4].",
+      "see": ["Bb4>c3", "Nc3>e4"]
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Las negras mantienen la simetría.",
+      "en": "Black keeps the symmetry."
+    },
+    {
+      "es": "Defiende el [e4] y abre paso al [Bc1].",
+      "en": "It defends the [e4] and makes way for the [Bc1].",
+      "see": ["d3>e4"]
+    },
+    {
+      "es": "Igual que las blancas: defiende el [e5] y libera al [Bc8].",
+      "en": "Just like White: it defends the [e5] and frees the [Bc8].",
+      "see": ["d6>e5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "d4",
+      "es": "Abre el centro antes de que las negras se instalen.",
+      "en": "It opens the centre before Black settles in.",
+      "see": ["d4>e5"]
+    }
+  ],
+  "idea": {
+    "es": "Desarrollo natural que casi siempre acaba en los Cuatro Caballos. Las negras solo tienen que evitar respuestas descuidadas.",
+    "en": "Natural development that nearly always ends in the Four Knights. Black only has to avoid careless replies."
+  },
+  "plans": {
+    "white": {
+      "es": "Desarrollar con {Bb5} o abrir con {d4}, y enrocar pronto.",
+      "en": "Develop with {Bb5} or open with {d4}, and castle early."
+    },
+    "black": {
+      "es": "Jugar {Nf6}, enrocar y buscar {d5} cuando el centro lo permita.",
+      "en": "Play {Nf6}, castle and look for {d5} when the centre allows it."
+    }
+  },
+  "structure": {
+    "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6",
+    "es": "Peones en e4 y d3 contra e5 y d6: un centro cerrado e igualado. Lo abrirá quien prepare mejor {d4} o {d5}.",
+    "en": "Pawns on e4 and d3 against e5 and d6: a closed, level centre. Whoever prepares {d4} or {d5} better will open it."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3",
+      "from": 6,
+      "by": "white",
+      "es": "{Bb5}, enroque y {d3}: desarrollo completo sin riesgos.",
+      "en": "{Bb5}, castling and {d3}: full development without risks."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6",
+      "from": 6,
+      "by": "white",
+      "es": "{d4}, {Nxd4} y {Nxc6}: abrir el centro y cambiar a tiempo.",
+      "en": "{d4}, {Nxd4} and {Nxc6}: open the centre and trade in time."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6",
+      "from": 7,
+      "by": "black",
+      "es": "{Bb4}, enroque y {d6}: las negras responden con las mismas armas.",
+      "en": "{Bb4}, castling and {d6}: Black answers in kind."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5 d4 Bxd4 Qxd4",
+      "error": 10,
+      "es": "Tras {d4} una pieza cae de todos modos. {Bxd4} deja la dama blanca dominando el centro; {Bd6} aguanta mejor.",
+      "en": "After {d4} a piece falls anyway. {Bxd4} leaves the white queen ruling the centre; {Bd6} holds better."
+    },
+    {
+      "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4 d6 Ng5",
+      "error": 8,
+      "es": "{d6} olvida f7: {Ng5} lo ataca con dos piezas.",
+      "en": "{d6} forgets f7: {Ng5} attacks it with two pieces."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4",
+    "error": 10,
+    "es": "Cambiar los caballos en d4. La dama llega al centro y ya no hay caballo que la eche.",
+    "en": "Trading knights on d4. The queen reaches the centre and no knight is left to chase it away."
+  },
+  "endgame": {
+    "es": "Las estructuras simétricas llevan a finales igualados. La columna e, si se abre, suele traer cambios de torres.",
+    "en": "Symmetrical structures lead to level endings. The e-file, if it opens, usually brings rook trades."
+  }
+}

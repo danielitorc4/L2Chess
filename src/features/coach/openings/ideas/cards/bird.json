@@ -1,0 +1,141 @@
+{
+  "id": "bird",
+  "side": "white",
+  "name": {
+    "es": "Apertura Bird",
+    "en": "Bird Opening"
+  },
+  "main": "f4 d5 Nf3 g6 g3 Bg7 Bg2 Nf6 O-O O-O d3 c5",
+  "start": 0,
+  "ideas": [
+    {
+      "es": "Controla e5 desde la primera jugada, como una Holandesa con un tiempo de más. Debilita un poco al rey y cede la ventaja inicial.",
+      "en": "It controls e5 from move one, like a Dutch with an extra tempo. It slightly weakens the king and gives up the initial advantage.",
+      "see": ["f4>e5"]
+    },
+    {
+      "es": "Ocupa el centro y controla e4.",
+      "en": "It takes the centre and controls e4.",
+      "see": ["d5>e4"]
+    },
+    {
+      "es": "Vigila e5 otra vez e impide jaques en h4.",
+      "en": "It guards e5 again and stops checks on h4.",
+      "see": ["Nf3>e5", "Nf3>h4"]
+    },
+    {
+      "es": "Un alfil en la gran diagonal disputará e5.",
+      "en": "A bishop on the long diagonal will contest e5."
+    },
+    {
+      "es": "También las blancas llevan su alfil a la gran diagonal.",
+      "en": "White too sends a bishop to the long diagonal."
+    },
+    {
+      "es": "Controla e5.",
+      "en": "It controls e5.",
+      "see": ["Bg7>e5"]
+    },
+    {
+      "es": "Cubre al rey y mira al [d5].",
+      "en": "It covers the king and looks at the [d5]."
+    },
+    {
+      "es": "Desarrolla y controla e4.",
+      "en": "It develops and controls e4.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "También enrocan.",
+      "en": "Black castles too."
+    },
+    {
+      "es": "Prepara {e4}, la ruptura del plan blanco.",
+      "en": "It prepares {e4}, the break White is aiming for.",
+      "see": ["d3>e4"]
+    },
+    {
+      "es": "Gana espacio y controla d4.",
+      "en": "It gains space and controls d4.",
+      "see": ["c5>d4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 1,
+      "move": "Nf6",
+      "es": "Desarrolla y espera antes de mover el centro.",
+      "en": "It develops and waits before moving the centre."
+    }
+  ],
+  "idea": {
+    "es": "Las blancas controlan e5 con el peón f y juegan en el flanco de rey. Es menos exacta que {e4} o {d4}, pero lleva a posiciones poco habituales.",
+    "en": "White controls e5 with the f-pawn and plays on the kingside. It is less precise than {e4} or {d4}, but leads to unusual positions."
+  },
+  "plans": {
+    "white": {
+      "es": "Enrocar corto, preparar {e4} con {d3} y atacar en el flanco de rey.",
+      "en": "Castle kingside, prepare {e4} with {d3} and attack on the kingside."
+    },
+    "black": {
+      "es": "Ocupar el centro con {d5} y {c5}, y llevar un alfil a g7 contra e5.",
+      "en": "Take the centre with {d5} and {c5}, and bring a bishop to g7 against e5."
+    }
+  },
+  "structure": {
+    "line": "f4 d5 Nf3 g6 g3 Bg7 Bg2 Nf6 O-O O-O d3 c5",
+    "es": "Peones blancos en f4 y d3 contra d5 y c5. Las blancas buscan {e4}; las negras tienen más espacio en el flanco de dama.",
+    "en": "White pawns on f4 and d3 against d5 and c5. White aims for {e4}; Black has more space on the queenside."
+  },
+  "maneuvers": [
+    {
+      "line": "f4 Nf6 Nf3 c5 g3 g6 Bg2",
+      "from": 1,
+      "by": "black",
+      "es": "{Nf3}, {g3} y {Bg2}: el esquema Leningrado con colores cambiados.",
+      "en": "{Nf3}, {g3} and {Bg2}: the Leningrad set-up with colours reversed."
+    },
+    {
+      "line": "f4 g6 Nf3 Bg7 g3 Nf6 Bg2 O-O",
+      "from": 1,
+      "by": "black",
+      "es": "{g6}, {Bg7} y {Nf6}: las negras controlan e5 con el alfil.",
+      "en": "{g6}, {Bg7} and {Nf6}: Black controls e5 with the bishop."
+    },
+    {
+      "line": "f4 Nf6 Nf3 c5 e3",
+      "from": 1,
+      "by": "black",
+      "es": "{Nf3} y {e3}: otra estructura, con el alfil por {Be2} o {Bb5}.",
+      "en": "{Nf3} and {e3}: another structure, with the bishop going {Be2} or {Bb5}."
+    }
+  ],
+  "traps": [
+    {
+      "line": "f4 e5 fxe5 d6 exd6 Bxd6 Nc3 Qh4+",
+      "error": 7,
+      "es": "{Nc3} olvida la amenaza: tras {Qh4+} no hay buena salida y el mate está cerca.",
+      "en": "{Nc3} forgets the threat: after {Qh4+} there is no good way out and mate is near."
+    },
+    {
+      "line": "f4 c5 e4 Nc6 Nf3 d6 Bc4 Bg4 Bxf7+ Kxf7 Ng5+",
+      "error": 8,
+      "es": "{Bg4} deja f7 y el propio alfil sin defensa: {Bxf7+} y {Ng5+} lo recuperan todo con un peón de más.",
+      "en": "{Bg4} leaves f7 and the bishop itself undefended: {Bxf7+} and {Ng5+} win everything back with an extra pawn."
+    }
+  ],
+  "mistake": {
+    "line": "f4 e6 e4 d5 Nf3 dxe4",
+    "error": 5,
+    "es": "Desarrollar mientras el [e4] está atacado. {dxe4} gana un peón y echa al caballo.",
+    "en": "Developing while the [e4] is under attack. {dxe4} wins a pawn and kicks the knight."
+  },
+  "endgame": {
+    "es": "El rey blanco algo abierto pesa menos en los finales. El avance {e4} suele dar a las blancas una columna para las torres.",
+    "en": "White's slightly open king matters less in the endings. The {e4} advance usually gives White a file for the rooks."
+  }
+}

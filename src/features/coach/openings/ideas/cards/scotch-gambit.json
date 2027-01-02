@@ -1,0 +1,107 @@
+{
+  "id": "scotch-gambit",
+  "side": "white",
+  "name": {
+    "es": "Escocesa, gambito Escocés",
+    "en": "Scotch, Scotch Gambit"
+  },
+  "family": "scotch",
+  "main": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O Be7",
+  "start": 6,
+  "ideas": [
+    {
+      "es": "No recupera el [d4] todavía: desarrolla mirando a f7.",
+      "en": "It does not regain the [d4] yet: it develops, looking at f7.",
+      "see": ["Bc4>f7"]
+    },
+    {
+      "es": "Ataca el [e4] y lleva a la Defensa de los Dos Caballos.",
+      "en": "It attacks the [e4] and leads to the Two Knights.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Echa al [Nf6] antes de recuperar nada.",
+      "en": "It kicks the [Nf6] before regaining anything.",
+      "see": ["e5>f6"]
+    },
+    {
+      "es": "Contesta atacando el [Bc4].",
+      "en": "It answers by attacking the [Bc4].",
+      "see": ["d5>c4"]
+    },
+    {
+      "es": "Clava el [Nc6] y conserva la amenaza en f6.",
+      "en": "It pins the [Nc6] and keeps the threat on f6.",
+      "see": ["Bb5>c6>e8", "e5>f6"]
+    },
+    {
+      "es": "El caballo se instala en el centro.",
+      "en": "The knight settles in the centre."
+    },
+    {
+      "es": "Recupera el peón y ataca el [Nc6].",
+      "en": "It regains the pawn and attacks the [Nc6].",
+      "see": ["Nd4>c6"]
+    },
+    {
+      "es": "Rompe la clavada.",
+      "en": "It breaks the pin.",
+      "see": ["Bd7>c6"]
+    },
+    {
+      "es": "Cambia para dejar peones doblados.",
+      "en": "It trades to leave doubled pawns."
+    },
+    {
+      "es": "Recupera y refuerza el [d5].",
+      "en": "It recaptures and backs up the [d5].",
+      "see": ["c6>d5"]
+    },
+    {
+      "es": "El rey, a salvo.",
+      "en": "The king gets safe."
+    },
+    {
+      "es": "Prepara el enroque. La posición está igualada y es tensa.",
+      "en": "It prepares castling. The position is level and tense."
+    }
+  ],
+  "others": [
+    {
+      "at": 7,
+      "move": "Bc5",
+      "es": "Defiende el [d4]. Tras {c3} se llega a líneas de la Italiana.",
+      "en": "It defends the [d4]. {c3} then leads to Italian lines.",
+      "see": ["Bc5>d4"]
+    }
+  ],
+  "idea": {
+    "es": "Desarrollo rápido en vez de recuperar el peón. Casi siempre se transpone a la Italiana o a los Dos Caballos.",
+    "en": "Quick development instead of regaining the pawn. It nearly always transposes to the Italian or the Two Knights."
+  },
+  "plans": {
+    "white": {
+      "es": "Enrocar, avanzar con {e5} y abrir el centro con {c3}.",
+      "en": "Castle, advance with {e5} and open the centre with {c3}."
+    },
+    "black": {
+      "es": "Desarrollar con {Nf6} y responder a {e5} con {d5}.",
+      "en": "Develop with {Nf6} and meet {e5} with {d5}."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4",
+      "from": 7,
+      "by": "black",
+      "es": "{Nf6}, {d5} y {Ne4}: contraataque en el centro.",
+      "en": "{Nf6}, {d5} and {Ne4}: a counterattack in the centre."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5 c3 dxc3 Bxf7+ Kxf7 Qd5+",
+    "error": 10,
+    "es": "Tomar en c3 descuida f7 y el [Bc5]. {Bxf7+} y {Qd5+} recuperan la pieza con el rey fuera.",
+    "en": "Taking on c3 neglects f7 and the [Bc5]. {Bxf7+} and {Qd5+} win the piece back with the king exposed."
+  }
+}

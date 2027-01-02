@@ -1,0 +1,92 @@
+{
+  "id": "classical-ruy",
+  "side": "black",
+  "name": {
+    "es": "Española, variante Clásica",
+    "en": "Ruy Lopez, Classical Variation"
+  },
+  "book": "spanish",
+  "family": "ruy-lopez",
+  "main": "e4 e5 Nf3 Nc6 Bb5 Bc5 O-O Nf6 c3 O-O d4 Bb6",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Coloca el alfil en su diagonal más activa antes de nada.",
+      "en": "It puts the bishop on its most active diagonal first of all.",
+      "see": ["Bc5>f2"]
+    },
+    {
+      "es": "El rey, a salvo, y la torre lista para la columna e.",
+      "en": "The king gets safe, and the rook is ready for the e-file."
+    },
+    {
+      "es": "Ataca el [e4].",
+      "en": "It attacks the [e4].",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Prepara {d4} para ganar tiempo con el [Bc5].",
+      "en": "It prepares {d4} to gain time on the [Bc5].",
+      "see": ["c3>d4"]
+    },
+    {
+      "es": "El rey se va antes de que se abra el centro.",
+      "en": "The king leaves before the centre opens."
+    },
+    {
+      "es": "Ataca el [Bc5] y el [e5].",
+      "en": "It attacks the [Bc5] and the [e5].",
+      "see": ["d4>c5", "d4>e5"]
+    },
+    {
+      "es": "El alfil mantiene la presión sobre el [d4].",
+      "en": "The bishop keeps up the pressure on the [d4].",
+      "see": ["Bb6>d4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 7,
+      "move": "Nd4",
+      "es": "Cambia un caballo para aliviar la posición.",
+      "en": "It trades a knight to ease the position.",
+      "see": ["Nd4>b5"]
+    },
+    {
+      "at": 6,
+      "move": "c3",
+      "es": "Prepara {d4} enseguida. Las negras deben responder {Nf6}.",
+      "en": "It prepares {d4} at once. Black should answer {Nf6}.",
+      "see": ["c3>d4"]
+    }
+  ],
+  "idea": {
+    "es": "El alfil sale a c5 antes que el [Ng8]. Es activo, pero permite a las blancas levantar el centro con {c3} y {d4}.",
+    "en": "The bishop goes to c5 before the [Ng8] moves. It is active, but lets White build the centre with {c3} and {d4}."
+  },
+  "plans": {
+    "white": {
+      "es": "Construir el centro con {c3} y {d4} ganando tiempos.",
+      "en": "Build the centre with {c3} and {d4} while gaining time."
+    },
+    "black": {
+      "es": "Atacar el [e4] con {Nf6}, enrocar y retirar el alfil a b6.",
+      "en": "Attack the [e4] with {Nf6}, castle and drop the bishop back to b6."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bb5 Bc5 O-O Nd4 Nxd4 Bxd4 c3 Bb6 d4 c6 Ba4 d6",
+      "from": 6,
+      "by": "white",
+      "es": "{Nd4}, {c6} y {d6}: la línea más sólida.",
+      "en": "{Nd4}, {c6} and {d6}: the most solid line."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 d6 d4",
+    "error": 8,
+    "es": "{d6} defiende el [e5], pero no frena {d4}: el centro blanco avanza ganando tiempos y el [Nc6] está clavado.",
+    "en": "{d6} defends the [e5], but does not stop {d4}: White's centre rolls forward with gain of time and the [Nc6] is pinned."
+  }
+}

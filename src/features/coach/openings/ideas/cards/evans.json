@@ -1,0 +1,94 @@
+{
+  "id": "evans",
+  "side": "white",
+  "name": {
+    "es": "Italiana, gambito Evans",
+    "en": "Italian, Evans Gambit"
+  },
+  "book": "italian",
+  "family": "italian",
+  "main": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 Qb3 Qd7 O-O",
+  "start": 6,
+  "ideas": [
+    {
+      "es": "Entrega un peón para levantar el centro con {c3} y {d4} ganando tiempos.",
+      "en": "It gives up a pawn to build the centre with {c3} and {d4} while gaining time.",
+      "see": ["b4>c5"]
+    },
+    {
+      "es": "Aceptar es lo más lógico.",
+      "en": "Accepting is the most logical."
+    },
+    {
+      "es": "Echa al alfil y prepara {d4}.",
+      "en": "It kicks the bishop and prepares {d4}.",
+      "see": ["c3>b4", "c3>d4"]
+    },
+    {
+      "es": "Se retira manteniendo la clavada del peón c contra el rey.",
+      "en": "It retreats and keeps the c-pawn pinned to the king.",
+      "see": ["Ba5>c3"]
+    },
+    {
+      "es": "Ocupa el centro y ataca el [e5].",
+      "en": "It takes the centre and attacks the [e5].",
+      "see": ["d4>e5"]
+    },
+    {
+      "es": "Sostiene el [e5] en lugar de tomar más peones.",
+      "en": "It supports the [e5] instead of taking more pawns.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Ataca f7 junto con el [Bc4].",
+      "en": "It attacks f7 together with the [Bc4].",
+      "see": ["Bc4>f7"]
+    },
+    {
+      "es": "Defiende f7.",
+      "en": "It defends f7.",
+      "see": ["Qd7>f7"]
+    },
+    {
+      "es": "El rey, a salvo: desarrollo y centro a cambio del peón.",
+      "en": "The king gets safe: development and centre in return for the pawn."
+    }
+  ],
+  "others": [
+    {
+      "at": 9,
+      "move": "Be7",
+      "es": "Más sólida: evita complicaciones y devuelve el peón si hace falta.",
+      "en": "More solid: it avoids complications and gives the pawn back if needed."
+    }
+  ],
+  "idea": {
+    "es": "Un peón por tiempo: el [Bc5] se mueve dos veces y las blancas consiguen el centro. Hoy se considera igualado.",
+    "en": "A pawn for time: the [Bc5] moves twice and White gets the centre. Today it is considered level."
+  },
+  "plans": {
+    "white": {
+      "es": "Ocupar el centro, enrocar y atacar f7 con {Qb3}.",
+      "en": "Take the centre, castle and attack f7 with {Qb3}."
+    },
+    "black": {
+      "es": "Devolver el peón a tiempo, desarrollar con {d6} y enrocar.",
+      "en": "Give the pawn back in time, develop with {d6} and castle."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Bd3",
+      "from": 8,
+      "by": "white",
+      "es": "{c3}, {d4} y {Bd3}: centro fuerte y alfil a salvo.",
+      "en": "{c3}, {d4} and {Bd3}: a strong centre and a safe bishop."
+    }
+  ],
+  "mistake": {
+    "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Bc5 d4 exd4 O-O Nf6 cxd4 Bb6 e5",
+    "error": 14,
+    "es": "Desarrollar con normalidad ante un centro móvil. {cxd4} y {e5} echan al caballo y el ataque llega solo.",
+    "en": "Developing as usual against a mobile centre. {cxd4} and {e5} kick the knight and the attack plays itself."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "slav-exchange",
+  "side": "white",
+  "name": {
+    "es": "Eslava, variante del Cambio",
+    "en": "Slav, Exchange Variation"
+  },
+  "book": "slav",
+  "family": "slav",
+  "main": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 Nf3 e6",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Fija el centro y abre la columna c. La posición es simétrica, con un tiempo de más.",
+      "en": "It fixes the centre and opens the c-file. The position is symmetrical, with an extra tempo."
+    },
+    {
+      "es": "Recupera: el [Nb8] ya puede ir a c6.",
+      "en": "It recaptures: the [Nb8] can now go to c6."
+    },
+    {
+      "es": "Ataca el [d5].",
+      "en": "It attacks the [d5].",
+      "see": ["Nc3>d5"]
+    },
+    {
+      "es": "Defiende el [d5].",
+      "en": "It defends the [d5].",
+      "see": ["Nf6>d5"]
+    },
+    {
+      "es": "Una buena diagonal antes de {e3}.",
+      "en": "A good diagonal before {e3}.",
+      "see": ["Bf4>e5"]
+    },
+    {
+      "es": "Desarrolla y controla e5.",
+      "en": "It develops and controls e5.",
+      "see": ["Nc6>e5"]
+    },
+    {
+      "es": "Sostiene el [d4] y abre al [Bf1].",
+      "en": "It supports the [d4] and opens up the [Bf1].",
+      "see": ["e3>d4"]
+    },
+    {
+      "es": "También saca el alfil antes de cerrar la cadena.",
+      "en": "Black too brings out the bishop before closing the chain."
+    },
+    {
+      "es": "Desarrolla y mira a e5.",
+      "en": "It develops and looks at e5.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Cierra la cadena con el alfil ya fuera. Igualdad.",
+      "en": "It closes the chain with the bishop already outside. Level."
+    }
+  ],
+  "others": [
+    {
+      "at": 9,
+      "move": "a6",
+      "es": "Evita {Nb5}.",
+      "en": "It prevents {Nb5}.",
+      "see": ["a6>b5"]
+    }
+  ],
+  "idea": {
+    "es": "Una línea tranquila: simetría, columna c abierta y pocos riesgos. El tiempo de más solo cuenta si las negras copian sin pensar.",
+    "en": "A quiet line: symmetry, an open c-file and few risks. The extra tempo only counts if Black copies without thinking."
+  },
+  "plans": {
+    "white": {
+      "es": "Ocupar la columna c, llevar un caballo a e5 y atacar b7 con {Qb3}.",
+      "en": "Take the c-file, bring a knight to e5 and attack b7 with {Qb3}."
+    },
+    "black": {
+      "es": "Desarrollar igual, cubrir b7 y cambiar las torres en la columna c.",
+      "en": "Develop the same way, cover b7 and trade rooks on the c-file."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nc6 Bf4 Bf5 e3",
+      "from": 6,
+      "by": "white",
+      "es": "{Nc3}, {Bf4} y {e3}: los dos alfiles fuera de la cadena.",
+      "en": "{Nc3}, {Bf4} and {e3}: both bishops outside the chain."
+    }
+  ],
+  "mistake": {
+    "line": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Bf5 e3 e6 Qb3 b6 Nb5",
+    "error": 14,
+    "es": "Defender b7 con {b6}: {Nb5} amenaza {Nc7+} con ayuda del [Bf4].",
+    "en": "Defending b7 with {b6}: {Nb5} threatens {Nc7+} with the help of the [Bf4]."
+  }
+}

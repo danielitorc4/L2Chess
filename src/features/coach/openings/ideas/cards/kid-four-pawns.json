@@ -1,0 +1,97 @@
+{
+  "id": "kid-four-pawns",
+  "side": "white",
+  "name": {
+    "es": "India de Rey, Cuatro Peones",
+    "en": "King's Indian, Four Pawns Attack"
+  },
+  "book": "kingsIndian",
+  "family": "kings-indian",
+  "main": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Bg4",
+  "start": 8,
+  "ideas": [
+    {
+      "es": "El centro más grande posible, a costa del desarrollo.",
+      "en": "The biggest possible centre, at the expense of development.",
+      "see": ["f4>e5"]
+    },
+    {
+      "es": "El rey, a salvo antes de tocar el centro.",
+      "en": "The king gets safe before the centre is touched."
+    },
+    {
+      "es": "Desarrolla y apoya {e5}.",
+      "en": "It develops and supports {e5}.",
+      "see": ["Nf3>e5"]
+    },
+    {
+      "es": "Golpe inmediato al [d4].",
+      "en": "An immediate strike at the [d4].",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Gana espacio: si se cambia en d4, el [Bg7] despierta.",
+      "en": "It gains space: a trade on d4 would wake the [Bg7]."
+    },
+    {
+      "es": "Ataca el [d5] para abrir la columna e.",
+      "en": "It attacks the [d5] to open the e-file.",
+      "see": ["e6>d5"]
+    },
+    {
+      "es": "Prepara el enroque antes de {e5}.",
+      "en": "It prepares castling before {e5}."
+    },
+    {
+      "es": "Cambia para dejar la columna e a la torre.",
+      "en": "It trades to give the rook the e-file."
+    },
+    {
+      "es": "Mantiene la cuña en d5.",
+      "en": "It keeps the wedge on d5."
+    },
+    {
+      "es": "Clava el [Nf3], que apoyaba {e5}.",
+      "en": "It pins the [Nf3], which supported {e5}.",
+      "see": ["Bg4>f3>e2", "Nf3>e5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 11,
+      "move": "Na6",
+      "es": "Prepara {e5} o {c5} sin tapar al [Bc8].",
+      "en": "It prepares {e5} or {c5} without blocking the [Bc8].",
+      "see": ["Na6>c5"]
+    }
+  ],
+  "idea": {
+    "es": "Cuatro peones en el centro dan espacio y una ruptura peligrosa en {e5}. Si las negras lo atacan a tiempo, puede venirse abajo.",
+    "en": "Four pawns in the centre give space and a dangerous {e5} break. If Black attacks it in time, it can collapse."
+  },
+  "plans": {
+    "white": {
+      "es": "Terminar el desarrollo y romper con {e5} con las piezas preparadas.",
+      "en": "Finish development and break with {e5} when the pieces are ready."
+    },
+    "black": {
+      "es": "Atacar el centro con {c5} y {e6}, clavar con {Bg4} y usar la columna e.",
+      "en": "Attack the centre with {c5} and {e6}, pin with {Bg4} and use the e-file."
+    }
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6",
+      "from": 9,
+      "by": "black",
+      "es": "Enroque, {c5} y {e6}: atacar el centro sin perder un tiempo.",
+      "en": "Castling, {c5} and {e6}: hit the centre without losing a tempo."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 Nbd7 e5",
+    "error": 12,
+    "es": "{Nbd7} es demasiado lenta y quita d7 al [Nf6]. {e5} lo echa y las blancas dominan.",
+    "en": "{Nbd7} is too slow and takes d7 from the [Nf6]. {e5} kicks it and White dominates."
+  }
+}

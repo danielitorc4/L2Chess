@@ -1,0 +1,134 @@
+{
+  "id": "torre",
+  "side": "white",
+  "name": {
+    "es": "Ataque Torre",
+    "en": "Torre Attack"
+  },
+  "main": "d4 Nf6 Nf3 e6 Bg5 h6 Bxf6 Qxf6 e4 d6 Nc3 g6 Qd2",
+  "start": 4,
+  "ideas": [
+    {
+      "es": "Clava el [Nf6] para frenar el juego negro y preparar {e4}.",
+      "en": "It pins the [Nf6] to slow Black down and prepare {e4}.",
+      "see": ["Bg5>f6>d8"]
+    },
+    {
+      "es": "Pregunta al alfil: cambiar o retirarse.",
+      "en": "It asks the bishop: trade or retreat.",
+      "see": ["h6>g5"]
+    },
+    {
+      "es": "Cambia para ganar tiempo y ocupar el centro.",
+      "en": "It trades to gain time and take the centre."
+    },
+    {
+      "es": "Recupera con la dama y conserva una estructura sana.",
+      "en": "It recaptures with the queen and keeps a healthy structure."
+    },
+    {
+      "es": "El centro ideal, a cambio de la pareja de alfiles.",
+      "en": "The ideal centre, in return for the bishop pair."
+    },
+    {
+      "es": "Frena {e5}, que atacaría a la dama.",
+      "en": "It holds back {e5}, which would hit the queen.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "Defiende el [e4] y desarrolla.",
+      "en": "It defends the [e4] and develops.",
+      "see": ["Nc3>e4"]
+    },
+    {
+      "es": "El [Bf8] irá a g7, su mejor diagonal.",
+      "en": "The [Bf8] will go to g7, its best diagonal."
+    },
+    {
+      "es": "Prepara el enroque largo.",
+      "en": "It prepares queenside castling."
+    }
+  ],
+  "others": [
+    {
+      "at": 5,
+      "move": "c5",
+      "es": "Ataca el [d4] enseguida.",
+      "en": "It attacks the [d4] at once.",
+      "see": ["c5>d4"]
+    },
+    {
+      "at": 5,
+      "move": "Be7",
+      "es": "Rompe la clavada y desarrolla con calma.",
+      "en": "It breaks the pin and develops calmly.",
+      "see": ["Be7>f6"]
+    }
+  ],
+  "idea": {
+    "es": "Un esquema sencillo contra {e6}: clavar el caballo, sostener el centro y jugar {e4}. Hay menos teoría que en las Indias.",
+    "en": "A simple set-up against {e6}: pin the knight, support the centre and play {e4}. There is less theory than in the Indians."
+  },
+  "plans": {
+    "white": {
+      "es": "Jugar {e4} en una o dos etapas, o montar {e3}, {Nbd2} y {Bd3}.",
+      "en": "Play {e4} in one or two steps, or set up {e3}, {Nbd2} and {Bd3}."
+    },
+    "black": {
+      "es": "Atacar el [d4] con {c5}, o quedarse los dos alfiles con {h6}.",
+      "en": "Attack the [d4] with {c5}, or take the two bishops with {h6}."
+    }
+  },
+  "structure": {
+    "line": "d4 Nf6 Nf3 e6 Bg5 h6 Bxf6 Qxf6 e4 d6",
+    "es": "Centro blanco de d4 y e4 contra d6 y e6. Las blancas tienen espacio; las negras, los dos alfiles y ninguna debilidad.",
+    "en": "White's centre of d4 and e4 against d6 and e6. White has space; Black has the two bishops and no weaknesses."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 Nf3 e6 Bg5 h6 Bxf6 Qxf6 e4",
+      "from": 5,
+      "by": "black",
+      "es": "{Bxf6} y {e4}: el centro a cambio del alfil.",
+      "en": "{Bxf6} and {e4}: the centre in return for the bishop."
+    },
+    {
+      "line": "d4 Nf6 Nf3 e6 Bg5 c5 e3 Be7 Nbd2 d5 c3",
+      "from": 5,
+      "by": "black",
+      "es": "{e3}, {Nbd2} y {c3}: la pirámide que sostiene el [d4].",
+      "en": "{e3}, {Nbd2} and {c3}: the pyramid that holds the [d4]."
+    },
+    {
+      "line": "d4 Nf6 Nf3 e6 Bg5 Be7 Nbd2 b6 e4 Bb7",
+      "from": 5,
+      "by": "black",
+      "es": "{Be7}, {b6} y {Bb7}: desarrollo sin prisa, mirando al [e4].",
+      "en": "{Be7}, {b6} and {Bb7}: unhurried development, looking at the [e4]."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 Nf3 e6 Bg5 Be7 e3 Ne4 Bxe7 Qxe7 Bd3 Qb4+ c3 Qxb2 Bxe4",
+      "error": 12,
+      "es": "El jaque parece ganar el [b2], pero tras {Bxe4} las negras han perdido una pieza y su dama tiene difícil salida.",
+      "en": "The check seems to win the [b2], but after {Bxe4} Black has lost a piece, and the queen struggles to get out."
+    },
+    {
+      "line": "d4 Nf6 Nf3 e6 Bg5 h6 Bxf6 Qxf6 e4 c5 e5",
+      "error": 10,
+      "es": "{c5} suele ser la ruptura correcta, pero con la [Qf6] permite {e5}, que gana tiempo y espacio. Primero {d6}.",
+      "en": "{c5} is usually the right break, but the [Qf6] allows {e5}, which hits the queen and gains space. First {d6}."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 Nf3 e6 Bg5 Be7 e4 Nxe4",
+    "error": 7,
+    "es": "Jugar {e4} cuando el [Nf6] ya no está clavado: {Nxe4} gana un peón.",
+    "en": "Playing {e4} when the [Nf6] is no longer pinned: {Nxe4} wins a pawn."
+  },
+  "endgame": {
+    "es": "Si ya se ha jugado {Bxf6}, a las blancas les interesa mantener cerrado el centro: los dos alfiles negros mejoran en los finales abiertos.",
+    "en": "If {Bxf6} has been played, White wants the centre closed: Black's two bishops get better in open endings."
+  }
+}

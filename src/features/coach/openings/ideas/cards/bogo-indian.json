@@ -1,0 +1,144 @@
+{
+  "id": "bogo-indian",
+  "side": "black",
+  "name": {
+    "es": "Defensa Bogo-India",
+    "en": "Bogo-Indian Defense"
+  },
+  "book": "nimzoIndian",
+  "main": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Nc3 Bxc3 Bxc3 Ne4 Rc1 O-O",
+  "start": 5,
+  "ideas": [
+    {
+      "es": "Con {Nf3} no hay clavada, pero el jaque desarrolla y facilita el enroque.",
+      "en": "After {Nf3} there is no pin, but the check develops and makes castling easy.",
+      "see": ["Bb4>e1"]
+    },
+    {
+      "es": "Tapa el jaque y ofrece el cambio.",
+      "en": "It blocks the check and offers a trade.",
+      "see": ["Bd2>b4"]
+    },
+    {
+      "es": "Defiende el [Bb4] y prepara {e5}.",
+      "en": "It defends the [Bb4] and prepares {e5}.",
+      "see": ["Qe7>b4"]
+    },
+    {
+      "es": "El alfil irá a la gran diagonal.",
+      "en": "The bishop will go to the long diagonal."
+    },
+    {
+      "es": "Desarrolla y prepara {e5}.",
+      "en": "It develops and prepares {e5}.",
+      "see": ["Nc6>e5"]
+    },
+    {
+      "es": "Desarrolla y cubre b4.",
+      "en": "It develops and looks after b4."
+    },
+    {
+      "es": "Cambia para conseguir la casilla e4.",
+      "en": "It trades to get the e4-square."
+    },
+    {
+      "es": "Recupera y mantiene los peones sanos.",
+      "en": "It recaptures and keeps the pawns healthy."
+    },
+    {
+      "es": "Ocupa e4 y ataca el [Bc3].",
+      "en": "It occupies e4 and attacks the [Bc3].",
+      "see": ["Ne4>c3"]
+    },
+    {
+      "es": "Defiende el [Bc3] para no doblar peones.",
+      "en": "It defends the [Bc3] so as not to double pawns.",
+      "see": ["Rc1>c3"]
+    },
+    {
+      "es": "El rey, a salvo. Las blancas tienen los dos alfiles; las negras, una posición sin debilidades.",
+      "en": "The king gets safe. White has the two bishops; Black, a position without weaknesses."
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "Nbd2",
+      "es": "Evita los cambios inmediatos y pide el alfil con {a3}.",
+      "en": "It avoids immediate trades and asks for the bishop with {a3}."
+    },
+    {
+      "at": 7,
+      "move": "a5",
+      "es": "Defiende el [Bb4] y gana espacio.",
+      "en": "It defends the [Bb4] and gains space.",
+      "see": ["a5>b4"]
+    }
+  ],
+  "idea": {
+    "es": "Hermana de la Nimzoindia para cuando las blancas evitan {Nc3}. El jaque cambia una pieza y facilita el desarrollo.",
+    "en": "A sister of the Nimzo-Indian for when White avoids {Nc3}. The check trades a piece and eases development."
+  },
+  "plans": {
+    "white": {
+      "es": "Conseguir la pareja de alfiles, colocar {g3} y {Bg2} y ocupar el centro.",
+      "en": "Get the bishop pair, set up {g3} and {Bg2} and take the centre."
+    },
+    "black": {
+      "es": "Cambiar el alfil en el momento justo y colocar los peones centrales en casillas oscuras con {d6} y {e5}.",
+      "en": "Trade the bishop at the right moment and put the central pawns on dark squares with {d6} and {e5}."
+    }
+  },
+  "structure": {
+    "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Nc3 Bxc3 Bxc3",
+    "es": "Sin el alfil de casillas oscuras, las negras ponen sus peones en d6 y e5 para cubrirlas.",
+    "en": "Without the dark-squared bishop, Black puts pawns on d6 and e5 to cover those squares."
+  },
+  "maneuvers": [
+    {
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Nc3 Bxc3",
+      "from": 7,
+      "by": "black",
+      "es": "{Qe7}, {Nc6} y {Bxc3}: preparar {e5} tras el cambio.",
+      "en": "{Qe7}, {Nc6} and {Bxc3}: prepare {e5} after the trade."
+    },
+    {
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 b6 Bg2 Bb7 O-O",
+      "from": 6,
+      "by": "white",
+      "es": "{g3}, {Bg2} y enroque: el plan natural.",
+      "en": "{g3}, {Bg2} and castling: the natural plan."
+    },
+    {
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Bxd2+ Qxd2",
+      "from": 6,
+      "by": "white",
+      "es": "{Nbd2}, {a3} y {Qxd2}: la pareja de alfiles a cambio de un tiempo.",
+      "en": "{Nbd2}, {a3} and {Qxd2}: the bishop pair in return for a tempo."
+    }
+  ],
+  "traps": [
+    {
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 Nc3 O-O e4 Bxc3",
+      "error": 11,
+      "es": "{e4} ocupa el centro antes de tiempo: tras {Bxc3}, {Nxe4} gana un peón.",
+      "en": "{e4} takes the centre too soon: after {Bxc3}, {Nxe4} wins a pawn."
+    },
+    {
+      "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 a5 Bxb4 axb4 e4 Nxe4",
+      "error": 11,
+      "es": "Otra vez el [e4] sin defensor: con el alfil cambiado, {Nxe4} lo gana.",
+      "en": "Again the [e4] without a defender: with the bishop traded, {Nxe4} wins it."
+    }
+  ],
+  "mistake": {
+    "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Ba5 b4 Bb6 c5",
+    "error": 10,
+    "es": "Retirar el alfil por la costumbre de la Española: {b4} y {c5} lo atrapan.",
+    "en": "Retreating the bishop out of Spanish habit: {b4} and {c5} trap it."
+  },
+  "endgame": {
+    "es": "La pareja de alfiles blanca crece en posiciones abiertas. A las negras les conviene un centro cerrado con caballos.",
+    "en": "White's bishop pair grows in open positions. Black prefers a closed centre with knights."
+  }
+}

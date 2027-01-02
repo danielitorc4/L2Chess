@@ -1,0 +1,140 @@
+{
+  "id": "polish",
+  "side": "white",
+  "name": {
+    "es": "Apertura Polaca",
+    "en": "Polish Opening"
+  },
+  "main": "b4 e5 Bb2 Bxb4 Bxe5 Nf6 Nf3 O-O e3 d5 c4",
+  "start": 0,
+  "ideas": [
+    {
+      "es": "Gana espacio en el flanco de dama y prepara {Bb2}. No ocupa el centro, así que cede la ventaja de salida.",
+      "en": "It gains queenside space and prepares {Bb2}. It does not take the centre, so it gives up the first-move advantage."
+    },
+    {
+      "es": "Ocupa el centro y abre paso al [Bf8], que ataca el [b4].",
+      "en": "It takes the centre and makes way for the [Bf8], which attacks the [b4].",
+      "see": ["Bf8>b4"]
+    },
+    {
+      "es": "Ataca el [e5] en vez de defender.",
+      "en": "It attacks the [e5] instead of defending.",
+      "see": ["Bb2>e5"]
+    },
+    {
+      "es": "Cambia el peón central por el del flanco y desarrolla.",
+      "en": "It trades the central pawn for the wing pawn and develops."
+    },
+    {
+      "es": "Recupera el peón: las blancas tienen más peones centrales.",
+      "en": "It regains the pawn: White has more central pawns."
+    },
+    {
+      "es": "Desarrolla y prepara el enroque.",
+      "en": "It develops and prepares castling."
+    },
+    {
+      "es": "Desarrolla y controla d4.",
+      "en": "It develops and controls d4.",
+      "see": ["Nf3>d4"]
+    },
+    {
+      "es": "El rey, a salvo: las negras llevan ventaja de desarrollo.",
+      "en": "The king gets safe: Black leads in development."
+    },
+    {
+      "es": "Deja salir al [Bf1].",
+      "en": "It lets the [Bf1] out."
+    },
+    {
+      "es": "Ocupa el centro.",
+      "en": "It takes the centre."
+    },
+    {
+      "es": "Ataca el [d5]: el plan es cambiar un peón lateral por uno central.",
+      "en": "It attacks the [d5]: the plan is to trade a side pawn for a central one.",
+      "see": ["c4>d5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 1,
+      "move": "d5",
+      "es": "Ocupa el centro sin discutir el [b4].",
+      "en": "It takes the centre without disputing the [b4]."
+    },
+    {
+      "at": 1,
+      "move": "Nf6",
+      "es": "Desarrolla y espera.",
+      "en": "It develops and waits."
+    }
+  ],
+  "idea": {
+    "es": "Una apertura de flanco: presión con {Bb2} y espacio con {b4}. Es jugable, pero las negras igualan sin esfuerzo.",
+    "en": "A flank opening: pressure with {Bb2} and space with {b4}. It is playable, but Black equalises without effort."
+  },
+  "plans": {
+    "white": {
+      "es": "Presionar la gran diagonal, cambiar peones laterales por centrales y desarrollar con {e3} y {c4}.",
+      "en": "Press along the long diagonal, trade side pawns for central ones and develop with {e3} and {c4}."
+    },
+    "black": {
+      "es": "Ocupar el centro, desarrollar deprisa y aprovechar que las blancas van retrasadas.",
+      "en": "Take the centre, develop quickly and make use of White's slow development."
+    }
+  },
+  "structure": {
+    "line": "b4 e5 Bb2 Bxb4 Bxe5 Nf6 Nf3 O-O e3 d5",
+    "es": "Las blancas tienen dos peones centrales y las negras uno, pero el [a2] queda aislado.",
+    "en": "White has two central pawns and Black one, but the [a2] is isolated."
+  },
+  "maneuvers": [
+    {
+      "line": "b4 e5 Bb2 Bxb4 Bxe5",
+      "from": 1,
+      "by": "black",
+      "es": "{Bb2} y {Bxe5}: cambiar el peón b por el central.",
+      "en": "{Bb2} and {Bxe5}: trade the b-pawn for the central one."
+    },
+    {
+      "line": "b4 Nf6 Bb2 g6 Nf3 Bg7",
+      "from": 1,
+      "by": "black",
+      "es": "{Nf6}, {g6} y {Bg7}: oponerse en la gran diagonal.",
+      "en": "{Nf6}, {g6} and {Bg7}: opposition on the long diagonal."
+    },
+    {
+      "line": "b4 Nf6 Bb2 g6 Nf3 Bg7 e3 O-O Be2",
+      "from": 1,
+      "by": "black",
+      "es": "{Nf3}, {e3} y {Be2}: desarrollo tranquilo tras {Bb2}.",
+      "en": "{Nf3}, {e3} and {Be2}: quiet development after {Bb2}."
+    }
+  ],
+  "traps": [
+    {
+      "line": "b4 e5 Bb2 Bxb4 Bxe5 Nc6 Bxg7",
+      "error": 6,
+      "es": "{Nc6} ataca el [Be5] y olvida g7: {Bxg7} gana la [Rh8].",
+      "en": "{Nc6} attacks the [Be5] and forgets g7: {Bxg7} wins the [Rh8]."
+    },
+    {
+      "line": "b4 d5 Bb2 e6 e3 Bxb4 Bxg7",
+      "error": 6,
+      "es": "El mismo golpe: el [Bf8] protegía g7. Al salir, {Bxg7} ataca la [Rh8].",
+      "en": "The same blow: the [Bf8] protected g7. Once it leaves, {Bxg7} attacks the [Rh8]."
+    }
+  ],
+  "mistake": {
+    "line": "b4 e5 Bb2 Nc6 b5",
+    "error": 4,
+    "es": "Defender con {Nc6} permite {b5}: el caballo se va y el [e5] cae.",
+    "en": "Defending with {Nc6} allows {b5}: the knight leaves and the [e5] falls."
+  },
+  "endgame": {
+    "es": "Con más peones en el centro, las blancas tienen finales cómodos si alcanzan al rival en desarrollo. El [a2] es la debilidad.",
+    "en": "With more central pawns, White has comfortable endings after catching up in development. The [a2] is the weakness."
+  }
+}
