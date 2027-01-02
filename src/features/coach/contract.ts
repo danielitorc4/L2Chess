@@ -310,7 +310,12 @@ games: Partial<{ [key in string]: number }>;
 /**
  * Para las que no están en `games`.
  */
-other: number }
+other: number; 
+/**
+ * Con qué nombres juega el perfil en uso, en minúsculas. Solo cuentan sus
+ * partidas y las de `games`.
+ */
+players: string[] }
 
 export type Grade = "best" | "good" | "inaccuracy" | "mistake" | "blunder"
 

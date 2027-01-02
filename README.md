@@ -22,6 +22,8 @@ La app busca versiones nuevas al abrirse y cada hora. Cuando hay una, aparece el
 - **Estudiar aperturas.** Junto a Explicar, la vista **Apertura** enseña qué se juega en la posición, con qué resultado y qué opina el motor. Las estadísticas de Lichess piden iniciar sesión; sin ella se usa tu base de partidas. En las aperturas más jugadas verás también una ficha con la idea, los planes, las maniobras y las trampas, y en Explicar, la idea de cada jugada. Esos textos los ha redactado una IA; las jugadas están comprobadas con Stockfish y partidas de maestros.
 - **Elegir lecturas.** **Biblioteca** es un catálogo de libros de ajedrez con filtros y enlaces a tiendas y editoriales, donde puedes anotar por dónde vas. No incluye los libros.
 
+Si en **Usuario** tienes cuentas de varios jugadores, cada jugador es un **perfil**. Se cambia ahí o arriba en la barra lateral, y con él cambian las partidas, los ejercicios, las tendencias y el nivel de las explicaciones. Los motores, las bases de datos, la Biblioteca y los ajustes son comunes.
+
 En **Ajustes > Recursos** decides cuántos hilos del procesador y cuánta memoria usa el análisis.
 
 Las partidas, los análisis y las notas se guardan en tu equipo.

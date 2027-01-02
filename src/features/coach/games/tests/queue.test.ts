@@ -1,5 +1,8 @@
 import { getDefaultStore } from "jotai";
 import { beforeEach, expect, onTestFinished, test, vi } from "vitest";
+import { sessionsAtom } from "@/state/atoms";
+import type { Session } from "@/utils/session";
+import { activeProfileAtom } from "../../profiles";
 import { memoryAtom, threadsAtom } from "../../resources";
 import type { StoredGame } from "../library";
 import {
@@ -13,6 +16,7 @@ import {
     selectionAtom,
     setReviewsPaused,
     syncGames,
+    updateQueue,
 } from "../queue";
 
 const mocks = vi.hoisted(() => ({
@@ -120,6 +124,31 @@ test("only the chosen games are reviewed, in the chosen order, and the ones play
     mocks.games = [dated("nueva", 5), ...mocks.games];
     await syncGames();
     await vi.waitFor(() => expect(waiting()).toEqual(["a", "nueva"]));
+});
+
+test("each profile keeps its own choice, also after renaming it", async () => {
+    setReviewsPaused(true);
+    const ana = { player: "Ana", chessCom: { username: "ana1" } } as Session;
+    const eva = { player: "Eva", chessCom: { username: "eva1" } } as Session;
+    onTestFinished(() => {
+        store.set(sessionsAtom, []);
+        localStorage.clear();
+    });
+    store.set(sessionsAtom, [ana, eva]);
+    mocks.games = [dated("a", 2), dated("b", 1)];
+    chooseReviews([mocks.games[1]], mocks.games);
+    await vi.waitFor(() => expect(waiting()).toEqual(["b"]));
+
+    store.set(activeProfileAtom, "Eva");
+    mocks.games = [dated("c", 2), dated("d", 1)];
+    updateQueue();
+    await vi.waitFor(() => expect(waiting()).toEqual(["c", "d"]));
+
+    store.set(sessionsAtom, [{ ...ana, player: "Anita" }, eva]);
+    store.set(activeProfileAtom, "Anita");
+    mocks.games = [dated("a", 2), dated("b", 1)];
+    updateQueue();
+    await vi.waitFor(() => expect(waiting()).toEqual(["b"]));
 });
 
 test("repeating old reviews does not use up what was asked for", async () => {

@@ -22,7 +22,8 @@ Base: En Croissant 0.16.2, commit `2da2fc53` (20 de diciembre de 2026). Si esta 
 - `src/bindings/generated.ts`: generado; incluye los comandos de `coach`
 - `src/App.tsx`: arranque de la importación y el análisis en segundo plano, y tono de los botones. Sin telemetría no se carga PostHog. La búsqueda de versiones pasa a `coach/updates`
 - `src/state/atoms.ts`: telemetría apagada por defecto: sus datos irían a En Croissant. Piezas Cburnett, tablero pizarra y coordenadas por defecto
-- `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`: barra lateral con rótulos, las secciones Partidas, Errores y Biblioteca, y el botón «Actualizar»
+- `src/components/Sidebar.tsx`, `Sidebar.module.css`, `src/routes/__root.tsx`: barra lateral con rótulos, el perfil en uso, las secciones Partidas, Errores y Biblioteca, y el botón «Actualizar»
+- `src/components/common/AccountCards.tsx`, `home/Databases.tsx`: elegir el perfil en uso en Usuario
 - `src/components/TopBar.tsx`: punto azul en los menús cuando hay una versión nueva
 - `src/components/tabs/BoardsPage.tsx`, `boards/BoardAnalysis.tsx`: paneles Explicar y Apertura junto al tablero, y herramientas solo en modo experto
 - `src/components/tabs/NewTabHome.tsx`, `NewTabHome.module.css`: últimas partidas y repaso pendiente en la página de inicio, a todo el ancho

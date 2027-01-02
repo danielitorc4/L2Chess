@@ -18,7 +18,7 @@ vi.mock("@/bindings", () => ({ commands: { explainMove, flagExplanation } }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: "es-ES" } }) }));
 vi.mock("@/state/atoms", async () => {
   const { atom } = await import("jotai");
-  return { enginesAtom: atom(() => engines.current) };
+  return { enginesAtom: atom(() => engines.current), sessionsAtom: atom([]) };
 });
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";

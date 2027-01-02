@@ -15,6 +15,7 @@ import {
 import { Link, useMatchRoute } from "@tanstack/react-router";
 import cx from "clsx";
 import { useTranslation } from "react-i18next";
+import { ProfileMenu } from "@/features/coach/profiles/ProfileMenu";
 import { UpdateButton } from "@/features/coach/updates/UpdateButton";
 import classes from "./Sidebar.module.css";
 
@@ -66,6 +67,7 @@ export function SideBar() {
     <>
       <AppShellSection grow>
         <Stack justify="center" gap={0}>
+          <ProfileMenu className={classes.link} />
           {links}
         </Stack>
       </AppShellSection>
