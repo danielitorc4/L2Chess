@@ -1,0 +1,176 @@
+{
+  "id": "najdorf",
+  "side": "black",
+  "name": {
+    "es": "Defensa Siciliana, variante Najdorf",
+    "en": "Sicilian Defense, Najdorf Variation"
+  },
+  "book": "sicilian",
+  "main": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "Controla d4 con un peón lateral. Si las blancas avanzan allí, las negras cambiarán un peón del flanco por uno del centro.",
+      "en": "It controls d4 with a wing pawn. If White advances there, Black will trade a flank pawn for a central one.",
+      "see": ["c5>d4"]
+    },
+    {
+      "es": "Prepara {d4} con apoyo y desarrolla una pieza hacia el rey.",
+      "en": "It prepares {d4} with support and develops a kingside piece.",
+      "see": ["Nf3>d4"]
+    },
+    {
+      "es": "Impide {e5}, abre la diagonal del [Bc8] y deja listo {Nf6}.",
+      "en": "It stops {e5}, opens the diagonal of the [Bc8] and gets {Nf6} ready.",
+      "see": ["d6>e5"]
+    },
+    {
+      "es": "La Siciliana abierta: las blancas abren el juego para aprovechar su desarrollo más rápido.",
+      "en": "The Open Sicilian: White opens the game to exploit faster development.",
+      "see": ["d4>c5"]
+    },
+    {
+      "es": "El cambio que da sentido a la apertura: las negras se quedan con dos peones centrales contra uno, y con la columna c semiabierta.",
+      "en": "The exchange that gives the opening its point: Black keeps two central pawns against one, and the half-open c-file."
+    },
+    {
+      "es": "Recupera el peón con un caballo muy activo. Las blancas tienen más espacio y piezas más rápidas.",
+      "en": "It regains the pawn with a very active knight. White has more space and quicker pieces."
+    },
+    {
+      "es": "Ataca el [e4] y obliga a {Nc3}, que tapa el peón c: así las blancas no podrán jugar {c4}.",
+      "en": "It attacks the [e4] and provokes {Nc3}, which blocks the c-pawn: White will not get to play {c4}.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4] y mira a d5, la casilla que las negras dejarán débil si juegan {e5}.",
+      "en": "It defends the [e4] and eyes d5, the square Black will weaken by playing {e5}.",
+      "see": ["Nc3>e4", "Nc3>d5"]
+    },
+    {
+      "es": "La jugada Najdorf. Quita b5 a las piezas blancas, para poder jugar {e5} sin que un caballo o un alfil molesten desde allí, y prepara {b5}.",
+      "en": "The Najdorf move. It takes b5 from White's pieces, so that {e5} can be played without a knight or bishop bothering Black from there, and it prepares {b5}.",
+      "see": ["a6>b5"]
+    },
+    {
+      "es": "El ataque Inglés: {Be3}, {f3}, {Qd2} y enroque largo, para lanzar después los peones del flanco de rey.",
+      "en": "The English Attack: {Be3}, {f3}, {Qd2} and queenside castling, to push the kingside pawns afterwards.",
+      "see": ["Be3>d4"]
+    },
+    {
+      "es": "Expulsa el [Nd4] y gana espacio. A cambio, d5 queda sin peones que la defiendan, y las negras la cubrirán con piezas.",
+      "en": "It chases the [Nd4] and gains space. In return, no pawn can defend d5 any more, and Black will cover it with pieces.",
+      "see": ["e5>d4"]
+    },
+    {
+      "es": "Se retira sin estorbar. Desde b3 apoya el avance de peones y controla c5 y a5.",
+      "en": "It retreats out of the way. From b3 it backs the pawn advance and controls c5 and a5.",
+      "see": ["Nb3>c5", "Nb3>a5"]
+    },
+    {
+      "es": "Vigila d5, la casilla débil, y mira también al flanco de dama, donde irá el rey blanco.",
+      "en": "It guards d5, the weak square, and also looks towards the queenside, where the white king is heading.",
+      "see": ["Be6>d5"]
+    },
+    {
+      "es": "Refuerza el [e4], impide {Ng4} y prepara {g4}.",
+      "en": "It reinforces the [e4], stops {Ng4} and prepares {g4}.",
+      "see": ["f3>e4", "f3>g4"]
+    },
+    {
+      "es": "Desarrolla y prepara el enroque; si llega el momento, apoyará {d5}.",
+      "en": "It develops and prepares castling; when the time comes, it will support {d5}."
+    },
+    {
+      "es": "Despeja el camino para el enroque largo y suma fuerza en la columna d.",
+      "en": "It clears the way for queenside castling and adds force on the d-file.",
+      "see": ["Qd2>d6"]
+    },
+    {
+      "es": "Con los reyes en lados opuestos, empieza una carrera: las negras atacan con {b5}, y las blancas, con {g4}.",
+      "en": "With the kings on opposite sides, a race begins: Black attacks with {b5}, and White with {g4}.",
+      "see": ["Be6>d5"]
+    }
+  ],
+  "others": [
+    {
+      "at": 10,
+      "move": "Bg5",
+      "es": "La línea más afilada: presiona el [Nf6], defensor de d5, y prepara {f4} con enroque largo.",
+      "en": "The sharpest line: it presses the [Nf6], which defends d5, and prepares {f4} with queenside castling.",
+      "see": ["Bg5>f6", "Nf6>d5"]
+    },
+    {
+      "at": 10,
+      "move": "Be2",
+      "es": "La vía posicional: desarrollo tranquilo, enroque corto y juego alrededor de d5.",
+      "en": "The positional way: quiet development, kingside castling and play around d5."
+    }
+  ],
+  "idea": {
+    "es": "Las negras desequilibran la partida desde el principio: un peón más en el centro y la columna c, a cambio de ir por detrás en desarrollo. {a6} les permite elegir después entre {e5} y {e6}.",
+    "en": "Black unbalances the game from the start: an extra central pawn and the c-file, in return for lagging in development. {a6} lets Black choose later between {e5} and {e6}."
+  },
+  "plans": {
+    "white": {
+      "es": "Enrocar largo, avanzar {g4} y el peón h, y ocupar d5 con una pieza.",
+      "en": "Castle long, push {g4} and the h-pawn, and place a piece on d5."
+    },
+    "black": {
+      "es": "Avanzar {b5}, usar la columna c contra el [Nc3] y conseguir {d5}, que resuelve todos los problemas.",
+      "en": "Push {b5}, use the c-file against the [Nc3] and achieve {d5}, which solves every problem."
+    }
+  },
+  "structure": {
+    "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7",
+    "es": "Peones negros en d6 y e5 contra el [e4]. El de d6 está retrasado y d5 es una casilla fuerte para las blancas, pero la columna c compensa a las negras.",
+    "en": "Black pawns on d6 and e5 against the [e4]. The one on d6 is backward and d5 is a strong square for White, but the c-file compensates Black."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7",
+      "from": 11,
+      "by": "black",
+      "es": "{e5}, {Be6} y {Be7}: los alfiles se colocan alrededor de d5 para que esa casilla no caiga.",
+      "en": "{e5}, {Be6} and {Be7}: the bishops gather around d5 so that the square does not fall."
+    },
+    {
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3",
+      "from": 10,
+      "by": "white",
+      "es": "El arranque del ataque Inglés: {Be3}, {Nb3} y {f3}, con {Qd2} a continuación.",
+      "en": "The start of the English Attack: {Be3}, {Nb3} and {f3}, with {Qd2} to follow."
+    },
+    {
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 h5",
+      "from": 11,
+      "by": "black",
+      "es": "{h5} frena {g4} antes de que empiece el ataque. El rey negro esperará más tiempo en el centro.",
+      "en": "{h5} holds up {g4} before the attack begins. The black king will wait longer in the centre."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e5 Nf5",
+      "error": 12,
+      "es": "Contra {Bg5}, {e5} ya no vale: {Nf5} se instala junto al rey, y el [Bg5] elimina al defensor de d5.",
+      "en": "Against {Bg5}, {e5} no longer works: {Nf5} settles next to the king, and the [Bg5] removes the defender of d5."
+    },
+    {
+      "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 O-O b5 Bb3 b4 Na4 Nxe4 Re1",
+      "error": 18,
+      "es": "{Nxe4} gana un peón central, pero con el rey sin enrocar: {Re1} abre fuego por la columna e, y se amenaza capturar en e6.",
+      "en": "{Nxe4} wins a central pawn, but with the king uncastled: {Re1} opens fire on the e-file, with captures on e6 in the air."
+    }
+  ],
+  "mistake": {
+    "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 b5 Bxf6 gxf6",
+    "error": 12,
+    "es": "Avanzar {b5} porque {a6} lo preparaba, sin mirar la jugada rival. Contra {Bg5}, {Bxf6} dobla los peones y deja d5 sin su mejor defensor; antes hace falta {e6}.",
+    "en": "Pushing {b5} because {a6} prepared it, without looking at the opponent's move. Against {Bg5}, {Bxf6} doubles the pawns and leaves d5 without its best defender; {e6} must come first."
+  },
+  "endgame": {
+    "es": "Si las negras sobreviven al ataque, el final suele favorecerlas: dos peones centrales contra uno y la columna c. Por eso las blancas quieren decidir antes.",
+    "en": "If Black survives the attack, the ending is usually favourable: two central pawns against one, and the c-file. That is why White wants to decide things earlier."
+  }
+}

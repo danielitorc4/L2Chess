@@ -1,0 +1,146 @@
+{
+  "id": "pirc",
+  "side": "black",
+  "name": {
+    "es": "Defensa Pirc",
+    "en": "Pirc Defense"
+  },
+  "book": "pircModern",
+  "main": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6",
+  "start": 1,
+  "ideas": [
+    {
+      "es": "No ocupa el centro con un peón: deja que las blancas lo llenen y guarda {e5} o {c5} para golpearlo después. También impide que {e5} moleste al caballo cuando salga.",
+      "en": "It does not occupy the centre with a pawn: it lets White fill it and saves {e5} or {c5} to strike later. It also stops {e5} from bothering the knight once it comes out."
+    },
+    {
+      "es": "Acepta la invitación y forma el centro ideal de dos peones. A cambio, tendrá que defenderlo.",
+      "en": "It accepts the invitation and builds the ideal two-pawn centre. In return, White will have to look after it.",
+      "see": ["d4>e5", "e4>d5"]
+    },
+    {
+      "es": "Ataca el [e4] para obligar a las blancas a defenderlo con {Nc3}, que tapa el peón c y les quita la opción de jugar {c4}.",
+      "en": "It attacks the [e4] to make White defend it with {Nc3}, which blocks the c-pawn and takes away the option of {c4}.",
+      "see": ["Nf6>e4"]
+    },
+    {
+      "es": "Defiende el [e4] y controla d5. El peón c se queda atrás, así que el centro blanco tiene un apoyo menos.",
+      "en": "It defends the [e4] and controls d5. The c-pawn stays behind, so White's centre has one support fewer.",
+      "see": ["Nc3>e4", "Nc3>d5"]
+    },
+    {
+      "es": "Prepara {Bg7}. El alfil tendrá la diagonal larga, que pasa justo por d4, la base del centro blanco.",
+      "en": "It prepares {Bg7}. The bishop will have the long diagonal, which runs right through d4, the base of White's centre."
+    },
+    {
+      "es": "La Clásica: desarrollo sencillo, apoyo al [d4] y control de e5, una de las rupturas negras.",
+      "en": "The Classical: simple development, support for the [d4] and control of e5, one of Black's breaks.",
+      "see": ["Nf3>d4", "Nf3>e5"]
+    },
+    {
+      "es": "El alfil apunta al [d4] a través del [Nf6]: cuando el caballo se mueva, la presión se notará.",
+      "en": "The bishop aims at the [d4] through the [Nf6]: once the knight moves, the pressure will be felt.",
+      "see": ["Bg7>f6>d4"]
+    },
+    {
+      "es": "Modesta pero sólida: evita que {Bg4} clave al [Nf3] contra la dama y deja listo el enroque.",
+      "en": "Modest but solid: it avoids {Bg4} pinning the [Nf3] to the queen and gets ready to castle.",
+      "see": ["Be2>f3"]
+    },
+    {
+      "es": "Primero el rey. Las negras no tienen prisa por definir su ruptura hasta ver cómo se colocan las blancas.",
+      "en": "King first. Black is in no hurry to choose a break until White's setup is clear."
+    },
+    {
+      "es": "El rey blanco también se va del centro, y las dos torres quedan listas para apoyar los peones centrales.",
+      "en": "The white king leaves the centre too, and the rooks are ready to back the central pawns."
+    },
+    {
+      "es": "Controla d5 y prepara {b5}, que ganaría espacio y empujaría al [Nc3], defensor del [e4].",
+      "en": "It controls d5 and prepares {b5}, which would gain space and push away the [Nc3], a defender of the [e4].",
+      "see": ["c6>d5", "c6>b5", "Nc3>e4"]
+    }
+  ],
+  "others": [
+    {
+      "at": 6,
+      "move": "f4",
+      "es": "El ataque Austriaco, el intento más ambicioso: un tercer peón en el centro que prepara {e5}. Las negras deben responder pronto con {c5} o {e5}.",
+      "en": "The Austrian Attack, the most ambitious try: a third central pawn that prepares {e5}. Black must hit back soon with {c5} or {e5}.",
+      "see": ["f4>e5"]
+    },
+    {
+      "at": 6,
+      "move": "Be3",
+      "es": "Prepara {Qd2} y {Bh6} para cambiar el alfil que protegerá al rey negro, muchas veces con enroque largo y avance del peón h.",
+      "en": "It prepares {Qd2} and {Bh6} to trade the bishop that will guard the black king, often with queenside castling and a push of the h-pawn.",
+      "see": ["Be3>h6"]
+    }
+  ],
+  "idea": {
+    "es": "Las negras ceden el centro a propósito y lo atacan desde lejos con el [Bg7] y las rupturas {e5} o {c5}. Es una defensa de contraataque: si se juega sin plan, las blancas aplastan con su espacio.",
+    "en": "Black concedes the centre on purpose and attacks it from afar with the [Bg7] and the {e5} or {c5} breaks. It is a counterattacking defence: played without a plan, White's space will crush you."
+  },
+  "plans": {
+    "white": {
+      "es": "Mantener los dos peones centrales, avanzar {e5} en buen momento y, si las negras se duermen, cambiar el [Bg7] con {Be3}, {Qd2} y {Bh6}.",
+      "en": "Keep both central pawns, push {e5} at the right moment and, if Black dozes off, trade the [Bg7] with {Be3}, {Qd2} and {Bh6}."
+    },
+    "black": {
+      "es": "Romper con {e5} o {c5}, ganar espacio con {c6} y {b5}, y presionar el [d4] con el [Bg7].",
+      "en": "Break with {e5} or {c5}, gain space with {c6} and {b5}, and press the [d4] with the [Bg7]."
+    }
+  },
+  "structure": {
+    "line": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6 a4 Nbd7 h3 e5 dxe5 dxe5",
+    "es": "Tras {e5} y el cambio en e5, los peones quedan iguales, e4 contra e5, con la columna d abierta. Las negras ya no sufren por falta de espacio y el juego gira en torno a d5, f5 y c4.",
+    "en": "After {e5} and the exchange on e5 the pawns are level, e4 against e5, with an open d-file. Black no longer suffers from a lack of space, and play revolves around d5, f5 and c4."
+  },
+  "maneuvers": [
+    {
+      "line": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O",
+      "from": 5,
+      "by": "black",
+      "es": "El montaje de siempre: {g6}, {Bg7} y enroque. Las rupturas se eligen después, según lo que hagan las blancas.",
+      "en": "The standard setup: {g6}, {Bg7} and castling. The breaks are chosen later, depending on what White does."
+    },
+    {
+      "line": "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 b5",
+      "from": 6,
+      "by": "black",
+      "es": "Contra {Be3} y {Qd2}, las negras no enrocan todavía: {c6} y {b5} ganan espacio donde las blancas quieren llevar su rey.",
+      "en": "Against {Be3} and {Qd2}, Black does not castle yet: {c6} and {b5} gain space where White wants to put the king."
+    },
+    {
+      "line": "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2",
+      "from": 4,
+      "by": "white",
+      "es": "{Nc3}, {Be3} y {Qd2} preparan {Bh6}: sin el [Bg7], las casillas oscuras junto al rey negro quedan sin dueño.",
+      "en": "{Nc3}, {Be3} and {Qd2} prepare {Bh6}: without the [Bg7], the dark squares near the black king have no guardian."
+    }
+  ],
+  "traps": [
+    {
+      "line": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 c5 dxc5 Qa5 cxd6 Nxe4",
+      "error": 13,
+      "es": "{cxd6} gana un peón a la vista, pero olvida que la [Qa5] y el [Bg7] miran al [Nc3]: {Nxe4} abre la diagonal y las negras recuperan el material con creces.",
+      "en": "{cxd6} wins a pawn at first sight, but forgets that the [Qa5] and the [Bg7] eye the [Nc3]: {Nxe4} opens the diagonal and Black regains the material with interest."
+    },
+    {
+      "line": "e4 d6 d4 Nf6 Nc3 g6 Bg5 Bg7 e5 dxe5 dxe5 Qxd1+ Rxd1 Ng4 Nd5",
+      "error": 14,
+      "es": "Sin damas, {Ng4} ataca el [e5] y parece ganarlo, pero {Nd5} amenaza e7 y c7 a la vez. Lo correcto es {Nfd7}.",
+      "en": "With the queens off, {Ng4} attacks the [e5] and seems to win it, but {Nd5} threatens e7 and c7 at once. The right move is {Nfd7}."
+    }
+  ],
+  "mistake": {
+    "line": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 a6 e5",
+    "error": 12,
+    "es": "Jugar despacio, con {a6} o parecidas, ante el ataque Austriaco. Sin {c5}, {e5} o {Nc6} a tiempo, las blancas avanzan {e5} y dejan sin casillas al [Nf6].",
+    "en": "Playing slowly, with {a6} or similar, against the Austrian Attack. Without {c5}, {e5} or {Nc6} in time, White pushes {e5} and leaves the [Nf6] short of squares."
+  },
+  "endgame": {
+    "es": "Si se cambian las damas tras {e5}, queda un final simétrico en la columna d, cómodo para las negras: el centro blanco, que era su ventaja, ya no existe.",
+    "en": "If the queens come off after {e5}, a symmetrical ending on the d-file results, comfortable for Black: White's centre, the main advantage, is gone."
+  }
+}

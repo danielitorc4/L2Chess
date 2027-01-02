@@ -1,0 +1,66 @@
+{
+  "e4": {
+    "es": "Ocupa el centro, controla d5 y f5 y abre paso a la dama y al alfil de casillas claras.",
+    "en": "It takes the centre, controls d5 and f5, and opens the way for the queen and the light-squared bishop.",
+    "see": ["e4>d5", "e4>f5"]
+  },
+  "e4 e5": {
+    "es": "Las negras reclaman la misma parte del centro y frenan {d4}: si las blancas avanzan, habrá cambio.",
+    "en": "Black claims an equal share of the centre and holds back {d4}: if White pushes it, there will be an exchange.",
+    "see": ["e5>d4"]
+  },
+  "e4 e5 Nf3": {
+    "es": "Ataca el [e5] desde el primer momento y prepara {d4} y el enroque corto.",
+    "en": "It attacks the [e5] straight away and prepares {d4} and kingside castling.",
+    "see": ["Nf3>e5", "Nf3>d4"]
+  },
+  "e4 e5 Nf3 Nc6": {
+    "es": "Defiende el [e5] sin encerrar ninguna pieza y vigila d4, la casilla por la que las blancas quieren romper.",
+    "en": "It defends the [e5] without shutting in any piece and controls d4, the square where White wants to break.",
+    "see": ["Nc6>e5", "Nc6>d4"]
+  },
+  "d4": {
+    "es": "Ocupa el centro con un peón que la dama ya defiende y controla c5 y e5. Las partidas suelen abrirse más despacio que con {e4}.",
+    "en": "It takes the centre with a pawn the queen already defends, and controls c5 and e5. Games usually open up more slowly than after {e4}.",
+    "see": ["d4>c5", "d4>e5", "Qd1>d4"]
+  },
+  "d4 d5": {
+    "es": "Impide {e4} por las buenas y deja claro que las negras también quieren su parte del centro.",
+    "en": "It stops {e4} outright and makes clear that Black also wants a share of the centre.",
+    "see": ["d5>e4"]
+  },
+  "d4 Nf6": {
+    "es": "Impide {e4} con una pieza y no con un peón: las negras aún no enseñan qué estructura van a elegir.",
+    "en": "It stops {e4} with a piece rather than a pawn: Black does not yet reveal which structure is coming.",
+    "see": ["Nf6>e4"]
+  },
+  "d4 d5 Nf3": {
+    "es": "Desarrolla, controla e5 e impide que las negras rompan con {e5}. Se guarda {c4}, {Bf4} o {e3} para después.",
+    "en": "It develops, controls e5 and stops Black from breaking with {e5}. White keeps {c4}, {Bf4} or {e3} for later.",
+    "see": ["Nf3>e5"]
+  },
+  "d4 d5 Nf3 Nf6": {
+    "es": "Responde con la misma moneda: desarrolla y controla e4, la casilla que las blancas querrán ocupar.",
+    "en": "It replies in kind: it develops and controls e4, the square White would like to occupy.",
+    "see": ["Nf6>e4"]
+  },
+  "d4 Nf6 c4": {
+    "es": "Gana espacio y controla d5, para que un peón negro en esa casilla siempre se pueda cambiar.",
+    "en": "It gains space and controls d5, so a black pawn there can always be exchanged.",
+    "see": ["c4>d5"]
+  },
+  "d4 Nf6 c4 e6": {
+    "es": "Abre el paso al alfil de rey y prepara {d5} o {Bb4}. Las negras deciden según lo que hagan las blancas.",
+    "en": "It opens the way for the king's bishop and prepares {d5} or {Bb4}. Black chooses depending on what White does."
+  },
+  "d4 Nf6 c4 g6": {
+    "es": "Prepara {Bg7}. Las negras dejan que las blancas construyan un centro grande para atacarlo después con piezas y peones.",
+    "en": "It prepares {Bg7}. Black lets White build a big centre in order to attack it later with pieces and pawns.",
+    "see": ["g6>f5"]
+  },
+  "d4 Nf6 c4 g6 Nc3": {
+    "es": "Apoya {e4}, el avance que daría a las blancas tres peones en el centro.",
+    "en": "It supports {e4}, the push that would give White three central pawns.",
+    "see": ["Nc3>e4"]
+  }
+}
